@@ -1,0 +1,252 @@
+{
+  "crm": {
+    "module": {
+      "name": "CRM Beratungsteam",
+      "description": "Gründungsteams als Tabelle und Kanban, Notizen, Termine und Gesprächsanfragen"
+    },
+    "nav": {
+      "teams": "Gründungsteams",
+      "calendar": "Kalender",
+      "consultations": "Gesprächsanfragen"
+    },
+    "teams": {
+      "title": "Gründungsteams",
+      "lead": "Alle betreuten Gründungsteams Ihrer Organisation – als Tabelle zum Filtern und Sortieren oder als Kanban nach Betreuungsphasen.",
+      "views": { "label": "Ansicht", "table": "Tabelle", "kanban": "Kanban" },
+      "create": "Team anlegen",
+      "createTitle": "Neues Gründungsteam",
+      "editTitle": "Team bearbeiten",
+      "created": "Team angelegt.",
+      "fields": {
+        "name": "Name",
+        "tagline": "Kurzbeschreibung",
+        "taglineHint": "Ein Satz: Was macht das Vorhaben?",
+        "description": "Beschreibung",
+        "university": "Hochschule",
+        "noUniversity": "Keine Angabe",
+        "phase": "Betreuungsphase",
+        "firstPhase": "Erste Phase (Standard)",
+        "noPhase": "Ohne Phase",
+        "leadAdvisor": "Betreuung durch",
+        "noAdvisor": "Noch nicht zugeordnet",
+        "foundedOn": "Gegründet am",
+        "status": "Status"
+      },
+      "errors": { "nameRequired": "Bitte geben Sie einen Namen für das Team an." },
+      "columns": {
+        "name": "Team",
+        "phase": "Phase",
+        "university": "Hochschule",
+        "leadAdvisor": "Betreuung",
+        "status": "Status",
+        "memberCount": "Mitglieder",
+        "openTaskCount": "Offene Aufgaben",
+        "createdAt": "Angelegt am"
+      },
+      "table": {
+        "caption": "Gründungsteams, sortierbar über die Spaltenüberschriften",
+        "search": "Suche",
+        "searchPlaceholder": "Name oder Kurzbeschreibung",
+        "filterPhase": "Phase",
+        "allPhases": "Alle Phasen",
+        "filterStatus": "Status",
+        "allStatuses": "Alle Status",
+        "resetFilters": "Filter zurücksetzen",
+        "configureColumns": "Spalten ein- und ausblenden",
+        "sortBy": "Nach {column} sortieren",
+        "sortedAsc": "aufsteigend sortiert",
+        "sortedDesc": "absteigend sortiert",
+        "none": "–",
+        "emptyFiltered": {
+          "title": "Keine Teams gefunden",
+          "text": "Zu Ihren Filtern passt kein Gründungsteam. Passen Sie die Suche an oder setzen Sie die Filter zurück."
+        },
+        "empty": {
+          "title": "Noch keine Gründungsteams",
+          "text": "Legen Sie das erste Gründungsteam an. Danach können Sie Termine planen, Notizen festhalten und Aufgaben vergeben."
+        }
+      },
+      "kanban": {
+        "label": "Kanban nach Betreuungsphasen",
+        "hint": "Ziehen Sie ein Team in eine andere Phase oder nutzen Sie die Auswahl „Phase ändern“ auf der Karte. Mit der Tastatur: Schaltfläche „Verschieben“ aktivieren, mit den Pfeiltasten bewegen, mit Eingabe- oder Leertaste ablegen, mit Escape abbrechen.",
+        "count": "kein Team | 1 Team | {count} Teams",
+        "unassigned": "Ohne Phase",
+        "emptyColumn": "Kein Team in dieser Phase",
+        "move": "{name} verschieben",
+        "changePhase": "Phase ändern: {name}",
+        "openTasks": "keine offenen Aufgaben | 1 offene Aufgabe | {count} offene Aufgaben",
+        "grabbed": "{name} aufgenommen. Pfeiltasten zum Bewegen, Eingabe- oder Leertaste zum Ablegen, Escape zum Abbrechen.",
+        "position": "{name}: Phase {phase}, Position {position} von {total}.",
+        "dropped": "{name} abgelegt in Phase {phase}, Position {position} von {total}.",
+        "cancelled": "Verschieben abgebrochen. {name} steht wieder an der ursprünglichen Position.",
+        "edge": "In diese Richtung geht es nicht weiter.",
+        "moved": "{name} ist jetzt in Phase „{phase}“.",
+        "moveFailed": "Das Verschieben hat nicht geklappt, die Karte wurde zurückgesetzt.",
+        "empty": {
+          "title": "Noch keine Betreuungsphasen",
+          "text": "Für das Kanban braucht Ihre Organisation Betreuungsphasen. Bitte wenden Sie sich an die Administrator:innen."
+        }
+      }
+    },
+    "team": {
+      "back": "Alle Gründungsteams",
+      "edit": "Team bearbeiten",
+      "tabsLabel": "Bereiche des Teams",
+      "tabs": { "overview": "Übersicht", "notes": "Notizen", "appointments": "Termine" },
+      "overview": {
+        "about": "Über das Vorhaben",
+        "noDescription": "Noch keine Beschreibung hinterlegt. Über „Team bearbeiten“ können Sie sie ergänzen.",
+        "facts": "Eckdaten",
+        "createdAt": "Im CRM seit",
+        "members": "Mitglieder",
+        "noMembers": {
+          "title": "Noch keine Mitglieder",
+          "text": "Gründer:innen werden über eine Einladung in der Nutzerverwaltung diesem Team zugeordnet."
+        }
+      },
+      "notes": {
+        "hint": "Notizen sind intern: Nur das Beratungsteam kann sie lesen. Gründer:innen sehen sie nie.",
+        "hintTitle": "Nur für das Beratungsteam",
+        "new": "Neue Notiz",
+        "add": "Notiz speichern",
+        "required": "Bitte schreiben Sie zuerst eine Notiz.",
+        "by": "{name} am {date}",
+        "unknownAuthor": "Ehemaliges Mitglied",
+        "delete": "Notiz vom {date} löschen",
+        "deleteConfirm": "Diese Notiz wirklich löschen?",
+        "listLabel": "Bisherige Notizen",
+        "empty": {
+          "title": "Noch keine Notizen",
+          "text": "Halten Sie hier Beobachtungen und Absprachen aus Beratungsgesprächen fest."
+        }
+      }
+    },
+    "appointments": {
+      "create": "Termin anlegen",
+      "createTitle": "Neuer Termin",
+      "editTitle": "Termin bearbeiten",
+      "detailTitle": "Termin",
+      "saved": "Termin gespeichert.",
+      "edit": "Bearbeiten: {title}",
+      "show": "Details: {title}",
+      "delete": "Termin löschen",
+      "deleteConfirm": "Termin „{title}“ wirklich löschen?",
+      "fields": {
+        "title": "Titel",
+        "kind": "Art",
+        "team": "Gründungsteam",
+        "noTeam": "Kein Team (interner Termin)",
+        "startsAt": "Beginn",
+        "endsAt": "Ende",
+        "timeHint": "Uhrzeiten in mitteleuropäischer Zeit.",
+        "location": "Ort",
+        "description": "Beschreibung",
+        "visibleToTeam": "Für das Team sichtbar",
+        "visibleHint": "Abgewählt sieht nur das Beratungsteam diesen Termin.",
+        "when": "Zeit"
+      },
+      "kind": {
+        "consultation": "Beratungsgespräch",
+        "deadline": "Frist",
+        "event": "Veranstaltung"
+      },
+      "internal": "Nur Beratungsteam",
+      "noTeam": "Intern",
+      "until": "bis",
+      "upcoming": "Anstehende Termine",
+      "past": "Vergangene Termine ({count})",
+      "errors": {
+        "titleRequired": "Bitte geben Sie einen Titel an.",
+        "startRequired": "Bitte geben Sie den Beginn an.",
+        "endBeforeStart": "Das Ende muss nach dem Beginn liegen."
+      },
+      "empty": {
+        "title": "Keine anstehenden Termine",
+        "advisory": "Planen Sie das nächste Beratungsgespräch oder tragen Sie eine Frist ein.",
+        "founder": "Sobald Ihr Beratungsteam einen Termin für Ihr Team einträgt, erscheint er hier."
+      },
+      "widget": {
+        "title": "Nächste Termine",
+        "all": "Zum Kalender",
+        "empty": "Aktuell stehen keine Termine an."
+      }
+    },
+    "calendar": {
+      "title": "Kalender",
+      "leadAdvisory": "Beratungsgespräche, Fristen und Veranstaltungen aller Gründungsteams.",
+      "leadFounder": "Termine und Fristen, die Ihr Beratungsteam für Ihr Team eingetragen hat.",
+      "navLabel": "Monat wechseln",
+      "previous": "Vorheriger Monat",
+      "next": "Nächster Monat",
+      "today": "Heute",
+      "caption": "Termine im {month}",
+      "todayMarker": "heute",
+      "agenda": "Alle Termine im {month}",
+      "agendaEmpty": {
+        "title": "Keine Termine in diesem Monat",
+        "advisory": "Legen Sie einen Termin an oder wechseln Sie den Monat.",
+        "founder": "In diesem Monat ist für Ihr Team nichts eingetragen. Wechseln Sie den Monat oder fragen Sie ein Gespräch an."
+      }
+    },
+    "consultations": {
+      "title": "Gesprächsanfragen",
+      "lead": "Anfragen der Gründungsteams nach einem persönlichen Gespräch – direkt gestellt oder vom KI-Assistenten weitergeleitet, wenn er an seine Grenzen kommt.",
+      "filter": "Anzeigen",
+      "filters": { "pending": "Offen und terminiert", "all": "Alle Anfragen" },
+      "status": {
+        "open": "Offen",
+        "scheduled": "Terminiert",
+        "done": "Erledigt",
+        "dismissed": "Verworfen"
+      },
+      "source": { "assistant": "Vom KI-Assistenten weitergeleitet", "manual": "Direkt angefragt" },
+      "reasons": {
+        "general": "Allgemeine Beratung",
+        "business_model": "Geschäftsmodell",
+        "funding": "Finanzierung und Förderung",
+        "legal": "Recht und Steuern",
+        "ip": "Schutzrechte",
+        "team": "Team und Organisation",
+        "other": "Sonstiges"
+      },
+      "requestedBy": "Angefragt von {name} am {date}",
+      "requestedAt": "Angefragt am {date}",
+      "resolvedAt": "Abgeschlossen am {date}",
+      "changeStatus": "Status ändern: Anfrage von {team}",
+      "statusChanged": "Status geändert.",
+      "empty": {
+        "title": "Keine offenen Gesprächsanfragen",
+        "text": "Wenn ein Team ein Gespräch anfragt oder der KI-Assistent eine Frage weiterleitet, erscheint die Anfrage hier und zusätzlich als Aufgabe für das Beratungsteam.",
+        "allTitle": "Noch keine Gesprächsanfragen"
+      },
+      "widget": {
+        "title": "Offene Gesprächsanfragen",
+        "all": "Alle Anfragen anzeigen",
+        "empty": "Aktuell gibt es keine offenen Anfragen."
+      },
+      "request": {
+        "title": "Persönliches Gespräch",
+        "text": "Sie kommen allein nicht weiter oder möchten etwas persönlich besprechen? Ihr Beratungsteam meldet sich bei Ihnen.",
+        "action": "Gespräch anfragen",
+        "dialogTitle": "Gespräch anfragen",
+        "team": "Für welches Team?",
+        "topic": "Worum geht es?",
+        "summary": "Ihr Anliegen",
+        "summaryHint": "Beschreiben Sie kurz, wobei Sie Unterstützung brauchen. Die Anfrage geht an Ihr Beratungsteam.",
+        "summaryRequired": "Bitte beschreiben Sie Ihr Anliegen.",
+        "submit": "Anfrage senden",
+        "sent": "Ihre Anfrage wurde an das Beratungsteam gesendet.",
+        "pending": "Ihre offenen Anfragen"
+      }
+    }
+  },
+  "errors": {
+    "phase_not_found": "Die Betreuungsphase wurde nicht gefunden.",
+    "university_not_found": "Die Hochschule wurde nicht gefunden.",
+    "advisor_not_found": "Die ausgewählte Person gehört nicht zum Beratungsteam.",
+    "note_not_found": "Die Notiz wurde nicht gefunden.",
+    "appointment_not_found": "Der Termin wurde nicht gefunden.",
+    "consultation_not_found": "Die Gesprächsanfrage wurde nicht gefunden.",
+    "end_before_start": "Das Ende muss nach dem Beginn liegen."
+  }
+}
