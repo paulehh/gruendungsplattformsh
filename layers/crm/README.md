@@ -15,6 +15,8 @@ mehrere Module sie brauchen. Dieser Layer ergänzt die CRM-eigenen Tabellen und 
 | `crm_appointment`          | Termin, Frist oder Veranstaltung. Ohne Team = interner Termin. `visible_to_team` steuert, ob das Team ihn sieht.                      |
 | `crm_consultation_request` | Gesprächsanfrage eines Teams (`source`: `manual` oder `assistant`), immer mit einer Aufgabe fürs Beratungsteam gekoppelt (`task_id`). |
 | `crm_calendar_feed`        | Persönliches Kalender-Abo je Person und Organisation; nur der SHA-256-Hash des Tokens, Zeitpunkt des letzten Abrufs (ADR 0014).       |
+| `crm_digest_delivery`      | Versand des Wochenüberblicks je Person und Woche (eindeutig: nie doppelt).                                                            |
+| `crm_digest_opt_out`       | Wer den Wochenüberblick nicht per E-Mail möchte.                                                                                      |
 
 Alle Tabellen haben `organization_id` und eine RLS-Policy (`tenantIsolation`). `crm_calendar_feed` hat
 zusätzlich `crm_calendar_feed_token_lookup`: Ohne Mandantenkontext ist nur die Zeile lesbar, deren Hash
@@ -40,6 +42,7 @@ erDiagram
 | `crm.consultation.read` / `crm.consultation.create` | ja    | ja         | eigenes Team                   |
 | `crm.consultation.manage`                           | ja    | ja         | –                              |
 | `crm.calendar.subscribe` (eigenes Kalender-Abo)     | ja    | ja         | nur für sich selbst            |
+| `crm.digest.read` (Wochenüberblick, E-Mail)         | ja    | ja         | –                              |
 
 Teams anlegen, bearbeiten und verschieben nutzt das Kern-Recht `core.team.manage`.
 
@@ -61,6 +64,7 @@ Teams anlegen, bearbeiten und verschieben nutzt das Kern-Recht `core.team.manage
 | `GET calendar/entries`                               | Einträge anderer Module (z. B. Schutzrechtsfristen): `from`, `to`, `teamId`                 |
 | `GET/POST/DELETE calendar/feed`                      | Status des eigenen Abos / Link erstellen bzw. erneuern (einmal angezeigt) / löschen         |
 | `GET feed/:token.ics`                                | Öffentlich, ohne Sitzung: iCal-Feed mit den Rechten der Person; sonst immer 404             |
+| `GET digest`, `PUT digest/subscription`              | Wochenüberblick der Person / E-Mail an- oder abbestellen (`{ subscribed }`)                 |
 
 ## Schnittstelle für andere Module
 
@@ -86,6 +90,20 @@ registerCalendarSource({ id: 'ip.deadlines', moduleId: 'ip', list(db, ctx, { fro
 `list` läuft in der Transaktion der Anfrage und muss die Rechte selbst prüfen; Quellen abgeschalteter
 Module werden übersprungen.
 
+**Wochenüberblick (H8):** Module melden Fortschritt (Anzahl je Team und Art) und die letzte Aktivität je
+Team (für „Stillstand“); Fristen kommen über die Kalenderquellen dazu. Die Bezeichnung
+`crm.digest.kinds.<art>` ergänzt das meldende Modul in seiner eigenen `de.json`.
+
+```ts
+// layers/crm/server/services/digest.ts – aus einem Nitro-Plugin des Moduls
+registerDigestSource({ id: 'readiness.rounds', moduleId: 'readiness', progress(db, ctx, since), lastActivity(db, ctx) })
+```
+
+Heute melden `readiness` (abgegebene Bewertungen, abgeschlossene Runden) und `ip` (erfasste
+Schutzrechte). Der Job `crm.weekly-digest` (montags 7:00) baut den Überblick je Person mit deren
+eigenem Kontext (`buildContextForUser`) und schickt ihn an Admins und Berater:innen ohne Abmeldung –
+nur Zahlen und ein Link, keine Teamnamen. Leere Überblicke werden nicht verschickt.
+
 ## Oberfläche
 
 - `/teams` – Tabelle (TanStack Table v9: Spaltenmodell, Sortierung, Spalten ein-/ausblenden; Daten,
@@ -100,6 +118,8 @@ Module werden übersprungen.
   Links mit gestricheltem Rahmen in den Tagen und in einer eigenen Liste. Darunter das persönliche
   Kalender-Abo (`CrmCalendarFeed.vue`).
 - `/anfragen` – Gesprächsanfragen bearbeiten.
+- `/wochenueberblick` – Fortschritt der letzten sieben Tage, Teams ohne Aktivität seit drei Wochen,
+  offene Anfragen, Termine und Fristen der nächsten 14 Tage; E-Mail an- und abbestellen.
 - Startseiten-Karten: offene Gesprächsanfragen (Beratungsteam), nächste Termine (alle), „Gespräch
   anfragen“ (Gründer:innen).
 
@@ -113,12 +133,17 @@ eingegeben (`shared/calendar.ts`, Tagesfunktionen in `layers/core/shared/time.ts
 - `tests/integration/crm.test.ts` – gegen echtes PostgreSQL mit der Laufzeitrolle: RLS der CRM-Tabellen,
   Notizen für Gründer:innen gesperrt, Sichtbarkeit von Terminen, Gesprächsanfrage erzeugt interne
   Aufgabe, Tabelle/Kanban, fremde Organisation → „nicht gefunden“.
+- `tests/unit/digest.test.ts`, `tests/integration/digest.test.ts` – Stillstand ab genau drei Wochen,
+  E-Mail nur mit Zahlen, Inhalt je Person, Quellen anderer Module, Versand genau einmal, Wiederholung
+  nach Fehler, Abmeldung.
 - `tests/integration/calendar-feed.test.ts` – Token nur als Hash, Erneuern und Löschen mit Protokoll,
   die Lookup-Policy zeigt genau eine Zeile, deaktivierte Mitgliedschaft, Inhalt je Rolle.
 
 ## Offene Punkte
 
 - Erinnerungen an Termine per E-Mail (Jobs gibt es seit Session 3).
+- Wochenüberblick: Zeitraum und Stillstands-Schwelle sind fest (7/21/14 Tage); „Fortschritt“ zählt nur
+  Ereignisse, Reifegrad-Stufenwechsel fehlen noch.
 - Kalender-Abo nur für einzelne Teams oder nur für Fristen; Termine im Abo mit Zeitzone statt UTC.
 - **Personen/Kontakte** ohne Benutzerkonto (`crm_person`) und Pflege der **Hochschulen** und
   **Betreuungsphasen** in einer Admin-Maske; bisher kommen sie nur aus den Seed-Daten.

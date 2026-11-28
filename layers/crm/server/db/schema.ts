@@ -150,3 +150,46 @@ export const crmCalendarFeed = pgTable(
     }),
   ],
 )
+
+/**
+ * Weekly digest (H8): one row per person and week that got the e-mail. The
+ * unique key makes sure a retry of the job never sends it twice.
+ */
+export const crmDigestDelivery = pgTable(
+  'crm_digest_delivery',
+  {
+    id: id(),
+    organizationId: uuid('organization_id')
+      .notNull()
+      .references(() => organization.id, { onDelete: 'cascade' }),
+    userId: uuid('user_id')
+      .notNull()
+      .references(() => user.id, { onDelete: 'cascade' }),
+    /** Day the digest was due (`YYYY-MM-DD`, the Monday of the run). */
+    week: text('week').notNull(),
+    createdAt: createdAt(),
+  },
+  (t) => [
+    uniqueIndex('crm_digest_delivery_unique').on(t.organizationId, t.userId, t.week),
+    tenantIsolation('crm_digest_delivery', t.organizationId),
+  ],
+)
+
+/** People of the advisory team who do not want the digest by e-mail (opt-out). */
+export const crmDigestOptOut = pgTable(
+  'crm_digest_opt_out',
+  {
+    id: id(),
+    organizationId: uuid('organization_id')
+      .notNull()
+      .references(() => organization.id, { onDelete: 'cascade' }),
+    userId: uuid('user_id')
+      .notNull()
+      .references(() => user.id, { onDelete: 'cascade' }),
+    createdAt: createdAt(),
+  },
+  (t) => [
+    uniqueIndex('crm_digest_opt_out_unique').on(t.organizationId, t.userId),
+    tenantIsolation('crm_digest_opt_out', t.organizationId),
+  ],
+)

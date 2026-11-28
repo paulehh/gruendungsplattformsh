@@ -4,17 +4,29 @@
       "name": "Reifegrad",
       "description": "Readiness-Modell mit Selbst- und Fremdbewertung, Vergleich, Verlauf und Vorschlägen fürs nächste Level"
     },
-    "nav": { "main": "Reifegrad", "model": "Reifegrad-Modell" },
+    "nav": {
+      "main": "Reifegrad",
+      "model": "Reifegrad-Modell"
+    },
     "dimension": "Dimension",
     "levelN": "Stufe {n}",
-    "kind": { "self": "Selbstbewertung", "external": "Fremdbewertung" },
-    "roundStatus": { "open": "läuft", "closed": "abgeschlossen" },
+    "kind": {
+      "self": "Selbstbewertung",
+      "external": "Fremdbewertung"
+    },
+    "roundStatus": {
+      "open": "läuft",
+      "closed": "abgeschlossen"
+    },
     "assessmentStatus": {
       "none": "nicht begonnen",
       "draft": "in Arbeit",
       "submitted": "abgegeben"
     },
-    "fields": { "rationale": "Begründung", "evidence": "Belege" },
+    "fields": {
+      "rationale": "Begründung",
+      "evidence": "Belege"
+    },
     "deviation": {
       "aligned": "Übereinstimmend",
       "minor": "Eine Stufe Abweichung | {n} Stufen Abweichung",
@@ -49,10 +61,18 @@
         "start_new_round": "Der Vergleich steht unten. Wenn sich das Vorhaben weiterentwickelt hat, starten Sie eine neue Runde – der Verlauf zeigt dann den Fortschritt."
       },
       "action": {
-        "start_self": { "self": "Selbstbewertung starten" },
-        "continue_self": { "self": "Selbstbewertung fortsetzen" },
-        "start_external": { "external": "Fremdbewertung starten" },
-        "continue_external": { "external": "Fremdbewertung fortsetzen" },
+        "start_self": {
+          "self": "Selbstbewertung starten"
+        },
+        "continue_self": {
+          "self": "Selbstbewertung fortsetzen"
+        },
+        "start_external": {
+          "external": "Fremdbewertung starten"
+        },
+        "continue_external": {
+          "external": "Fremdbewertung fortsetzen"
+        },
         "start_new_round": {
           "self": "Neue Selbstbewertung starten",
           "external": "Neue Fremdbewertung starten"
@@ -148,7 +168,10 @@
       "editTitle": "Vorschlag bearbeiten",
       "assignTitle": "Als Aufgabe zuweisen",
       "assignText": "Die Aufgabe erscheint in der Aufgabenliste des Teams. Der Vorschlag gilt damit als freigegeben.",
-      "fields": { "title": "Titel", "description": "Beschreibung" },
+      "fields": {
+        "title": "Titel",
+        "description": "Beschreibung"
+      },
       "done": {
         "proposed": "Der Vorschlag ist wieder offen.",
         "approved": "Der Vorschlag ist für das Team freigegeben.",
@@ -185,7 +208,10 @@
       }
     },
     "wizard": {
-      "title": { "self": "Selbstbewertung", "external": "Fremdbewertung" },
+      "title": {
+        "self": "Selbstbewertung",
+        "external": "Fremdbewertung"
+      },
       "lead": "{team} · {round}. Wählen Sie je Dimension die Stufe, deren Kriterien erfüllt sind, und begründen Sie Ihre Einschätzung.",
       "back": "Zurück zur Reifegrad-Ansicht",
       "steps": "Schritte der Bewertung",
@@ -206,12 +232,18 @@
         "external": "Worauf stützt sich Ihre Einschätzung? Das Team liest diese Begründung im Vergleich."
       },
       "evidenceHint": "Zum Beispiel Links, Dokumente, Zahlen oder Gesprächsnotizen.",
-      "yourLevel": { "self": "Ihre Einschätzung", "external": "Ihre Fremdbewertung" },
+      "yourLevel": {
+        "self": "Ihre Einschätzung",
+        "external": "Ihre Fremdbewertung"
+      },
       "saveAndNext": "Speichern und weiter",
       "saveAndLeave": "Speichern und später fortsetzen",
       "leave": "Zur Reifegrad-Ansicht",
       "draftSaved": "Ihr Entwurf ist gespeichert.",
-      "missing": { "level_missing": "Stufe fehlt", "rationale_missing": "Begründung fehlt" },
+      "missing": {
+        "level_missing": "Stufe fehlt",
+        "rationale_missing": "Begründung fehlt"
+      },
       "incomplete": {
         "title": "Eine Dimension ist noch nicht vollständig | {n} Dimensionen sind noch nicht vollständig",
         "text": "Jede Dimension braucht eine Stufe und eine Begründung. Die offenen Stellen sind in der Tabelle markiert."
@@ -221,7 +253,10 @@
         "self": "Nach dem Abgeben können Sie die Selbstbewertung nicht mehr ändern. Ihr Beratungsteam sieht sie dann und ergänzt seine Einschätzung.",
         "external": "Nach dem Abgeben können Sie die Fremdbewertung nicht mehr ändern. Das Team sieht sie, sobald es seine eigene Selbstbewertung abgegeben hat."
       },
-      "submit": { "self": "Selbstbewertung abgeben", "external": "Fremdbewertung abgeben" },
+      "submit": {
+        "self": "Selbstbewertung abgeben",
+        "external": "Fremdbewertung abgeben"
+      },
       "submitted": "Die Bewertung ist abgegeben.",
       "submittedClosed": "Die Bewertung ist abgegeben. Beide Einschätzungen liegen vor – der Vergleich ist jetzt sichtbar.",
       "readOnly": {
@@ -277,7 +312,11 @@
   },
   "audit": {
     "actions": {
-      "readiness": { "model": { "updated": "Reifegrad-Modell geändert" } }
+      "readiness": {
+        "model": {
+          "updated": "Reifegrad-Modell geändert"
+        }
+      }
     }
   },
   "errors": {
@@ -294,5 +333,13 @@
     "readiness_model_missing": "Für Ihre Organisation ist noch kein Reifegrad-Modell eingerichtet.",
     "readiness_model_structure": "Die Struktur des Modells (Dimensionen, Stufen) kann hier nicht geändert werden.",
     "unknown_dimension": "Unbekannte Dimension."
+  },
+  "crm": {
+    "digest": {
+      "kinds": {
+        "readiness_assessments": "eine Reifegrad-Bewertung abgegeben | {n} Reifegrad-Bewertungen abgegeben",
+        "readiness_rounds": "eine Bewertungsrunde abgeschlossen | {n} Bewertungsrunden abgeschlossen"
+      }
+    }
   }
 }

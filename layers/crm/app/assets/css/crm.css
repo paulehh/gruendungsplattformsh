@@ -296,3 +296,14 @@
     display: none;
   }
 }
+
+/* Weekly digest (H8): two columns of cards on wide screens. */
+.crm-digest {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr));
+  gap: var(--kern-metric-space-large);
+  margin-bottom: var(--kern-metric-space-large);
+}
+.crm-digest__list p {
+  margin: var(--kern-metric-space-x-small) 0 0;
+}

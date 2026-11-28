@@ -50,6 +50,13 @@
       "when": 1795898480147,
       "tag": "0006_chat_streaming",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1795900155657,
+      "tag": "0007_weekly_digest",
+      "breakpoints": true
     }
   ]
 }

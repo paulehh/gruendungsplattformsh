@@ -92,6 +92,7 @@ Modul `crm`, immer aktiv.
 | `crm.calendar.subscribe`  | Eigenen Kalender-Link (iCal) erstellen, erneuern und beenden; enthält nur, was die Person selbst sehen darf | ganze Organisation | ganze Organisation | nur eigene   |
 | `crm.consultation.read`   | Gesprächsanfragen ansehen (Gründer:innen: nur die des eigenen Teams)                                        | ganze Organisation | ganze Organisation | eigenes Team |
 | `crm.consultation.create` | Gesprächsanfrage stellen (Gründer:innen: nur fürs eigene Team)                                              | ganze Organisation | ganze Organisation | eigenes Team |
+| `crm.digest.read`         | Wochenüberblick (Fortschritt, Stillstand, offene Anfragen) ansehen und per E-Mail erhalten                  | ganze Organisation | ganze Organisation | –            |
 | `crm.consultation.manage` | Gesprächsanfragen bearbeiten (terminieren, erledigen, verwerfen)                                            | ganze Organisation | ganze Organisation | –            |
 
 ### Schutzrechte

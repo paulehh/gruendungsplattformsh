@@ -1,3 +1,4 @@
+import { fill } from '../../../core/shared/text'
 import messages from '../../i18n/locales/de.json'
 import type { IpRightKind } from '../../shared/rights'
 
@@ -22,11 +23,7 @@ export interface ReminderMailEntry {
 
 const dayFormat = new Intl.DateTimeFormat('de-DE', { dateStyle: 'medium', timeZone: 'UTC' })
 
-export function fill(template: string, params: Record<string, string | number>): string {
-  return template.replace(/\{(\w+)\}/g, (match, key: string) =>
-    key in params ? String(params[key]) : match,
-  )
-}
+export { fill }
 
 function when(daysLeft: number): string {
   if (daysLeft <= 0) return texts.today

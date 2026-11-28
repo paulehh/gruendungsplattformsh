@@ -7,7 +7,8 @@
     "nav": {
       "teams": "Gründungsteams",
       "calendar": "Kalender",
-      "consultations": "Gesprächsanfragen"
+      "consultations": "Gesprächsanfragen",
+      "digest": "Wochenüberblick"
     },
     "teams": {
       "title": "Gründungsteams",
@@ -279,6 +280,59 @@
       "copyFailed": "Kopieren nicht möglich. Markieren Sie den Link und kopieren Sie ihn selbst.",
       "calendarName": "{organization} – Gründungsplattform",
       "privacyTitle": "Behandeln Sie den Link wie ein Passwort."
+    },
+    "digest": {
+      "title": "Wochenüberblick",
+      "lead": "Was sich in den letzten sieben Tagen bei Ihren Gründungsteams getan hat, wo es stockt und was ansteht.",
+      "period": "Zeitraum: {since} bis heute ({today})",
+      "progress": {
+        "title": "Fortschritt",
+        "empty": "In den letzten sieben Tagen wurden keine Fortschritte erfasst. Erledigte Aufgaben, Notizen, Gespräche und abgeschlossene Bewertungen erscheinen hier."
+      },
+      "standstill": {
+        "title": "Ohne Aktivität seit drei Wochen",
+        "empty": "Alle aktiven Teams waren in den letzten drei Wochen aktiv.",
+        "since": "letzte Aktivität am {date} (vor {days} Tagen)",
+        "never": "bisher keine erfasste Aktivität"
+      },
+      "requests": {
+        "title": "Offene Gesprächsanfragen",
+        "empty": "Es gibt keine offenen Gesprächsanfragen.",
+        "line": "{reason}, {status} – seit {days} Tagen",
+        "lineToday": "{reason}, {status} – seit heute",
+        "open": "Alle Anfragen bearbeiten"
+      },
+      "upcoming": {
+        "title": "Termine und Fristen der nächsten 14 Tage",
+        "empty": "In den nächsten 14 Tagen stehen keine Termine oder Fristen an.",
+        "appointment": "Termin",
+        "deadline": "Frist"
+      },
+      "kinds": {
+        "tasks_done": "eine Aufgabe erledigt | {n} Aufgaben erledigt",
+        "notes": "eine Beratungsnotiz | {n} Beratungsnotizen",
+        "consultations_held": "ein Beratungsgespräch | {n} Beratungsgespräche"
+      },
+      "mail": {
+        "title": "Per E-Mail",
+        "label": "Wochenüberblick jeden Montag per E-Mail erhalten",
+        "hint": "Die E-Mail nennt nur Zahlen und verlinkt auf diese Seite – keine Teamnamen oder Inhalte.",
+        "on": "Sie erhalten den Wochenüberblick ab jetzt montags per E-Mail.",
+        "off": "Sie erhalten den Wochenüberblick nicht mehr per E-Mail."
+      }
+    },
+    "mail": {
+      "digest": {
+        "subject": "Wochenüberblick der Gründungsberatung",
+        "greeting": "Guten Morgen {name},",
+        "intro": "hier ist der Wochenüberblick für {organization}:",
+        "progress": "Teams mit Fortschritt: {n}",
+        "standstill": "Teams ohne Aktivität seit drei Wochen: {n}",
+        "requests": "Offene Gesprächsanfragen: {n}",
+        "upcoming": "Termine und Fristen in den nächsten 14 Tagen: {n}",
+        "details": "Einzelheiten finden Sie in der Gründungsplattform:",
+        "footer": "Sie erhalten diese E-Mail, weil Sie zum Beratungsteam gehören. Abbestellen können Sie sie auf der Seite „Wochenüberblick“."
+      }
     }
   },
   "errors": {

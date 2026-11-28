@@ -250,5 +250,12 @@
     "ip_document_too_large": "Die Datei ist größer als 20 MB.",
     "ip_document_invalid_type": "Dieser Dateityp wird nicht unterstützt. Erlaubt sind PDF, PNG, JPEG und Office-Dokumente.",
     "ip_document_limit_reached": "Es sind bereits 50 Dokumente hinterlegt. Löschen Sie nicht mehr benötigte Dokumente."
+  },
+  "crm": {
+    "digest": {
+      "kinds": {
+        "ip_rights": "ein Schutzrecht erfasst | {n} Schutzrechte erfasst"
+      }
+    }
   }
 }

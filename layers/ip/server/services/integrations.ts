@@ -1,7 +1,11 @@
 import type { AiContextSource } from '../../../assistant/server/services/context-sources'
 import type { CalendarSource } from '../../../crm/server/services/calendar-sources'
+import type { DigestSource } from '../../../crm/server/services/digest'
 import type { DimensionHintSource } from '../../../readiness/server/services/dimension-hints'
+import { and, count, gte, max } from 'drizzle-orm'
+import { teamCondition } from '../../../core/server/services/teams'
 import { todayKey } from '../../../core/shared/time'
+import { ipRight } from '../db/schema'
 import messages from '../../i18n/locales/de.json'
 import { listDeadlinesInRange, listUpcomingDeadlines } from './deadlines'
 import { fill } from './reminder-mail'
@@ -110,5 +114,37 @@ export const ipAiContextSource: AiContextSource = {
         text: `${deadline.title} (${kinds[deadline.rightKind]} „${deadline.rightTitle}“), fällig ${deadline.dueDate}`,
       })),
     ]
+  },
+}
+
+/**
+ * Weekly digest of the CRM: rights recorded in the period and the latest
+ * change per team (standstill). Deadlines reach the digest as calendar entries.
+ */
+export const ipDigestSource: DigestSource = {
+  id: 'ip.rights',
+  moduleId: 'ip',
+  async progress(db, ctx, since) {
+    if (!ctx.canAccess('ip.right.read')) return []
+    const rows = await db
+      .select({ teamId: ipRight.teamId, n: count() })
+      .from(ipRight)
+      .where(
+        and(
+          teamCondition(ctx.teamScope('ip.right.read'), ipRight.teamId),
+          gte(ipRight.createdAt, since),
+        ),
+      )
+      .groupBy(ipRight.teamId)
+    return rows.map((row) => ({ teamId: row.teamId, kind: 'ip_rights', count: row.n }))
+  },
+  async lastActivity(db, ctx) {
+    if (!ctx.canAccess('ip.right.read')) return []
+    const rows = await db
+      .select({ teamId: ipRight.teamId, at: max(ipRight.updatedAt) })
+      .from(ipRight)
+      .where(teamCondition(ctx.teamScope('ip.right.read'), ipRight.teamId))
+      .groupBy(ipRight.teamId)
+    return rows.flatMap((row) => (row.at ? [{ teamId: row.teamId, at: row.at }] : []))
   },
 }

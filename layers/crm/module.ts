@@ -43,6 +43,11 @@ export default defineModule({
       rule: rules.advisorsAndOwnTeam,
       description: 'Gesprächsanfrage stellen (Gründer:innen: nur fürs eigene Team)',
     },
+    'crm.digest.read': {
+      rule: rules.advisorsOnly,
+      description:
+        'Wochenüberblick (Fortschritt, Stillstand, offene Anfragen) ansehen und per E-Mail erhalten',
+    },
     'crm.consultation.manage': {
       rule: rules.advisorsOnly,
       description: 'Gesprächsanfragen bearbeiten (terminieren, erledigen, verwerfen)',
@@ -56,6 +61,14 @@ export default defineModule({
       section: 'work',
       order: 10,
       permission: 'crm.board.read',
+    },
+    {
+      to: '/wochenueberblick',
+      labelKey: 'crm.nav.digest',
+      icon: 'trending-up',
+      section: 'work',
+      order: 12,
+      permission: 'crm.digest.read',
     },
     {
       to: '/kalender',
