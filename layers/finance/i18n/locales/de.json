@@ -1,0 +1,18 @@
+{
+  "finance": {
+    "module": {
+      "name": "Finanzen",
+      "description": "Preise kalkulieren und die Finanzen über drei bis fünf Jahre planen – mit Szenarien und Export."
+    },
+    "nav": "Finanzen",
+    "title": "Preismodell und Finanzplanung",
+    "description": "Preise kalkulieren und die Finanzen über drei bis fünf Jahre planen – mit Szenarien und Export.",
+    "features": {
+      "1": "Preismodellrechner: Kosten, Marge, Preis je Einheit",
+      "2": "Umsatz-, Kosten- und Liquiditätsplanung über 36 bis 60 Monate",
+      "3": "Szenarien (Basis, vorsichtig, optimistisch) im Vergleich",
+      "4": "Diagramme mit Tabellenansicht, Export als XLSX und CSV",
+      "5": "Einsicht für das Beratungsteam"
+    }
+  }
+}

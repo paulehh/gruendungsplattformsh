@@ -1,0 +1,18 @@
+{
+  "backup": {
+    "module": {
+      "name": "Backup",
+      "description": "Automatische Sicherungen von Datenbank und Dateien, dokumentierte Wiederherstellung und Export je Organisation."
+    },
+    "nav": "Backup",
+    "title": "Backup und Wiederherstellung",
+    "description": "Automatische Sicherungen von Datenbank und Dateien, dokumentierte Wiederherstellung und Export je Organisation.",
+    "features": {
+      "1": "Zeitgesteuerte Sicherung von PostgreSQL und Dateispeicher als Hintergrundjob",
+      "2": "Übersicht der Sicherungen mit Status und Größe",
+      "3": "Getesteter Wiederherstellungsprozess mit Anleitung",
+      "4": "Export aller Daten einer Organisation",
+      "5": "Bereits vorhanden: Kommandozeilen-Skripte „pnpm backup“ und „pnpm restore“"
+    }
+  }
+}

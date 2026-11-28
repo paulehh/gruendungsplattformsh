@@ -1,0 +1,18 @@
+{
+  "ip": {
+    "module": {
+      "name": "Schutzrechte",
+      "description": "Patente, Gebrauchsmuster, Marken und Designs eines Gründungsvorhabens – mit Status, Fristen, Kosten und Dokumenten."
+    },
+    "nav": "Schutzrechte",
+    "title": "Gewerbliche Schutzrechte",
+    "description": "Patente, Gebrauchsmuster, Marken und Designs eines Gründungsvorhabens – mit Status, Fristen, Kosten und Dokumenten.",
+    "features": {
+      "1": "Schutzrechte je Team erfassen: Art, Titel, Anmelder:in, Aktenzeichen, Status",
+      "2": "Fristen (Prioritätsjahr, Prüfungsantrag, Jahresgebühren) mit Erinnerung und Eintrag im Kalender",
+      "3": "Kosten je Schutzrecht und Dokumentenablage",
+      "4": "Notizen zur Handlungsfreiheit (Freedom to operate)",
+      "5": "Verknüpfung mit der Reifegrad-Dimension „Schutzrechte“"
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "news": {
+    "module": {
+      "name": "News",
+      "description": "Neue Förderprogramme, Wettbewerbe und Fristen aus konfigurierbaren Quellen – zusammengefasst, kuratierbar und an Teams weiterleitbar."
+    },
+    "nav": "News",
+    "title": "News und Förderprogramme",
+    "description": "Neue Förderprogramme, Wettbewerbe und Fristen aus konfigurierbaren Quellen – zusammengefasst, kuratierbar und an Teams weiterleitbar.",
+    "features": {
+      "1": "Quellen verwalten (RSS-Feeds, Webseiten)",
+      "2": "Regelmäßiger Abruf als Hintergrundjob, Zusammenfassung durch den KI-Assistenten mit Link zur Quelle",
+      "3": "Kuratieren: übernehmen, verwerfen, Frist ergänzen",
+      "4": "Weiterleiten an passende Gründungsteams",
+      "5": "Wöchentlicher Digest für das Beratungsteam"
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "name": "@gp/canvas",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Business Model Canvas (planned, session 2)"
+}

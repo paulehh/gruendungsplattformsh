@@ -47,8 +47,9 @@ export interface AssistantStatusDto {
   teams: Array<{ id: string; name: string; consent: Record<ConsentArea, boolean> }>
 }
 
+/** Partial on purpose: only the areas that are sent are changed. */
 export const consentUpdateSchema = z.object({
-  areas: z.record(z.enum(CONSENT_AREAS), z.boolean()),
+  areas: z.partialRecord(z.enum(CONSENT_AREAS), z.boolean()),
 })
 
 export interface AiSettingsDto {
@@ -60,7 +61,7 @@ export interface AiSettingsDto {
 
 export const settingsUpdateSchema = z.object({
   providerId: z.enum(PROVIDER_IDS),
-  matrix: z.record(z.enum(PROVIDER_IDS), z.record(z.enum(DATA_CLASSES), z.boolean())),
+  matrix: z.partialRecord(z.enum(PROVIDER_IDS), z.partialRecord(z.enum(DATA_CLASSES), z.boolean())),
 })
 
 export interface AiAuditEntryDto {

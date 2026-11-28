@@ -1,0 +1,7 @@
+{
+  "name": "@gp/leads",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Kontakte und Leads (planned, session 5)"
+}

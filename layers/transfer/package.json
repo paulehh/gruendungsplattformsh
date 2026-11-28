@@ -1,0 +1,7 @@
+{
+  "name": "@gp/transfer",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Import und Export (planned, session 7)"
+}

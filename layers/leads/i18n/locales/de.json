@@ -1,0 +1,18 @@
+{
+  "leads": {
+    "module": {
+      "name": "Kontakte",
+      "description": "Das kleine CRM für Gründungsteams: potenzielle Kund:innen, Partner und Investor:innen mit Status und nächstem Schritt."
+    },
+    "nav": "Kontakte",
+    "title": "Kontakte und Leads",
+    "description": "Das kleine CRM für Gründungsteams: potenzielle Kund:innen, Partner und Investor:innen mit Status und nächstem Schritt.",
+    "features": {
+      "1": "Kontakte mit Organisation, Rolle und Art (Kund:in, Partner, Investor:in)",
+      "2": "Eigene Pipeline je Team als Liste und Kanban",
+      "3": "Aktivitäten und nächster Schritt je Kontakt",
+      "4": "Einsicht für das Beratungsteam, Bearbeitung nur durch das Team",
+      "5": "Verknüpfung mit der Reifegrad-Dimension „Kund:innen und Markt“"
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "name": "@gp/finance",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Preismodell und Finanzplanung (planned, session 6)"
+}

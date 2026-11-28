@@ -131,13 +131,27 @@ importers:
 
   layers/assistant: {}
 
+  layers/backup: {}
+
+  layers/canvas: {}
+
   layers/core: {}
 
   layers/crm: {}
 
+  layers/finance: {}
+
+  layers/ip: {}
+
   layers/knowledge: {}
 
+  layers/leads: {}
+
+  layers/news: {}
+
   layers/readiness: {}
+
+  layers/transfer: {}
 
   layers/ui: {}
 

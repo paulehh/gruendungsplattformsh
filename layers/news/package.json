@@ -1,0 +1,7 @@
+{
+  "name": "@gp/news",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "News und Förderprogramme (planned, session 4)"
+}

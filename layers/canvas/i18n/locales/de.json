@@ -1,0 +1,18 @@
+{
+  "canvas": {
+    "module": {
+      "name": "Business Model Canvas",
+      "description": "Das Geschäftsmodell gemeinsam entwickeln: mehrere Personen arbeiten gleichzeitig am Canvas, Versionen halten Zwischenstände fest."
+    },
+    "nav": "Business Model Canvas",
+    "title": "Business Model Canvas",
+    "description": "Das Geschäftsmodell gemeinsam entwickeln: mehrere Personen arbeiten gleichzeitig am Canvas, Versionen halten Zwischenstände fest.",
+    "features": {
+      "1": "Business Model Canvas je Team mit neun Feldern und Notizzetteln",
+      "2": "Versionen: benannte Zwischenstände speichern, vergleichen und wiederherstellen",
+      "3": "Gleichzeitiges Arbeiten in Echtzeit (Yjs) – auch per Tastatur bedienbar",
+      "4": "Kommentare des Beratungsteams je Feld",
+      "5": "Weitere Vorlagen: Lean Canvas und Value Proposition Canvas"
+    }
+  }
+}

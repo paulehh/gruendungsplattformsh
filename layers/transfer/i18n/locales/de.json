@@ -1,0 +1,18 @@
+{
+  "transfer": {
+    "module": {
+      "name": "Import/Export",
+      "description": "Daten als CSV, XLSX oder JSON ein- und ausführen – einschließlich der Datenauskunft nach DSGVO."
+    },
+    "nav": "Import/Export",
+    "title": "Import und Export",
+    "description": "Daten als CSV, XLSX oder JSON ein- und ausführen – einschließlich der Datenauskunft nach DSGVO.",
+    "features": {
+      "1": "Export von Teams, Personen, Terminen und Aufgaben als CSV, XLSX oder JSON",
+      "2": "Import von CRM-Daten mit Vorschau und Fehlerbericht",
+      "3": "Export je Gründungsteam",
+      "4": "Datenauskunft: alle Daten einer Person als Paket (DSGVO Art. 15)",
+      "5": "Bereits vorhanden: Import in die Wissensdatenbank"
+    }
+  }
+}
