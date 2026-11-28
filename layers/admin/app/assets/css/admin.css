@@ -1,0 +1,141 @@
+/* Administration pages. Design tokens only, no inline styles (strict CSP). */
+
+.admin-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kern-metric-space-default);
+}
+.admin-section > h2 {
+  margin: 0;
+}
+
+/* Tables: keep form controls compact inside cells. */
+.admin-table .kern-form-input {
+  min-width: 11rem;
+}
+.admin-table__name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--kern-metric-space-x-small);
+}
+.admin-table__teams {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--kern-metric-space-x-small);
+}
+.admin-table td p {
+  margin: 0;
+}
+
+/* Invitation link shown once after creation. */
+.admin-link {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--kern-metric-space-small);
+}
+.admin-link .kern-form-input {
+  flex: 1 1 18rem;
+}
+
+/* Branding: color */
+.admin-color {
+  display: grid;
+  gap: var(--kern-metric-space-large);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  align-items: start;
+}
+.admin-color__inputs {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kern-metric-space-default);
+}
+.admin-color__picker {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kern-metric-space-x-small);
+}
+.admin-color__picker input[type='color'] {
+  width: 4.5rem;
+  height: 2.75rem;
+  padding: 2px;
+  background: var(--kern-color-layout-background-default);
+  border: 2px solid var(--kern-color-form-input-border);
+  border-radius: var(--kern-metric-border-radius-default);
+  cursor: pointer;
+}
+.admin-color__picker input[type='color']:focus-visible {
+  outline: none;
+  box-shadow: var(--gp-focus-ring);
+}
+.admin-color__picker input[type='color']:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.admin-contrast {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kern-metric-space-x-small);
+}
+.admin-contrast p {
+  margin: 0;
+}
+.admin-preview {
+  display: block;
+  width: 100%;
+  max-width: 22rem;
+  height: auto;
+  border: 1px solid var(--kern-color-layout-border);
+  border-radius: var(--kern-metric-border-radius-default);
+  background: #ffffff;
+  font-family: var(--kern-typography-font-family-default);
+}
+
+/* Branding: logo */
+.admin-logo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--kern-metric-space-default);
+}
+.admin-logo__image {
+  max-height: 4rem;
+  max-width: 14rem;
+  object-fit: contain;
+  padding: var(--kern-metric-space-small);
+  background: var(--kern-color-layout-background-default);
+  border: 1px solid var(--kern-color-layout-border);
+  border-radius: var(--kern-metric-border-radius-default);
+}
+
+/* Modules */
+.admin-modules {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kern-metric-space-small);
+}
+.admin-module {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--kern-metric-space-default);
+  padding: var(--kern-metric-space-default);
+  background: var(--kern-color-layout-background-default);
+  border: 1px solid var(--kern-color-layout-border);
+  border-radius: var(--kern-metric-border-radius-default);
+}
+.admin-module__main {
+  flex: 1 1 20rem;
+}
+.admin-module__badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--kern-metric-space-x-small);
+}
+
+/* Accept invitation */
+.admin-accept__facts {
+  margin: 0;
+}
