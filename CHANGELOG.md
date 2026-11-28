@@ -3,6 +3,40 @@
 Alle nennenswerten Änderungen an diesem Projekt. Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/),
 Versionierung nach [SemVer](https://semver.org/lang/de/).
 
+## [0.4.0] – 2026-11-28 – Session 4: KI-Ausbau
+
+### Hinzugefügt
+
+- **Zulässige KI-Anbieter** festgelegt: Claude, Mistral und lokale Modelle (ADR 0015).
+- **Semantische Suche** in der Wissensdatenbank (ADR 0016): Vektoren je Abschnitt in pgvector über
+  das Demo-Verfahren, ein lokales Modell (z. B. `bge-m3`) oder Mistral; hybride Suche aus Volltext und
+  Vektor für den Assistenten, Treffer „über ähnliche Bedeutung“ in der Artikelliste; Indexierung als
+  Hintergrundjob je Organisation, Abdeckung und „Jetzt indexieren“ unter „KI-Einstellungen“.
+- **Streaming im Assistenten:** Die Antwort erscheint, während sie entsteht, und lässt sich mit
+  „Antwort abbrechen“ beenden; abgebrochene und abgelehnte Antworten sind gekennzeichnet, der
+  Audit-Eintrag erhält den Status „abgebrochen“.
+- **KI-Briefing** auf der Teamseite für das Beratungsteam: Stand des Vorhabens, offene Punkte und
+  Vorschläge für das nächste Gespräch aus den freigegebenen Daten des Teams; als interne Notiz
+  speicherbar. Neuer Freigabebereich „Beratungsgespräche“ (Notizen, Gesprächsanfragen, Termine).
+- **Wochenüberblick** (`/wochenueberblick`) für Admins und Berater:innen: Fortschritt der letzten
+  sieben Tage, Teams ohne Aktivität seit drei Wochen, offene Gesprächsanfragen, Termine und Fristen der
+  nächsten 14 Tage; montags als E-Mail (nur Zahlen und Link), abbestellbar.
+- **Pseudonymisierung** vor externen KI-Aufrufen (ADR 0017): Namen der Personen der Organisation,
+  E-Mail-Adressen und Telefonnummern gehen als Platzhalter an Claude oder Mistral, die Antwort wird
+  lokal zurückübersetzt – auch beim Streaming. Standard an, unter „KI-Einstellungen“ abschaltbar,
+  im KI-Audit-Log vermerkt.
+- Erweiterungspunkte `registerKnowledgeEmbedder` (knowledge) und `registerDigestSource` (crm); Reifegrad
+  und Schutzrechte melden ihren Fortschritt an den Wochenüberblick.
+- Kern: Job-Policy `stately`, `enqueueJob` mit `singletonKey`/`startAfter`, `jobsRunning()`,
+  `buildContextForUser` für Jobs im Namen einer Person, `fill()` in `shared/text.ts`.
+- `runAi` mit `onText`, `signal` und `requires`; `sendAiStream` für Server-Sent Events.
+
+### Geändert
+
+- Die Kontextquellen für Aufgaben und CRM liegen in `layers/assistant/server/services/builtin-sources.ts`.
+- Die Rechte-Matrix nennt für jeden Freigabebereich Bezeichnung und Datenklassen.
+- Die Demo-Daten geben für SolarSense die Bereiche Reifegrad, Aufgaben und Beratungsgespräche frei.
+
 ## [0.3.0] – 2026-11-28 – Session 3: Schutzrechte
 
 ### Hinzugefügt

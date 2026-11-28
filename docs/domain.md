@@ -39,6 +39,10 @@ Stand: Session 1. Bei jedem neuen Modul ergänzen.
 | **Team-Briefing**            | `server/services/briefing.ts`              | KI-Zusammenfassung eines Teams mit Vorschlägen für das nächste Gespräch; nur für das Beratungsteam, nur aus freigegebenen Daten, nicht gespeichert.          |
 | **Embedding**, Vektor        | `knowledge_chunk.embedding`                | Zahlenvektor eines Abschnitts für die semantische Suche; gilt nur für das Modell, das ihn berechnet hat (`embedding_model`).                                 |
 | **KI-Audit-Log**             | `ai_audit_log`                             | Protokoll jeder Anfrage an ein Modell – ohne Inhalte.                                                                                                        |
+| **Pseudonymisierung**        | `shared/pseudonym.ts`                      | Ersatz von Namen der Mitglieder, E-Mail-Adressen und Telefonnummern durch Platzhalter (`[Person 1]`) vor externen Modellen; Rückübersetzung nur lokal.       |
+| **Wochenüberblick**, Digest  | `crm_digest_delivery`, `/wochenueberblick` | Montägliche Übersicht für Admins und Berater:innen: Fortschritt, Stillstand, offene Anfragen, Kommendes. Die Mail nennt nur Zahlen.                          |
+| **Stillstand**               | `shared/digest.ts`                         | Ein Team ohne erfasste Aktivität seit 21 Tagen (bzw. seit Anlage, wenn es noch keine gab).                                                                   |
+| **Digest-Quelle**            | `registerDigestSource()`                   | Erweiterungspunkt des CRM: Module melden Fortschritt je Team und letzte Aktivität für den Wochenüberblick.                                                   |
 | **Protokoll**                | `audit_log`                                | Protokoll sicherheitsrelevanter Aktionen (Rollen, Einladungen, Erscheinungsbild, Einstellungen).                                                             |
 | **Business Model Canvas**    | `canvas_board`                             | Geschäftsmodell eines Teams auf einer Seite: neun Felder mit Notizen. Ein Canvas je Team und Vorlage; nur das Team bearbeitet.                               |
 | **Notiz** (im Canvas)        | Yjs-Map `notes`                            | Notizzettel in einem Feld des Canvas (höchstens 500 Zeichen, 40 je Feld). Reihenfolge über einen Bruch-Index (`position`).                                   |
@@ -57,7 +61,7 @@ Stand: Session 1. Bei jedem neuen Modul ergänzen.
 
 ## Datenmodell (umgesetzt)
 
-43 Tabellen (dazu die Tabellen der Job-Warteschlange im Schema `pgboss`). Alle außer den vier
+45 Tabellen (dazu die Tabellen der Job-Warteschlange im Schema `pgboss`). Alle außer den vier
 Identitätstabellen tragen `organization_id` und eine Row-Level-Security-Policy; diese Spalte ist im
 Diagramm weggelassen.
 
@@ -95,6 +99,8 @@ erDiagram
   TEAM ||--o{ CRM_CONSULTATION_REQUEST : "Gesprächsanfragen"
   CRM_CONSULTATION_REQUEST |o--o| TASK : "interne Aufgabe"
   USER ||--o{ CRM_CALENDAR_FEED : "Kalender-Abo"
+  USER ||--o{ CRM_DIGEST_DELIVERY : "Wochenüberblick versandt"
+  USER ||--o| CRM_DIGEST_OPT_OUT : "Mail abbestellt"
 
   KNOWLEDGE_CATEGORY ||--o{ KNOWLEDGE_ARTICLE : ordnet
   KNOWLEDGE_ARTICLE ||--o{ KNOWLEDGE_ARTICLE_LINK : "Bezug zu Stufen"
@@ -123,7 +129,7 @@ erDiagram
   READINESS_SUGGESTION { int target_level enum source enum status jsonb sources }
   KNOWLEDGE_ARTICLE { text title text slug enum type enum status enum audience tsvector search }
   KNOWLEDGE_ARTICLE_LINK { text dimension_key int level_min int level_max }
-  KNOWLEDGE_CHUNK { text content vector embedding }
+  KNOWLEDGE_CHUNK { text content vector embedding text embedding_model }
   CANVAS_BOARD { enum kind bytea state jsonb content int note_count int revision }
   CANVAS_VERSION { text name enum source jsonb snapshot int note_count }
   CANVAS_COMMENT { text field text body timestamptz resolved_at }
@@ -131,7 +137,9 @@ erDiagram
   IP_DEADLINE { text title date due_date int_array reminder_days boolean done }
   IP_DOCUMENT { text name text file_key text mime int size_bytes }
   CRM_CALENDAR_FEED { text token_hash timestamptz last_used_at }
-  AI_AUDIT_LOG { text purpose text provider_id text_array data_classes text_array blocked_data_classes jsonb record_refs enum status }
+  CRM_DIGEST_DELIVERY { text week timestamptz created_at }
+  AI_SETTINGS { text provider_id text embedding_provider_id boolean pseudonymize }
+  AI_AUDIT_LOG { text purpose text provider_id text_array data_classes text_array blocked_data_classes jsonb record_refs enum status boolean pseudonymized }
 ```
 
 Hinweise:
@@ -156,7 +164,7 @@ ER-Diagramm im README des Layers:
 
 | Modul      | Tabellen im Entwurf                                       | Geplant für |
 | ---------- | --------------------------------------------------------- | ----------- |
-| `news`     | `news_source`, `news_item`, `news_share`                  | Session 4   |
+| `news`     | `news_source`, `news_item`, `news_share`                  | Session 5   |
 | `leads`    | `leads_stage`, `leads_contact`, `leads_activity`          | Session 5   |
 | `finance`  | `finance_scenario`, `finance_line`, `finance_price_model` | Session 6   |
 | `backup`   | `backup_run`                                              | Session 7   |
@@ -187,3 +195,9 @@ ER-Diagramm im README des Layers:
     kann eine noch geheime Erfindung verraten.
 14. Das Kalender-Abo zeigt genau, was die Person im Kalender sieht; mit Deaktivierung der
     Mitgliedschaft, Widerruf oder neuem Link liefert es sofort nichts mehr.
+15. Das Team-Opt-in gilt auch für das Beratungsteam: Ein KI-Briefing nutzt nur freigegebene Bereiche;
+    ohne freigegebene Teamdaten wird kein Modell gefragt.
+16. Jede Person bekommt ihren eigenen Wochenüberblick mit ihren eigenen Rechten – höchstens einmal je
+    Woche; schlägt der Versand fehl, wird er beim nächsten Lauf nachgeholt.
+17. Namen und Kontaktdaten gehen an externe Modelle nur als Platzhalter, solange die Organisation die
+    Pseudonymisierung nicht abschaltet; lokale Modelle erhalten den Originaltext.

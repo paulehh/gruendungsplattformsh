@@ -39,16 +39,29 @@ Jedes Fachmodul ist ein eigener Nuxt-Layer, damit neue Module ohne Eingriff in d
   (aktiv) sowie `leads`, `finance`, `news`, `backup`, `transfer` (Platzhalter mit `schema.draft.ts`).
 - **Echtzeit:** Yjs über einen eigenen WebSocket je Modul (`defineWebSocketHandler`, ADR 0007); Vorbild
   ist `layers/canvas` (Räume in `server/services/rooms.ts`).
-- **KI:** Alle Modellaufrufe laufen über `runAi` (`layers/assistant/server/services/ai.ts`). Module
-  melden Kontext über `registerAiContextSource` an und halten ihre Prompts in `server/prompts/`.
+- **KI:** Alle Modellaufrufe laufen über `runAi` (`layers/assistant/server/services/ai.ts`), alle
+  Embeddings über `runEmbedding` (`…/embeddings.ts`). Module melden Kontext über
+  `registerAiContextSource` an und halten ihre Prompts in `server/prompts/`. `runAi` streamt mit
+  `onText`, bricht mit `signal` ab und fragt mit `requires(allowed)` gar nicht erst, wenn nach dem
+  Policy-Filter nichts Brauchbares übrig ist. Vor externen Anbietern pseudonymisiert es Namen und
+  Kontaktdaten (ADR 0017) – Module tun dafür nichts. Gestreamte Endpunkte antworten mit
+  `sendAiStream` (Server-Sent Events `start`/`delta`/`done`/`error`, Vorbild
+  `layers/assistant/server/api/assistant/teams/[id]/briefing.post.ts`). Zulässig sind nur Claude, Mistral
+  und lokale Modelle (ADR 0015).
 - **Erweiterungspunkte (ADR 0013):** Das anzeigende Modul besitzt die Registry, das Modul mit den Daten
-  meldet sich an – `registerCalendarSource` (crm), `registerDimensionHintSource` (readiness),
-  `registerAiContextSource` (assistant). Quellen stehen in `server/services/`, ein Nitro-Plugin
+  meldet sich an – `registerCalendarSource` und `registerDigestSource` (crm),
+  `registerDimensionHintSource` (readiness), `registerAiContextSource` (assistant),
+  `registerKnowledgeEmbedder` (knowledge). Quellen stehen in `server/services/`, ein Nitro-Plugin
   registriert sie; jede Quelle prüft die Rechte selbst. Vorbild: `layers/ip/server/services/integrations.ts`.
-- **Hintergrundjobs (ADR 0012):** `registerJob({ name, cron?, handler })` aus `core/server/services/jobs.ts`
-  in einem Nitro-Plugin. Jobs tragen nur IDs und öffnen ihre eigene Transaktion mit `withTenant`; über
-  alle Organisationen nur via `app_organization_ids()`. Was nicht doppelt passieren darf, sichert der Job
-  mit einem eindeutigen Schlüssel ab (Vorbild: `layers/ip/server/services/reminders.ts`).
+  Quellen für Layer _unter_ dem Assistenten (Kern, CRM) meldet der Assistent selbst an
+  (`builtin-sources.ts`); ein neuer Freigabebereich braucht einen Eintrag in `CONSENT_AREAS`.
+- **Hintergrundjobs (ADR 0012):** `registerJob({ name, cron?, handler, policy? })` aus
+  `core/server/services/jobs.ts` in einem Nitro-Plugin. Jobs tragen nur IDs und öffnen ihre eigene
+  Transaktion mit `withTenant`; über alle Organisationen nur via `app_organization_ids()`. Handelt ein
+  Job für eine Person (Rechte, KI-Audit), baut er ihren Kontext mit `buildContextForUser`. Was nicht
+  doppelt passieren darf, sichert der Job mit einem eindeutigen Schlüssel ab (Vorbild:
+  `layers/ip/server/services/reminders.ts`, `layers/crm/server/services/digest-job.ts`); „höchstens ein
+  Lauf je Organisation“ über `policy: 'stately'` und `enqueueJob(name, data, { singletonKey })`.
 - Entscheidungen und Begründungen: `docs/adr/`. Fachbegriffe und Datenmodell: `docs/domain.md`.
   Rechte-Matrix: `docs/permissions.md` (generiert).
 
@@ -78,9 +91,9 @@ docs/                   adr/, sessions/, domain.md, permissions.md
 ```
 
 Abhängigkeiten zwischen Layern (nur in diese Richtung): `core` ← `ui` ← Fachmodule;
-`knowledge` ← `assistant` ← `readiness`; `crm` ← `assistant`; `crm`, `readiness`, `assistant` ← `ip`
-(nur die Registry des Erweiterungspunkts und ihre Typen). Zugriff auf ein anderes Modul nur über
-dessen `server/services/*` oder `shared/*`, nie direkt auf dessen Tabellen.
+`knowledge` ← `assistant` ← `readiness`; `crm` ← `assistant`; `crm` ← `readiness` und `crm`,
+`readiness`, `assistant` ← `ip` (nur die Registry des Erweiterungspunkts und ihre Typen). Zugriff auf
+ein anderes Modul nur über dessen `server/services/*` oder `shared/*`, nie direkt auf dessen Tabellen.
 
 ## 5. Neues Modul anlegen (Schritt für Schritt)
 
@@ -100,6 +113,9 @@ permissions, nav, teamTabs?, dashboard? })`. Rechte heißen `<id>.<entität>.<ve
    mindestens ein Browser-Test in `e2e/tests/` für jede neue Oberfläche (auf `html[data-hydrated]`
    warten, Elemente über Rolle und Beschriftung ansprechen, `expectNoAxeViolations` aufrufen;
    `getByText` ohne `exact: true` findet auch Teilstrings in anderer Schreibung).
+   Integrationstests teilen eine Seed-Datenbank (einmal je Lauf zurückgesetzt, Reihenfolge der Dateien
+   wechselt): Was ein Test anlegt oder ändert, stellt er in `afterAll` wieder her; Zustände, von denen
+   er abhängt (z. B. das Opt-in eines Teams), setzt er in `beforeAll` selbst.
 7. `pnpm docs:permissions` ausführen, `BACKLOG.md` und `docs/domain.md` ergänzen.
 
 Der Kern (`layers/core`, `layers/ui`) wird dafür **nicht** angefasst.
@@ -154,7 +170,8 @@ Zahlenformate über `useFormat()`. Bezeichnungen für Protokoll-Aktionen liegen 
 `audit.actions.<code>`; ein Layer darf Schlüssel eines anderen ergänzen, wenn dieser sie als
 Erweiterungspunkt vorsieht (z. B. Gründe von Gesprächsanfragen). In Texten sind `@`, `{`, `}` und `|`
 Sonderzeichen von vue-i18n. Texte außerhalb des Browsers (E-Mails, iCal) liest der Server aus der
-`de.json` des Layers und füllt Platzhalter mit `fill()` (`layers/ip/server/services/reminder-mail.ts`).
+`de.json` des Layers und füllt Platzhalter mit `fill()` aus `layers/core/shared/text.ts` (Vorbild
+`layers/crm/server/services/digest-mail.ts`).
 
 **Validierung (Zod 4):** Für Teilmengen mit festen Schlüsseln `z.partialRecord(z.enum(…), …)` verwenden –
 `z.record` mit Enum-Schlüsseln verlangt **alle** Schlüssel.
