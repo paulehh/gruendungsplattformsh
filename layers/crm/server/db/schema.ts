@@ -1,4 +1,14 @@
-import { boolean, index, pgEnum, pgTable, text, uuid } from 'drizzle-orm/pg-core'
+import { sql } from 'drizzle-orm'
+import {
+  boolean,
+  index,
+  pgEnum,
+  pgPolicy,
+  pgTable,
+  text,
+  uniqueIndex,
+  uuid,
+} from 'drizzle-orm/pg-core'
 // Relative imports: this file is also loaded by drizzle-kit and tsx scripts,
 // which do not know the `#layers` alias.
 import {
@@ -105,5 +115,38 @@ export const crmConsultationRequest = pgTable(
     index('crm_consultation_org_status_idx').on(t.organizationId, t.status, t.createdAt),
     index('crm_consultation_team_idx').on(t.teamId),
     tenantIsolation('crm_consultation_request', t.organizationId),
+  ],
+)
+
+/**
+ * Personal calendar subscription (iCal feed). Only the SHA-256 hash of the
+ * token is stored; the feed URL is shown once when it is created. The extra
+ * policy lets the public feed endpoint find exactly the row whose hash it
+ * was given – before the organization is known – and nothing else.
+ */
+export const crmCalendarFeed = pgTable(
+  'crm_calendar_feed',
+  {
+    id: id(),
+    organizationId: uuid('organization_id')
+      .notNull()
+      .references(() => organization.id, { onDelete: 'cascade' }),
+    userId: uuid('user_id')
+      .notNull()
+      .references(() => user.id, { onDelete: 'cascade' }),
+    tokenHash: text('token_hash').notNull(),
+    createdAt: createdAt(),
+    lastUsedAt: timestamptz('last_used_at'),
+  },
+  (t) => [
+    uniqueIndex('crm_calendar_feed_user_unique').on(t.organizationId, t.userId),
+    uniqueIndex('crm_calendar_feed_token_unique').on(t.tokenHash),
+    tenantIsolation('crm_calendar_feed', t.organizationId),
+    pgPolicy('crm_calendar_feed_token_lookup', {
+      as: 'permissive',
+      for: 'select',
+      to: 'public',
+      using: sql`${t.tokenHash} = nullif(current_setting('app.feed_token_hash', true), '')`,
+    }),
   ],
 )

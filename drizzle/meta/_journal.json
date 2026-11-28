@@ -29,6 +29,13 @@
       "when": 1795893902386,
       "tag": "0003_ip",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1795894326937,
+      "tag": "0004_calendar_feed",
+      "breakpoints": true
     }
   ]
 }

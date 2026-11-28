@@ -6,7 +6,7 @@ import {
   isMonthKey,
   monthGrid,
 } from '#layers/crm/shared/calendar'
-import type { AppointmentDto } from '#layers/crm/shared/schemas'
+import type { AppointmentDto, CalendarEntryDto } from '#layers/crm/shared/schemas'
 
 definePageMeta({ module: 'crm', access: 'crm.appointment.read' })
 
@@ -51,7 +51,21 @@ const { data: appointments, refresh } = await useFetch<AppointmentDto[]>('/api/c
   query: computed(() => gridRange(month.value)),
   default: () => [],
 })
+// Dates of other modules, e.g. deadlines of industrial property rights.
+const { data: entries } = await useFetch<CalendarEntryDto[]>('/api/crm/calendar/entries', {
+  query: computed(() => gridRange(month.value)),
+  default: () => [],
+})
 const byDay = computed(() => groupByDay(appointments.value))
+const entriesByDay = computed(() => {
+  const groups = new Map<string, CalendarEntryDto[]>()
+  for (const entry of entries.value)
+    groups.set(entry.date, [...(groups.get(entry.date) ?? []), entry])
+  return groups
+})
+const entriesInMonth = computed(() =>
+  entries.value.filter((entry) => entry.date.startsWith(month.value)),
+)
 const inMonth = computed(() =>
   weeks.value
     .flat()
@@ -145,7 +159,23 @@ function openDialog(appointment: AppointmentDto | null) {
                 <template v-if="day.key === today">({{ t('crm.calendar.todayMarker') }})</template>
               </span>
             </time>
-            <ul v-if="byDay.get(day.key)" class="ui-plain-list crm-calendar__items">
+            <ul
+              v-if="entriesByDay.get(day.key) || byDay.get(day.key)"
+              class="ui-plain-list crm-calendar__items"
+            >
+              <li v-for="entry in entriesByDay.get(day.key) ?? []" :key="entry.id">
+                <NuxtLink
+                  :to="entry.to"
+                  class="crm-calendar__item crm-calendar__item--entry"
+                  :class="{ 'crm-calendar__item--done': entry.done }"
+                >
+                  <UiIcon :name="entry.icon" size="sm" />
+                  <span>
+                    {{ t(entry.labelKey, { title: entry.title }) }}
+                    <template v-if="entry.done"> ({{ t('crm.calendar.entryDone') }})</template>
+                  </span>
+                </NuxtLink>
+              </li>
               <li v-for="appointment in byDay.get(day.key)" :key="appointment.id">
                 <button type="button" class="crm-calendar__item" @click="openDialog(appointment)">
                   <UiIcon
@@ -188,6 +218,29 @@ function openDialog(appointment: AppointmentDto | null) {
       </p>
     </UiEmptyState>
   </section>
+
+  <section v-if="entriesInMonth.length" class="ui-stack">
+    <h2 class="kern-heading-small">{{ t('crm.calendar.entries', { month: monthLabel }) }}</h2>
+    <ul class="ui-plain-list ui-stack ui-stack--sm ui-divided">
+      <li v-for="entry in entriesInMonth" :key="entry.id" class="crm-entry">
+        <UiIcon :name="entry.icon" class="crm-appointment__icon" />
+        <div>
+          <p class="kern-body">
+            <time :datetime="entry.date">{{ format.day(entry.date) }}</time> ·
+            <NuxtLink :to="entry.to" class="kern-link kern-link--no-visited-state">
+              {{ t(entry.labelKey, { title: entry.title }) }}
+            </NuxtLink>
+            <template v-if="entry.done"> ({{ t('crm.calendar.entryDone') }})</template>
+          </p>
+          <p v-if="entry.teamName" class="kern-body kern-body--small ui-muted">
+            {{ entry.teamName }}
+          </p>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <CrmCalendarFeed v-if="canAccess('crm.calendar.subscribe')" />
 
   <CrmAppointmentDialog
     v-model:open="dialogOpen"

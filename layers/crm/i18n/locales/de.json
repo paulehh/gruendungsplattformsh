@@ -12,7 +12,11 @@
     "teams": {
       "title": "Gründungsteams",
       "lead": "Alle betreuten Gründungsteams Ihrer Organisation – als Tabelle zum Filtern und Sortieren oder als Kanban nach Betreuungsphasen.",
-      "views": { "label": "Ansicht", "table": "Tabelle", "kanban": "Kanban" },
+      "views": {
+        "label": "Ansicht",
+        "table": "Tabelle",
+        "kanban": "Kanban"
+      },
       "create": "Team anlegen",
       "createTitle": "Neues Gründungsteam",
       "editTitle": "Team bearbeiten",
@@ -32,7 +36,9 @@
         "foundedOn": "Gegründet am",
         "status": "Status"
       },
-      "errors": { "nameRequired": "Bitte geben Sie einen Namen für das Team an." },
+      "errors": {
+        "nameRequired": "Bitte geben Sie einen Namen für das Team an."
+      },
       "columns": {
         "name": "Team",
         "phase": "Phase",
@@ -92,7 +98,11 @@
       "back": "Alle Gründungsteams",
       "edit": "Team bearbeiten",
       "tabsLabel": "Bereiche des Teams",
-      "tabs": { "overview": "Übersicht", "notes": "Notizen", "appointments": "Termine" },
+      "tabs": {
+        "overview": "Übersicht",
+        "notes": "Notizen",
+        "appointments": "Termine"
+      },
       "overview": {
         "about": "Über das Vorhaben",
         "noDescription": "Noch keine Beschreibung hinterlegt. Über „Team bearbeiten“ können Sie sie ergänzen.",
@@ -173,8 +183,8 @@
     },
     "calendar": {
       "title": "Kalender",
-      "leadAdvisory": "Beratungsgespräche, Fristen und Veranstaltungen aller Gründungsteams.",
-      "leadFounder": "Termine und Fristen, die Ihr Beratungsteam für Ihr Team eingetragen hat.",
+      "leadAdvisory": "Beratungsgespräche, Fristen und Veranstaltungen aller Gründungsteams – dazu die Fristen ihrer Schutzrechte.",
+      "leadFounder": "Termine und Fristen Ihres Teams: was das Beratungsteam eingetragen hat und die Fristen Ihrer Schutzrechte.",
       "navLabel": "Monat wechseln",
       "previous": "Vorheriger Monat",
       "next": "Nächster Monat",
@@ -186,20 +196,29 @@
         "title": "Keine Termine in diesem Monat",
         "advisory": "Legen Sie einen Termin an oder wechseln Sie den Monat.",
         "founder": "In diesem Monat ist für Ihr Team nichts eingetragen. Wechseln Sie den Monat oder fragen Sie ein Gespräch an."
-      }
+      },
+      "entries": "Fristen aus Schutzrechten und anderen Bereichen im {month}",
+      "entryDone": "erledigt",
+      "entriesEmpty": "In diesem Monat gibt es keine weiteren Fristen."
     },
     "consultations": {
       "title": "Gesprächsanfragen",
       "lead": "Anfragen der Gründungsteams nach einem persönlichen Gespräch – direkt gestellt oder vom KI-Assistenten weitergeleitet, wenn er an seine Grenzen kommt.",
       "filter": "Anzeigen",
-      "filters": { "pending": "Offen und terminiert", "all": "Alle Anfragen" },
+      "filters": {
+        "pending": "Offen und terminiert",
+        "all": "Alle Anfragen"
+      },
       "status": {
         "open": "Offen",
         "scheduled": "Terminiert",
         "done": "Erledigt",
         "dismissed": "Verworfen"
       },
-      "source": { "assistant": "Vom KI-Assistenten weitergeleitet", "manual": "Direkt angefragt" },
+      "source": {
+        "assistant": "Vom KI-Assistenten weitergeleitet",
+        "manual": "Direkt angefragt"
+      },
       "reasons": {
         "general": "Allgemeine Beratung",
         "business_model": "Geschäftsmodell",
@@ -238,6 +257,28 @@
         "sent": "Ihre Anfrage wurde an das Beratungsteam gesendet.",
         "pending": "Ihre offenen Anfragen"
       }
+    },
+    "feed": {
+      "title": "Kalender abonnieren",
+      "lead": "Mit einem persönlichen Link zeigt Ihr Kalenderprogramm – etwa Outlook, Thunderbird oder der Kalender Ihres Smartphones – Ihre Termine und Fristen an. Der Link enthält nur, was Sie hier sehen dürfen: Titel, Zeit und Ort, keine Beschreibungen.",
+      "privacy": "Wer ihn kennt, sieht diese Termine. Wenn Sie ihn in einem Online-Kalender abonnieren, verarbeitet dessen Anbieter die Daten.",
+      "inactive": "Sie haben noch keinen Kalender-Link.",
+      "active": "Ihr Kalender-Link ist aktiv, erstellt am {date}.",
+      "lastUsed": "Zuletzt abgerufen am {date}.",
+      "neverUsed": "Noch nicht abgerufen.",
+      "create": "Kalender-Link erstellen",
+      "renew": "Neuen Link erstellen",
+      "renewHint": "Ein neuer Link ersetzt den bisherigen; Abos mit dem alten Link erhalten keine Daten mehr.",
+      "revoke": "Kalender-Link löschen",
+      "created": "Kalender-Link erstellt.",
+      "revoked": "Kalender-Link gelöscht. Abos mit diesem Link erhalten keine Daten mehr.",
+      "url": "Ihr Kalender-Link",
+      "urlHint": "Wird nur jetzt angezeigt. Fügen Sie ihn in Ihrem Kalenderprogramm als abonnierten Kalender bzw. Kalender aus dem Internet hinzu.",
+      "copy": "Link kopieren",
+      "copied": "Link kopiert.",
+      "copyFailed": "Kopieren nicht möglich. Markieren Sie den Link und kopieren Sie ihn selbst.",
+      "calendarName": "{organization} – Gründungsplattform",
+      "privacyTitle": "Behandeln Sie den Link wie ein Passwort."
     }
   },
   "errors": {
@@ -248,5 +289,15 @@
     "appointment_not_found": "Der Termin wurde nicht gefunden.",
     "consultation_not_found": "Die Gesprächsanfrage wurde nicht gefunden.",
     "end_before_start": "Das Ende muss nach dem Beginn liegen."
+  },
+  "audit": {
+    "actions": {
+      "crm": {
+        "calendar_feed": {
+          "created": "Kalender-Link erstellt",
+          "revoked": "Kalender-Link gelöscht"
+        }
+      }
+    }
   }
 }

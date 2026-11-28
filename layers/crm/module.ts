@@ -30,6 +30,11 @@ export default defineModule({
       rule: rules.advisorsOnly,
       description: 'Termine und Fristen anlegen, ändern und löschen',
     },
+    'crm.calendar.subscribe': {
+      rule: { admin: 'org', advisor: 'org', founder: 'self' },
+      description:
+        'Eigenen Kalender-Link (iCal) erstellen, erneuern und beenden; enthält nur, was die Person selbst sehen darf',
+    },
     'crm.consultation.read': {
       rule: rules.advisorsAndOwnTeam,
       description: 'Gesprächsanfragen ansehen (Gründer:innen: nur die des eigenen Teams)',

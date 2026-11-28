@@ -270,6 +270,25 @@
 .crm-calendar__time {
   font-weight: 600;
 }
+/* Dates of other modules: dashed border, so they differ not only by icon. */
+.crm-calendar__item--entry {
+  border-style: dashed;
+  text-decoration: none;
+}
+.crm-calendar__item--done {
+  color: var(--kern-color-layout-text-muted);
+}
+.crm-entry {
+  display: flex;
+  gap: var(--kern-metric-space-small);
+  align-items: flex-start;
+}
+.crm-entry p {
+  margin: 0;
+}
+.crm-feed__url {
+  max-width: 48rem;
+}
 
 /* On small screens the list below the grid carries the same appointments. */
 @media (max-width: 48rem) {

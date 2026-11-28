@@ -240,3 +240,51 @@ export interface ConsultationDto {
   createdAt: string
   resolvedAt: string | null
 }
+
+// --- calendar entries of other modules and the personal feed ----------------
+
+export const calendarEntryQuerySchema = z.object({
+  /** First day (inclusive). */
+  from: isoDate,
+  /** Last day (inclusive). */
+  to: isoDate,
+  teamId: optionalUuid,
+})
+export type CalendarEntryQuery = z.output<typeof calendarEntryQuerySchema>
+
+/**
+ * An all-day date that another module shows in the calendar (see
+ * server/services/calendar-sources.ts), e.g. a deadline of a patent.
+ */
+export interface CalendarEntryDto {
+  /** Unique across sources, e.g. `ip-deadline:<uuid>`. */
+  id: string
+  sourceId: string
+  /** `YYYY-MM-DD` */
+  date: string
+  /** Text entered by the user. */
+  title: string
+  /** i18n key of the label in the app; receives `{ title }`. */
+  labelKey: string
+  /** Summary in the iCal feed (the module's own wording). */
+  feedSummary: string
+  /** Icon name from layers/ui/app/utils/icons.ts. */
+  icon: string
+  teamId: string | null
+  teamName: string | null
+  /** Path in the app that shows the entry. */
+  to: string
+  done: boolean
+}
+
+export interface CalendarFeedStatusDto {
+  active: boolean
+  createdAt: string | null
+  lastUsedAt: string | null
+}
+
+export interface CalendarFeedCreatedDto {
+  /** Subscription URL – shown once, only its hash is stored. */
+  url: string
+  createdAt: string
+}
