@@ -31,7 +31,7 @@
     "db:seed": "tsx --tsconfig tsconfig.tools.json scripts/db-seed.ts",
     "db:reset": "tsx --tsconfig tsconfig.tools.json scripts/db-reset.ts && pnpm db:migrate && pnpm db:seed",
     "demo:setup": "pnpm services:up && pnpm db:migrate && pnpm db:seed",
-    "docs:permissions": "tsx --tsconfig tsconfig.tools.json scripts/generate-permissions-doc.ts",
+    "docs:permissions": "tsx --tsconfig tsconfig.tools.json scripts/generate-permissions-doc.ts && prettier --write docs/permissions.md",
     "backup": "bash scripts/backup.sh",
     "restore": "bash scripts/restore.sh"
   },

@@ -3,6 +3,38 @@
 Alle nennenswerten Änderungen an diesem Projekt. Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/),
 Versionierung nach [SemVer](https://semver.org/lang/de/).
 
+## [0.2.0] – 2026-11-28 – Session 2: Business Model Canvas
+
+### Hinzugefügt
+
+- **Business Model Canvas** (Layer `canvas`, jetzt aktiv): Canvas je Team mit neun Feldern und
+  Notizzetteln, klassisches Raster und einspaltige Ansicht in Lesereihenfolge; Notizen per Maus
+  verschieben oder ohne Ziehen über den Bearbeiten-Dialog (Feld und Position); Übersicht für das
+  Beratungsteam und Reiter auf der Teamseite.
+- **Versionen:** benannte Schnappschüsse, Vergleich zweier Fassungen (neu, entfernt, geändert,
+  verschoben), Wiederherstellen mit automatischer Sicherung des vorherigen Stands.
+- **Kommentare** des Beratungsteams je Feld; beide Seiten markieren als erledigt.
+- **Echtzeit:** gleichzeitiges Arbeiten über einen eigenen WebSocket mit Yjs – Rechteprüfung beim
+  Verbinden und alle 60 Sekunden, serverseitige Prüfung jeder Änderung, Anwesenheit, Verbindungsstatus,
+  Wiederverbinden mit Abgleich, HTTP als Rückfallebene (ADR 0007).
+- **`pnpm i18n:check`** (Teil von `pnpm check`): prüft Übersetzungsschlüssel, Fehlercodes, doppelte
+  Schlüssel und die Syntax der Texte.
+- **Browser-Tests** für alle bisher ungeprüften Oberflächen: Team- und Termin-Dialog, Kanban per Maus,
+  Artikel-Formular und Import, Logo, Modul-Schalter, Reifegrad-Modell, KI-Einstellungen, dazu Canvas
+  mit zwei Personen gleichzeitig.
+- Kern: `resolveContextFromHeaders` für Anfragen außerhalb von H3 (WebSocket-Handshake).
+
+### Geändert
+
+- Die Seitennavigation bleibt auf breiten Bildschirmen unter der Kopfzeile stehen und scrollt
+  eigenständig (vorher rutschten Links unter die Kopfzeile – zu kleine Klickziele).
+- `pnpm docs:permissions` formatiert die erzeugte Rechte-Matrix gleich mit.
+
+### Behoben
+
+- Die Wissenssuche lief nicht, solange ein Filter auf „Alle …“ stand (Filter waren als Pflichtfeld
+  markiert). Die Filter der Team-Tabelle wurden aus demselben Grund als „erforderlich“ angesagt.
+
 ## [0.1.0] – 2026-11-28 – Session 1: Fundament und Prototyp
 
 ### Hinzugefügt

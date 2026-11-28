@@ -35,8 +35,10 @@ Jedes Fachmodul ist ein eigener Nuxt-Layer, damit neue Module ohne Eingriff in d
   KI-Assistent. Module deklarieren ihre Rechte in `module.ts`.
 - **Modul-Registry:** `layers/<modul>/module.ts` (Navigation, Rechte, Team-Tabs, Dashboard-Widgets,
   Feature-Flag) wird automatisch zu `#gp/modules` gebündelt.
-- **Layer heute:** `core`, `ui`, `readiness`, `crm`, `knowledge`, `assistant`, `admin` (aktiv) sowie
-  `ip`, `canvas`, `leads`, `finance`, `news`, `backup`, `transfer` (Platzhalter mit `schema.draft.ts`).
+- **Layer heute:** `core`, `ui`, `readiness`, `crm`, `knowledge`, `assistant`, `admin`, `canvas` (aktiv)
+  sowie `ip`, `leads`, `finance`, `news`, `backup`, `transfer` (Platzhalter mit `schema.draft.ts`).
+- **Echtzeit:** Yjs über einen eigenen WebSocket je Modul (`defineWebSocketHandler`, ADR 0007); Vorbild
+  ist `layers/canvas` (Räume in `server/services/rooms.ts`).
 - **KI:** Alle Modellaufrufe laufen über `runAi` (`layers/assistant/server/services/ai.ts`). Module
   melden Kontext über `registerAiContextSource` an und halten ihre Prompts in `server/prompts/`.
 - Entscheidungen und Begründungen: `docs/adr/`. Fachbegriffe und Datenmodell: `docs/domain.md`.
@@ -87,7 +89,8 @@ permissions, nav, teamTabs?, dashboard? })`. Rechte heißen `<id>.<entität>.<ve
    Texte in `i18n/locales/de.json` unter dem Schlüssel `<id>`.
 6. Tests: `tests/unit/` für Logik, `tests/integration/` für Rechte und Mandantentrennung, dazu
    mindestens ein Browser-Test in `e2e/tests/` für jede neue Oberfläche (auf `html[data-hydrated]`
-   warten, Elemente über Rolle und Beschriftung ansprechen, `expectNoAxeViolations` aufrufen).
+   warten, Elemente über Rolle und Beschriftung ansprechen, `expectNoAxeViolations` aufrufen;
+   `getByText` ohne `exact: true` findet auch Teilstrings in anderer Schreibung).
 7. `pnpm docs:permissions` ausführen, `BACKLOG.md` und `docs/domain.md` ergänzen.
 
 Der Kern (`layers/core`, `layers/ui`) wird dafür **nicht** angefasst.
@@ -122,6 +125,12 @@ Tabellen ohne Präfix. Komponenten `PascalCase`; Basiskomponenten `Ui*`. Global 
   einer Bearbeitung.
 - UI nutzt dieselbe Policy über `usePermissions()`; Ausblenden im UI ersetzt nie die Serverprüfung.
 
+**WebSockets:** Rechte beim Upgrade prüfen – Kontext über `resolveContextFromHeaders(headers)` (Kern),
+dann den Datensatz unter RLS laden wie in jedem Handler. Fremde `Origin` mit 403 abweisen; übrige
+Ablehnungen nach dem Upgrade als Close-Code 4401/4403/4404 senden (Browser sehen den HTTP-Status nicht).
+Jede eingehende Änderung serverseitig prüfen, bevor sie andere erreicht; Rechte periodisch neu prüfen.
+Speichern in eigener kurzer Transaktion mit Org-Kontext, nie innerhalb einer Nachricht blockierend.
+
 **Fehlerbehandlung:** Services werfen `DomainError(code, status)` (`notFound()`, `conflict()`,
 `invalid()`) oder `ForbiddenError`; der Handler-Wrapper übersetzt nach HTTP. `code` ist stabil und
 wird im Client über `errors.<code>` übersetzt (`useApiError()`). Keine Nutzertexte im Servercode.
@@ -144,6 +153,8 @@ Drop hat immer eine Alternative ohne Ziehen (SC 2.5.7); Information nie nur übe
 (`UiEmptyState`). Kein `role`, das die Semantik von Listen oder Tabellen überschreibt (Live-Region als
 eigenes Element darum legen). Mehrere Schaltflächen je Zeile gehören in eine eigene umbrechende Zeile.
 Diagramme: nie Farbe allein (Linienart, Markerform), immer mit Legende und Tabellenansicht.
+In kleinen Schaltflächen (`size="small"`) kein `.kern-sr-only`-Text: KERN macht sie dann quadratisch
+(40 px). Zusatzkontext stattdessen per `aria-label`, das mit dem sichtbaren Text beginnt (SC 2.5.3).
 
 **Styles:** Nur Design-Tokens (`--kern-*`, `--gp-*`). **Keine Inline-Styles**: kein `:style`, kein
 `v-show` auf serverseitig gerenderten Elementen (CSP `style-src 'self'`). Dynamik über Klassen,
@@ -175,7 +186,8 @@ Attribute oder SVG-Attribute.
 | Entwicklung                                   | `pnpm dev` → http://localhost:3400     |
 | Migration erzeugen / anwenden                 | `pnpm db:generate` / `pnpm db:migrate` |
 | Demo-Daten / kompletter Reset                 | `pnpm db:seed` / `pnpm db:reset`       |
-| Typen, Lint, Format, Unit-Tests               | `pnpm check`                           |
+| Typen, Lint, Format, i18n, Unit-Tests         | `pnpm check`                           |
+| Nur Übersetzungsschlüssel prüfen              | `pnpm i18n:check` (`--unused`)         |
 | Integrationstests (echtes Postgres)           | `pnpm test:integration`                |
 | E2E inkl. axe                                 | `pnpm test:e2e`                        |
 | Rechte-Matrix neu erzeugen                    | `pnpm docs:permissions`                |

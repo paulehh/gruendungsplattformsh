@@ -52,6 +52,18 @@ Modul `assistant`, je Organisation abschaltbar.
 | `assistant.settings.manage` | KI-Provider und Datenklassen-Matrix der Organisation festlegen                          | ganze Organisation | –                  | –                  |
 | `assistant.audit.read`      | KI-Audit-Log einsehen                                                                   | ganze Organisation | –                  | –                  |
 
+### Business Model Canvas
+
+Modul `canvas`, je Organisation abschaltbar.
+
+| Aktion                   | Bedeutung                                                                                 | Admin              | Berater:in         | Gründer:in   |
+| ------------------------ | ----------------------------------------------------------------------------------------- | ------------------ | ------------------ | ------------ |
+| `canvas.board.read`      | Canvas eines Teams und seine Versionen ansehen                                            | ganze Organisation | ganze Organisation | eigenes Team |
+| `canvas.board.edit`      | Canvas des eigenen Teams anlegen und bearbeiten, Versionen speichern und wiederherstellen | –                  | –                  | eigenes Team |
+| `canvas.comment.read`    | Kommentare des Beratungsteams zum Canvas lesen                                            | ganze Organisation | ganze Organisation | eigenes Team |
+| `canvas.comment.manage`  | Felder des Canvas kommentieren und Kommentare löschen                                     | ganze Organisation | ganze Organisation | –            |
+| `canvas.comment.resolve` | Kommentare als erledigt markieren oder wieder öffnen                                      | ganze Organisation | ganze Organisation | eigenes Team |
+
 ### Basis (Teams, Aufgaben)
 
 Modul `core`, immer aktiv.
@@ -114,16 +126,6 @@ Modul `backup`, je Organisation abschaltbar.
 | ------------------- | ---------------------------------------------------- | ------------------ | ---------- | ---------- |
 | `backup.run.read`   | Sicherungen und deren Status ansehen                 | ganze Organisation | –          | –          |
 | `backup.run.manage` | Sicherung anstoßen und Organisations-Export erzeugen | ganze Organisation | –          | –          |
-
-### Business Model Canvas – in Vorbereitung (Session 2)
-
-Modul `canvas`, je Organisation abschaltbar.
-
-| Aktion                  | Bedeutung                                                 | Admin              | Berater:in         | Gründer:in   |
-| ----------------------- | --------------------------------------------------------- | ------------------ | ------------------ | ------------ |
-| `canvas.board.read`     | Canvas eines Teams ansehen                                | ganze Organisation | ganze Organisation | eigenes Team |
-| `canvas.board.edit`     | Canvas des eigenen Teams bearbeiten und Versionen anlegen | –                  | –                  | eigenes Team |
-| `canvas.comment.manage` | Canvas kommentieren                                       | ganze Organisation | ganze Organisation | –            |
 
 ### Preismodell und Finanzplanung – in Vorbereitung (Session 6)
 

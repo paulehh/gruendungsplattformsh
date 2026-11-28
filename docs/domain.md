@@ -38,11 +38,16 @@ Stand: Session 1. Bei jedem neuen Modul ergänzen.
 | **Eskalation**, Übergabe     | `shared/escalation.ts`                     | Der Assistent erkennt seine Grenzen und gibt an das Beratungsteam weiter.                                                                                    |
 | **KI-Audit-Log**             | `ai_audit_log`                             | Protokoll jeder Anfrage an ein Modell – ohne Inhalte.                                                                                                        |
 | **Protokoll**                | `audit_log`                                | Protokoll sicherheitsrelevanter Aktionen (Rollen, Einladungen, Erscheinungsbild, Einstellungen).                                                             |
+| **Business Model Canvas**    | `canvas_board`                             | Geschäftsmodell eines Teams auf einer Seite: neun Felder mit Notizen. Ein Canvas je Team und Vorlage; nur das Team bearbeitet.                               |
+| **Notiz** (im Canvas)        | Yjs-Map `notes`                            | Notizzettel in einem Feld des Canvas (höchstens 500 Zeichen, 40 je Feld). Reihenfolge über einen Bruch-Index (`position`).                                   |
+| **Version** (im Canvas)      | `canvas_version`                           | Benannter Schnappschuss des Canvas. Vor jeder Wiederherstellung wird der aktuelle Stand automatisch als Version gesichert.                                   |
+| **Kommentar** (im Canvas)    | `canvas_comment`                           | Anmerkung des Beratungsteams zu einem Feld; beide Seiten können ihn als erledigt markieren.                                                                  |
+| **Raum**, Live-Sitzung       | `server/services/rooms.ts`                 | Gemeinsames Dokument aller Personen, die ein Canvas gerade geöffnet haben (WebSocket).                                                                       |
 | **Modul**                    | `layers/<id>`, `organization_module`       | Fachlicher Baustein der Plattform; je Organisation ein- und ausschaltbar.                                                                                    |
 
 ## Datenmodell (umgesetzt)
 
-35 Tabellen. Alle außer den vier Identitätstabellen tragen `organization_id` und eine
+38 Tabellen. Alle außer den vier Identitätstabellen tragen `organization_id` und eine
 Row-Level-Security-Policy; diese Spalte ist im Diagramm weggelassen.
 
 ```mermaid
@@ -89,6 +94,9 @@ erDiagram
   USER ||--o{ AI_CONVERSATION : "private Unterhaltung"
   AI_CONVERSATION ||--o{ AI_MESSAGE : enthält
   ORGANIZATION ||--o{ AI_AUDIT_LOG : protokolliert
+  TEAM ||--o{ CANVAS_BOARD : hat
+  CANVAS_BOARD ||--o{ CANVAS_VERSION : Versionen
+  CANVAS_BOARD ||--o{ CANVAS_COMMENT : Kommentare
 
   TEAM { uuid id text name text tagline uuid phase_id uuid university_id enum status }
   TASK { text title enum kind enum audience enum status date due_date text source_type }
@@ -100,6 +108,9 @@ erDiagram
   KNOWLEDGE_ARTICLE { text title text slug enum type enum status enum audience tsvector search }
   KNOWLEDGE_ARTICLE_LINK { text dimension_key int level_min int level_max }
   KNOWLEDGE_CHUNK { text content vector embedding }
+  CANVAS_BOARD { enum kind bytea state jsonb content int note_count int revision }
+  CANVAS_VERSION { text name enum source jsonb snapshot int note_count }
+  CANVAS_COMMENT { text field text body timestamptz resolved_at }
   AI_AUDIT_LOG { text purpose text provider_id text_array data_classes text_array blocked_data_classes jsonb record_refs enum status }
 ```
 
@@ -110,6 +121,9 @@ Hinweise:
 - `task.source_type`/`source_id` zeigen auf die Herkunft (Vorschlag, Gesprächsanfrage), ebenfalls ohne
   Fremdschlüssel, damit der Kern keine Module kennt.
 - Identität (`user`, `session`, `account`, `verification`) gehört Better Auth und ist global.
+- **Canvas:** Maßgeblich ist der Yjs-Zustand `canvas_board.state`; `content` (JSON) ist eine daraus
+  abgeleitete Ansicht für Listen, Versionen, Vergleich und Server-Rendering. `canvas_comment.field` ist
+  der Schlüssel des Feldes (Text, kein Fremdschlüssel), damit spätere Vorlagen eigene Felder haben können.
 
 ## Datenmodell (Entwürfe für geplante Module)
 
@@ -118,7 +132,6 @@ ER-Diagramm im README des Layers:
 
 | Modul      | Tabellen im Entwurf                                       | Geplant für |
 | ---------- | --------------------------------------------------------- | ----------- |
-| `canvas`   | `canvas_board`, `canvas_version`, `canvas_comment`        | Session 2   |
 | `ip`       | `ip_right`, `ip_deadline`, `ip_document`                  | Session 3   |
 | `news`     | `news_source`, `news_item`, `news_share`                  | Session 4   |
 | `leads`    | `leads_stage`, `leads_contact`, `leads_activity`          | Session 5   |
@@ -136,3 +149,10 @@ ER-Diagramm im README des Layers:
 5. KI-Empfehlungen werden nur mit mindestens einer Quelle aus der Wissensdatenbank übernommen.
 6. Eine Eskalation des Assistenten erzeugt je Unterhaltung und Grund höchstens eine Gesprächsanfrage.
 7. Unterhaltungen mit dem Assistenten sind privat – auch gegenüber Admins.
+8. Das Canvas bearbeitet nur das Team selbst; das Beratungsteam liest und kommentiert. Kommentare als
+   erledigt markieren dürfen beide Seiten, löschen nur das Beratungsteam.
+9. Eine Wiederherstellung überschreibt nichts unwiederbringlich: der vorherige Stand wird vorher als
+   Version „Vor Wiederherstellung von …“ gesichert.
+10. Gleichzeitige Änderungen am Canvas gehen nicht verloren (CRDT). Fügen zwei Personen gleichzeitig die
+    letzte freie Notiz eines Feldes hinzu, darf das Feld kurz über der Grenze liegen; neue Notizen werden
+    dann abgelehnt, bis wieder Platz ist.
