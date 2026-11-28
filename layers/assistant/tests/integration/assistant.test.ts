@@ -207,7 +207,7 @@ describe('chat with retrieval and audit log', () => {
       updateTeamConsent(tx, founder, teams.SolarSense!, { areas: { tasks: false } }),
     )
     const status = await as(founder, (tx) => getAssistantStatus(tx, founder, env))
-    expect(status.teams[0]!.consent).toEqual({ readiness: true, tasks: false })
+    expect(status.teams[0]!.consent).toEqual({ readiness: true, tasks: false, ip: false })
     const local = recordingProvider(false)
     await chat(app.db, founder, env, message('Was steht bei uns als Nächstes an?'), {
       provider: local,

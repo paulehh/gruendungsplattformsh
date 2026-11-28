@@ -257,7 +257,7 @@ export type CalendarEntryQuery = z.output<typeof calendarEntryQuerySchema>
  * server/services/calendar-sources.ts), e.g. a deadline of a patent.
  */
 export interface CalendarEntryDto {
-  /** Unique across sources, e.g. `ip-deadline:<uuid>`. */
+  /** Unique across sources, e.g. `ip-deadline-<uuid>`. */
   id: string
   sourceId: string
   /** `YYYY-MM-DD` */

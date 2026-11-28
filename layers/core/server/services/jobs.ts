@@ -13,7 +13,7 @@ import { CALENDAR_TIME_ZONE } from '../../shared/time'
 export const JOB_SCHEMA = 'pgboss'
 
 export interface JobDefinition<T extends object = Record<string, never>> {
-  /** Queue name: `<module>.<job>` with dots replaced by dashes is not needed – pg-boss accepts dots. */
+  /** Queue name `<module>.<job>`, e.g. `ip.deadline-reminders`. */
   name: string
   /** Recurring run: cron expression in the platform time zone (Europe/Berlin). */
   cron?: string
