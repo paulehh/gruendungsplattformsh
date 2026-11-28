@@ -79,16 +79,9 @@
         "count": "kein Team | 1 Team | {count} Teams",
         "unassigned": "Ohne Phase",
         "emptyColumn": "Kein Team in dieser Phase",
-        "move": "{name} verschieben",
         "changePhase": "Phase ändern: {name}",
         "openTasks": "keine offenen Aufgaben | 1 offene Aufgabe | {count} offene Aufgaben",
-        "grabbed": "{name} aufgenommen. Pfeiltasten zum Bewegen, Eingabe- oder Leertaste zum Ablegen, Escape zum Abbrechen.",
-        "position": "{name}: Phase {phase}, Position {position} von {total}.",
-        "dropped": "{name} abgelegt in Phase {phase}, Position {position} von {total}.",
-        "cancelled": "Verschieben abgebrochen. {name} steht wieder an der ursprünglichen Position.",
-        "edge": "In diese Richtung geht es nicht weiter.",
         "moved": "{name} ist jetzt in Phase „{phase}“.",
-        "moveFailed": "Das Verschieben hat nicht geklappt, die Karte wurde zurückgesetzt.",
         "empty": {
           "title": "Noch keine Betreuungsphasen",
           "text": "Für das Kanban braucht Ihre Organisation Betreuungsphasen. Bitte wenden Sie sich an die Administrator:innen."

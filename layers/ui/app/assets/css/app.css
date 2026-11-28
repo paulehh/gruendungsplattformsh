@@ -834,3 +834,93 @@ body {
   font-size: 13px;
   font-weight: 600;
 }
+
+/* ---------- Kanban ---------- */
+.ui-kanban__hint {
+  margin: 0;
+  max-width: 60rem;
+}
+.ui-kanban {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--kern-metric-space-default);
+  overflow-x: auto;
+  padding-bottom: var(--kern-metric-space-default);
+}
+.ui-kanban__column {
+  flex: 0 0 17.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: var(--kern-metric-space-small);
+  padding: var(--kern-metric-space-small);
+  background: var(--kern-color-layout-background-default);
+  border: 2px solid var(--kern-color-layout-border);
+  border-radius: var(--kern-metric-border-radius-large);
+  min-height: 9rem;
+}
+.ui-kanban__column--over {
+  border-color: var(--gp-color-brand);
+  background: var(--gp-color-brand-soft);
+}
+.ui-kanban__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--kern-metric-space-small);
+  padding: var(--kern-metric-space-x-small);
+}
+.ui-kanban__header h2 {
+  margin: 0;
+}
+.ui-kanban__empty {
+  margin: 0;
+  padding: var(--kern-metric-space-default) var(--kern-metric-space-x-small);
+}
+.ui-kanban__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kern-metric-space-small);
+}
+.ui-kanban-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kern-metric-space-x-small);
+  padding: var(--kern-metric-space-small);
+  background: var(--kern-color-layout-background-hued);
+  border: 1px solid var(--kern-color-layout-border);
+  border-left: 4px solid var(--gp-color-brand-border);
+  border-radius: var(--kern-metric-border-radius-default);
+}
+.ui-kanban-card--movable {
+  cursor: grab;
+}
+.ui-kanban-card p {
+  margin: 0;
+}
+.ui-kanban-card--dragging {
+  opacity: 0.5;
+}
+.ui-kanban-card--grabbed {
+  border-color: var(--gp-color-brand);
+  border-left-color: var(--gp-color-brand);
+  box-shadow: var(--gp-focus-ring);
+}
+.ui-kanban-card__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--kern-metric-space-x-small);
+}
+.ui-kanban-card__name {
+  font-weight: 600;
+  padding-top: var(--kern-metric-space-x-small);
+}
+.ui-kanban-card__handle {
+  cursor: grab;
+}
+.ui-kanban-card__handle[aria-pressed='true'] {
+  background: var(--gp-color-brand-soft);
+}
+.ui-kanban-card__column {
+  margin-top: var(--kern-metric-space-x-small);
+}

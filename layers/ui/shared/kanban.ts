@@ -1,4 +1,4 @@
-/** Pure helpers for moving cards on the Kanban board (client and server). */
+/** Pure helpers for moving cards on a Kanban board (`UiKanban`; client and server). */
 
 /** Inserts `item` at `index` (clamped), removing an earlier occurrence first. */
 export function insertAt<T>(list: readonly T[], item: T, index: number): T[] {
@@ -10,6 +10,11 @@ export function insertAt<T>(list: readonly T[], item: T, index: number): T[] {
 export interface KanbanColumn<T extends { id: string }> {
   id: string
   items: T[]
+}
+
+/** Column as `UiKanban` shows it: a heading and cards that have a name. */
+export interface BoardColumn<T extends { id: string; name: string }> extends KanbanColumn<T> {
+  name: string
 }
 
 export interface CardLocation {

@@ -13,7 +13,7 @@ import {
 } from '../../../core/server/db/schema'
 import type { RequestContext } from '../../../core/server/services/context'
 import { notFound } from '../../../core/shared/errors'
-import { insertAt } from '../../shared/kanban'
+import { insertAt } from '../../../ui/shared/kanban'
 import type {
   CrmBoardDto,
   CrmBoardTeam,

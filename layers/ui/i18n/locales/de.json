@@ -18,6 +18,17 @@
     },
     "saved": "Gespeichert.",
     "deleted": "Gelöscht.",
+    "kanban": {
+      "move": "{name} verschieben",
+      "change": "Spalte ändern: {name}",
+      "grabbed": "{name} aufgenommen. Pfeiltasten zum Bewegen, Eingabe- oder Leertaste zum Ablegen, Escape zum Abbrechen.",
+      "position": "{name}: {column}, Position {position} von {total}.",
+      "dropped": "{name} abgelegt in {column}, Position {position} von {total}.",
+      "cancelled": "Verschieben abgebrochen. {name} steht wieder an der ursprünglichen Position.",
+      "edge": "In diese Richtung geht es nicht weiter.",
+      "moved": "{name} steht jetzt in „{column}“.",
+      "moveFailed": "Das Verschieben hat nicht geklappt, die Karte wurde zurückgesetzt."
+    },
     "pagination": {
       "label": "Seitennavigation",
       "range": "{from}–{to} von {total}",

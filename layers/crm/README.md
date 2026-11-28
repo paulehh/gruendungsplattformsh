@@ -110,7 +110,8 @@ nur Zahlen und ein Link, keine Teamnamen. Leere Überblicke werden nicht verschi
   Sortierung und Blättern kommen vom Server) und Kanban. Ansicht steht in der URL (`?ansicht=kanban`).
 - Kanban ist auf drei Wegen bedienbar: Ziehen mit der Maus, Auswahlfeld „Phase ändern“ je Karte
   (Alternative ohne Ziehen, WCAG 2.5.7) und Tastatur (Schaltfläche „Verschieben“, Pfeiltasten,
-  Eingabe/Leertaste, Escape). Änderungen werden sofort angezeigt und bei Fehlern zurückgerollt.
+  Eingabe/Leertaste, Escape). Änderungen werden sofort angezeigt und bei Fehlern zurückgerollt. Das
+  Board selbst ist `UiKanban` aus dem UI-Layer; `CrmKanban` liefert Spalten, Karteninhalt und Speichern.
 - `/teams/:id` – Reiter aus der Modul-Registry (`teamTabs`). Dieser Layer liefert Übersicht, Notizen
   und Termine; weitere Module hängen eigene Reiter an. Aktiver Reiter steht in der URL (`?tab=`).
 - `/kalender` – eigene Monatsansicht als Tabelle (Montag zuerst) plus Liste; für Gründer:innen nur
