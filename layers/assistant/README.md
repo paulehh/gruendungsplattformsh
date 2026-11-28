@@ -46,5 +46,6 @@ registerAiContextSource({
 ```
 
 Ein neuer Bereich braucht einen Eintrag in `CONSENT_AREAS` und Texte unter `assistant.consent.area`.
+Bereiche heute: `readiness`, `tasks`, `ip` (Schutzrechte, Datenklasse `ip_confidential`, seit Session 3).
 
 Offene Punkte: Epic H in `BACKLOG.md` (Streaming, Embeddings, Digest, News, Pseudonymisierung), Frage O3.

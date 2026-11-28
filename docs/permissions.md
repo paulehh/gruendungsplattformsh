@@ -81,16 +81,26 @@ Modul `core`, immer aktiv.
 
 Modul `crm`, immer aktiv.
 
-| Aktion                    | Bedeutung                                                            | Admin              | Berater:in         | Gründer:in   |
-| ------------------------- | -------------------------------------------------------------------- | ------------------ | ------------------ | ------------ |
-| `crm.board.read`          | Teamübersicht als Tabelle und Kanban sowie Teamdetailseite öffnen    | ganze Organisation | ganze Organisation | –            |
-| `crm.note.read`           | Interne Beratungsnotizen lesen (für Gründer:innen nie sichtbar)      | ganze Organisation | ganze Organisation | –            |
-| `crm.note.manage`         | Interne Beratungsnotizen anlegen und löschen                         | ganze Organisation | ganze Organisation | –            |
-| `crm.appointment.read`    | Termine ansehen (Gründer:innen: nur fürs eigene Team freigegebene)   | ganze Organisation | ganze Organisation | eigenes Team |
-| `crm.appointment.manage`  | Termine und Fristen anlegen, ändern und löschen                      | ganze Organisation | ganze Organisation | –            |
-| `crm.consultation.read`   | Gesprächsanfragen ansehen (Gründer:innen: nur die des eigenen Teams) | ganze Organisation | ganze Organisation | eigenes Team |
-| `crm.consultation.create` | Gesprächsanfrage stellen (Gründer:innen: nur fürs eigene Team)       | ganze Organisation | ganze Organisation | eigenes Team |
-| `crm.consultation.manage` | Gesprächsanfragen bearbeiten (terminieren, erledigen, verwerfen)     | ganze Organisation | ganze Organisation | –            |
+| Aktion                    | Bedeutung                                                                                                   | Admin              | Berater:in         | Gründer:in   |
+| ------------------------- | ----------------------------------------------------------------------------------------------------------- | ------------------ | ------------------ | ------------ |
+| `crm.board.read`          | Teamübersicht als Tabelle und Kanban sowie Teamdetailseite öffnen                                           | ganze Organisation | ganze Organisation | –            |
+| `crm.note.read`           | Interne Beratungsnotizen lesen (für Gründer:innen nie sichtbar)                                             | ganze Organisation | ganze Organisation | –            |
+| `crm.note.manage`         | Interne Beratungsnotizen anlegen und löschen                                                                | ganze Organisation | ganze Organisation | –            |
+| `crm.appointment.read`    | Termine ansehen (Gründer:innen: nur fürs eigene Team freigegebene)                                          | ganze Organisation | ganze Organisation | eigenes Team |
+| `crm.appointment.manage`  | Termine und Fristen anlegen, ändern und löschen                                                             | ganze Organisation | ganze Organisation | –            |
+| `crm.calendar.subscribe`  | Eigenen Kalender-Link (iCal) erstellen, erneuern und beenden; enthält nur, was die Person selbst sehen darf | ganze Organisation | ganze Organisation | nur eigene   |
+| `crm.consultation.read`   | Gesprächsanfragen ansehen (Gründer:innen: nur die des eigenen Teams)                                        | ganze Organisation | ganze Organisation | eigenes Team |
+| `crm.consultation.create` | Gesprächsanfrage stellen (Gründer:innen: nur fürs eigene Team)                                              | ganze Organisation | ganze Organisation | eigenes Team |
+| `crm.consultation.manage` | Gesprächsanfragen bearbeiten (terminieren, erledigen, verwerfen)                                            | ganze Organisation | ganze Organisation | –            |
+
+### Schutzrechte
+
+Modul `ip`, je Organisation abschaltbar.
+
+| Aktion            | Bedeutung                                                                                            | Admin              | Berater:in         | Gründer:in   |
+| ----------------- | ---------------------------------------------------------------------------------------------------- | ------------------ | ------------------ | ------------ |
+| `ip.right.read`   | Schutzrechte eines Teams mit Fristen, Dokumenten und FTO-Notizen ansehen und Dokumente herunterladen | ganze Organisation | ganze Organisation | eigenes Team |
+| `ip.right.manage` | Schutzrechte erfassen, ändern und löschen; Fristen, Dokumente und FTO-Notizen pflegen                | ganze Organisation | ganze Organisation | eigenes Team |
 
 ### Wissensdatenbank
 
@@ -135,15 +145,6 @@ Modul `finance`, je Organisation abschaltbar.
 | --------------------- | ----------------------------------------------------------- | ------------------ | ------------------ | ------------ |
 | `finance.plan.read`   | Preismodelle und Finanzplanung eines Teams ansehen          | ganze Organisation | ganze Organisation | eigenes Team |
 | `finance.plan.manage` | Preismodelle und Finanzplanung des eigenen Teams bearbeiten | –                  | –                  | eigenes Team |
-
-### Schutzrechte – in Vorbereitung (Session 3)
-
-Modul `ip`, je Organisation abschaltbar.
-
-| Aktion            | Bedeutung                                   | Admin              | Berater:in         | Gründer:in   |
-| ----------------- | ------------------------------------------- | ------------------ | ------------------ | ------------ |
-| `ip.right.read`   | Schutzrechte eines Teams ansehen            | ganze Organisation | ganze Organisation | eigenes Team |
-| `ip.right.manage` | Schutzrechte, Fristen und Dokumente pflegen | ganze Organisation | ganze Organisation | eigenes Team |
 
 ### Kontakte (Mini-CRM der Teams) – in Vorbereitung (Session 5)
 
@@ -211,6 +212,7 @@ Die Freigabe ändern können nur Mitglieder des Teams (`assistant.consent.manage
 | ----------------------------------- | ----------- | -------------- |
 | Reifegrad-Bewertungen (`readiness`) | Teaminterna | nein           |
 | Aufgaben und Meilensteine (`tasks`) | Teaminterna | nein           |
+| undefined (`ip`)                    | Teaminterna | nein           |
 
 Die eigene Nachricht im Chat geht immer an das gewählte Modell. Bei externen Diensten weist die
 Oberfläche darauf hin, keine vertraulichen Informationen einzugeben.

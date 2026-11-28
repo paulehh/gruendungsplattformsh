@@ -8,16 +8,16 @@ Lebendes Dokument: am Ende jeder Session Status aktualisieren, Neues ergänzen.
 
 ## Reihenfolge der nächsten Sessions (Vorschlag)
 
-| Session | Ziel                                                                       | Wichtigste Stories          |
-| ------- | -------------------------------------------------------------------------- | --------------------------- |
-| 2       | ✅ **Business Model Canvas** – erst Versionen, dann Echtzeit               | F1–F4, dazu Schulden T1, T2 |
-| 3       | **Schutzrechte** mit Fristen im Kalender                                   | E1–E4, B6 (iCal)            |
-| 4       | **KI-Ausbau:** Hintergrundjobs, semantische Suche, Digest, News            | H6–H10, D5, T5              |
-| 5       | **Mini-CRM der Teams** und CRM-Ausbau                                      | C1–C3, B5, B7, B8           |
-| 6       | **Preismodell und Finanzplanung**                                          | G1–G4                       |
-| 7       | **Import/Export, DSGVO-Auskunft, Backup-Oberfläche**                       | J1–J4, K1–K3, M3            |
-| 8       | **Userverwaltung:** Passwort-Reset, 2FA, SSO, Org-Wechsel, Super-Admin     | I4–I9                       |
-| 9       | **Härtung und Betrieb:** BITV-Prüfung, Dunkelmodus, Monitoring, Skalierung | M1, M2, M4–M7, L4           |
+| Session | Ziel                                                                        | Wichtigste Stories          |
+| ------- | --------------------------------------------------------------------------- | --------------------------- |
+| 2       | ✅ **Business Model Canvas** – erst Versionen, dann Echtzeit                | F1–F4, dazu Schulden T1, T2 |
+| 3       | ✅ **Schutzrechte** mit Fristen im Kalender                                 | E1–E4, B6 (iCal), T3        |
+| 4       | **KI-Ausbau:** semantische Suche, Digest, News (Jobs stehen seit Session 3) | H6–H10, D5, T5              |
+| 5       | **Mini-CRM der Teams** und CRM-Ausbau                                       | C1–C3, B5, B7, B8           |
+| 6       | **Preismodell und Finanzplanung**                                           | G1–G4                       |
+| 7       | **Import/Export, DSGVO-Auskunft, Backup-Oberfläche**                        | J1–J4, K1–K3, M3            |
+| 8       | **Userverwaltung:** Passwort-Reset, 2FA, SSO, Org-Wechsel, Super-Admin      | I4–I9                       |
+| 9       | **Härtung und Betrieb:** BITV-Prüfung, Dunkelmodus, Monitoring, Skalierung  | M1, M2, M4–M7, L4           |
 
 Weiterhin offen: O1 (Modell-Lizenz) und O3 (KI-Anbieter und AV-Verträge) – vor dem produktiven Einsatz klären.
 
@@ -51,7 +51,7 @@ Weiterhin offen: O1 (Modell-Lizenz) und O3 (KI-Anbieter und AV-Verträge) – vo
 | B3  | Als Berater:in sehe ich auf der Teamseite alles zu einem Team.           | Reiter Übersicht, Reifegrad, Notizen, Termine, Aufgaben; Module ergänzen eigene Reiter | Now   | ✅     | M     |
 | B4  | Als Berater:in pflege ich Termine und sehe sie im Kalender.              | Monatsansicht und Liste; Team sieht nur freigegebene Termine                           | Now   | ✅     | M     |
 | B5  | Als Berater:in verwalte ich Personen und Hochschulen.                    | Eigene Listen; Personen ohne Konto; Zuordnung zu Teams                                 | Next  | ⬜     | M     |
-| B6  | Als Berater:in abonniere ich Termine und Fristen per iCal.               | Feed-URL mit Token; nur eigene Organisation                                            | Next  | ⬜     | S     |
+| B6  | Als Berater:in abonniere ich Termine und Fristen per iCal.               | Feed-URL mit Token; nur eigene Organisation                                            | Now   | ✅     | S     |
 | B7  | Als Berater:in speichere ich Tabellenansichten (Filter, Spalten).        | Je Person gespeichert; Standardansicht wählbar                                         | Next  | ⬜     | S     |
 | B8  | Als Admin konfiguriere ich die Betreuungsphasen.                         | Anlegen, umbenennen, sortieren; Teams behalten ihre Phase                              | Next  | ⬜     | S     |
 | B9  | Als Berater:in plane ich aus einer Gesprächsanfrage direkt einen Termin. | Termin mit Bezug zur Anfrage; Status „terminiert“                                      | Next  | ⬜     | S     |
@@ -78,14 +78,18 @@ Weiterhin offen: O1 (Modell-Lizenz) und O3 (KI-Anbieter und AV-Verträge) – vo
 | D7  | Als Berater:in hänge ich Dateien an Artikel an.                                | Upload in den Dateispeicher; Virenprüfung klären                                            | Later | ⬜     | M     |
 | D8  | Als Berater:in sehe ich frühere Fassungen eines Artikels.                      | Versionen mit Wiederherstellen                                                              | Later | ⬜     | M     |
 
-## E · Gewerbliche Schutzrechte (Layer `ip`, Entwurf vorhanden)
+## E · Gewerbliche Schutzrechte (Layer `ip`)
 
-| ID  | Story                                                                        | Akzeptanzkriterien                                         | Prio | Status | Größe |
-| --- | ---------------------------------------------------------------------------- | ---------------------------------------------------------- | ---- | ------ | ----- |
-| E1  | Als Team erfasse ich Patente, Gebrauchsmuster, Marken und Designs.           | Art, Status, Anmelder:in, Aktenzeichen, Daten, Kosten      | Next | ⬜     | M     |
-| E2  | Als Team sehe ich Fristen und werde erinnert.                                | Fristen im Kalender; Erinnerung per E-Mail                 | Next | ⬜     | M     |
-| E3  | Als Team lege ich Dokumente und FTO-Notizen ab.                              | Datenklasse „vertraulich“; nie an externe KI ohne Freigabe | Next | ⬜     | M     |
-| E4  | Als Berater:in sehe ich den Schutzrechtsstand neben der Reifegrad-Dimension. | Reiter auf der Teamseite; Hinweis im Vergleich             | Next | ⬜     | S     |
+| ID  | Story                                                                        | Akzeptanzkriterien                                         | Prio  | Status | Größe |
+| --- | ---------------------------------------------------------------------------- | ---------------------------------------------------------- | ----- | ------ | ----- |
+| E1  | Als Team erfasse ich Patente, Gebrauchsmuster, Marken und Designs.           | Art, Status, Anmelder:in, Aktenzeichen, Daten, Kosten      | Now   | ✅     | M     |
+| E2  | Als Team sehe ich Fristen und werde erinnert.                                | Fristen im Kalender; Erinnerung per E-Mail                 | Now   | ✅     | M     |
+| E3  | Als Team lege ich Dokumente und FTO-Notizen ab.                              | Datenklasse „vertraulich“; nie an externe KI ohne Freigabe | Now   | ✅     | M     |
+| E4  | Als Berater:in sehe ich den Schutzrechtsstand neben der Reifegrad-Dimension. | Reiter auf der Teamseite; Hinweis im Vergleich             | Now   | ✅     | S     |
+| E5  | Als Team plane ich Jahres- und Verlängerungsgebühren.                        | Gebühren je Jahr aus Art und Amt; Summe über die Laufzeit  | Next  | ⬜     | M     |
+| E6  | Als Person wähle ich, welche Erinnerungen ich per E-Mail bekomme.            | Einstellung je Person und Modul; Abmeldung in jeder Mail   | Next  | ⬜     | S     |
+| E7  | Als Team beschränke ich FTO-Notizen auf einzelne Mitglieder.                 | Rollen im Team; Beratung sieht weiter alles                | Later | ⬜     | M     |
+| E8  | Als Berater:in exportiere ich die Fristen aller Teams.                       | CSV/XLSX mit Team, Schutzrecht, Frist, Status              | Later | ⬜     | S     |
 
 ## F · Business Model Canvas (Layer `canvas`)
 
@@ -182,26 +186,29 @@ Organisation ohne Anmeldung noch nicht bestimmbar ist (hängt an L3).
 | M7  | Englische Oberfläche.                                    | Zweite Sprachdatei je Layer; Sprachwahl                                 | Later | ⬜     | M     |
 | M8  | Echtzeit-Canvas über mehrere App-Instanzen.              | Gemeinsamer Kanal (PostgreSQL LISTEN/NOTIFY) oder Sticky Sessions       | Later | ⬜     | M     |
 | M9  | Nachrichten-Limit für WebSocket-Verbindungen.            | Begrenzung je Verbindung und Person; heute nur Größenlimit je Nachricht | Later | ⬜     | S     |
+| M10 | Virenprüfung hochgeladener Dateien.                      | ClamAV o. ä. on-premise vor dem Speichern; betrifft E3, A11, D7         | Next  | ⬜     | M     |
+| M11 | Übersicht der Hintergrundjobs für Betreiber.             | Letzte Läufe, Fehler, erneut ausführen; heute nur Logs                  | Later | ⬜     | S     |
 
 ---
 
 ## Technische Schulden
 
-| ID  | Thema                                                                       | Details                                                                                                                                                                                                                                                                         | Prio        |
-| --- | --------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- |
-| T1  | **Oberflächen nur teilweise im Browser geprüft** – erledigt in Session 2    | Alle in Session 1 offenen Oberflächen haben jetzt Browser-Tests mit axe (`e2e/tests/forms.spec.ts`, `canvas.spec.ts`). Neue Oberflächen bekommen ihren Test in derselben Story (Definition of Done).                                                                            | ✅          |
-| T2  | **Prüfung der Übersetzungsschlüssel fehlt** – erledigt in Session 2         | `pnpm i18n:check` (Teil von `pnpm check`) prüft statische und dynamische Schlüssel, Fehlercodes, doppelte Schlüssel und die Syntax der Texte; `--unused` listet nicht referenzierte Schlüssel.                                                                                  | ✅          |
-| T3  | **Hintergrundjobs nicht verdrahtet**                                        | pg-boss ist installiert, aber ungenutzt (ADR 0012). E-Mails und KI-Vorschläge laufen synchron.                                                                                                                                                                                  | Next        |
-| T4  | **Identitätstabellen ohne RLS**                                             | `user`, `session`, `account`, `verification` sind global; Schutz nur in der Anwendung. Eigene Datenbankrolle für die Anmeldung prüfen.                                                                                                                                          | Next        |
-| T5  | **Embeddings leer**                                                         | Spalte `knowledge_chunk.embedding` vorbereitet, Suche nutzt nur Volltext. Treffer bei natürlichen Fragen sind teils unscharf.                                                                                                                                                   | Next        |
-| T6  | **Fremdschlüssel prüfen nicht den Mandanten**                               | Zusammengesetzte Fremdschlüssel `(organization_id, id)` einführen; bis dahin gilt die Regel „IDs erst unter RLS laden“.                                                                                                                                                         | Next        |
-| T7  | **`membership` ist für die eigene Person organisationsübergreifend lesbar** | Notwendig für die Kontextauflösung. Jede Abfrage auf `membership` braucht einen expliziten Organisationsfilter.                                                                                                                                                                 | Now (Regel) |
-| T8  | **Kleine Kern-Erweiterungen aus den Modulen**                               | `recordAudit` und ein Wrapper für öffentliche Endpunkte liegen im Layer `admin` und gehören nach `core`; `UiInput` braucht `readonly`; Icons `arrow-upward`/`arrow-downward` fehlen. Session 2: `resolveContextFromHeaders` im Kern ergänzt (Kontext für WebSocket-Handshakes). | Next        |
-| T9  | **E-Mail-Texte im Servercode**                                              | Einladung und Passwort-Reset als deutsche Strings; Vorlagen-Mechanismus einführen.                                                                                                                                                                                              | Later       |
-| T10 | **Modell-Maske ist groß**                                                   | 162 Eingabefelder auf einer Seite; in Schritte je Dimension aufteilen.                                                                                                                                                                                                          | Later       |
-| T11 | **S3-Treiber nicht zur Laufzeit geprüft**                                   | Standard ist das Dateisystem. SeaweedFS läuft in Compose, der S3-Pfad wurde nicht durchgetestet.                                                                                                                                                                                | Next        |
-| T12 | **TypeScript 6 statt 7, Node 24 statt 26**                                  | Anheben, sobald `typescript-eslint` TS 7 unterstützt bzw. Node 26 LTS ist (ADR 0001).                                                                                                                                                                                           | Later       |
-| T13 | **Layer-Abhängigkeiten nicht technisch erzwungen**                          | Die erlaubte Richtung steht in `AGENTS.md`; eine Lint-Regel fehlt.                                                                                                                                                                                                              | Later       |
+| ID  | Thema                                                                       | Details                                                                                                                                                                                                                                        | Prio        |
+| --- | --------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- |
+| T1  | **Oberflächen nur teilweise im Browser geprüft** – erledigt in Session 2    | Alle in Session 1 offenen Oberflächen haben jetzt Browser-Tests mit axe (`e2e/tests/forms.spec.ts`, `canvas.spec.ts`). Neue Oberflächen bekommen ihren Test in derselben Story (Definition of Done).                                           | ✅          |
+| T2  | **Prüfung der Übersetzungsschlüssel fehlt** – erledigt in Session 2         | `pnpm i18n:check` (Teil von `pnpm check`) prüft statische und dynamische Schlüssel, Fehlercodes, doppelte Schlüssel und die Syntax der Texte; `--unused` listet nicht referenzierte Schlüssel.                                                 | ✅          |
+| T3  | **Hintergrundjobs nicht verdrahtet** – erledigt in Session 3                | pg-boss im Schema `pgboss` (Installation per `pnpm db:migrate` als Owner, die Laufzeitrolle hat nur DML-Rechte); `registerJob()` im Kern; erster Job: Fristenerinnerungen (ADR 0012). Einladungen und KI-Vorschläge laufen weiterhin synchron. | ✅          |
+| T4  | **Identitätstabellen ohne RLS**                                             | `user`, `session`, `account`, `verification` sind global; Schutz nur in der Anwendung. Eigene Datenbankrolle für die Anmeldung prüfen.                                                                                                         | Next        |
+| T5  | **Embeddings leer**                                                         | Spalte `knowledge_chunk.embedding` vorbereitet, Suche nutzt nur Volltext. Treffer bei natürlichen Fragen sind teils unscharf.                                                                                                                  | Next        |
+| T6  | **Fremdschlüssel prüfen nicht den Mandanten**                               | Zusammengesetzte Fremdschlüssel `(organization_id, id)` einführen; bis dahin gilt die Regel „IDs erst unter RLS laden“.                                                                                                                        | Next        |
+| T7  | **`membership` ist für die eigene Person organisationsübergreifend lesbar** | Notwendig für die Kontextauflösung. Jede Abfrage auf `membership` braucht einen expliziten Organisationsfilter.                                                                                                                                | Now (Regel) |
+| T8  | **Kleine Kern-Erweiterungen aus den Modulen** – größtenteils erledigt       | Session 3: `recordAudit` und `definePublicHandler` liegen im Kern, `UiInput` kann `readonly`, `UiCheckbox` hat `srSuffix`. Offen: Icons `arrow-upward`/`arrow-downward`.                                                                       | 🔶 Next     |
+| T9  | **E-Mail-Texte im Servercode**                                              | Einladung und Passwort-Reset als deutsche Strings. Session 3: Erinnerungsmail und iCal-Texte kommen schon aus der `de.json` des Layers (`fill()` in `layers/ip/server/services/reminder-mail.ts`) – daraus einen Kern-Helfer machen.           | Later       |
+| T10 | **Modell-Maske ist groß**                                                   | 162 Eingabefelder auf einer Seite; in Schritte je Dimension aufteilen.                                                                                                                                                                         | Later       |
+| T11 | **S3-Treiber nicht zur Laufzeit geprüft**                                   | Standard ist das Dateisystem. SeaweedFS läuft in Compose, der S3-Pfad wurde nicht durchgetestet.                                                                                                                                               | Next        |
+| T12 | **TypeScript 6 statt 7, Node 24 statt 26**                                  | Anheben, sobald `typescript-eslint` TS 7 unterstützt bzw. Node 26 LTS ist (ADR 0001).                                                                                                                                                          | Later       |
+| T13 | **Layer-Abhängigkeiten nicht technisch erzwungen**                          | Die erlaubte Richtung steht in `AGENTS.md`; eine Lint-Regel fehlt.                                                                                                                                                                             | Later       |
+| T14 | **Dateien bei Kaskaden-Löschung**                                           | Löschen eines Schutzrechts entfernt seine Dateien nach dem Commit. Wird künftig ein Team oder eine Organisation gelöscht, bleiben die Dateien im Speicher liegen – beim Löschkonzept (M3) mitlösen.                                            | Next        |
 
 ## Offene Fragen (brauchen eine Entscheidung von Menschen)
 
@@ -216,3 +223,6 @@ Organisation ohne Anmeldung noch nicht bestimmbar ist (hängt an L3).
 | O7  | **Hosting und Betrieb:** on-premise oder deutscher Hoster, wer betreibt Backups und Updates?                                     | Bestimmt Session 9.                                                                                                                                                                                                                                                                         |
 | O8  | **Wer darf Bewertungsrunden starten und abschließen?**                                                                           | Aktuell startet jede Seite ihre Bewertung; die Runde schließt automatisch, wenn beide abgegeben sind.                                                                                                                                                                                       |
 | O9  | **Aufbewahrung:** Wie lange bleiben Bewertungen, Chats und Audit-Logs gespeichert?                                               | Grundlage für M3.                                                                                                                                                                                                                                                                           |
+| O10 | **Typische Schutzrechtsfristen fachlich prüfen lassen.**                                                                         | Die Vorschläge (Prioritätsjahr, PCT 30 Monate, Prüfungsantrag 7 Jahre, Verlängerung) sind als Orientierung gekennzeichnet. Vor dem Einsatz von Patentverwertung oder Kanzlei gegenlesen lassen.                                                                                             |
+| O11 | **Kalender-Abo und Online-Kalender.**                                                                                            | Wer den Link bei Google oder Apple abonniert, gibt Termintitel und Teamnamen an diese Anbieter. Die Oberfläche weist darauf hin; ob das Abo dort erlaubt ist, entscheidet die Organisation (Datenschutzbeauftragte).                                                                        |
+| O12 | **Wer bekommt Fristerinnerungen?**                                                                                               | Aktuell alle aktiven Mitglieder des Teams und die zuständige Beratung, ohne Abmeldung (siehe E6).                                                                                                                                                                                           |

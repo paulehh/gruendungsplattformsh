@@ -15,6 +15,9 @@ Mandanten, Anmeldung, Rechte, Modul-Registry sowie die Daten, die mehrere Module
 | Sicherheits-Kopfzeilen, CSP-Nonce, CSRF                                   | `server/middleware/00.security.ts`, `server/plugins/csp-nonce.ts`                     |
 | Konfiguration (einzige Stelle mit `process.env`)                          | `server/env.ts`                                                                       |
 | Dateien, E-Mail, Logger, Rate-Limit, Protokoll                            | `server/utils/*`                                                                      |
+| Protokoll ohne Request (`recordAudit`), öffentliche Endpunkte             | `server/services/audit.ts`, `definePublicHandler` in `server/utils/handler.ts`        |
+| Hintergrundjobs (`registerJob`, pg-boss, ADR 0012)                        | `server/services/jobs.ts`, `server/plugins/jobs.ts`                                   |
+| Kalendertage in Europe/Berlin (`todayKey`, `addDays`, `addMonthsToDay`)   | `shared/time.ts`                                                                      |
 | Teams und Aufgaben                                                        | `server/services/teams.ts`, `server/services/tasks.ts`, `app/components/TaskList.vue` |
 | Sitzung, Rechte, Navigation im Client                                     | `app/composables/*`, `app/middleware/auth.global.ts`                                  |
 | Farbkontrast und Theme-Stylesheet                                         | `shared/color.ts`, `shared/theme.ts`                                                  |

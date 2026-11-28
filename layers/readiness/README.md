@@ -24,6 +24,7 @@ fürs nächste Level. Im Code neutral „Readiness-Modell“.
 | Services                                                                                      | `server/services/model.ts`, `rounds.ts`, `suggestions.ts`, `ai-suggester.ts`                                   |
 | Prompt                                                                                        | `server/prompts/next-level-suggestions.ts`                                                                     |
 | KI-Kontextquelle für den Assistenten                                                          | `server/plugins/ai-context.ts`                                                                                 |
+| Hinweise anderer Module je Dimension (Erweiterungspunkt, ADR 0013)                            | `server/services/dimension-hints.ts`                                                                           |
 | API                                                                                           | `server/api/readiness/**`                                                                                      |
 | Seiten                                                                                        | `/reifegrad`, `/reifegrad/[teamId]`, `/reifegrad/[teamId]/bewertung/[assessmentId]`, `/admin/reifegrad-modell` |
 | Reiter auf der Teamseite, Start-Widgets                                                       | `app/components/*.global.vue`                                                                                  |
@@ -35,6 +36,19 @@ fürs nächste Level. Im Code neutral „Readiness-Modell“.
 - Maßgeblich für Vorschläge und Übersichten ist die Fremdbewertung, sonst die Selbstbewertung.
 - Abweichung ab zwei Stufen gilt als „deutlich“ (`MAJOR_DEVIATION`).
 - KI-Empfehlungen ohne gültige Quelle werden verworfen; höchstens zwei je Dimension.
+
+## Hinweise anderer Module
+
+Module zeigen neben einer Dimension einen kurzen Hinweis mit Link, z. B. Schutzrechte neben `ip`:
+
+```ts
+registerDimensionHintSource({ id, moduleId, load: (db, ctx, teamId) => DimensionHintDto[] })
+// DimensionHintDto: dimensionKey, textKey + params (+ count für Pluralformen), detailKey,
+// dayParams (Parameter, die als Kalendertag formatiert werden), to, linkKey, icon
+```
+
+Die Hinweise kommen mit `GET /api/readiness/teams/:teamId` und erscheinen im Vergleich bei der
+Dimension mit passendem Schlüssel. Jede Quelle prüft die Rechte selbst.
 
 Abhängigkeiten: `core`, `knowledge` (Artikel zu Stufen), `assistant` (KI-Tor). Offene Punkte: Epic A in
 `BACKLOG.md`, Frage O1 (Lizenz und Marke des Modells).

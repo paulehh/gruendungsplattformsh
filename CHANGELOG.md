@@ -3,6 +3,37 @@
 Alle nennenswerten Änderungen an diesem Projekt. Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/),
 Versionierung nach [SemVer](https://semver.org/lang/de/).
 
+## [0.3.0] – 2026-11-28 – Session 3: Schutzrechte
+
+### Hinzugefügt
+
+- **Gewerbliche Schutzrechte** (Layer `ip`, jetzt aktiv): Patente, Gebrauchsmuster, Marken und
+  Designs je Team mit Status, Anmelder:in, Amt, Aktenzeichen, Daten, Kosten, Notizen und Notizen zur
+  Handlungsfreiheit (FTO); Übersicht mit Filtern für das Beratungsteam, Seite je Team, Team-Reiter und
+  Start-Widget.
+- **Fristen** mit Erinnerungsstufen, erledigt markieren und **typischen Fristen** aus Anmelde- bzw.
+  Prioritätstag zum Übernehmen; tägliche **Erinnerungsmail** an Team und zuständige Beratung, jede
+  Stufe genau einmal.
+- **Dokumente** je Schutzrecht (bis 20 MB, Typ am Inhalt geprüft, Download immer als Anhang).
+- **Kalender:** Fristen anderer Module erscheinen in der Monatsansicht und in einer eigenen Liste
+  (`registerCalendarSource`).
+- **Kalender-Abo (iCal):** persönlicher geheimer Link für Outlook, Thunderbird oder Smartphone;
+  erneuern und löschen, protokolliert (ADR 0014).
+- **Reifegrad:** Hinweise anderer Module neben einer Dimension (`registerDimensionHintSource`), zuerst
+  der Schutzrechtsstand bei „IP“.
+- **KI-Assistent:** Freigabebereich „Schutzrechte“ mit Datenklasse `ip_confidential`.
+- **Hintergrundjobs** mit pg-boss (ADR 0012): Schema per `pnpm db:migrate`, `registerJob()` im Kern,
+  Schalter `JOBS_ENABLED`.
+- Kern: `recordAudit` und `definePublicHandler` (aus `admin` verschoben), Kalendertage in
+  `shared/time.ts`; UI: `UiInput` mit `readonly`, `UiCheckbox` mit `srSuffix`, `useFormat().currency`
+  und `fileSize`.
+- ADR 0013 (Erweiterungspunkte zwischen Modulen) und ADR 0014 (Kalender-Abo mit geheimem Link).
+
+### Geändert
+
+- Das Log `mail.skipped` enthält keine E-Mail-Adresse mehr.
+- Die Seite `/schutzrechte` (vorher Platzhalter) ist die Übersicht des Moduls.
+
 ## [0.2.0] – 2026-11-28 – Session 2: Business Model Canvas
 
 ### Hinzugefügt

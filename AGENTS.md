@@ -35,12 +35,20 @@ Jedes Fachmodul ist ein eigener Nuxt-Layer, damit neue Module ohne Eingriff in d
   KI-Assistent. Module deklarieren ihre Rechte in `module.ts`.
 - **Modul-Registry:** `layers/<modul>/module.ts` (Navigation, Rechte, Team-Tabs, Dashboard-Widgets,
   Feature-Flag) wird automatisch zu `#gp/modules` gebündelt.
-- **Layer heute:** `core`, `ui`, `readiness`, `crm`, `knowledge`, `assistant`, `admin`, `canvas` (aktiv)
-  sowie `ip`, `leads`, `finance`, `news`, `backup`, `transfer` (Platzhalter mit `schema.draft.ts`).
+- **Layer heute:** `core`, `ui`, `readiness`, `crm`, `knowledge`, `assistant`, `admin`, `canvas`, `ip`
+  (aktiv) sowie `leads`, `finance`, `news`, `backup`, `transfer` (Platzhalter mit `schema.draft.ts`).
 - **Echtzeit:** Yjs über einen eigenen WebSocket je Modul (`defineWebSocketHandler`, ADR 0007); Vorbild
   ist `layers/canvas` (Räume in `server/services/rooms.ts`).
 - **KI:** Alle Modellaufrufe laufen über `runAi` (`layers/assistant/server/services/ai.ts`). Module
   melden Kontext über `registerAiContextSource` an und halten ihre Prompts in `server/prompts/`.
+- **Erweiterungspunkte (ADR 0013):** Das anzeigende Modul besitzt die Registry, das Modul mit den Daten
+  meldet sich an – `registerCalendarSource` (crm), `registerDimensionHintSource` (readiness),
+  `registerAiContextSource` (assistant). Quellen stehen in `server/services/`, ein Nitro-Plugin
+  registriert sie; jede Quelle prüft die Rechte selbst. Vorbild: `layers/ip/server/services/integrations.ts`.
+- **Hintergrundjobs (ADR 0012):** `registerJob({ name, cron?, handler })` aus `core/server/services/jobs.ts`
+  in einem Nitro-Plugin. Jobs tragen nur IDs und öffnen ihre eigene Transaktion mit `withTenant`; über
+  alle Organisationen nur via `app_organization_ids()`. Was nicht doppelt passieren darf, sichert der Job
+  mit einem eindeutigen Schlüssel ab (Vorbild: `layers/ip/server/services/reminders.ts`).
 - Entscheidungen und Begründungen: `docs/adr/`. Fachbegriffe und Datenmodell: `docs/domain.md`.
   Rechte-Matrix: `docs/permissions.md` (generiert).
 
@@ -70,7 +78,8 @@ docs/                   adr/, sessions/, domain.md, permissions.md
 ```
 
 Abhängigkeiten zwischen Layern (nur in diese Richtung): `core` ← `ui` ← Fachmodule;
-`knowledge` ← `assistant` ← `readiness`; `crm` ← `assistant`. Zugriff auf ein anderes Modul nur über
+`knowledge` ← `assistant` ← `readiness`; `crm` ← `assistant`; `crm`, `readiness`, `assistant` ← `ip`
+(nur die Registry des Erweiterungspunkts und ihre Typen). Zugriff auf ein anderes Modul nur über
 dessen `server/services/*` oder `shared/*`, nie direkt auf dessen Tabellen.
 
 ## 5. Neues Modul anlegen (Schritt für Schritt)
@@ -108,7 +117,10 @@ Tabellen ohne Präfix. Komponenten `PascalCase`; Basiskomponenten `Ui*`. Global 
 **API-Design:** REST-artig unter `/api/<modul>/…`, JSON, Datei pro Methode (`index.get.ts`,
 `[id].patch.ts`). Handler sind dünn. Eingaben immer mit Zod validieren (`parseBody`, `parseQuery`,
 `uuidParam`). Listen serverseitig paginieren/filtern/sortieren; keine N+1-Abfragen (Joins oder
-`inArray`). Zeitstempel als ISO-Strings, Kalendertage als `YYYY-MM-DD`.
+`inArray`). Zeitstempel als ISO-Strings, Kalendertage als `YYYY-MM-DD` – rechnen mit
+`layers/core/shared/time.ts` (`todayKey`, `addDays`, `addMonthsToDay`, Zeitzone Europe/Berlin).
+Endpunkte ohne Sitzung (Einladungslink, Kalender-Abo) über `definePublicHandler({ rateKey, limit })`;
+Tokens nur als SHA-256-Hash speichern, jeder Fehlschlag antwortet gleich (404).
 
 **Rechteprüfung (Pflicht in jedem Handler/Service):**
 
@@ -134,13 +146,15 @@ Speichern in eigener kurzer Transaktion mit Org-Kontext, nie innerhalb einer Nac
 **Fehlerbehandlung:** Services werfen `DomainError(code, status)` (`notFound()`, `conflict()`,
 `invalid()`) oder `ForbiddenError`; der Handler-Wrapper übersetzt nach HTTP. `code` ist stabil und
 wird im Client über `errors.<code>` übersetzt (`useApiError()`). Keine Nutzertexte im Servercode.
-Logs strukturiert über `logger` – nur IDs und Codes, **keine personenbezogenen Daten**.
+Logs strukturiert über `logger` – nur IDs und Codes, **keine personenbezogenen Daten** (auch keine
+E-Mail-Adressen).
 
 **i18n:** Kein fest verdrahteter UI-Text in Komponenten; alles über `$t()`/`useI18n()`. Datums- und
 Zahlenformate über `useFormat()`. Bezeichnungen für Protokoll-Aktionen liegen unter
 `audit.actions.<code>`; ein Layer darf Schlüssel eines anderen ergänzen, wenn dieser sie als
 Erweiterungspunkt vorsieht (z. B. Gründe von Gesprächsanfragen). In Texten sind `@`, `{`, `}` und `|`
-Sonderzeichen von vue-i18n.
+Sonderzeichen von vue-i18n. Texte außerhalb des Browsers (E-Mails, iCal) liest der Server aus der
+`de.json` des Layers und füllt Platzhalter mit `fill()` (`layers/ip/server/services/reminder-mail.ts`).
 
 **Validierung (Zod 4):** Für Teilmengen mit festen Schlüsseln `z.partialRecord(z.enum(…), …)` verwenden –
 `z.record` mit Enum-Schlüsseln verlangt **alle** Schlüssel.
@@ -154,7 +168,8 @@ Drop hat immer eine Alternative ohne Ziehen (SC 2.5.7); Information nie nur übe
 eigenes Element darum legen). Mehrere Schaltflächen je Zeile gehören in eine eigene umbrechende Zeile.
 Diagramme: nie Farbe allein (Linienart, Markerform), immer mit Legende und Tabellenansicht.
 In kleinen Schaltflächen (`size="small"`) kein `.kern-sr-only`-Text: KERN macht sie dann quadratisch
-(40 px). Zusatzkontext stattdessen per `aria-label`, das mit dem sichtbaren Text beginnt (SC 2.5.3).
+(40 px). Zusatzkontext stattdessen per `aria-label`, das mit dem sichtbaren Text beginnt (SC 2.5.3);
+bei Kontrollkästchen je Zeile `UiCheckbox` mit `sr-suffix` („Erledigt: <Titel>“).
 
 **Styles:** Nur Design-Tokens (`--kern-*`, `--gp-*`). **Keine Inline-Styles**: kein `:style`, kein
 `v-show` auf serverseitig gerenderten Elementen (CSP `style-src 'self'`). Dynamik über Klassen,
@@ -175,6 +190,10 @@ Attribute oder SVG-Attribute.
 - **Sicherheitsrelevante Aktionen** (Rollen, Einladungen, Branding, KI-Einstellungen) schreiben einen
   Eintrag über `writeAudit()`.
 - **Nutzer-HTML wird nie gerendert.** Markdown über `UiMarkdown` (Parser mit `html: false`).
+- **Uploads:** Rechte prüfen, bevor der Body gelesen wird; Größe begrenzen; Typ am Inhalt erkennen
+  (nicht an Endung oder Browser-Angabe); Download immer als `attachment` mit `nosniff`.
+- **E-Mails** nennen keine vertraulichen Inhalte (z. B. keine Bezeichnung eines Schutzrechts) und
+  verlinken stattdessen auf die Plattform.
 - Datensparsamkeit: nur erheben, was die Beratung braucht; Lösch- und Auskunftswege mitdenken.
 
 ## 8. Befehle
@@ -196,7 +215,8 @@ Attribute oder SVG-Attribute.
 Node 24 LTS verwenden (`nvm use`). Ports und Zugangsdaten stehen in `.env` (Vorlage `.env.example`).
 `pnpm test:e2e` baut die Anwendung, legt eine eigene Datenbank (`…_e2e`) an und startet den
 Produktions-Build auf Port 3410; der Dev-Server muss dafür gestoppt sein (gemeinsames `.nuxt`).
-Nach neuen Layern oder Änderungen an `module.ts` den Dev-Server neu starten.
+Nach neuen Layern oder Änderungen an `module.ts` den Dev-Server neu starten. Hintergrundjobs laufen im
+Dev-Server und im Produktions-Build mit; `JOBS_ENABLED=false` schaltet sie ab.
 
 ## 9. Definition of Done
 

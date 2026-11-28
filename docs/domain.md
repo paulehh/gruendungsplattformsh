@@ -44,11 +44,20 @@ Stand: Session 1. Bei jedem neuen Modul ergänzen.
 | **Kommentar** (im Canvas)    | `canvas_comment`                           | Anmerkung des Beratungsteams zu einem Feld; beide Seiten können ihn als erledigt markieren.                                                                  |
 | **Raum**, Live-Sitzung       | `server/services/rooms.ts`                 | Gemeinsames Dokument aller Personen, die ein Canvas gerade geöffnet haben (WebSocket).                                                                       |
 | **Modul**                    | `layers/<id>`, `organization_module`       | Fachlicher Baustein der Plattform; je Organisation ein- und ausschaltbar.                                                                                    |
+| **Schutzrecht**              | `ip_right`                                 | Patent, Gebrauchsmuster, Marke oder Design eines Teams – auch als Idee vor der Anmeldung. Aktiv sind angemeldete, offengelegte und erteilte Schutzrechte.    |
+| **Frist** (Schutzrecht)      | `ip_deadline`                              | Datum, bis zu dem etwas beim Amt geschehen muss (Prioritätsjahr, Prüfungsantrag, Verlängerung …), mit Erinnerungsstufen in Tagen vorher.                     |
+| **Erinnerungsstufe**         | `ip_deadline_reminder`                     | Eine versandte Erinnerung („7 Tage vorher“); jede Stufe geht je Frist höchstens einmal hinaus.                                                               |
+| **Typische Frist**           | `suggestDeadlines()`                       | Aus Anmelde- oder Prioritätstag berechneter Vorschlag; nur Orientierung, wird erst durch Übernehmen zur Frist.                                               |
+| **FTO-Notizen**              | `ip_right.fto_notes`                       | Notizen zur Handlungsfreiheit (Freedom to operate): welche Rechte Dritter das Vorhaben berühren könnten.                                                     |
+| **Kalender-Abo**             | `crm_calendar_feed`                        | Persönlicher geheimer Link, über den Kalender-Apps Termine und Fristen abrufen. Gespeichert ist nur der Hash.                                                |
+| **Kalenderquelle**           | `registerCalendarSource()`                 | Erweiterungspunkt des CRM: Module zeigen eigene Daten (z. B. Fristen) im Kalender und im Abo.                                                                |
+| **Hintergrundjob**           | `registerJob()`, Schema `pgboss`           | Arbeit außerhalb einer Anfrage, z. B. die tägliche Fristenerinnerung; wiederholt sich bei Fehlern.                                                           |
 
 ## Datenmodell (umgesetzt)
 
-38 Tabellen. Alle außer den vier Identitätstabellen tragen `organization_id` und eine
-Row-Level-Security-Policy; diese Spalte ist im Diagramm weggelassen.
+43 Tabellen (dazu die Tabellen der Job-Warteschlange im Schema `pgboss`). Alle außer den vier
+Identitätstabellen tragen `organization_id` und eine Row-Level-Security-Policy; diese Spalte ist im
+Diagramm weggelassen.
 
 ```mermaid
 erDiagram
@@ -83,6 +92,7 @@ erDiagram
   TEAM ||--o{ CRM_APPOINTMENT : "Termine"
   TEAM ||--o{ CRM_CONSULTATION_REQUEST : "Gesprächsanfragen"
   CRM_CONSULTATION_REQUEST |o--o| TASK : "interne Aufgabe"
+  USER ||--o{ CRM_CALENDAR_FEED : "Kalender-Abo"
 
   KNOWLEDGE_CATEGORY ||--o{ KNOWLEDGE_ARTICLE : ordnet
   KNOWLEDGE_ARTICLE ||--o{ KNOWLEDGE_ARTICLE_LINK : "Bezug zu Stufen"
@@ -97,6 +107,10 @@ erDiagram
   TEAM ||--o{ CANVAS_BOARD : hat
   CANVAS_BOARD ||--o{ CANVAS_VERSION : Versionen
   CANVAS_BOARD ||--o{ CANVAS_COMMENT : Kommentare
+  TEAM ||--o{ IP_RIGHT : Schutzrechte
+  IP_RIGHT ||--o{ IP_DEADLINE : Fristen
+  IP_DEADLINE ||--o{ IP_DEADLINE_REMINDER : "versandte Stufen"
+  IP_RIGHT ||--o{ IP_DOCUMENT : Dokumente
 
   TEAM { uuid id text name text tagline uuid phase_id uuid university_id enum status }
   TASK { text title enum kind enum audience enum status date due_date text source_type }
@@ -111,6 +125,10 @@ erDiagram
   CANVAS_BOARD { enum kind bytea state jsonb content int note_count int revision }
   CANVAS_VERSION { text name enum source jsonb snapshot int note_count }
   CANVAS_COMMENT { text field text body timestamptz resolved_at }
+  IP_RIGHT { enum kind enum status text title text application_number date filing_date date priority_date numeric costs_total text fto_notes }
+  IP_DEADLINE { text title date due_date int_array reminder_days boolean done }
+  IP_DOCUMENT { text name text file_key text mime int size_bytes }
+  CRM_CALENDAR_FEED { text token_hash timestamptz last_used_at }
   AI_AUDIT_LOG { text purpose text provider_id text_array data_classes text_array blocked_data_classes jsonb record_refs enum status }
 ```
 
@@ -124,6 +142,10 @@ Hinweise:
 - **Canvas:** Maßgeblich ist der Yjs-Zustand `canvas_board.state`; `content` (JSON) ist eine daraus
   abgeleitete Ansicht für Listen, Versionen, Vergleich und Server-Rendering. `canvas_comment.field` ist
   der Schlüssel des Feldes (Text, kein Fremdschlüssel), damit spätere Vorlagen eigene Felder haben können.
+- **Schutzrechte im Reifegrad:** Der Hinweis erscheint bei der Dimension mit dem Schlüssel `ip` – wie
+  bei der Wissensdatenbank lose über den Schlüssel, ohne Fremdschlüssel.
+- **Kalender-Abo:** `crm_calendar_feed` hat neben der Mandanten-Policy eine zweite, die ohne
+  Mandantenkontext genau die Zeile mit dem gesuchten Token-Hash freigibt (ADR 0014).
 
 ## Datenmodell (Entwürfe für geplante Module)
 
@@ -132,7 +154,6 @@ ER-Diagramm im README des Layers:
 
 | Modul      | Tabellen im Entwurf                                       | Geplant für |
 | ---------- | --------------------------------------------------------- | ----------- |
-| `ip`       | `ip_right`, `ip_deadline`, `ip_document`                  | Session 3   |
 | `news`     | `news_source`, `news_item`, `news_share`                  | Session 4   |
 | `leads`    | `leads_stage`, `leads_contact`, `leads_activity`          | Session 5   |
 | `finance`  | `finance_scenario`, `finance_line`, `finance_price_model` | Session 6   |
@@ -156,3 +177,11 @@ ER-Diagramm im README des Layers:
 10. Gleichzeitige Änderungen am Canvas gehen nicht verloren (CRDT). Fügen zwei Personen gleichzeitig die
     letzte freie Notiz eines Feldes hinzu, darf das Feld kurz über der Grenze liegen; neue Notizen werden
     dann abgelehnt, bis wieder Platz ist.
+11. Fristen abgeschlossener Schutzrechte (zurückgewiesen, zurückgenommen, erloschen) erscheinen nirgends
+    mehr und lösen keine Erinnerung aus.
+12. Wird das Datum einer Frist geändert, beginnen ihre Erinnerungen von vorn. Eine spät eingetragene
+    Frist bekommt nur die dringendste erreichte Stufe, nicht alle verpassten.
+13. Erinnerungsmails nennen Frist, Art und Team, aber nicht die Bezeichnung des Schutzrechts – sie
+    kann eine noch geheime Erfindung verraten.
+14. Das Kalender-Abo zeigt genau, was die Person im Kalender sieht; mit Deaktivierung der
+    Mitgliedschaft, Widerruf oder neuem Link liefert es sofort nichts mehr.
