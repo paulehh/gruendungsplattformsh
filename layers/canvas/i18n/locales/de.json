@@ -112,11 +112,67 @@
       "open": "Canvas öffnen",
       "summary": "{filled} von 9 Feldern ausgefüllt, {notes}",
       "empty": "Das Team hat noch kein Canvas angelegt."
+    },
+    "versions": {
+      "title": "Versionen",
+      "open": "Versionen",
+      "back": "Zum Canvas",
+      "lead": "Gespeicherte Zwischenstände des Business Model Canvas von {team}. Vergleichen Sie zwei Fassungen oder stellen Sie eine frühere wieder her.",
+      "save": "Version speichern",
+      "name": "Name der Version",
+      "nameHint": "Zum Beispiel „Nach den Kundeninterviews“.",
+      "nameRequired": "Bitte geben Sie einen Namen ein.",
+      "defaultName": "Stand vom {date}",
+      "saved": "Version „{name}“ gespeichert.",
+      "listHeading": "Gespeicherte Versionen",
+      "caption": "Gespeicherte Versionen, neueste zuerst",
+      "columns": {
+        "name": "Name",
+        "createdAt": "Gespeichert",
+        "notes": "Notizen",
+        "actions": "Aktionen"
+      },
+      "createdBy": "von {name}",
+      "beforeRestore": "Vor Wiederherstellung von „{name}“",
+      "auto": "Automatisch gesichert",
+      "compare": "Vergleichen",
+      "compareLabel": "Version „{name}“ vom {date} mit dem aktuellen Stand vergleichen",
+      "restore": "Wiederherstellen",
+      "restoreLabel": "Version „{name}“ vom {date} wiederherstellen",
+      "restoreConfirm": "Version „{name}“ wiederherstellen? Der aktuelle Stand wird vorher automatisch als Version gesichert.",
+      "restored": "Version wiederhergestellt. Der vorherige Stand ist als Version gesichert.",
+      "empty": {
+        "title": "Noch keine Versionen",
+        "team": "Speichern Sie im Canvas eine Version, um einen Zwischenstand festzuhalten – zum Beispiel vor einem Workshop oder nach Kundeninterviews.",
+        "advisory": "Das Team hat noch keine Version gespeichert."
+      },
+      "comparison": {
+        "heading": "Vergleich",
+        "from": "Ältere Fassung",
+        "to": "Neuere Fassung",
+        "current": "Aktueller Stand",
+        "showUnchanged": "Unveränderte Notizen anzeigen",
+        "summary": "{added} neu, {removed} entfernt, {changed} geändert, {moved} verschoben",
+        "same": "Die beiden Fassungen sind gleich.",
+        "sameSelection": "Wählen Sie zwei unterschiedliche Fassungen aus.",
+        "fieldUnchanged": "Keine Änderungen.",
+        "fieldEmpty": "Leer.",
+        "kind": {
+          "added": "Neu",
+          "removed": "Entfernt",
+          "changed": "Geändert",
+          "moved": "Verschoben",
+          "unchanged": "Unverändert"
+        },
+        "previousText": "Vorher: {text}",
+        "previousField": "Vorher in {field}"
+      }
     }
   },
   "errors": {
     "canvas_not_found": "Das Canvas wurde nicht gefunden.",
     "canvas_field_full": "Dieses Feld ist voll. Fassen Sie Notizen zusammen oder löschen Sie eine.",
-    "canvas_invalid_document": "Die Änderung wurde abgelehnt, weil sie das Canvas beschädigen würde."
+    "canvas_invalid_document": "Die Änderung wurde abgelehnt, weil sie das Canvas beschädigen würde.",
+    "canvas_version_not_found": "Die Version wurde nicht gefunden."
   }
 }

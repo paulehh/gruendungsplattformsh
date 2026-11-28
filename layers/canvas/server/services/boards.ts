@@ -55,7 +55,7 @@ function toDto(row: BoardRow): CanvasBoardDto {
   }
 }
 
-async function loadDto(db: Tx, boardId: string): Promise<CanvasBoardDto> {
+export async function loadDto(db: Tx, boardId: string): Promise<CanvasBoardDto> {
   const [row] = await db
     .select(boardColumns)
     .from(canvasBoard)

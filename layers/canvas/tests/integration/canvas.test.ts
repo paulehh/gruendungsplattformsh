@@ -22,6 +22,12 @@ import {
   listBoards,
 } from '../../server/services/boards'
 import { liveDocs } from '../../server/services/live'
+import {
+  createVersion,
+  getVersion,
+  listVersions,
+  restoreVersion,
+} from '../../server/services/versions'
 
 /**
  * Canvas rules against a real PostgreSQL with the unprivileged runtime role:
@@ -261,5 +267,61 @@ describe('live documents', () => {
     } finally {
       liveDocs.unregister(solarBoardId, live)
     }
+  })
+})
+
+describe('versions', () => {
+  it('lists the seeded draft for the team and the advisory team, not for other teams', async () => {
+    const own = await as(founder, (tx) => listVersions(tx, founder, solarBoardId))
+    const draft = own.find((version) => version.name === 'Erster Entwurf nach dem Kick-off')!
+    expect(draft.source).toBe('manual')
+    const detail = await as(advisor, (tx) => getVersion(tx, advisor, draft.id))
+    expect(detail.noteCount).toBe(6)
+    expect(detail.content.customer_segments.map((note) => note.text)).toEqual([
+      'Mieter:innen mit Balkonkraftwerk',
+    ])
+    await expect(
+      as(otherFounder, (tx) => listVersions(tx, otherFounder, solarBoardId)),
+    ).rejects.toThrow(ForbiddenError)
+    await expect(as(otherFounder, (tx) => getVersion(tx, otherFounder, draft.id))).rejects.toThrow(
+      ForbiddenError,
+    )
+    await expect(as(suedAdvisor, (tx) => getVersion(tx, suedAdvisor, draft.id))).rejects.toThrow(
+      'canvas_version_not_found',
+    )
+  })
+
+  it('lets only the team save and restore versions', async () => {
+    await expect(
+      as(advisor, (tx) => createVersion(tx, advisor, solarBoardId, 'Beratung')),
+    ).rejects.toThrow(ForbiddenError)
+    const [anyVersion] = await as(advisor, (tx) => listVersions(tx, advisor, solarBoardId))
+    await expect(as(advisor, (tx) => restoreVersion(tx, advisor, anyVersion!.id))).rejects.toThrow(
+      ForbiddenError,
+    )
+  })
+
+  it('restores a version and keeps the replaced state as an automatic version', async () => {
+    const saved = await as(founder, (tx) =>
+      createVersion(tx, founder, solarBoardId, 'Vor dem Workshop'),
+    )
+    const [newest] = await as(founder, (tx) => listVersions(tx, founder, solarBoardId))
+    expect(newest!.id).toBe(saved.id)
+    const snapshot = (await as(founder, (tx) => getVersion(tx, founder, saved.id))).content
+
+    const extra = randomUUID()
+    await as(founder, (tx) =>
+      applyBoardOperations(tx, founder, solarBoardId, [
+        { type: 'add', id: extra, field: 'cost_structure', text: 'Messestand' },
+      ]),
+    )
+    const restored = await as(founder, (tx) => restoreVersion(tx, founder, saved.id))
+    expect(restored.board.content).toEqual(snapshot)
+    expect(restored.backup.source).toBe('before_restore')
+    expect(restored.backup.name).toBe('Vor dem Workshop')
+
+    const backup = await as(founder, (tx) => getVersion(tx, founder, restored.backup.id))
+    expect(backup.content.cost_structure.map((note) => note.id)).toContain(extra)
+    expect(backup.noteCount).toBe(restored.board.noteCount + 1)
   })
 })

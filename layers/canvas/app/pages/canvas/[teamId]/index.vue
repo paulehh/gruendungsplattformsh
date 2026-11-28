@@ -16,6 +16,7 @@ if (error.value || !data.value) {
 const teamName = computed(() => data.value?.team.name ?? '')
 useHead({ title: () => `${t('canvas.title')} – ${teamName.value}` })
 
+const versionOpen = ref(false)
 const creating = ref(false)
 async function onCreate() {
   creating.value = true
@@ -44,7 +45,16 @@ const lastSaved = computed(() => {
     :lead="teamName"
     :back-to="isAdvisoryTeam ? '/canvas' : undefined"
     :back-label="isAdvisoryTeam ? t('canvas.board.back') : undefined"
-  />
+  >
+    <template v-if="board" #actions>
+      <UiButton variant="secondary" icon="history" :to="`/canvas/${teamId}/versionen`">
+        {{ t('canvas.versions.open') }}
+      </UiButton>
+      <UiButton v-if="editable" icon="save" @click="versionOpen = true">
+        {{ t('canvas.versions.save') }}
+      </UiButton>
+    </template>
+  </UiPageHeader>
 
   <UiEmptyState v-if="!board" icon="view-quilt" :title="t('canvas.board.empty.title')">
     <p>{{ editable ? t('canvas.board.empty.team') : t('canvas.board.empty.advisory') }}</p>
@@ -66,6 +76,7 @@ const lastSaved = computed(() => {
         :apply="apply"
       />
     </div>
+    <CanvasVersionDialog v-if="editable" v-model:open="versionOpen" :board-id="board.id" />
   </template>
 
   <p class="kern-body kern-body--small ui-muted">{{ t('canvas.attribution') }}</p>
