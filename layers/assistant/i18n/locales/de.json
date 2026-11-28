@@ -4,7 +4,10 @@
       "name": "KI-Assistent",
       "description": "Assistent auf Basis der Wissensdatenbank – mit Datenklassen-Freigabe, Opt-in je Team, Audit-Log und Übergabe an das Beratungsteam"
     },
-    "nav": { "chat": "KI-Assistent", "settings": "KI-Einstellungen" },
+    "nav": {
+      "chat": "KI-Assistent",
+      "settings": "KI-Einstellungen"
+    },
     "chat": {
       "title": "KI-Assistent",
       "lead": "Fragen Sie nach Wissen aus der Wissensdatenbank. Der Assistent nennt seine Quellen und gibt an das Beratungsteam weiter, wenn er an seine Grenzen kommt.",
@@ -18,7 +21,10 @@
       "teamHint": "Der Assistent bezieht dann den Stand des Teams ein, soweit das Team diese Daten freigegeben hat.",
       "noTeam": "Kein Team – nur Wissensdatenbank",
       "log": "Verlauf der Unterhaltung",
-      "author": { "user": "Sie", "assistant": "Assistent" },
+      "author": {
+        "user": "Sie",
+        "assistant": "Assistent"
+      },
       "sources": "Quellen",
       "blocked": "Nicht verwendet (Datenfreigabe oder Einstellungen Ihrer Organisation):",
       "input": "Ihre Frage",
@@ -95,6 +101,10 @@
         "tasks": {
           "name": "Aufgaben und Meilensteine",
           "hint": "Titel und Fristen der offenen Aufgaben Ihres Teams"
+        },
+        "ip": {
+          "name": "Schutzrechte",
+          "hint": "Art, Status und Fristen Ihrer Schutzrechte – vertraulich, externe Modelle nur mit Zulassung durch die Organisation"
         }
       }
     },
@@ -129,8 +139,15 @@
       "tokens": "Token (ein/aus)",
       "status": "Status",
       "escalated": "Übergabe",
-      "purposes": { "chat": "Chat", "readiness_suggestions": "Reifegrad-Vorschläge" },
-      "statuses": { "ok": "erfolgreich", "error": "Fehler", "refused": "abgelehnt" },
+      "purposes": {
+        "chat": "Chat",
+        "readiness_suggestions": "Reifegrad-Vorschläge"
+      },
+      "statuses": {
+        "ok": "erfolgreich",
+        "error": "Fehler",
+        "refused": "abgelehnt"
+      },
       "empty": {
         "title": "Noch keine KI-Anfragen",
         "text": "Sobald jemand den Assistenten nutzt oder KI-Vorschläge erzeugt, erscheint hier ein Eintrag."
@@ -153,8 +170,12 @@
   "audit": {
     "actions": {
       "assistant": {
-        "consent": { "updated": "KI-Datenfreigabe eines Teams geändert" },
-        "settings": { "updated": "KI-Einstellungen geändert" }
+        "consent": {
+          "updated": "KI-Datenfreigabe eines Teams geändert"
+        },
+        "settings": {
+          "updated": "KI-Einstellungen geändert"
+        }
       }
     }
   },

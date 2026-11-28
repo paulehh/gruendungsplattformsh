@@ -19,7 +19,7 @@ export const DATA_CLASSES = [
 export type DataClass = (typeof DATA_CLASSES)[number]
 
 /** Areas of a team's own data that the team can release to the assistant. */
-export const CONSENT_AREAS = ['readiness', 'tasks'] as const
+export const CONSENT_AREAS = ['readiness', 'tasks', 'ip'] as const
 export type ConsentArea = (typeof CONSENT_AREAS)[number]
 
 export const PROVIDER_IDS = ['mock', 'local', 'mistral', 'anthropic'] as const
