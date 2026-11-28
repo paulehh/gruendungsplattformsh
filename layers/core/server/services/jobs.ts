@@ -20,6 +20,11 @@ export interface JobDefinition<T extends object = Record<string, never>> {
   /** Attempts after the first failure (default 2). */
   retryLimit?: number
   /**
+   * `stately`: at most one queued and one active job per `singletonKey`
+   * (e.g. one indexing run per organization); further sends are dropped.
+   */
+  policy?: 'standard' | 'stately'
+  /**
    * Does the work. Jobs carry ids only (organization, record, triggering
    * person) and open their own tenant transaction. Throw to retry.
    */
@@ -37,6 +42,7 @@ let log: JobLogger | undefined
 
 async function attach(instance: PgBoss, job: JobDefinition<object>): Promise<void> {
   await instance.createQueue(job.name, {
+    policy: job.policy ?? 'standard',
     retryLimit: job.retryLimit ?? 2,
     retryDelay: 60,
     retryBackoff: true,
@@ -106,11 +112,30 @@ export async function stopJobs(): Promise<void> {
   await instance?.stop({ graceful: true, timeout: 10_000 })
 }
 
-/** Queues a one-off run of a registered job. */
-export async function enqueueJob<T extends object>(name: string, data: T): Promise<string | null> {
+export interface EnqueueOptions {
+  /** With policy `stately`: one queued and one active job per key. */
+  singletonKey?: string
+  /** Delay in seconds. */
+  startAfter?: number
+}
+
+/** Whether this instance runs the queue (`JOBS_ENABLED` and started). */
+export function jobsRunning(): boolean {
+  return boss !== undefined
+}
+
+/**
+ * Queues a one-off run of a registered job. Returns `null` when the queue
+ * policy dropped it (an equal job is already waiting).
+ */
+export async function enqueueJob<T extends object>(
+  name: string,
+  data: T,
+  options: EnqueueOptions = {},
+): Promise<string | null> {
   if (!boss) throw new Error('Background jobs are not running')
   if (!definitions.has(name)) throw new Error(`Unknown job "${name}"`)
-  return boss.send(name, data)
+  return boss.send(name, data, options)
 }
 
 /**

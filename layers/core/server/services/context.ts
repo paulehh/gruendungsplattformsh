@@ -5,7 +5,14 @@ import type { Actor, Policy, ResourceRef, Role, TeamScope } from '../../shared/p
 import { createPolicy } from '../../shared/policy'
 import type { Database, TenantScope } from '../db/client'
 import { withTenant, withUser } from '../db/client'
-import { membership, organization, organizationModule, team, teamMember } from '../db/schema'
+import {
+  membership,
+  organization,
+  organizationModule,
+  team,
+  teamMember,
+  user as userTable,
+} from '../db/schema'
 
 /**
  * Everything a request (or the AI assistant acting for a user) needs to know
@@ -113,4 +120,26 @@ export async function buildContext<A extends string = string>(
     teamScope: (action) => policy.teamScope(actor, action),
     isModuleEnabled: (moduleId) => enabledModules.includes(moduleId),
   }
+}
+
+/**
+ * Context of a person in ONE organization, for background jobs that act on
+ * someone's behalf (ADR 0012: jobs carry ids only). `null` when the person no
+ * longer exists or has no active membership in that organization.
+ */
+export async function buildContextForUser<A extends string = string>(
+  db: Database,
+  modules: readonly ModuleDefinition[],
+  userId: string,
+  organizationId: string,
+): Promise<RequestContext<A> | null> {
+  const [found] = await db
+    .select({ id: userTable.id, name: userTable.name, email: userTable.email })
+    .from(userTable)
+    .where(eq(userTable.id, userId))
+  if (!found) return null
+  const ctx = await buildContext<A>(db, modules, found, organizationId)
+  // An inactive membership falls back to another organization – not this one.
+  if (ctx === 'no_membership' || ctx.organization.id !== organizationId) return null
+  return ctx
 }
