@@ -4,6 +4,13 @@ CREATE TYPE "public"."task_audience" AS ENUM('team', 'advisors');--> statement-b
 CREATE TYPE "public"."task_kind" AS ENUM('task', 'milestone', 'consultation');--> statement-breakpoint
 CREATE TYPE "public"."task_status" AS ENUM('open', 'in_progress', 'done', 'cancelled');--> statement-breakpoint
 CREATE TYPE "public"."team_status" AS ENUM('active', 'paused', 'archived');--> statement-breakpoint
+CREATE TYPE "public"."crm_appointment_kind" AS ENUM('consultation', 'deadline', 'event');--> statement-breakpoint
+CREATE TYPE "public"."crm_consultation_source" AS ENUM('assistant', 'manual');--> statement-breakpoint
+CREATE TYPE "public"."crm_consultation_status" AS ENUM('open', 'scheduled', 'done', 'dismissed');--> statement-breakpoint
+CREATE TYPE "public"."knowledge_article_status" AS ENUM('draft', 'published');--> statement-breakpoint
+CREATE TYPE "public"."knowledge_article_type" AS ENUM('article', 'template', 'checklist', 'link');--> statement-breakpoint
+CREATE TYPE "public"."knowledge_audience" AS ENUM('all', 'advisors');--> statement-breakpoint
+CREATE TYPE "public"."knowledge_source" AS ENUM('manual', 'import');--> statement-breakpoint
 CREATE TYPE "public"."readiness_assessment_kind" AS ENUM('self', 'external');--> statement-breakpoint
 CREATE TYPE "public"."readiness_assessment_status" AS ENUM('draft', 'submitted');--> statement-breakpoint
 CREATE TYPE "public"."readiness_round_status" AS ENUM('open', 'closed');--> statement-breakpoint
@@ -195,6 +202,107 @@ CREATE TABLE "verification" (
 	"updated_at" timestamp with time zone DEFAULT now() NOT NULL
 );
 --> statement-breakpoint
+CREATE TABLE "crm_appointment" (
+	"id" uuid PRIMARY KEY DEFAULT gen_random_uuid() NOT NULL,
+	"organization_id" uuid NOT NULL,
+	"team_id" uuid,
+	"title" text NOT NULL,
+	"description" text DEFAULT '' NOT NULL,
+	"kind" "crm_appointment_kind" DEFAULT 'consultation' NOT NULL,
+	"starts_at" timestamp with time zone NOT NULL,
+	"ends_at" timestamp with time zone,
+	"location" text DEFAULT '' NOT NULL,
+	"visible_to_team" boolean DEFAULT true NOT NULL,
+	"created_by" uuid,
+	"created_at" timestamp with time zone DEFAULT now() NOT NULL,
+	"updated_at" timestamp with time zone DEFAULT now() NOT NULL
+);
+--> statement-breakpoint
+ALTER TABLE "crm_appointment" ENABLE ROW LEVEL SECURITY;--> statement-breakpoint
+CREATE TABLE "crm_consultation_request" (
+	"id" uuid PRIMARY KEY DEFAULT gen_random_uuid() NOT NULL,
+	"organization_id" uuid NOT NULL,
+	"team_id" uuid NOT NULL,
+	"requested_by" uuid,
+	"source" "crm_consultation_source" NOT NULL,
+	"reason" text NOT NULL,
+	"summary" text NOT NULL,
+	"status" "crm_consultation_status" DEFAULT 'open' NOT NULL,
+	"task_id" uuid,
+	"created_at" timestamp with time zone DEFAULT now() NOT NULL,
+	"resolved_at" timestamp with time zone
+);
+--> statement-breakpoint
+ALTER TABLE "crm_consultation_request" ENABLE ROW LEVEL SECURITY;--> statement-breakpoint
+CREATE TABLE "crm_note" (
+	"id" uuid PRIMARY KEY DEFAULT gen_random_uuid() NOT NULL,
+	"organization_id" uuid NOT NULL,
+	"team_id" uuid NOT NULL,
+	"author_id" uuid,
+	"body" text NOT NULL,
+	"created_at" timestamp with time zone DEFAULT now() NOT NULL
+);
+--> statement-breakpoint
+ALTER TABLE "crm_note" ENABLE ROW LEVEL SECURITY;--> statement-breakpoint
+CREATE TABLE "knowledge_article" (
+	"id" uuid PRIMARY KEY DEFAULT gen_random_uuid() NOT NULL,
+	"organization_id" uuid NOT NULL,
+	"category_id" uuid,
+	"title" text NOT NULL,
+	"slug" text NOT NULL,
+	"summary" text DEFAULT '' NOT NULL,
+	"body" text DEFAULT '' NOT NULL,
+	"type" "knowledge_article_type" DEFAULT 'article' NOT NULL,
+	"url" text,
+	"tags" text[] DEFAULT '{}'::text[] NOT NULL,
+	"status" "knowledge_article_status" DEFAULT 'draft' NOT NULL,
+	"audience" "knowledge_audience" DEFAULT 'all' NOT NULL,
+	"source" "knowledge_source" DEFAULT 'manual' NOT NULL,
+	"external_id" text,
+	"search" "tsvector" GENERATED ALWAYS AS (setweight(to_tsvector('german', coalesce("knowledge_article"."title", '')), 'A') || setweight(to_tsvector('german', coalesce("knowledge_article"."summary", '')), 'B') || setweight(to_tsvector('german', coalesce("knowledge_article"."body", '')), 'C')) STORED,
+	"created_by" uuid,
+	"updated_by" uuid,
+	"created_at" timestamp with time zone DEFAULT now() NOT NULL,
+	"updated_at" timestamp with time zone DEFAULT now() NOT NULL
+);
+--> statement-breakpoint
+ALTER TABLE "knowledge_article" ENABLE ROW LEVEL SECURITY;--> statement-breakpoint
+CREATE TABLE "knowledge_article_link" (
+	"id" uuid PRIMARY KEY DEFAULT gen_random_uuid() NOT NULL,
+	"organization_id" uuid NOT NULL,
+	"article_id" uuid NOT NULL,
+	"dimension_key" text NOT NULL,
+	"level_min" integer NOT NULL,
+	"level_max" integer NOT NULL
+);
+--> statement-breakpoint
+ALTER TABLE "knowledge_article_link" ENABLE ROW LEVEL SECURITY;--> statement-breakpoint
+CREATE TABLE "knowledge_category" (
+	"id" uuid PRIMARY KEY DEFAULT gen_random_uuid() NOT NULL,
+	"organization_id" uuid NOT NULL,
+	"name" text NOT NULL,
+	"slug" text NOT NULL,
+	"description" text DEFAULT '' NOT NULL,
+	"position" integer DEFAULT 0 NOT NULL,
+	"created_at" timestamp with time zone DEFAULT now() NOT NULL,
+	"updated_at" timestamp with time zone DEFAULT now() NOT NULL
+);
+--> statement-breakpoint
+ALTER TABLE "knowledge_category" ENABLE ROW LEVEL SECURITY;--> statement-breakpoint
+CREATE TABLE "knowledge_chunk" (
+	"id" uuid PRIMARY KEY DEFAULT gen_random_uuid() NOT NULL,
+	"organization_id" uuid NOT NULL,
+	"article_id" uuid NOT NULL,
+	"position" integer NOT NULL,
+	"heading" text DEFAULT '' NOT NULL,
+	"content" text NOT NULL,
+	"search" "tsvector" GENERATED ALWAYS AS (setweight(to_tsvector('german', coalesce("knowledge_chunk"."heading", '')), 'A') || setweight(to_tsvector('german', coalesce("knowledge_chunk"."content", '')), 'B')) STORED,
+	"embedding" vector,
+	"embedding_model" text,
+	"created_at" timestamp with time zone DEFAULT now() NOT NULL
+);
+--> statement-breakpoint
+ALTER TABLE "knowledge_chunk" ENABLE ROW LEVEL SECURITY;--> statement-breakpoint
 CREATE TABLE "readiness_assessment" (
 	"id" uuid PRIMARY KEY DEFAULT gen_random_uuid() NOT NULL,
 	"organization_id" uuid NOT NULL,
@@ -312,6 +420,25 @@ ALTER TABLE "team_member" ADD CONSTRAINT "team_member_team_id_team_id_fk" FOREIG
 ALTER TABLE "team_member" ADD CONSTRAINT "team_member_user_id_user_id_fk" FOREIGN KEY ("user_id") REFERENCES "public"."user"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
 ALTER TABLE "team_phase" ADD CONSTRAINT "team_phase_organization_id_organization_id_fk" FOREIGN KEY ("organization_id") REFERENCES "public"."organization"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
 ALTER TABLE "university" ADD CONSTRAINT "university_organization_id_organization_id_fk" FOREIGN KEY ("organization_id") REFERENCES "public"."organization"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
+ALTER TABLE "crm_appointment" ADD CONSTRAINT "crm_appointment_organization_id_organization_id_fk" FOREIGN KEY ("organization_id") REFERENCES "public"."organization"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
+ALTER TABLE "crm_appointment" ADD CONSTRAINT "crm_appointment_team_id_team_id_fk" FOREIGN KEY ("team_id") REFERENCES "public"."team"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
+ALTER TABLE "crm_appointment" ADD CONSTRAINT "crm_appointment_created_by_user_id_fk" FOREIGN KEY ("created_by") REFERENCES "public"."user"("id") ON DELETE set null ON UPDATE no action;--> statement-breakpoint
+ALTER TABLE "crm_consultation_request" ADD CONSTRAINT "crm_consultation_request_organization_id_organization_id_fk" FOREIGN KEY ("organization_id") REFERENCES "public"."organization"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
+ALTER TABLE "crm_consultation_request" ADD CONSTRAINT "crm_consultation_request_team_id_team_id_fk" FOREIGN KEY ("team_id") REFERENCES "public"."team"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
+ALTER TABLE "crm_consultation_request" ADD CONSTRAINT "crm_consultation_request_requested_by_user_id_fk" FOREIGN KEY ("requested_by") REFERENCES "public"."user"("id") ON DELETE set null ON UPDATE no action;--> statement-breakpoint
+ALTER TABLE "crm_consultation_request" ADD CONSTRAINT "crm_consultation_request_task_id_task_id_fk" FOREIGN KEY ("task_id") REFERENCES "public"."task"("id") ON DELETE set null ON UPDATE no action;--> statement-breakpoint
+ALTER TABLE "crm_note" ADD CONSTRAINT "crm_note_organization_id_organization_id_fk" FOREIGN KEY ("organization_id") REFERENCES "public"."organization"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
+ALTER TABLE "crm_note" ADD CONSTRAINT "crm_note_team_id_team_id_fk" FOREIGN KEY ("team_id") REFERENCES "public"."team"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
+ALTER TABLE "crm_note" ADD CONSTRAINT "crm_note_author_id_user_id_fk" FOREIGN KEY ("author_id") REFERENCES "public"."user"("id") ON DELETE set null ON UPDATE no action;--> statement-breakpoint
+ALTER TABLE "knowledge_article" ADD CONSTRAINT "knowledge_article_organization_id_organization_id_fk" FOREIGN KEY ("organization_id") REFERENCES "public"."organization"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
+ALTER TABLE "knowledge_article" ADD CONSTRAINT "knowledge_article_category_id_knowledge_category_id_fk" FOREIGN KEY ("category_id") REFERENCES "public"."knowledge_category"("id") ON DELETE set null ON UPDATE no action;--> statement-breakpoint
+ALTER TABLE "knowledge_article" ADD CONSTRAINT "knowledge_article_created_by_user_id_fk" FOREIGN KEY ("created_by") REFERENCES "public"."user"("id") ON DELETE set null ON UPDATE no action;--> statement-breakpoint
+ALTER TABLE "knowledge_article" ADD CONSTRAINT "knowledge_article_updated_by_user_id_fk" FOREIGN KEY ("updated_by") REFERENCES "public"."user"("id") ON DELETE set null ON UPDATE no action;--> statement-breakpoint
+ALTER TABLE "knowledge_article_link" ADD CONSTRAINT "knowledge_article_link_organization_id_organization_id_fk" FOREIGN KEY ("organization_id") REFERENCES "public"."organization"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
+ALTER TABLE "knowledge_article_link" ADD CONSTRAINT "knowledge_article_link_article_id_knowledge_article_id_fk" FOREIGN KEY ("article_id") REFERENCES "public"."knowledge_article"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
+ALTER TABLE "knowledge_category" ADD CONSTRAINT "knowledge_category_organization_id_organization_id_fk" FOREIGN KEY ("organization_id") REFERENCES "public"."organization"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
+ALTER TABLE "knowledge_chunk" ADD CONSTRAINT "knowledge_chunk_organization_id_organization_id_fk" FOREIGN KEY ("organization_id") REFERENCES "public"."organization"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
+ALTER TABLE "knowledge_chunk" ADD CONSTRAINT "knowledge_chunk_article_id_knowledge_article_id_fk" FOREIGN KEY ("article_id") REFERENCES "public"."knowledge_article"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
 ALTER TABLE "readiness_assessment" ADD CONSTRAINT "readiness_assessment_organization_id_organization_id_fk" FOREIGN KEY ("organization_id") REFERENCES "public"."organization"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
 ALTER TABLE "readiness_assessment" ADD CONSTRAINT "readiness_assessment_round_id_readiness_round_id_fk" FOREIGN KEY ("round_id") REFERENCES "public"."readiness_round"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
 ALTER TABLE "readiness_assessment" ADD CONSTRAINT "readiness_assessment_team_id_team_id_fk" FOREIGN KEY ("team_id") REFERENCES "public"."team"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
@@ -351,6 +478,21 @@ CREATE INDEX "team_member_user_idx" ON "team_member" USING btree ("user_id");-->
 CREATE INDEX "team_phase_org_idx" ON "team_phase" USING btree ("organization_id","position");--> statement-breakpoint
 CREATE INDEX "university_org_idx" ON "university" USING btree ("organization_id");--> statement-breakpoint
 CREATE INDEX "verification_identifier_idx" ON "verification" USING btree ("identifier");--> statement-breakpoint
+CREATE INDEX "crm_appointment_org_start_idx" ON "crm_appointment" USING btree ("organization_id","starts_at");--> statement-breakpoint
+CREATE INDEX "crm_appointment_team_idx" ON "crm_appointment" USING btree ("team_id");--> statement-breakpoint
+CREATE INDEX "crm_consultation_org_status_idx" ON "crm_consultation_request" USING btree ("organization_id","status","created_at");--> statement-breakpoint
+CREATE INDEX "crm_consultation_team_idx" ON "crm_consultation_request" USING btree ("team_id");--> statement-breakpoint
+CREATE INDEX "crm_note_team_idx" ON "crm_note" USING btree ("team_id","created_at");--> statement-breakpoint
+CREATE UNIQUE INDEX "knowledge_article_org_slug_unique" ON "knowledge_article" USING btree ("organization_id","slug");--> statement-breakpoint
+CREATE UNIQUE INDEX "knowledge_article_org_external_unique" ON "knowledge_article" USING btree ("organization_id","external_id");--> statement-breakpoint
+CREATE INDEX "knowledge_article_org_category_idx" ON "knowledge_article" USING btree ("organization_id","category_id");--> statement-breakpoint
+CREATE INDEX "knowledge_article_search_idx" ON "knowledge_article" USING gin ("search");--> statement-breakpoint
+CREATE INDEX "knowledge_article_link_article_idx" ON "knowledge_article_link" USING btree ("article_id");--> statement-breakpoint
+CREATE INDEX "knowledge_article_link_dimension_idx" ON "knowledge_article_link" USING btree ("organization_id","dimension_key");--> statement-breakpoint
+CREATE UNIQUE INDEX "knowledge_category_org_slug_unique" ON "knowledge_category" USING btree ("organization_id","slug");--> statement-breakpoint
+CREATE INDEX "knowledge_category_org_position_idx" ON "knowledge_category" USING btree ("organization_id","position");--> statement-breakpoint
+CREATE INDEX "knowledge_chunk_article_idx" ON "knowledge_chunk" USING btree ("article_id","position");--> statement-breakpoint
+CREATE INDEX "knowledge_chunk_search_idx" ON "knowledge_chunk" USING gin ("search");--> statement-breakpoint
 CREATE UNIQUE INDEX "readiness_assessment_round_kind_unique" ON "readiness_assessment" USING btree ("round_id","kind");--> statement-breakpoint
 CREATE UNIQUE INDEX "readiness_dimension_key_unique" ON "readiness_dimension" USING btree ("model_id","key");--> statement-breakpoint
 CREATE UNIQUE INDEX "readiness_level_unique" ON "readiness_level" USING btree ("dimension_id","level");--> statement-breakpoint
@@ -371,6 +513,13 @@ CREATE POLICY "team_tenant_isolation" ON "team" AS PERMISSIVE FOR ALL TO public 
 CREATE POLICY "team_member_tenant_isolation" ON "team_member" AS PERMISSIVE FOR ALL TO public USING ("team_member"."organization_id" = nullif(current_setting('app.org_id', true), '')::uuid) WITH CHECK ("team_member"."organization_id" = nullif(current_setting('app.org_id', true), '')::uuid);--> statement-breakpoint
 CREATE POLICY "team_phase_tenant_isolation" ON "team_phase" AS PERMISSIVE FOR ALL TO public USING ("team_phase"."organization_id" = nullif(current_setting('app.org_id', true), '')::uuid) WITH CHECK ("team_phase"."organization_id" = nullif(current_setting('app.org_id', true), '')::uuid);--> statement-breakpoint
 CREATE POLICY "university_tenant_isolation" ON "university" AS PERMISSIVE FOR ALL TO public USING ("university"."organization_id" = nullif(current_setting('app.org_id', true), '')::uuid) WITH CHECK ("university"."organization_id" = nullif(current_setting('app.org_id', true), '')::uuid);--> statement-breakpoint
+CREATE POLICY "crm_appointment_tenant_isolation" ON "crm_appointment" AS PERMISSIVE FOR ALL TO public USING ("crm_appointment"."organization_id" = nullif(current_setting('app.org_id', true), '')::uuid) WITH CHECK ("crm_appointment"."organization_id" = nullif(current_setting('app.org_id', true), '')::uuid);--> statement-breakpoint
+CREATE POLICY "crm_consultation_request_tenant_isolation" ON "crm_consultation_request" AS PERMISSIVE FOR ALL TO public USING ("crm_consultation_request"."organization_id" = nullif(current_setting('app.org_id', true), '')::uuid) WITH CHECK ("crm_consultation_request"."organization_id" = nullif(current_setting('app.org_id', true), '')::uuid);--> statement-breakpoint
+CREATE POLICY "crm_note_tenant_isolation" ON "crm_note" AS PERMISSIVE FOR ALL TO public USING ("crm_note"."organization_id" = nullif(current_setting('app.org_id', true), '')::uuid) WITH CHECK ("crm_note"."organization_id" = nullif(current_setting('app.org_id', true), '')::uuid);--> statement-breakpoint
+CREATE POLICY "knowledge_article_tenant_isolation" ON "knowledge_article" AS PERMISSIVE FOR ALL TO public USING ("knowledge_article"."organization_id" = nullif(current_setting('app.org_id', true), '')::uuid) WITH CHECK ("knowledge_article"."organization_id" = nullif(current_setting('app.org_id', true), '')::uuid);--> statement-breakpoint
+CREATE POLICY "knowledge_article_link_tenant_isolation" ON "knowledge_article_link" AS PERMISSIVE FOR ALL TO public USING ("knowledge_article_link"."organization_id" = nullif(current_setting('app.org_id', true), '')::uuid) WITH CHECK ("knowledge_article_link"."organization_id" = nullif(current_setting('app.org_id', true), '')::uuid);--> statement-breakpoint
+CREATE POLICY "knowledge_category_tenant_isolation" ON "knowledge_category" AS PERMISSIVE FOR ALL TO public USING ("knowledge_category"."organization_id" = nullif(current_setting('app.org_id', true), '')::uuid) WITH CHECK ("knowledge_category"."organization_id" = nullif(current_setting('app.org_id', true), '')::uuid);--> statement-breakpoint
+CREATE POLICY "knowledge_chunk_tenant_isolation" ON "knowledge_chunk" AS PERMISSIVE FOR ALL TO public USING ("knowledge_chunk"."organization_id" = nullif(current_setting('app.org_id', true), '')::uuid) WITH CHECK ("knowledge_chunk"."organization_id" = nullif(current_setting('app.org_id', true), '')::uuid);--> statement-breakpoint
 CREATE POLICY "readiness_assessment_tenant_isolation" ON "readiness_assessment" AS PERMISSIVE FOR ALL TO public USING ("readiness_assessment"."organization_id" = nullif(current_setting('app.org_id', true), '')::uuid) WITH CHECK ("readiness_assessment"."organization_id" = nullif(current_setting('app.org_id', true), '')::uuid);--> statement-breakpoint
 CREATE POLICY "readiness_dimension_tenant_isolation" ON "readiness_dimension" AS PERMISSIVE FOR ALL TO public USING ("readiness_dimension"."organization_id" = nullif(current_setting('app.org_id', true), '')::uuid) WITH CHECK ("readiness_dimension"."organization_id" = nullif(current_setting('app.org_id', true), '')::uuid);--> statement-breakpoint
 CREATE POLICY "readiness_level_tenant_isolation" ON "readiness_level" AS PERMISSIVE FOR ALL TO public USING ("readiness_level"."organization_id" = nullif(current_setting('app.org_id', true), '')::uuid) WITH CHECK ("readiness_level"."organization_id" = nullif(current_setting('app.org_id', true), '')::uuid);--> statement-breakpoint
