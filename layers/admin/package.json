@@ -1,0 +1,7 @@
+{
+  "name": "@gp/admin",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Administration: members, invitations, branding, module flags, audit log"
+}

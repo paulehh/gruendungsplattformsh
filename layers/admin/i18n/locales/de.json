@@ -1,0 +1,248 @@
+{
+  "admin": {
+    "module": {
+      "name": "Administration",
+      "description": "Nutzer:innen, Erscheinungsbild, Module und Protokoll der Organisation"
+    },
+    "nav": {
+      "members": "Nutzer:innen",
+      "branding": "Erscheinungsbild",
+      "modules": "Module",
+      "audit": "Protokoll"
+    },
+    "members": {
+      "title": "Nutzer:innen",
+      "lead": "Wer hat Zugang zu Ihrer Organisation und in welcher Rolle? Neue Personen kommen ausschließlich per Einladung dazu.",
+      "invite": "Person einladen",
+      "heading": "Mitglieder",
+      "caption": "Mitglieder der Organisation mit Rolle und Status",
+      "columns": {
+        "name": "Name",
+        "email": "E-Mail",
+        "role": "Rolle",
+        "status": "Status",
+        "teams": "Gründungsteams",
+        "joined": "Mitglied seit",
+        "actions": "Aktionen"
+      },
+      "you": "Sie",
+      "noTeams": "Kein Team",
+      "status": { "active": "Aktiv", "deactivated": "Deaktiviert" },
+      "roleOf": "Rolle von {name}",
+      "deactivate": "Deaktivieren",
+      "reactivate": "Reaktivieren",
+      "confirmRole": "Rolle von {name} wirklich auf „{role}“ ändern?",
+      "confirmDeactivate": "{name} wirklich deaktivieren? Die Person kann sich danach nicht mehr in dieser Organisation anmelden. Ihre Daten bleiben erhalten.",
+      "confirmReactivate": "{name} wieder Zugang geben?",
+      "selfHint": "Ihre eigene Rolle und Ihren eigenen Zugang können Sie nicht selbst ändern – so bleibt immer mindestens eine Administrator:in handlungsfähig.",
+      "roleChanged": "Rolle geändert.",
+      "deactivated": "Zugang deaktiviert.",
+      "reactivated": "Zugang reaktiviert."
+    },
+    "invitations": {
+      "heading": "Offene Einladungen",
+      "earlier": "Frühere Einladungen ({count})",
+      "caption": "Einladungen mit Rolle, Team und Gültigkeit",
+      "columns": {
+        "email": "E-Mail",
+        "role": "Rolle",
+        "team": "Gründungsteam",
+        "state": "Status",
+        "expires": "Gültig bis",
+        "invitedBy": "Eingeladen von",
+        "actions": "Aktionen"
+      },
+      "state": {
+        "pending": "Offen",
+        "accepted": "Angenommen",
+        "expired": "Abgelaufen",
+        "revoked": "Widerrufen"
+      },
+      "revoke": "Widerrufen",
+      "revokeFor": "Einladung für {email} widerrufen",
+      "confirmRevoke": "Einladung für {email} wirklich widerrufen? Der Link funktioniert danach nicht mehr.",
+      "revoked": "Einladung widerrufen.",
+      "empty": {
+        "title": "Keine offenen Einladungen",
+        "text": "Laden Sie Kolleg:innen aus dem Beratungsteam oder Mitglieder eines Gründungsteams per E-Mail ein. Die Einladung ist sieben Tage gültig."
+      },
+      "dialog": {
+        "title": "Person einladen",
+        "email": "E-Mail-Adresse",
+        "emailHint": "An diese Adresse geht der Einladungslink.",
+        "role": "Rolle",
+        "team": "Gründungsteam",
+        "teamHint": "Gründer:innen sehen nur die Daten ihres eigenen Teams.",
+        "noTeam": "Noch keinem Team zuordnen",
+        "submit": "Einladung senden"
+      },
+      "created": {
+        "title": "Einladung erstellt",
+        "mailSent": "Die Einladung wurde per E-Mail an {email} gesendet.",
+        "mailNotSent": "Die E-Mail konnte nicht versendet werden oder der Versand ist nicht eingerichtet. Bitte geben Sie den Link direkt an {email} weiter.",
+        "linkLabel": "Einladungslink",
+        "linkHint": "Der Link wird nur jetzt angezeigt und ist sieben Tage gültig.",
+        "copy": "Link kopieren",
+        "copied": "Link in die Zwischenablage kopiert.",
+        "copyFailed": "Kopieren nicht möglich. Bitte markieren und kopieren Sie den Link manuell."
+      }
+    },
+    "accept": {
+      "title": "Einladung annehmen",
+      "lead": "{organization} lädt Sie zur Gründungsplattform ein.",
+      "role": "Ihre Rolle",
+      "email": "Ihre E-Mail-Adresse",
+      "name": "Vor- und Nachname",
+      "password": "Passwort festlegen",
+      "passwordHint": "Mindestens 10 Zeichen.",
+      "passwordRepeat": "Passwort wiederholen",
+      "submit": "Zugang einrichten",
+      "existing": {
+        "title": "Sie haben bereits ein Konto",
+        "text": "Für diese E-Mail-Adresse gibt es schon ein Konto. Nehmen Sie die Einladung an und melden Sie sich anschließend mit Ihrem bestehenden Passwort an.",
+        "submit": "Einladung annehmen"
+      },
+      "done": {
+        "title": "Einladung angenommen",
+        "text": "Sie gehören jetzt zu {organization}. Bitte melden Sie sich mit Ihrem bestehenden Passwort an.",
+        "login": "Zur Anmeldung"
+      },
+      "invalid": {
+        "title": "Diese Einladung ist nicht mehr gültig",
+        "text": "Der Link ist abgelaufen, wurde bereits verwendet oder widerrufen. Bitte wenden Sie sich an die Person, die Sie eingeladen hat, und bitten Sie um eine neue Einladung.",
+        "login": "Zur Anmeldung"
+      },
+      "errors": {
+        "nameRequired": "Bitte geben Sie Ihren Namen an.",
+        "passwordTooShort": "Das Passwort muss mindestens 10 Zeichen lang sein.",
+        "passwordMismatch": "Die beiden Passwörter stimmen nicht überein."
+      }
+    },
+    "branding": {
+      "title": "Erscheinungsbild",
+      "lead": "Logo, Primärfarbe und Rechtstexte Ihrer Organisation. Änderungen wirken sofort für alle Nutzer:innen Ihrer Organisation.",
+      "color": {
+        "heading": "Primärfarbe",
+        "text": "Die Primärfarbe wird für Schaltflächen, Links und Hervorhebungen verwendet.",
+        "useDefault": "Standardfarbe der Plattform verwenden",
+        "hex": "Farbwert (Hex)",
+        "hexHint": "Format #RRGGBB, zum Beispiel #0b6b5c.",
+        "picker": "Farbwähler",
+        "contrastOnWhite": "Kontrast auf weißem Hintergrund: {ratio} : 1 (erforderlich sind mindestens {min} : 1)",
+        "contrastOnColor": "Kontrast der Schrift auf der Farbe: {ratio} : 1",
+        "passed": "Kontrast ausreichend",
+        "failed": "Kontrast nicht ausreichend",
+        "invalid": "Bitte geben Sie einen Farbwert im Format #RRGGBB ein.",
+        "tooLight": "Diese Farbe ist zu hell: Text und Links wären auf weißem Hintergrund schlecht lesbar. Bitte wählen Sie einen dunkleren Ton.",
+        "previewHeading": "Vorschau",
+        "previewLabel": "Vorschau einer Schaltfläche und eines Links in der gewählten Farbe",
+        "previewButton": "Schaltfläche",
+        "previewLink": "Beispiel-Link"
+      },
+      "logo": {
+        "heading": "Logo",
+        "text": "Das Logo erscheint oben links in der Kopfzeile. Ohne Logo wird der Name der Organisation angezeigt.",
+        "current": "Aktuelles Logo von {organization}",
+        "none": "Es ist noch kein Logo hinterlegt.",
+        "file": "Logo-Datei",
+        "fileHint": "PNG, JPEG oder WebP, höchstens 512 KB. Empfohlen: Querformat mit transparentem Hintergrund.",
+        "upload": "Logo hochladen",
+        "remove": "Logo entfernen",
+        "confirmRemove": "Logo wirklich entfernen?",
+        "uploaded": "Logo gespeichert.",
+        "removed": "Logo entfernt.",
+        "errors": {
+          "missing": "Bitte wählen Sie eine Datei aus.",
+          "tooLarge": "Die Datei ist zu groß (höchstens 512 KB).",
+          "invalidType": "Bitte wählen Sie eine PNG-, JPEG- oder WebP-Datei."
+        }
+      },
+      "legal": {
+        "heading": "Rechtstexte",
+        "text": "Impressum und Datenschutzerklärung sind über die Fußzeile für alle erreichbar. Sie können Markdown verwenden (Überschriften mit ##, Listen mit -).",
+        "imprint": "Impressum",
+        "privacy": "Datenschutzerklärung",
+        "preview": "Vorschau: {name}",
+        "previewEmpty": "Noch kein Text vorhanden."
+      },
+      "save": "Änderungen speichern",
+      "saved": "Erscheinungsbild gespeichert."
+    },
+    "modules": {
+      "title": "Module",
+      "lead": "Schalten Sie Fachmodule für Ihre Organisation ein oder aus. Ausgeschaltete Module verschwinden aus der Navigation; vorhandene Daten bleiben erhalten.",
+      "listLabel": "Module der Plattform",
+      "planned": "In Vorbereitung",
+      "plannedSession": "In Vorbereitung (Session {session})",
+      "fixed": "Basismodul",
+      "fixedHint": "Dieses Modul gehört zur Basis der Plattform und ist immer aktiv.",
+      "enabled": "Modul „{name}“ eingeschaltet.",
+      "disabled": "Modul „{name}“ ausgeschaltet."
+    },
+    "audit": {
+      "title": "Protokoll",
+      "lead": "Sicherheitsrelevante Aktionen in Ihrer Organisation: Wer hat wann was geändert? Das Protokoll enthält bewusst nur Verweise, keine Inhalte.",
+      "caption": "Protokoll sicherheitsrelevanter Aktionen, neueste zuerst",
+      "columns": {
+        "time": "Zeitpunkt",
+        "actor": "Person",
+        "action": "Aktion",
+        "details": "Details"
+      },
+      "unknownActor": "Unbekannt oder gelöscht",
+      "changedFields": {
+        "primaryColor": "Primärfarbe",
+        "imprint": "Impressum",
+        "privacyPolicy": "Datenschutzerklärung"
+      },
+      "empty": {
+        "title": "Noch keine Einträge",
+        "text": "Sobald Rollen geändert, Personen eingeladen oder Einstellungen angepasst werden, erscheinen die Aktionen hier."
+      }
+    }
+  },
+  "audit": {
+    "actions": {
+      "admin": {
+        "member": {
+          "role_changed": "Rolle geändert",
+          "deactivated": "Zugang deaktiviert",
+          "reactivated": "Zugang reaktiviert"
+        },
+        "invitation": {
+          "created": "Einladung erstellt",
+          "revoked": "Einladung widerrufen",
+          "accepted": "Einladung angenommen"
+        },
+        "branding": {
+          "updated": "Erscheinungsbild geändert",
+          "logo_updated": "Logo geändert",
+          "logo_removed": "Logo entfernt"
+        },
+        "module": {
+          "enabled": "Modul eingeschaltet",
+          "disabled": "Modul ausgeschaltet"
+        }
+      }
+    }
+  },
+  "errors": {
+    "member_not_found": "Das Mitglied wurde nicht gefunden.",
+    "self_change": "Ihre eigene Rolle und Ihren eigenen Zugang können Sie nicht selbst ändern.",
+    "last_admin": "Mindestens eine aktive Administrator:in muss erhalten bleiben.",
+    "already_member": "Diese Person ist bereits Mitglied Ihrer Organisation.",
+    "team_only_for_founders": "Ein Gründungsteam kann nur Gründer:innen zugeordnet werden.",
+    "invitation_not_found": "Die Einladung wurde nicht gefunden.",
+    "invitation_already_accepted": "Die Einladung wurde bereits angenommen und kann nicht mehr widerrufen werden.",
+    "invitation_invalid": "Diese Einladung ist nicht mehr gültig.",
+    "name_required": "Bitte geben Sie Ihren Namen an.",
+    "password_too_short": "Das Passwort muss mindestens 10 Zeichen lang sein.",
+    "invalid_color": "Bitte geben Sie einen Farbwert im Format #RRGGBB ein.",
+    "low_contrast": "Die Farbe hat zu wenig Kontrast zu Weiß. Bitte wählen Sie einen dunkleren Ton.",
+    "logo_missing": "Bitte wählen Sie eine Datei aus.",
+    "logo_too_large": "Die Datei ist zu groß (höchstens 512 KB).",
+    "logo_invalid_type": "Bitte wählen Sie eine PNG-, JPEG- oder WebP-Datei.",
+    "module_not_found": "Das Modul wurde nicht gefunden.",
+    "module_not_toggleable": "Dieses Modul gehört zur Basis und kann nicht ausgeschaltet werden."
+  }
+}
