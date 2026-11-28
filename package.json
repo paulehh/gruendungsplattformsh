@@ -22,7 +22,8 @@
     "test": "vitest run --project unit",
     "test:integration": "vitest run --project integration",
     "test:e2e": "pnpm --filter @gp/e2e test",
-    "check": "pnpm typecheck && pnpm lint && pnpm format:check && pnpm test",
+    "check": "pnpm typecheck && pnpm lint && pnpm format:check && pnpm i18n:check && pnpm test",
+    "i18n:check": "tsx --tsconfig tsconfig.tools.json scripts/check-i18n.ts",
     "services:up": "docker compose up -d --wait",
     "services:down": "docker compose down",
     "db:generate": "drizzle-kit generate",
@@ -65,6 +66,7 @@
   "devDependencies": {
     "@commitlint/cli": "^21.2.4",
     "@commitlint/config-conventional": "^21.2.4",
+    "@intlify/message-compiler": "11.4.24",
     "@nuxt/eslint": "^1.17.0",
     "@nuxt/kit": "^4.7.0",
     "@types/markdown-it": "^14.2.0",

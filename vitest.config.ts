@@ -5,6 +5,7 @@ const resolve = (path: string) => fileURLToPath(new URL(path, import.meta.url))
 
 // Tests live in layers/<module>/tests/{unit,integration}.
 //  - unit:        pure logic, no database            → pnpm test
+//                 (plus tests/unit for the scripts)
 //  - integration: real PostgreSQL (docker compose)   → pnpm test:integration
 export default defineConfig({
   resolve: {
@@ -20,7 +21,7 @@ export default defineConfig({
         test: {
           name: 'unit',
           environment: 'node',
-          include: ['layers/*/tests/unit/**/*.test.ts'],
+          include: ['layers/*/tests/unit/**/*.test.ts', 'tests/unit/**/*.test.ts'],
         },
       },
       {
