@@ -206,6 +206,14 @@ export const invitation = pgTable(
   (t) => [
     index('invitation_org_idx').on(t.organizationId),
     tenantIsolation('invitation', t.organizationId),
+    // Accepting an invitation happens before sign-in: whoever presents the
+    // token may read exactly that one invitation (see withInvitationToken).
+    pgPolicy('invitation_token_lookup', {
+      as: 'permissive',
+      for: 'select',
+      to: 'public',
+      using: sql`${t.tokenHash} = nullif(current_setting('app.invitation_token_hash', true), '')`,
+    }),
   ],
 )
 

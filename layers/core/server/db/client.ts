@@ -65,3 +65,21 @@ export async function withUser<T>(
     return fn(tx)
   })
 }
+
+/**
+ * Transaction that may read the single invitation matching a token hash –
+ * nothing else. Used by the public "accept invitation" flow to find out which
+ * organization the invitation belongs to.
+ */
+export async function withInvitationToken<T>(
+  db: Database,
+  tokenHash: string,
+  fn: (tx: Tx) => Promise<T>,
+): Promise<T> {
+  return db.transaction(async (tx) => {
+    await tx.execute(
+      sql`select set_config('app.org_id', '', true), set_config('app.user_id', '', true), set_config('app.invitation_token_hash', ${tokenHash}, true)`,
+    )
+    return fn(tx)
+  })
+}

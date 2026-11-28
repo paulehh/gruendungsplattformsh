@@ -1,5 +1,5 @@
 {
-  "id": "18e6870b-8697-4466-a223-273abbe2669f",
+  "id": "8d291198-0e78-483d-82be-c5b9436d87cf",
   "prevId": "00000000-0000-0000-0000-000000000000",
   "version": "7",
   "dialect": "postgresql",
@@ -404,6 +404,15 @@
           ],
           "using": "\"invitation\".\"organization_id\" = nullif(current_setting('app.org_id', true), '')::uuid",
           "withCheck": "\"invitation\".\"organization_id\" = nullif(current_setting('app.org_id', true), '')::uuid"
+        },
+        "invitation_token_lookup": {
+          "name": "invitation_token_lookup",
+          "as": "PERMISSIVE",
+          "for": "SELECT",
+          "to": [
+            "public"
+          ],
+          "using": "\"invitation\".\"token_hash\" = nullif(current_setting('app.invitation_token_hash', true), '')"
         }
       },
       "checkConstraints": {},
