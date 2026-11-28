@@ -150,21 +150,21 @@ const phaseOptions = computed(() =>
         type="search"
         :label="t('crm.teams.table.search')"
         :placeholder="t('crm.teams.table.searchPlaceholder')"
-        required
+        hide-optional
       />
       <UiSelect
         v-model="phaseId"
         :label="t('crm.teams.table.filterPhase')"
         :options="phaseOptions"
         :placeholder="t('crm.teams.table.allPhases')"
-        required
+        hide-optional
       />
       <UiSelect
         v-model="status"
         :label="t('crm.teams.table.filterStatus')"
         :options="statusOptions"
         :placeholder="t('crm.teams.table.allStatuses')"
-        required
+        hide-optional
       />
       <UiButton v-if="hasFilters" variant="tertiary" icon="close" @click="resetFilters">
         {{ t('crm.teams.table.resetFilters') }}

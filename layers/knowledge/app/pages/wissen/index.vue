@@ -126,21 +126,21 @@ const total = computed(() => data.value?.total ?? 0)
       :label="t('knowledge.search.label')"
       :placeholder="t('knowledge.search.placeholder')"
       :maxlength="200"
-      required
+      hide-optional
     />
     <UiSelect
       v-model="form.categoryId"
       :label="t('knowledge.search.category')"
       :options="categoryOptions"
       :placeholder="t('knowledge.search.allCategories')"
-      required
+      hide-optional
     />
     <UiSelect
       v-model="form.type"
       :label="t('knowledge.search.type')"
       :options="typeOptions"
       :placeholder="t('knowledge.search.allTypes')"
-      required
+      hide-optional
     />
     <UiSelect
       v-if="canManage"
@@ -148,7 +148,7 @@ const total = computed(() => data.value?.total ?? 0)
       :label="t('knowledge.search.status')"
       :options="statusOptions"
       :placeholder="t('knowledge.search.allStatuses')"
-      required
+      hide-optional
     />
     <div class="kb-search__actions">
       <UiButton type="submit" icon="search">{{ t('knowledge.search.submit') }}</UiButton>

@@ -16,6 +16,8 @@ const props = withDefaults(
     hint?: string
     error?: string | null
     required?: boolean
+    /** Filters and search fields: neither required nor marked as optional. */
+    hideOptional?: boolean
     autocomplete?: string
     placeholder?: string
     min?: number | string
@@ -47,7 +49,9 @@ const describedBy = computed(
   <div class="kern-form-input" :class="{ 'kern-form-input--error': error }">
     <label class="kern-label" :class="{ 'kern-sr-only': hideLabel }" :for="id">
       {{ label }}
-      <span v-if="!required" class="kern-label__optional">– {{ $t('ui.form.optional') }}</span>
+      <span v-if="!required && !hideOptional" class="kern-label__optional"
+        >– {{ $t('ui.form.optional') }}</span
+      >
     </label>
     <div v-if="hint" :id="`${id}-hint`" class="kern-hint">{{ hint }}</div>
     <input

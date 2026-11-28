@@ -121,6 +121,8 @@ test('calendar and knowledge base are usable', async ({ page }) => {
   await hydrated(page)
   await page.getByLabel('Suchbegriff').fill('Patent')
   await page.getByRole('button', { name: 'Suchen' }).click()
+  // The search really ran (empty filters must not block the form).
+  await expect(page).toHaveURL(/[?&]q=Patent/)
   const hit = page.getByRole('link', { name: /Schutzrechte im Überblick/ }).first()
   await expect(hit).toBeVisible()
   await expectNoAxeViolations(page, 'knowledge search')
