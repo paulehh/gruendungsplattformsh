@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { ComparisonSummary, DimensionComparison } from '#layers/readiness/shared/logic'
-import type { ModelDimensionDto } from '#layers/readiness/shared/types'
+import type { DimensionHintDto, ModelDimensionDto } from '#layers/readiness/shared/types'
 import { MAX_LEVEL } from '#layers/readiness/shared/types'
 
 /**
@@ -11,6 +11,8 @@ import { MAX_LEVEL } from '#layers/readiness/shared/types'
 const props = defineProps<{
   comparison: ComparisonSummary
   dimensions: ModelDimensionDto[]
+  /** Hints of other modules per dimension (e.g. the state of the team's IP rights). */
+  hints?: DimensionHintDto[]
 }>()
 
 const { t } = useI18n()
@@ -47,6 +49,29 @@ function badge(row: DimensionComparison): {
       distance,
     ),
   }
+}
+
+function hintsFor(dimensionId: string): DimensionHintDto[] {
+  const key = props.dimensions.find((d) => d.id === dimensionId)?.key
+  return key ? (props.hints ?? []).filter((hint) => hint.dimensionKey === key) : []
+}
+
+/** Formats the calendar-day parameters of a hint. */
+function hintParams(
+  hint: DimensionHintDto,
+  params: Record<string, string | number> | undefined,
+): Record<string, string | number> {
+  const result = { ...params }
+  for (const name of hint.dayParams ?? []) {
+    const value = result[name]
+    if (typeof value === 'string') result[name] = format.day(value)
+  }
+  return result
+}
+
+function hintText(hint: DimensionHintDto): string {
+  const params = hintParams(hint, hint.params)
+  return hint.count === undefined ? t(hint.textKey, params) : t(hint.textKey, params, hint.count)
 }
 
 const summaryText = computed(() => {
@@ -154,6 +179,19 @@ const summaryText = computed(() => {
             {{ $t(`readiness.direction.${row.direction}`) }}
           </span>
         </p>
+
+        <div v-for="hint in hintsFor(row.dimensionId)" :key="hint.id" class="rd-row__hint">
+          <UiIcon :name="hint.icon" size="sm" class="rd-row__hint-icon" />
+          <div>
+            <p class="kern-body kern-body--small">{{ hintText(hint) }}</p>
+            <p v-if="hint.detailKey" class="kern-body kern-body--small">
+              {{ t(hint.detailKey, hintParams(hint, hint.detailParams)) }}
+            </p>
+            <NuxtLink :to="hint.to" class="kern-link kern-body--small">
+              {{ t(hint.linkKey) }}
+            </NuxtLink>
+          </div>
+        </div>
 
         <details v-if="row.selfRationale || row.externalRationale" class="rd-row__details">
           <summary>

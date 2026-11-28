@@ -23,6 +23,7 @@ import type {
   TeamStatusDto,
 } from '../../shared/types'
 import { readinessAssessment, readinessRating, readinessRound } from '../db/schema'
+import { loadDimensionHints } from './dimension-hints'
 import { requireActiveModel } from './model'
 
 type RoundRow = typeof readinessRound.$inferSelect
@@ -158,6 +159,7 @@ export async function getTeamReadiness(
     team: { id: found.id, name: found.name, tagline: details?.tagline ?? '' },
     model,
     rounds: toRoundDtos(loaded, viewerSide(ctx)),
+    hints: await loadDimensionHints(db, ctx, teamId),
     permissions: {
       canSelfAssess: ctx.can('readiness.self.assess', { teamId }),
       canExternalAssess: ctx.can('readiness.external.assess', { teamId }),

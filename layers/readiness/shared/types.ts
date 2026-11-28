@@ -126,11 +126,36 @@ export interface AssessmentFormDto {
 }
 
 /** Everything the team readiness page needs. */
+/**
+ * A hint another module shows next to a dimension (see
+ * server/services/dimension-hints.ts). Texts are i18n keys of that module.
+ */
+export interface DimensionHintDto {
+  id: string
+  /** Key of the dimension in the model, e.g. `ip`. */
+  dimensionKey: string
+  /** i18n key and parameters of the text; `count` selects the plural form. */
+  textKey: string
+  params: Record<string, string | number>
+  count?: number
+  /** Optional second line (i18n key + parameters). */
+  detailKey?: string
+  detailParams?: Record<string, string | number>
+  /** Parameters that hold a calendar day (`YYYY-MM-DD`) and are formatted by the client. */
+  dayParams?: string[]
+  /** Link to the module's view and the i18n key of its label. */
+  to: string
+  linkKey: string
+  icon: string
+}
+
 export interface TeamReadinessDto {
   team: { id: string; name: string; tagline: string }
   model: ModelDto
   /** Newest first. */
   rounds: RoundDto[]
+  /** Hints of other modules per dimension. */
+  hints: DimensionHintDto[]
   permissions: {
     canSelfAssess: boolean
     canExternalAssess: boolean

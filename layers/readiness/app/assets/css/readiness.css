@@ -111,6 +111,21 @@
   gap: var(--kern-metric-space-x-small) var(--kern-metric-space-default);
   margin: 0;
 }
+.rd-row__hint {
+  display: flex;
+  gap: var(--kern-metric-space-small);
+  align-items: flex-start;
+  padding: var(--kern-metric-space-x-small) var(--kern-metric-space-small);
+  border-left: 4px solid var(--kern-color-layout-border);
+  background: var(--kern-color-layout-background-hued, transparent);
+}
+.rd-row__hint p {
+  margin: 0;
+}
+.rd-row__hint-icon {
+  flex: none;
+  margin-top: 0.125rem;
+}
 .rd-row__details > summary,
 .rd-table-view > summary {
   cursor: pointer;

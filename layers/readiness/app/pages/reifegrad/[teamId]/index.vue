@@ -170,7 +170,11 @@ const externalHidden = computed(
                 />
               </UiCard>
               <UiCard :title="t('readiness.comparison.byDimension')" :level="3">
-                <ReadinessComparison :comparison="comparison" :dimensions="dimensions" />
+                <ReadinessComparison
+                  :comparison="comparison"
+                  :dimensions="dimensions"
+                  :hints="data?.hints"
+                />
               </UiCard>
             </div>
           </section>
