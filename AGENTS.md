@@ -73,7 +73,8 @@ dessen `server/services/*` oder `shared/*`, nie direkt auf dessen Tabellen.
 permissions, nav, teamTabs?, dashboard? })`. Rechte heißen `<id>.<entität>.<verb>`; Regeln aus
    `rules.*` (`advisorsAndOwnTeam`, `advisorsOnly`, `adminOnly`, `everyone`, `ownTeamOnly`).
 3. `server/db/schema.ts`: Tabellen mit `organizationId` + `tenantIsolation('<tabelle>', t.organizationId)`
-   (Helfer in `layers/core/server/db/helpers.ts`). Danach `pnpm db:generate` und `pnpm db:migrate`.
+   (Helfer in `layers/core/server/db/helpers.ts`). In `schema.ts` **relative Importe** verwenden
+   (drizzle-kit löst den Alias `#layers/…` nicht auf). Danach `pnpm db:generate` und `pnpm db:migrate`.
 4. `shared/schemas.ts`: Zod-Schemas und DTO-Typen. `server/services/*.ts`: Fachlogik mit
    `(db: Tx, ctx: RequestContext, …)`. `server/api/**`: `defineApiHandler({ module: '<id>', access }, …)`.
 5. Seiten unter `app/pages/` mit `definePageMeta({ module: '<id>', access: '<id>.x.read' })`.

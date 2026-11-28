@@ -1,0 +1,7 @@
+{
+  "name": "@gp/readiness",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Readiness model (innovation readiness levels): self and external assessment, comparison, suggestions"
+}

@@ -366,6 +366,10 @@ body {
 .ui-card__body > :first-child {
   margin-top: 0;
 }
+/* Buttons in card footers keep their natural width instead of stretching. */
+.ui-card .kern-card__footer .kern-btn {
+  flex: 0 1 auto;
+}
 .ui-empty {
   display: flex;
   flex-direction: column;
@@ -713,4 +717,100 @@ body {
 .task-list__actions .kern-form-input,
 .task-list__filter {
   min-width: 12rem;
+}
+
+/* ---------- Charts ----------
+ * Series colors are a fixed, validated pair (colorblind-safe, ≥ 3:1 on white;
+ * checked with the dataviz palette validator). They are deliberately NOT the
+ * organization's brand color: identity must stay readable for every theme.
+ * Series also differ by line style and marker shape, never by color alone. */
+:root {
+  --gp-series-1: #2a78d6;
+  --gp-series-2: #eb6834;
+  --gp-chart-grid: var(--kern-color-neutral-150, #dcdde2);
+  --gp-chart-grid-strong: var(--kern-color-neutral-250, #b9bbc4);
+  --gp-chart-surface: var(--kern-color-layout-background-default);
+}
+.ui-chart {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.ui-radar {
+  max-width: 30rem;
+  margin-inline: auto;
+}
+.ui-chart__grid {
+  fill: none;
+  stroke: var(--gp-chart-grid);
+  stroke-width: 1;
+}
+.ui-chart__grid--strong {
+  stroke: var(--gp-chart-grid-strong);
+}
+.ui-chart__tick {
+  fill: var(--kern-color-layout-text-muted);
+  font-size: 12px;
+}
+.ui-chart__label {
+  fill: var(--kern-color-layout-text-default);
+  font-size: 15px;
+  font-weight: 500;
+}
+.ui-chart__series--1 {
+  --series: var(--gp-series-1);
+}
+.ui-chart__series--2 {
+  --series: var(--gp-series-2);
+}
+.ui-chart__area {
+  fill: var(--series);
+  fill-opacity: 0.1;
+  stroke: var(--series);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+.ui-chart__series--2 .ui-chart__area,
+.ui-chart__series--2 .ui-chart__line {
+  stroke-dasharray: 6 4;
+}
+.ui-chart__line {
+  fill: none;
+  stroke: var(--series);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.ui-chart__marker {
+  fill: var(--series);
+  stroke: var(--gp-chart-surface);
+  stroke-width: 2;
+}
+.ui-chart__hit {
+  fill: transparent;
+  stroke: none;
+}
+.ui-chart__tooltip {
+  pointer-events: none;
+}
+.ui-chart__tooltip > rect {
+  fill: var(--kern-color-layout-background-default);
+  stroke: var(--kern-color-layout-border);
+  stroke-width: 1;
+  filter: drop-shadow(0 2px 6px rgb(0 0 0 / 18%));
+}
+.ui-chart__tooltip-title {
+  fill: var(--kern-color-layout-text-default);
+  font-size: 13px;
+  font-weight: 600;
+}
+.ui-chart__tooltip-text {
+  fill: var(--kern-color-layout-text-muted);
+  font-size: 12px;
+}
+.ui-chart__tooltip-value {
+  fill: var(--kern-color-layout-text-default);
+  font-size: 13px;
+  font-weight: 600;
 }

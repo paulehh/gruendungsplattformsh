@@ -1,0 +1,298 @@
+{
+  "readiness": {
+    "module": {
+      "name": "Reifegrad",
+      "description": "Readiness-Modell mit Selbst- und Fremdbewertung, Vergleich, Verlauf und Vorschlägen fürs nächste Level"
+    },
+    "nav": { "main": "Reifegrad", "model": "Reifegrad-Modell" },
+    "dimension": "Dimension",
+    "levelN": "Stufe {n}",
+    "kind": { "self": "Selbstbewertung", "external": "Fremdbewertung" },
+    "roundStatus": { "open": "läuft", "closed": "abgeschlossen" },
+    "assessmentStatus": {
+      "none": "nicht begonnen",
+      "draft": "in Arbeit",
+      "submitted": "abgegeben"
+    },
+    "fields": { "rationale": "Begründung", "evidence": "Belege" },
+    "deviation": {
+      "aligned": "Übereinstimmend",
+      "minor": "Eine Stufe Abweichung | {n} Stufen Abweichung",
+      "major": "Deutliche Abweichung: eine Stufe | Deutliche Abweichung: {n} Stufen",
+      "onlySelf": "Nur Selbstbewertung",
+      "onlyExternal": "Nur Fremdbewertung",
+      "none": "Noch nicht bewertet"
+    },
+    "direction": {
+      "self_higher": "Das Team schätzt sich höher ein.",
+      "external_higher": "Das Beratungsteam schätzt höher ein."
+    },
+    "status": {
+      "noRound": "Noch keine Bewertungsrunde",
+      "title": {
+        "start_self": "Selbstbewertung starten",
+        "continue_self": "Selbstbewertung noch nicht abgegeben",
+        "wait_for_external": "Selbstbewertung abgegeben",
+        "start_external": "Fremdbewertung starten",
+        "continue_external": "Fremdbewertung noch nicht abgegeben",
+        "wait_for_self": "Fremdbewertung abgegeben",
+        "start_new_round": "Runde abgeschlossen"
+      },
+      "text": {
+        "start_self": "Schätzen Sie in sechs Dimensionen ein, wo Ihr Vorhaben steht – jeweils mit kurzer Begründung. Das dauert etwa 20 Minuten; Sie können jederzeit zwischenspeichern.",
+        "continue_self": "Ihr Entwurf ist gespeichert. Erst nach dem Abgeben sieht Ihr Beratungsteam die Selbstbewertung.",
+        "wait_for_external": "Ihr Beratungsteam ergänzt jetzt seine Einschätzung. Den Vergleich sehen Sie hier, sobald sie vorliegt.",
+        "start_external": "Starten Sie Ihre Einschätzung. Die Selbstbewertung des Teams wird daneben angezeigt, sobald das Team sie abgegeben hat.",
+        "start_external_ready": "Das Team hat seine Selbstbewertung abgegeben. Ihre Fremdbewertung steht noch aus – die Selbstbewertung sehen Sie beim Bewerten daneben.",
+        "continue_external": "Ihr Entwurf ist gespeichert. Das Team sieht die Fremdbewertung erst, nachdem Sie sie abgegeben haben.",
+        "wait_for_self": "Die Selbstbewertung des Teams fehlt noch. Sobald sie abgegeben ist, wird die Runde automatisch abgeschlossen und der Vergleich für beide Seiten sichtbar.",
+        "start_new_round": "Der Vergleich steht unten. Wenn sich das Vorhaben weiterentwickelt hat, starten Sie eine neue Runde – der Verlauf zeigt dann den Fortschritt."
+      },
+      "action": {
+        "start_self": { "self": "Selbstbewertung starten" },
+        "continue_self": { "self": "Selbstbewertung fortsetzen" },
+        "start_external": { "external": "Fremdbewertung starten" },
+        "continue_external": { "external": "Fremdbewertung fortsetzen" },
+        "start_new_round": {
+          "self": "Neue Selbstbewertung starten",
+          "external": "Neue Fremdbewertung starten"
+        }
+      },
+      "state": {
+        "none": "noch nicht begonnen",
+        "draft": "in Arbeit",
+        "draftProgress": "in Arbeit – {done} von {total} Dimensionen bewertet",
+        "submitted": "abgegeben am {date}"
+      },
+      "closeRound": "Runde ohne Selbstbewertung abschließen",
+      "closeConfirm": "Runde jetzt abschließen? Das Team kann für diese Runde dann keine Selbstbewertung mehr abgeben.",
+      "closed": "Die Runde ist abgeschlossen."
+    },
+    "team": {
+      "title": "Reifegrad: {team}",
+      "lead": "Modell: {model}. Selbst- und Fremdbewertung im Vergleich, Vorschläge fürs nächste Level und der Verlauf über die Bewertungsrunden.",
+      "round": "Bewertungsrunde",
+      "tabs": {
+        "label": "Ansichten der Reifegrad-Bewertung",
+        "comparison": "Vergleich",
+        "suggestions": "Vorschläge",
+        "history": "Verlauf"
+      },
+      "empty": {
+        "title": "Noch keine abgegebene Bewertung",
+        "team": "Sobald Sie Ihre Selbstbewertung abgegeben haben, sehen Sie hier Ihr Reifegrad-Profil – und nach der Einschätzung Ihres Beratungsteams den Vergleich.",
+        "advisory": "Sobald das Team seine Selbstbewertung oder Sie Ihre Fremdbewertung abgegeben haben, erscheinen hier Profil und Vergleich."
+      }
+    },
+    "comparison": {
+      "title": "Vergleich: {round}",
+      "profile": "Profil",
+      "byDimension": "Dimension für Dimension",
+      "radarTitle": "Reifegrad-Profil von {team}, {round}: Selbst- und Fremdbewertung je Dimension auf einer Skala von 1 bis 9",
+      "selfAverage": "Durchschnitt Selbstbewertung:",
+      "externalAverage": "Durchschnitt Fremdbewertung:",
+      "summary": "{major} deutliche, {minor} leichte Abweichungen, {aligned} Dimensionen übereinstimmend",
+      "showRationales": "Begründungen anzeigen: {dimension}",
+      "selfRationale": "Begründung des Teams",
+      "externalRationale": "Begründung des Beratungsteams",
+      "showTable": "Als Tabelle anzeigen",
+      "tableCaption": "Selbst- und Fremdbewertung je Dimension",
+      "deviation": "Abweichung",
+      "majorTitle": "Eine Dimension weicht deutlich ab | {n} Dimensionen weichen deutlich ab",
+      "majorText": "Abweichungen von zwei oder mehr Stufen sind ein guter Anlass für das nächste Beratungsgespräch: Welche Belege fehlen, welche Annahmen unterscheiden sich?",
+      "externalHidden": {
+        "title": "Die Fremdbewertung liegt vor",
+        "text": "Sie wird sichtbar, sobald Sie Ihre eigene Selbstbewertung für diese Runde abgegeben haben – so bleibt Ihre Einschätzung unbeeinflusst."
+      }
+    },
+    "history": {
+      "title": "Verlauf über die Bewertungsrunden",
+      "chartTitle": "Stufe je Dimension",
+      "single": "Der Verlauf entsteht ab der zweiten Bewertungsrunde.",
+      "latest": "zuletzt: Selbst {self} · Fremd {external}",
+      "axisHint": "Senkrecht: Stufe 1 bis 9. Waagerecht: Bewertungsrunden in zeitlicher Reihenfolge (siehe Tabelle).",
+      "rounds": "Bewertungsrunden",
+      "number": "Nr.",
+      "started": "Begonnen",
+      "status": "Status"
+    },
+    "suggestions": {
+      "title": "Vorschläge fürs nächste Level",
+      "lead": "Aus den Kriterien der jeweils nächsten Stufe entstehen konkrete Vorschläge. Das Beratungsteam prüft sie, gibt sie frei und weist sie dem Team als Aufgaben oder Meilensteine zu.",
+      "generateTitle": "Vorschläge erzeugen",
+      "generateText": "Grundlage ist die Fremdbewertung der gewählten Runde – liegt sie noch nicht vor, die Selbstbewertung. Bereits vorhandene Vorschläge werden nicht doppelt angelegt.",
+      "includeAi": "KI-Empfehlungen aus der Wissensdatenbank ergänzen",
+      "includeAiHint": "Der Assistent schlägt passende Maßnahmen mit Quellenangabe vor. Welche Daten er dafür verwenden darf, regeln die KI-Einstellungen Ihrer Organisation.",
+      "needsAssessment": "Für diese Runde ist noch keine Bewertung abgegeben.",
+      "generate": "Vorschläge erzeugen",
+      "generated": "{rule} Vorschläge aus den Kriterien und {ai} KI-Empfehlungen angelegt.",
+      "nothingNew": "Es gibt keine neuen Vorschläge – alle Kriterien der nächsten Stufen sind bereits erfasst.",
+      "aiFailed": "Die KI-Empfehlungen konnten nicht erzeugt werden. Die Vorschläge aus den Kriterien wurden trotzdem angelegt.",
+      "target": "Ziel: Stufe {n}",
+      "source": {
+        "rule": "Aus den Kriterien",
+        "ai": "KI-Empfehlung",
+        "manual": "Vom Beratungsteam"
+      },
+      "status": {
+        "proposed": "Vorschlag",
+        "approved": "Freigegeben",
+        "rejected": "Abgelehnt",
+        "converted": "Als Aufgabe zugewiesen"
+      },
+      "sources": "Quellen:",
+      "approve": "Freigeben",
+      "reject": "Ablehnen",
+      "restore": "Wieder vorschlagen",
+      "assign": "Als Aufgabe zuweisen",
+      "editTitle": "Vorschlag bearbeiten",
+      "assignTitle": "Als Aufgabe zuweisen",
+      "assignText": "Die Aufgabe erscheint in der Aufgabenliste des Teams. Der Vorschlag gilt damit als freigegeben.",
+      "fields": { "title": "Titel", "description": "Beschreibung" },
+      "done": {
+        "proposed": "Der Vorschlag ist wieder offen.",
+        "approved": "Der Vorschlag ist für das Team freigegeben.",
+        "rejected": "Der Vorschlag ist abgelehnt.",
+        "converted": "Die Aufgabe ist dem Team zugewiesen."
+      },
+      "empty": {
+        "title": "Noch keine Vorschläge",
+        "advisory": "Erzeugen Sie Vorschläge aus den Kriterien der nächsten Stufe. Sie können sie anschließend bearbeiten, freigeben und als Aufgaben zuweisen.",
+        "team": "Ihr Beratungsteam prüft die Vorschläge für diese Runde und gibt sie frei. Freigegebene Vorschläge und zugewiesene Aufgaben erscheinen dann hier."
+      }
+    },
+    "overview": {
+      "title": "Reifegrad",
+      "leadAdvisory": "Stand aller betreuten Teams. Teams, bei denen Ihre Fremdbewertung aussteht, stehen oben.",
+      "leadTeam": "Der Reifegrad Ihrer Gründungsvorhaben.",
+      "caption": "Reifegrad je Team: Status der aktuellen Runde und Stufe je Dimension",
+      "team": "Team",
+      "status": "Aktuelle Runde",
+      "average": "Ø",
+      "deviations": "Abweichungen",
+      "major": "eine deutliche | {n} deutliche",
+      "hint": "Die Stufen stammen aus der Fremdbewertung der jüngsten Runde mit abgegebener Bewertung – liegt keine vor, aus der Selbstbewertung.",
+      "state": {
+        "none": "Noch keine Bewertung",
+        "needsExternal": "Fremdbewertung ausstehend",
+        "open": "Runde läuft",
+        "closed": "Abgeschlossen"
+      },
+      "empty": {
+        "title": "Noch keine Teams",
+        "advisory": "Legen Sie unter „Teams“ ein Gründungsteam an. Danach können Team und Beratung den Reifegrad bewerten.",
+        "team": "Ihrem Konto ist noch kein Gründungsteam zugeordnet. Bitte wenden Sie sich an Ihr Beratungsteam."
+      }
+    },
+    "wizard": {
+      "title": { "self": "Selbstbewertung", "external": "Fremdbewertung" },
+      "lead": "{team} · {round}. Wählen Sie je Dimension die Stufe, deren Kriterien erfüllt sind, und begründen Sie Ihre Einschätzung.",
+      "back": "Zurück zur Reifegrad-Ansicht",
+      "steps": "Schritte der Bewertung",
+      "stepOf": "Schritt {step} von {total}",
+      "stepDone": "ausgefüllt",
+      "stepOpen": "noch offen",
+      "summary": "Prüfen und abgeben",
+      "summaryCaption": "Zusammenfassung Ihrer Bewertung je Dimension",
+      "levelLegend": "Welche Stufe ist erreicht?",
+      "levelHint": "Eine Stufe gilt als erreicht, wenn ihre Kriterien und die aller niedrigeren Stufen erfüllt sind.",
+      "selfMarker": "Selbstbewertung des Teams",
+      "selfPanel": {
+        "title": "Selbstbewertung des Teams",
+        "missing": "Das Team hat für diese Runde noch keine Selbstbewertung abgegeben."
+      },
+      "rationaleHint": {
+        "self": "Woran machen Sie das fest? Mindestens ein Satz – je konkreter, desto hilfreicher für das Beratungsgespräch.",
+        "external": "Worauf stützt sich Ihre Einschätzung? Das Team liest diese Begründung im Vergleich."
+      },
+      "evidenceHint": "Zum Beispiel Links, Dokumente, Zahlen oder Gesprächsnotizen.",
+      "yourLevel": { "self": "Ihre Einschätzung", "external": "Ihre Fremdbewertung" },
+      "saveAndNext": "Speichern und weiter",
+      "saveAndLeave": "Speichern und später fortsetzen",
+      "leave": "Zur Reifegrad-Ansicht",
+      "draftSaved": "Ihr Entwurf ist gespeichert.",
+      "missing": { "level_missing": "Stufe fehlt", "rationale_missing": "Begründung fehlt" },
+      "incomplete": {
+        "title": "Eine Dimension ist noch nicht vollständig | {n} Dimensionen sind noch nicht vollständig",
+        "text": "Jede Dimension braucht eine Stufe und eine Begründung. Die offenen Stellen sind in der Tabelle markiert."
+      },
+      "final": {
+        "title": "Bereit zum Abgeben",
+        "self": "Nach dem Abgeben können Sie die Selbstbewertung nicht mehr ändern. Ihr Beratungsteam sieht sie dann und ergänzt seine Einschätzung.",
+        "external": "Nach dem Abgeben können Sie die Fremdbewertung nicht mehr ändern. Das Team sieht sie, sobald es seine eigene Selbstbewertung abgegeben hat."
+      },
+      "submit": { "self": "Selbstbewertung abgeben", "external": "Fremdbewertung abgeben" },
+      "submitted": "Die Bewertung ist abgegeben.",
+      "submittedClosed": "Die Bewertung ist abgegeben. Beide Einschätzungen liegen vor – der Vergleich ist jetzt sichtbar.",
+      "readOnly": {
+        "title": "Diese Bewertung ist abgegeben",
+        "text": "Sie kann nicht mehr geändert werden. Für eine neue Einschätzung starten Sie nach Abschluss der Runde eine neue Bewertungsrunde."
+      }
+    },
+    "model": {
+      "title": "Reifegrad-Modell",
+      "lead": "Dimensionen, Stufen und Kriterien, nach denen Ihre Organisation Gründungsvorhaben bewertet. Änderungen gelten sofort für alle Teams.",
+      "general": "Allgemein",
+      "structure": {
+        "title": "Texte sind anpassbar, die Struktur bleibt",
+        "text": "Sie können alle Bezeichnungen, Beschreibungen und Kriterien ändern. Die Anzahl der Dimensionen und die neun Stufen bleiben bestehen, damit frühere Bewertungen vergleichbar bleiben."
+      },
+      "fields": {
+        "name": "Name des Modells",
+        "description": "Beschreibung",
+        "dimensionName": "Name der Dimension",
+        "shortName": "Kurzname",
+        "shortNameHint": "Erscheint in Diagrammen und Tabellen, höchstens 24 Zeichen.",
+        "dimensionDescription": "Leitfrage oder Beschreibung",
+        "levelTitle": "Titel der Stufe",
+        "levelDescription": "Beschreibung",
+        "criteria": "Kriterien",
+        "criteriaHint": "Ein Kriterium pro Zeile. Aus den Kriterien der nächsten Stufe entstehen die Vorschläge."
+      }
+    },
+    "tab": {
+      "open": "Zur Reifegrad-Ansicht",
+      "summary": "Stufen je Dimension",
+      "levels": "Selbst {self} · Fremd {external}",
+      "major": "deutliche Abweichung"
+    },
+    "widget": {
+      "open": "Reifegrad ansehen",
+      "average": "Ø Stufe {value}",
+      "founder": {
+        "title": "Reifegrad Ihres Vorhabens",
+        "none": "Noch keine Selbstbewertung in dieser Runde – starten Sie mit Ihrer Einschätzung.",
+        "draft": "Ihre Selbstbewertung ist begonnen, aber noch nicht abgegeben.",
+        "waiting": "Selbstbewertung abgegeben. Ihr Beratungsteam ergänzt seine Einschätzung.",
+        "closed": "Die letzte Runde ist abgeschlossen. Vergleich und Vorschläge stehen bereit."
+      },
+      "advisory": {
+        "title": "Reifegrad der Teams",
+        "waiting": "Fremdbewertung ausstehend",
+        "nothingWaiting": "Aktuell wartet kein Team auf Ihre Fremdbewertung.",
+        "deviating": "Deutliche Abweichungen in der letzten Runde",
+        "all": "Alle Teams anzeigen"
+      }
+    }
+  },
+  "audit": {
+    "actions": {
+      "readiness": { "model": { "updated": "Reifegrad-Modell geändert" } }
+    }
+  },
+  "errors": {
+    "assessment_not_found": "Die Bewertung wurde nicht gefunden.",
+    "assessment_already_submitted": "Diese Bewertung ist für die laufende Runde bereits abgegeben.",
+    "assessment_not_editable": "Diese Bewertung kann nicht mehr geändert werden.",
+    "assessment_incomplete": "Bitte ergänzen Sie in jeder Dimension Stufe und Begründung.",
+    "round_not_found": "Die Bewertungsrunde wurde nicht gefunden.",
+    "round_without_assessment": "Eine Runde ohne abgegebene Bewertung kann nicht abgeschlossen werden.",
+    "no_assessment_submitted": "Für diese Runde ist noch keine Bewertung abgegeben.",
+    "suggestion_not_found": "Der Vorschlag wurde nicht gefunden.",
+    "suggestion_already_converted": "Dieser Vorschlag ist bereits als Aufgabe zugewiesen.",
+    "suggestion_rejected": "Abgelehnte Vorschläge können nicht zugewiesen werden.",
+    "readiness_model_missing": "Für Ihre Organisation ist noch kein Reifegrad-Modell eingerichtet.",
+    "readiness_model_structure": "Die Struktur des Modells (Dimensionen, Stufen) kann hier nicht geändert werden.",
+    "unknown_dimension": "Unbekannte Dimension."
+  }
+}

@@ -4,6 +4,11 @@ CREATE TYPE "public"."task_audience" AS ENUM('team', 'advisors');--> statement-b
 CREATE TYPE "public"."task_kind" AS ENUM('task', 'milestone', 'consultation');--> statement-breakpoint
 CREATE TYPE "public"."task_status" AS ENUM('open', 'in_progress', 'done', 'cancelled');--> statement-breakpoint
 CREATE TYPE "public"."team_status" AS ENUM('active', 'paused', 'archived');--> statement-breakpoint
+CREATE TYPE "public"."readiness_assessment_kind" AS ENUM('self', 'external');--> statement-breakpoint
+CREATE TYPE "public"."readiness_assessment_status" AS ENUM('draft', 'submitted');--> statement-breakpoint
+CREATE TYPE "public"."readiness_round_status" AS ENUM('open', 'closed');--> statement-breakpoint
+CREATE TYPE "public"."readiness_suggestion_source" AS ENUM('rule', 'ai', 'manual');--> statement-breakpoint
+CREATE TYPE "public"."readiness_suggestion_status" AS ENUM('proposed', 'approved', 'rejected', 'converted');--> statement-breakpoint
 CREATE TABLE "account" (
 	"id" uuid PRIMARY KEY DEFAULT gen_random_uuid() NOT NULL,
 	"user_id" uuid NOT NULL,
@@ -190,6 +195,99 @@ CREATE TABLE "verification" (
 	"updated_at" timestamp with time zone DEFAULT now() NOT NULL
 );
 --> statement-breakpoint
+CREATE TABLE "readiness_assessment" (
+	"id" uuid PRIMARY KEY DEFAULT gen_random_uuid() NOT NULL,
+	"organization_id" uuid NOT NULL,
+	"round_id" uuid NOT NULL,
+	"team_id" uuid NOT NULL,
+	"kind" "readiness_assessment_kind" NOT NULL,
+	"status" "readiness_assessment_status" DEFAULT 'draft' NOT NULL,
+	"assessor_id" uuid,
+	"submitted_at" timestamp with time zone,
+	"created_at" timestamp with time zone DEFAULT now() NOT NULL,
+	"updated_at" timestamp with time zone DEFAULT now() NOT NULL
+);
+--> statement-breakpoint
+ALTER TABLE "readiness_assessment" ENABLE ROW LEVEL SECURITY;--> statement-breakpoint
+CREATE TABLE "readiness_dimension" (
+	"id" uuid PRIMARY KEY DEFAULT gen_random_uuid() NOT NULL,
+	"organization_id" uuid NOT NULL,
+	"model_id" uuid NOT NULL,
+	"key" text NOT NULL,
+	"name" text NOT NULL,
+	"short_name" text NOT NULL,
+	"description" text DEFAULT '' NOT NULL,
+	"position" integer NOT NULL
+);
+--> statement-breakpoint
+ALTER TABLE "readiness_dimension" ENABLE ROW LEVEL SECURITY;--> statement-breakpoint
+CREATE TABLE "readiness_level" (
+	"id" uuid PRIMARY KEY DEFAULT gen_random_uuid() NOT NULL,
+	"organization_id" uuid NOT NULL,
+	"dimension_id" uuid NOT NULL,
+	"level" integer NOT NULL,
+	"title" text NOT NULL,
+	"description" text DEFAULT '' NOT NULL,
+	"criteria" jsonb DEFAULT '[]'::jsonb NOT NULL
+);
+--> statement-breakpoint
+ALTER TABLE "readiness_level" ENABLE ROW LEVEL SECURITY;--> statement-breakpoint
+CREATE TABLE "readiness_model" (
+	"id" uuid PRIMARY KEY DEFAULT gen_random_uuid() NOT NULL,
+	"organization_id" uuid NOT NULL,
+	"name" text NOT NULL,
+	"description" text DEFAULT '' NOT NULL,
+	"is_active" boolean DEFAULT true NOT NULL,
+	"created_at" timestamp with time zone DEFAULT now() NOT NULL,
+	"updated_at" timestamp with time zone DEFAULT now() NOT NULL
+);
+--> statement-breakpoint
+ALTER TABLE "readiness_model" ENABLE ROW LEVEL SECURITY;--> statement-breakpoint
+CREATE TABLE "readiness_rating" (
+	"id" uuid PRIMARY KEY DEFAULT gen_random_uuid() NOT NULL,
+	"organization_id" uuid NOT NULL,
+	"assessment_id" uuid NOT NULL,
+	"dimension_id" uuid NOT NULL,
+	"level" integer,
+	"rationale" text DEFAULT '' NOT NULL,
+	"evidence" text DEFAULT '' NOT NULL,
+	"updated_at" timestamp with time zone DEFAULT now() NOT NULL
+);
+--> statement-breakpoint
+ALTER TABLE "readiness_rating" ENABLE ROW LEVEL SECURITY;--> statement-breakpoint
+CREATE TABLE "readiness_round" (
+	"id" uuid PRIMARY KEY DEFAULT gen_random_uuid() NOT NULL,
+	"organization_id" uuid NOT NULL,
+	"team_id" uuid NOT NULL,
+	"model_id" uuid NOT NULL,
+	"title" text NOT NULL,
+	"status" "readiness_round_status" DEFAULT 'open' NOT NULL,
+	"started_by" uuid,
+	"started_at" timestamp with time zone DEFAULT now() NOT NULL,
+	"closed_at" timestamp with time zone
+);
+--> statement-breakpoint
+ALTER TABLE "readiness_round" ENABLE ROW LEVEL SECURITY;--> statement-breakpoint
+CREATE TABLE "readiness_suggestion" (
+	"id" uuid PRIMARY KEY DEFAULT gen_random_uuid() NOT NULL,
+	"organization_id" uuid NOT NULL,
+	"team_id" uuid NOT NULL,
+	"round_id" uuid NOT NULL,
+	"dimension_id" uuid NOT NULL,
+	"target_level" integer NOT NULL,
+	"source" "readiness_suggestion_source" NOT NULL,
+	"title" text NOT NULL,
+	"description" text DEFAULT '' NOT NULL,
+	"sources" jsonb DEFAULT '[]'::jsonb NOT NULL,
+	"status" "readiness_suggestion_status" DEFAULT 'proposed' NOT NULL,
+	"task_id" uuid,
+	"created_by" uuid,
+	"updated_by" uuid,
+	"created_at" timestamp with time zone DEFAULT now() NOT NULL,
+	"updated_at" timestamp with time zone DEFAULT now() NOT NULL
+);
+--> statement-breakpoint
+ALTER TABLE "readiness_suggestion" ENABLE ROW LEVEL SECURITY;--> statement-breakpoint
 ALTER TABLE "account" ADD CONSTRAINT "account_user_id_user_id_fk" FOREIGN KEY ("user_id") REFERENCES "public"."user"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
 ALTER TABLE "audit_log" ADD CONSTRAINT "audit_log_organization_id_organization_id_fk" FOREIGN KEY ("organization_id") REFERENCES "public"."organization"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
 ALTER TABLE "audit_log" ADD CONSTRAINT "audit_log_actor_id_user_id_fk" FOREIGN KEY ("actor_id") REFERENCES "public"."user"("id") ON DELETE set null ON UPDATE no action;--> statement-breakpoint
@@ -214,6 +312,29 @@ ALTER TABLE "team_member" ADD CONSTRAINT "team_member_team_id_team_id_fk" FOREIG
 ALTER TABLE "team_member" ADD CONSTRAINT "team_member_user_id_user_id_fk" FOREIGN KEY ("user_id") REFERENCES "public"."user"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
 ALTER TABLE "team_phase" ADD CONSTRAINT "team_phase_organization_id_organization_id_fk" FOREIGN KEY ("organization_id") REFERENCES "public"."organization"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
 ALTER TABLE "university" ADD CONSTRAINT "university_organization_id_organization_id_fk" FOREIGN KEY ("organization_id") REFERENCES "public"."organization"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
+ALTER TABLE "readiness_assessment" ADD CONSTRAINT "readiness_assessment_organization_id_organization_id_fk" FOREIGN KEY ("organization_id") REFERENCES "public"."organization"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
+ALTER TABLE "readiness_assessment" ADD CONSTRAINT "readiness_assessment_round_id_readiness_round_id_fk" FOREIGN KEY ("round_id") REFERENCES "public"."readiness_round"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
+ALTER TABLE "readiness_assessment" ADD CONSTRAINT "readiness_assessment_team_id_team_id_fk" FOREIGN KEY ("team_id") REFERENCES "public"."team"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
+ALTER TABLE "readiness_assessment" ADD CONSTRAINT "readiness_assessment_assessor_id_user_id_fk" FOREIGN KEY ("assessor_id") REFERENCES "public"."user"("id") ON DELETE set null ON UPDATE no action;--> statement-breakpoint
+ALTER TABLE "readiness_dimension" ADD CONSTRAINT "readiness_dimension_organization_id_organization_id_fk" FOREIGN KEY ("organization_id") REFERENCES "public"."organization"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
+ALTER TABLE "readiness_dimension" ADD CONSTRAINT "readiness_dimension_model_id_readiness_model_id_fk" FOREIGN KEY ("model_id") REFERENCES "public"."readiness_model"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
+ALTER TABLE "readiness_level" ADD CONSTRAINT "readiness_level_organization_id_organization_id_fk" FOREIGN KEY ("organization_id") REFERENCES "public"."organization"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
+ALTER TABLE "readiness_level" ADD CONSTRAINT "readiness_level_dimension_id_readiness_dimension_id_fk" FOREIGN KEY ("dimension_id") REFERENCES "public"."readiness_dimension"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
+ALTER TABLE "readiness_model" ADD CONSTRAINT "readiness_model_organization_id_organization_id_fk" FOREIGN KEY ("organization_id") REFERENCES "public"."organization"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
+ALTER TABLE "readiness_rating" ADD CONSTRAINT "readiness_rating_organization_id_organization_id_fk" FOREIGN KEY ("organization_id") REFERENCES "public"."organization"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
+ALTER TABLE "readiness_rating" ADD CONSTRAINT "readiness_rating_assessment_id_readiness_assessment_id_fk" FOREIGN KEY ("assessment_id") REFERENCES "public"."readiness_assessment"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
+ALTER TABLE "readiness_rating" ADD CONSTRAINT "readiness_rating_dimension_id_readiness_dimension_id_fk" FOREIGN KEY ("dimension_id") REFERENCES "public"."readiness_dimension"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
+ALTER TABLE "readiness_round" ADD CONSTRAINT "readiness_round_organization_id_organization_id_fk" FOREIGN KEY ("organization_id") REFERENCES "public"."organization"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
+ALTER TABLE "readiness_round" ADD CONSTRAINT "readiness_round_team_id_team_id_fk" FOREIGN KEY ("team_id") REFERENCES "public"."team"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
+ALTER TABLE "readiness_round" ADD CONSTRAINT "readiness_round_model_id_readiness_model_id_fk" FOREIGN KEY ("model_id") REFERENCES "public"."readiness_model"("id") ON DELETE restrict ON UPDATE no action;--> statement-breakpoint
+ALTER TABLE "readiness_round" ADD CONSTRAINT "readiness_round_started_by_user_id_fk" FOREIGN KEY ("started_by") REFERENCES "public"."user"("id") ON DELETE set null ON UPDATE no action;--> statement-breakpoint
+ALTER TABLE "readiness_suggestion" ADD CONSTRAINT "readiness_suggestion_organization_id_organization_id_fk" FOREIGN KEY ("organization_id") REFERENCES "public"."organization"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
+ALTER TABLE "readiness_suggestion" ADD CONSTRAINT "readiness_suggestion_team_id_team_id_fk" FOREIGN KEY ("team_id") REFERENCES "public"."team"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
+ALTER TABLE "readiness_suggestion" ADD CONSTRAINT "readiness_suggestion_round_id_readiness_round_id_fk" FOREIGN KEY ("round_id") REFERENCES "public"."readiness_round"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
+ALTER TABLE "readiness_suggestion" ADD CONSTRAINT "readiness_suggestion_dimension_id_readiness_dimension_id_fk" FOREIGN KEY ("dimension_id") REFERENCES "public"."readiness_dimension"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
+ALTER TABLE "readiness_suggestion" ADD CONSTRAINT "readiness_suggestion_task_id_task_id_fk" FOREIGN KEY ("task_id") REFERENCES "public"."task"("id") ON DELETE set null ON UPDATE no action;--> statement-breakpoint
+ALTER TABLE "readiness_suggestion" ADD CONSTRAINT "readiness_suggestion_created_by_user_id_fk" FOREIGN KEY ("created_by") REFERENCES "public"."user"("id") ON DELETE set null ON UPDATE no action;--> statement-breakpoint
+ALTER TABLE "readiness_suggestion" ADD CONSTRAINT "readiness_suggestion_updated_by_user_id_fk" FOREIGN KEY ("updated_by") REFERENCES "public"."user"("id") ON DELETE set null ON UPDATE no action;--> statement-breakpoint
 CREATE INDEX "account_user_idx" ON "account" USING btree ("user_id");--> statement-breakpoint
 CREATE INDEX "audit_log_org_created_idx" ON "audit_log" USING btree ("organization_id","created_at");--> statement-breakpoint
 CREATE INDEX "invitation_org_idx" ON "invitation" USING btree ("organization_id");--> statement-breakpoint
@@ -230,6 +351,14 @@ CREATE INDEX "team_member_user_idx" ON "team_member" USING btree ("user_id");-->
 CREATE INDEX "team_phase_org_idx" ON "team_phase" USING btree ("organization_id","position");--> statement-breakpoint
 CREATE INDEX "university_org_idx" ON "university" USING btree ("organization_id");--> statement-breakpoint
 CREATE INDEX "verification_identifier_idx" ON "verification" USING btree ("identifier");--> statement-breakpoint
+CREATE UNIQUE INDEX "readiness_assessment_round_kind_unique" ON "readiness_assessment" USING btree ("round_id","kind");--> statement-breakpoint
+CREATE UNIQUE INDEX "readiness_dimension_key_unique" ON "readiness_dimension" USING btree ("model_id","key");--> statement-breakpoint
+CREATE UNIQUE INDEX "readiness_level_unique" ON "readiness_level" USING btree ("dimension_id","level");--> statement-breakpoint
+CREATE UNIQUE INDEX "readiness_model_active_unique" ON "readiness_model" USING btree ("organization_id") WHERE "readiness_model"."is_active";--> statement-breakpoint
+CREATE UNIQUE INDEX "readiness_rating_unique" ON "readiness_rating" USING btree ("assessment_id","dimension_id");--> statement-breakpoint
+CREATE INDEX "readiness_round_team_idx" ON "readiness_round" USING btree ("team_id","started_at");--> statement-breakpoint
+CREATE UNIQUE INDEX "readiness_round_open_unique" ON "readiness_round" USING btree ("team_id") WHERE "readiness_round"."status" = 'open';--> statement-breakpoint
+CREATE INDEX "readiness_suggestion_team_idx" ON "readiness_suggestion" USING btree ("team_id","round_id");--> statement-breakpoint
 CREATE POLICY "audit_log_tenant_isolation" ON "audit_log" AS PERMISSIVE FOR ALL TO public USING ("audit_log"."organization_id" = nullif(current_setting('app.org_id', true), '')::uuid) WITH CHECK ("audit_log"."organization_id" = nullif(current_setting('app.org_id', true), '')::uuid);--> statement-breakpoint
 CREATE POLICY "invitation_tenant_isolation" ON "invitation" AS PERMISSIVE FOR ALL TO public USING ("invitation"."organization_id" = nullif(current_setting('app.org_id', true), '')::uuid) WITH CHECK ("invitation"."organization_id" = nullif(current_setting('app.org_id', true), '')::uuid);--> statement-breakpoint
 CREATE POLICY "invitation_token_lookup" ON "invitation" AS PERMISSIVE FOR SELECT TO public USING ("invitation"."token_hash" = nullif(current_setting('app.invitation_token_hash', true), ''));--> statement-breakpoint
@@ -241,4 +370,11 @@ CREATE POLICY "task_tenant_isolation" ON "task" AS PERMISSIVE FOR ALL TO public 
 CREATE POLICY "team_tenant_isolation" ON "team" AS PERMISSIVE FOR ALL TO public USING ("team"."organization_id" = nullif(current_setting('app.org_id', true), '')::uuid) WITH CHECK ("team"."organization_id" = nullif(current_setting('app.org_id', true), '')::uuid);--> statement-breakpoint
 CREATE POLICY "team_member_tenant_isolation" ON "team_member" AS PERMISSIVE FOR ALL TO public USING ("team_member"."organization_id" = nullif(current_setting('app.org_id', true), '')::uuid) WITH CHECK ("team_member"."organization_id" = nullif(current_setting('app.org_id', true), '')::uuid);--> statement-breakpoint
 CREATE POLICY "team_phase_tenant_isolation" ON "team_phase" AS PERMISSIVE FOR ALL TO public USING ("team_phase"."organization_id" = nullif(current_setting('app.org_id', true), '')::uuid) WITH CHECK ("team_phase"."organization_id" = nullif(current_setting('app.org_id', true), '')::uuid);--> statement-breakpoint
-CREATE POLICY "university_tenant_isolation" ON "university" AS PERMISSIVE FOR ALL TO public USING ("university"."organization_id" = nullif(current_setting('app.org_id', true), '')::uuid) WITH CHECK ("university"."organization_id" = nullif(current_setting('app.org_id', true), '')::uuid);
+CREATE POLICY "university_tenant_isolation" ON "university" AS PERMISSIVE FOR ALL TO public USING ("university"."organization_id" = nullif(current_setting('app.org_id', true), '')::uuid) WITH CHECK ("university"."organization_id" = nullif(current_setting('app.org_id', true), '')::uuid);--> statement-breakpoint
+CREATE POLICY "readiness_assessment_tenant_isolation" ON "readiness_assessment" AS PERMISSIVE FOR ALL TO public USING ("readiness_assessment"."organization_id" = nullif(current_setting('app.org_id', true), '')::uuid) WITH CHECK ("readiness_assessment"."organization_id" = nullif(current_setting('app.org_id', true), '')::uuid);--> statement-breakpoint
+CREATE POLICY "readiness_dimension_tenant_isolation" ON "readiness_dimension" AS PERMISSIVE FOR ALL TO public USING ("readiness_dimension"."organization_id" = nullif(current_setting('app.org_id', true), '')::uuid) WITH CHECK ("readiness_dimension"."organization_id" = nullif(current_setting('app.org_id', true), '')::uuid);--> statement-breakpoint
+CREATE POLICY "readiness_level_tenant_isolation" ON "readiness_level" AS PERMISSIVE FOR ALL TO public USING ("readiness_level"."organization_id" = nullif(current_setting('app.org_id', true), '')::uuid) WITH CHECK ("readiness_level"."organization_id" = nullif(current_setting('app.org_id', true), '')::uuid);--> statement-breakpoint
+CREATE POLICY "readiness_model_tenant_isolation" ON "readiness_model" AS PERMISSIVE FOR ALL TO public USING ("readiness_model"."organization_id" = nullif(current_setting('app.org_id', true), '')::uuid) WITH CHECK ("readiness_model"."organization_id" = nullif(current_setting('app.org_id', true), '')::uuid);--> statement-breakpoint
+CREATE POLICY "readiness_rating_tenant_isolation" ON "readiness_rating" AS PERMISSIVE FOR ALL TO public USING ("readiness_rating"."organization_id" = nullif(current_setting('app.org_id', true), '')::uuid) WITH CHECK ("readiness_rating"."organization_id" = nullif(current_setting('app.org_id', true), '')::uuid);--> statement-breakpoint
+CREATE POLICY "readiness_round_tenant_isolation" ON "readiness_round" AS PERMISSIVE FOR ALL TO public USING ("readiness_round"."organization_id" = nullif(current_setting('app.org_id', true), '')::uuid) WITH CHECK ("readiness_round"."organization_id" = nullif(current_setting('app.org_id', true), '')::uuid);--> statement-breakpoint
+CREATE POLICY "readiness_suggestion_tenant_isolation" ON "readiness_suggestion" AS PERMISSIVE FOR ALL TO public USING ("readiness_suggestion"."organization_id" = nullif(current_setting('app.org_id', true), '')::uuid) WITH CHECK ("readiness_suggestion"."organization_id" = nullif(current_setting('app.org_id', true), '')::uuid);
