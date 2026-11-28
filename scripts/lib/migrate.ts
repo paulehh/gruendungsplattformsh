@@ -1,5 +1,6 @@
 import { drizzle } from 'drizzle-orm/node-postgres'
 import { migrate } from 'drizzle-orm/node-postgres/migrator'
+import { installJobSchema, JOB_SCHEMA } from '../../layers/core/server/services/jobs'
 import { parseCredentials, withClient } from './db'
 
 /**
@@ -7,7 +8,8 @@ import { parseCredentials, withClient } from './db'
  *  1. extensions (pgvector),
  *  2. the unprivileged runtime role taken from the app connection string,
  *  3. drizzle migrations (as owner),
- *  4. grants for the runtime role.
+ *  4. the schema of the background job queue (pg-boss, as owner),
+ *  5. grants for the runtime role.
  * Idempotent – the same path is used for dev, tests, CI and production.
  */
 export async function migrateDatabase(options: {
@@ -53,6 +55,19 @@ export async function migrateDatabase(options: {
     await client.query(
       `alter default privileges in schema public grant usage, select on sequences to ${role}`,
     )
+    // Organization ids for background jobs that run for every tenant (see 0002_jobs.sql).
+    await client.query(`grant execute on function app_organization_ids() to ${role}`)
+
+    // Background jobs: pg-boss owns its schema; the runtime role only reads and writes.
+    await installJobSchema(options.adminUrl)
+    const jobs = client.escapeIdentifier(JOB_SCHEMA)
+    await client.query(`grant usage on schema ${jobs} to ${role}`)
+    await client.query(
+      `grant select, insert, update, delete on all tables in schema ${jobs} to ${role}`,
+    )
+    await client.query(`grant usage, select on all sequences in schema ${jobs} to ${role}`)
+    await client.query(`grant execute on all functions in schema ${jobs} to ${role}`)
+    log('job queue ready')
 
     // Safety net: every table with organization_id must have RLS enabled.
     const unprotected = await client.query<{ table_name: string }>(`

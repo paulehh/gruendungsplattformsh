@@ -47,6 +47,12 @@ const schema = z.object({
     .default('false')
     .transform((value) => value === 'true'),
 
+  /** Runs background workers and schedules in this instance (pg-boss). */
+  JOBS_ENABLED: z
+    .enum(['true', 'false'])
+    .default('true')
+    .transform((value) => value === 'true'),
+
   AUTH_RATE_LIMIT_MAX: z.coerce.number().int().positive().default(10),
   AI_RATE_LIMIT_MAX: z.coerce.number().int().positive().default(20),
 })

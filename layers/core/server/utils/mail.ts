@@ -17,7 +17,8 @@ export interface MailMessage {
 export async function sendMail(message: MailMessage): Promise<void> {
   const env = useEnv()
   if (!env.SMTP_HOST) {
-    logger.info('mail.skipped', { to: message.to, subject: message.subject })
+    // Never log the recipient: e-mail addresses are personal data.
+    logger.info('mail.skipped', { subject: message.subject })
     return
   }
   transporter ??= nodemailer.createTransport({

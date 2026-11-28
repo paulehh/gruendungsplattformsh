@@ -15,6 +15,13 @@
       "when": 1795884424697,
       "tag": "0001_canvas",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1795893877809,
+      "tag": "0002_jobs",
+      "breakpoints": true
     }
   ]
 }
