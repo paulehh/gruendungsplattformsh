@@ -8,6 +8,7 @@ import { notFound } from '../../../core/shared/errors'
 import { countFilledFields, countNotes, normalizeContent } from '../../shared/content'
 import { applyOperations, createDoc, encodeDoc, readContent } from '../../shared/doc'
 import type { CanvasKind } from '../../shared/fields'
+import { toBase64 } from '../../shared/protocol'
 import type {
   CanvasBoardDto,
   CanvasOperation,
@@ -25,6 +26,7 @@ const boardColumns = {
   teamId: canvasBoard.teamId,
   kind: canvasBoard.kind,
   content: canvasBoard.content,
+  state: canvasBoard.state,
   noteCount: canvasBoard.noteCount,
   revision: canvasBoard.revision,
   updatedAt: canvasBoard.updatedAt,
@@ -36,6 +38,7 @@ type BoardRow = {
   teamId: string
   kind: CanvasKind
   content: unknown
+  state: Uint8Array
   noteCount: number
   revision: number
   updatedAt: Date
@@ -48,6 +51,7 @@ function toDto(row: BoardRow): CanvasBoardDto {
     teamId: row.teamId,
     kind: row.kind,
     content: normalizeContent(row.content),
+    state: toBase64(row.state),
     noteCount: row.noteCount,
     revision: row.revision,
     updatedAt: row.updatedAt.toISOString(),

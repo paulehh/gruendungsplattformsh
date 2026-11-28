@@ -54,6 +54,8 @@ export interface CanvasBoardDto {
   teamId: string
   kind: CanvasKind
   content: CanvasContent
+  /** Yjs state (base64) – the browser builds its live document from it. */
+  state: string
   noteCount: number
   /** Increases with every saved change. */
   revision: number

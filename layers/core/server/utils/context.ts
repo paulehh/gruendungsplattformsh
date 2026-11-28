@@ -8,6 +8,32 @@ export type AppContext = RequestContext<AppAction>
 
 const ORG_COOKIE = 'gp_org'
 
+function readCookie(headers: Headers, name: string): string | undefined {
+  for (const part of (headers.get('cookie') ?? '').split(';')) {
+    const [key, ...value] = part.trim().split('=')
+    if (key === name) return decodeURIComponent(value.join('='))
+  }
+  return undefined
+}
+
+/**
+ * Resolves the signed-in user and their organization from request headers
+ * (session and organization cookie). Used for requests that are not regular
+ * H3 events, e.g. the handshake of a WebSocket. `null`: nobody signed in.
+ */
+export async function resolveContextFromHeaders(
+  headers: Headers,
+): Promise<AppContext | 'no_membership' | null> {
+  const session = await useAuth().api.getSession({ headers })
+  if (!session) return null
+  return buildContext<AppAction>(
+    useDb(),
+    modules,
+    { id: session.user.id, name: session.user.name, email: session.user.email },
+    readCookie(headers, ORG_COOKIE),
+  )
+}
+
 /**
  * Resolves the signed-in user and their organization for this request.
  * Returns `null` when nobody is signed in. Cached per request.
@@ -15,17 +41,7 @@ const ORG_COOKIE = 'gp_org'
 export async function resolveContext(event: H3Event): Promise<AppContext | null> {
   if (event.context.gp !== undefined) return event.context.gp as AppContext | null
 
-  const session = await useAuth().api.getSession({ headers: event.headers })
-  if (!session) {
-    event.context.gp = null
-    return null
-  }
-  const result = await buildContext<AppAction>(
-    useDb(),
-    modules,
-    { id: session.user.id, name: session.user.name, email: session.user.email },
-    getCookie(event, ORG_COOKIE),
-  )
+  const result = await resolveContextFromHeaders(event.headers)
   if (result === 'no_membership') {
     throw createError({
       statusCode: 403,

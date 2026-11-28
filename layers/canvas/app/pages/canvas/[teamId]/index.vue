@@ -9,9 +9,11 @@ const format = useFormat()
 const toast = useToast()
 const apiError = useApiError()
 const { isAdvisoryTeam, can } = usePermissions()
+const { session } = useSession()
 
 const teamId = computed(() => String(route.params.teamId))
-const { data, error, board, content, editable, create, apply } = await useCanvasBoard(teamId)
+const { data, error, board, content, editable, status, people, create, apply, onNoticeReceived } =
+  await useCanvasBoard(teamId)
 if (error.value || !data.value) {
   throw createError({ statusCode: error.value?.statusCode ?? 404, fatal: true })
 }
@@ -35,6 +37,13 @@ function openComments(field: FieldKey) {
   commentField.value = field
   commentsOpen.value = true
 }
+
+// Notices from the realtime session (comments of others, restored versions).
+onNoticeReceived((notice) => {
+  if (notice.type === 'comments') void comments.refresh()
+  else if (notice.type === 'restored') toast.success(t('canvas.live.restored'))
+  else if (notice.type === 'rejected') toast.error(t('canvas.live.rejected'))
+})
 
 const versionOpen = ref(false)
 const creating = ref(false)
@@ -89,7 +98,13 @@ const lastSaved = computed(() => {
     <UiAlert v-if="!editable" variant="info" :title="t('canvas.board.readOnlyTitle')">
       <p class="kern-body">{{ t('canvas.board.readOnly') }}</p>
     </UiAlert>
-    <p class="kern-body kern-body--small ui-muted cv-meta">{{ lastSaved }}</p>
+    <CanvasLiveStatus
+      :status="status"
+      :people="people"
+      :self-id="session?.user.id ?? null"
+      :editable="editable"
+      :fallback="lastSaved"
+    />
     <div class="cv-board-wrap">
       <CanvasBoard
         :content="content"

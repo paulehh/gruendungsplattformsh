@@ -86,7 +86,7 @@ export async function createComment(
 /** Loads a comment under row level security; 404 also for people who may not read comments. */
 async function requireComment(db: Tx, ctx: RequestContext, commentId: string) {
   const [row] = await db
-    .select({ id: canvasComment.id, teamId: canvasBoard.teamId })
+    .select({ id: canvasComment.id, boardId: canvasComment.boardId, teamId: canvasBoard.teamId })
     .from(canvasComment)
     .innerJoin(canvasBoard, eq(canvasBoard.id, canvasComment.boardId))
     .where(eq(canvasComment.id, commentId))
@@ -114,8 +114,14 @@ export async function setCommentResolved(
   return updated!
 }
 
-export async function deleteComment(db: Tx, ctx: RequestContext, commentId: string): Promise<void> {
+/** Deletes a comment; returns the id of its board. */
+export async function deleteComment(
+  db: Tx,
+  ctx: RequestContext,
+  commentId: string,
+): Promise<{ boardId: string }> {
   const comment = await requireComment(db, ctx, commentId)
   ctx.authorize('canvas.comment.manage', { teamId: comment.teamId })
   await db.delete(canvasComment).where(eq(canvasComment.id, comment.id))
+  return { boardId: comment.boardId }
 }

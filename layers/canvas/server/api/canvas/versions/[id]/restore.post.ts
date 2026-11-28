@@ -9,6 +9,7 @@ export default defineContextHandler(
       restoreVersion(db, ctx, uuidParam(event, 'id')),
     )
     if (result.state) liveDocs.publish(result.board.id, result.state)
+    liveDocs.notify(result.board.id, { type: 'restored' })
     return { board: result.board, backup: result.backup }
   },
 )

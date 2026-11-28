@@ -86,9 +86,11 @@ export function readContent(doc: Y.Doc): CanvasContent {
 /**
  * Checks a document received from a client against the rules that the
  * operations below enforce. Returns an error code, or `null` if it is fine.
- * The server runs this on a copy before it accepts a realtime update.
+ * The server runs this on a copy before it accepts a realtime update; it
+ * passes a higher `maxPerField` there because two people adding the last
+ * free note at the same moment legitimately end up above the limit.
  */
-export function validateDoc(doc: Y.Doc): string | null {
+export function validateDoc(doc: Y.Doc, maxPerField = MAX_NOTES_PER_FIELD): string | null {
   for (const name of doc.share.keys()) if (name !== NOTES) return 'canvas_invalid_document'
   const perField = new Map<FieldKey, number>()
   for (const { field, position, text } of rawNotes(doc)) {
@@ -97,7 +99,7 @@ export function validateDoc(doc: Y.Doc): string | null {
     }
     if (text.length > MAX_NOTE_LENGTH || position.length > 200) return 'canvas_invalid_document'
     const count = (perField.get(field) ?? 0) + 1
-    if (count > MAX_NOTES_PER_FIELD) return 'canvas_field_full'
+    if (count > maxPerField) return 'canvas_field_full'
     perField.set(field, count)
   }
   return null

@@ -240,3 +240,31 @@
   white-space: pre-line;
   overflow-wrap: break-word;
 }
+
+/* ---------- Live status ---------- */
+.cv-live {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--kern-metric-space-small) var(--kern-metric-space-large);
+  align-items: center;
+}
+
+.cv-live__status,
+.cv-live__people {
+  display: inline-flex;
+  gap: var(--kern-metric-space-x-small);
+  align-items: center;
+  margin: 0;
+}
+
+.cv-live__status[data-status='online'] .ui-icon {
+  color: var(--kern-color-feedback-success);
+}
+
+.cv-live__status[data-status='offline'] .ui-icon {
+  color: var(--kern-color-feedback-warning);
+}
+
+.cv-live__status[data-status='unavailable'] .ui-icon {
+  color: var(--kern-color-feedback-danger);
+}

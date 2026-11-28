@@ -196,6 +196,16 @@
       "deleted": "Kommentar gelöscht.",
       "empty": "Zu diesem Feld gibt es noch keine Kommentare.",
       "emptyAdvisory": "Zu diesem Feld gibt es noch keine Kommentare. Ihr Kommentar erscheint beim Team direkt am Feld."
+    },
+    "live": {
+      "connecting": "Live-Verbindung wird hergestellt …",
+      "online": "Live verbunden: Änderungen werden automatisch gespeichert und sind sofort für alle sichtbar.",
+      "onlineReadOnly": "Live verbunden: Änderungen des Teams erscheinen hier sofort.",
+      "offline": "Live-Verbindung unterbrochen. Änderungen werden weiterhin einzeln gespeichert; die Verbindung wird wiederhergestellt.",
+      "unavailable": "Keine Live-Verbindung möglich. Bitte laden Sie die Seite neu oder melden Sie sich erneut an.",
+      "people": "Ebenfalls geöffnet von {names}",
+      "rejected": "Eine Änderung konnte nicht übernommen werden. Das Canvas zeigt wieder den gespeicherten Stand.",
+      "restored": "Eine frühere Fassung des Canvas wurde wiederhergestellt."
     }
   },
   "errors": {
