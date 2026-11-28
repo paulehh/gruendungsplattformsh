@@ -1,0 +1,7 @@
+{
+  "name": "@gp/core",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Shared kernel: tenancy, auth, policy layer, module registry, teams, tasks, audit"
+}

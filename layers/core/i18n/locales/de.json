@@ -1,0 +1,78 @@
+{
+  "core": {
+    "module": {
+      "name": "Basis",
+      "description": "Organisation, Gründungsteams und Aufgaben"
+    },
+    "nav": { "dashboard": "Start", "tasks": "Aufgaben" },
+    "roles": {
+      "admin": "Administrator:in",
+      "advisor": "Gründungsberater:in",
+      "founder": "Gründer:in"
+    },
+    "teamStatus": { "active": "Aktiv", "paused": "Pausiert", "archived": "Archiviert" },
+    "tasks": {
+      "title": "Aufgaben",
+      "leadFounder": "Aufgaben und Meilensteine Ihres Teams – vom Beratungsteam zugewiesen oder selbst angelegt.",
+      "leadAdvisory": "Alle Aufgaben der betreuten Teams sowie interne Aufgaben des Beratungsteams.",
+      "open": "Offen",
+      "done": "Erledigt",
+      "create": "Aufgabe anlegen",
+      "createTitle": "Neue Aufgabe",
+      "fields": {
+        "title": "Titel",
+        "description": "Beschreibung",
+        "team": "Gründungsteam",
+        "noTeam": "Kein Team (intern)",
+        "dueDate": "Fällig am",
+        "kind": "Art",
+        "audience": "Sichtbarkeit",
+        "status": "Status"
+      },
+      "kind": { "task": "Aufgabe", "milestone": "Meilenstein", "consultation": "Gesprächsanfrage" },
+      "audience": { "team": "Für das Team sichtbar", "advisors": "Nur Beratungsteam" },
+      "status": {
+        "open": "Offen",
+        "in_progress": "In Arbeit",
+        "done": "Erledigt",
+        "cancelled": "Abgebrochen"
+      },
+      "source": {
+        "readiness_suggestion": "Aus Readiness-Vorschlag",
+        "assistant_escalation": "Vom KI-Assistenten",
+        "manual": "Manuell"
+      },
+      "due": "Fällig: {date}",
+      "overdue": "Überfällig seit {date}",
+      "noDue": "Ohne Frist",
+      "changeStatus": "Status ändern: {title}",
+      "deleteConfirm": "Aufgabe „{title}“ wirklich löschen?",
+      "showDone": "Erledigte anzeigen ({count})",
+      "filterTeam": "Nach Team filtern",
+      "allTeams": "Alle Teams",
+      "empty": {
+        "title": "Keine offenen Aufgaben",
+        "founder": "Aufgaben entstehen zum Beispiel, wenn Ihr Beratungsteam Vorschläge aus der Readiness-Bewertung freigibt. Sie können auch selbst Aufgaben für Ihr Team anlegen.",
+        "advisory": "Legen Sie eine Aufgabe an oder übernehmen Sie Vorschläge aus einer Readiness-Bewertung als Aufgaben."
+      },
+      "widget": {
+        "title": "Offene Aufgaben",
+        "all": "Alle Aufgaben anzeigen",
+        "empty": "Aktuell gibt es keine offenen Aufgaben."
+      }
+    }
+  },
+  "errors": {
+    "unknown": "Das hat leider nicht geklappt. Bitte versuchen Sie es erneut.",
+    "unauthenticated": "Ihre Sitzung ist abgelaufen. Bitte melden Sie sich erneut an.",
+    "forbidden": "Dafür fehlt Ihnen die Berechtigung.",
+    "not_found": "Der Eintrag wurde nicht gefunden.",
+    "team_not_found": "Das Gründungsteam wurde nicht gefunden.",
+    "task_not_found": "Die Aufgabe wurde nicht gefunden.",
+    "validation_failed": "Bitte prüfen Sie Ihre Eingaben.",
+    "rate_limited": "Zu viele Anfragen. Bitte warten Sie einen Moment.",
+    "module_disabled": "Dieses Modul ist für Ihre Organisation nicht aktiviert.",
+    "csrf_rejected": "Die Anfrage wurde aus Sicherheitsgründen abgelehnt.",
+    "no_membership": "Ihr Konto hat keinen aktiven Zugang zu einer Organisation."
+  }
+}

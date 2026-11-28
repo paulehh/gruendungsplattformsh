@@ -1,0 +1,13 @@
+# Root = Nuxt app shell. Every functional module is a Nuxt layer and a
+# workspace package under layers/*. e2e is a separate package with its own deps.
+packages:
+  - 'layers/*'
+  - 'e2e'
+
+# Third-party dependencies are declared once in the root package.json so that
+# every layer resolves the same physical copy (see docs/adr/0002).
+allowBuilds:
+  esbuild: true
+  '@parcel/watcher': true
+  unrs-resolver: true
+  vue-demi: true

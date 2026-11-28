@@ -1,0 +1,110 @@
+{
+  "ui": {
+    "loading": "Wird geladen …",
+    "form": { "optional": "optional" },
+    "dialog": { "close": "Schließen" },
+    "actions": {
+      "save": "Speichern",
+      "cancel": "Abbrechen",
+      "delete": "Löschen",
+      "edit": "Bearbeiten",
+      "create": "Anlegen",
+      "back": "Zurück",
+      "next": "Weiter",
+      "close": "Schließen",
+      "open": "Öffnen",
+      "search": "Suchen",
+      "reset": "Zurücksetzen"
+    },
+    "saved": "Gespeichert.",
+    "deleted": "Gelöscht.",
+    "pagination": {
+      "label": "Seitennavigation",
+      "range": "{from}–{to} von {total}",
+      "page": "Seite {page} von {pageCount}",
+      "previous": "Zurück",
+      "next": "Weiter"
+    },
+    "shell": {
+      "platform": "Gründungsplattform",
+      "skip": "Zum Inhalt springen",
+      "mainNav": "Hauptnavigation",
+      "menu": "Menü",
+      "signOut": "Abmelden"
+    },
+    "nav": {
+      "sections": {
+        "work": "Arbeiten",
+        "knowledge": "Wissen & Assistenz",
+        "admin": "Administration",
+        "planned": "In Vorbereitung"
+      }
+    },
+    "legal": {
+      "imprint": "Impressum",
+      "privacy": "Datenschutz",
+      "backHome": "Zurück zur Startseite",
+      "backLogin": "Zur Anmeldung",
+      "missing": {
+        "title": "Noch kein Text hinterlegt",
+        "text": "Die Betreiber:innen dieser Plattform haben hier noch keinen Text hinterlegt. Administrator:innen können ihn unter „Administration → Erscheinungsbild“ pflegen."
+      }
+    },
+    "login": {
+      "title": "Anmelden",
+      "lead": "Melden Sie sich mit Ihrer E-Mail-Adresse und Ihrem Passwort an. Zugänge werden per Einladung vergeben.",
+      "email": "E-Mail-Adresse",
+      "password": "Passwort",
+      "submit": "Anmelden",
+      "errors": {
+        "credentials": {
+          "title": "Anmeldung fehlgeschlagen",
+          "text": "E-Mail-Adresse oder Passwort stimmen nicht. Bitte prüfen Sie Ihre Eingaben."
+        },
+        "rate_limited": {
+          "title": "Zu viele Versuche",
+          "text": "Bitte warten Sie eine Minute und versuchen Sie es dann erneut."
+        },
+        "no_membership": {
+          "title": "Kein aktiver Zugang",
+          "text": "Ihr Konto gehört zu keiner Organisation oder wurde deaktiviert. Bitte wenden Sie sich an Ihr Beratungsteam."
+        }
+      },
+      "demo": {
+        "title": "Demo-Zugänge",
+        "text": "Nur im Demo-Modus sichtbar. Ein Klick trägt die Zugangsdaten ein.",
+        "use": "Übernehmen"
+      }
+    },
+    "planned": {
+      "title": "Dieses Modul ist in Vorbereitung",
+      "session": "Datenmodell und Navigation stehen bereits; die Funktionen sind für Entwicklungs-Session {session} eingeplant.",
+      "later": "Datenmodell und Navigation stehen bereits; die Funktionen folgen in einer späteren Ausbaustufe.",
+      "features": "Das ist geplant"
+    },
+    "dashboard": {
+      "greeting": "Hallo {name}",
+      "leadFounder": "Hier sehen Sie, wo Ihr Gründungsvorhaben steht und was als Nächstes ansteht.",
+      "leadAdvisory": "Ihr Überblick über die betreuten Gründungsteams und offene Vorgänge.",
+      "empty": {
+        "title": "Noch nichts zu tun",
+        "text": "Sobald Ihrem Konto ein Gründungsteam zugeordnet ist, erscheinen hier Ihre nächsten Schritte. Bitte wenden Sie sich an Ihr Beratungsteam."
+      }
+    },
+    "error": {
+      "home": "Zur Startseite",
+      "forbidden": {
+        "title": "Kein Zugriff",
+        "text": "Für diese Seite fehlt Ihnen die Berechtigung. Wenn Sie Zugriff benötigen, wenden Sie sich an die Administrator:innen Ihrer Organisation."
+      },
+      "notFound": {
+        "title": "Seite nicht gefunden",
+        "text": "Diese Seite gibt es nicht (mehr) oder das Modul ist für Ihre Organisation nicht aktiviert."
+      },
+      "generic": {
+        "title": "Etwas ist schiefgelaufen",
+        "text": "Die Seite konnte nicht geladen werden. Bitte versuchen Sie es erneut."
+      }
+    }
+  }
+}

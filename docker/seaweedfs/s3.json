@@ -1,0 +1,9 @@
+{
+  "identities": [
+    {
+      "name": "gruendungsplattform-dev",
+      "credentials": [{ "accessKey": "gp_s3_dev", "secretKey": "gp_s3_dev_secret" }],
+      "actions": ["Admin", "Read", "Write", "List", "Tagging"]
+    }
+  ]
+}

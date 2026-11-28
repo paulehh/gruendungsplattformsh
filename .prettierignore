@@ -1,0 +1,10 @@
+node_modules
+.nuxt
+.output
+.data
+pnpm-lock.yaml
+drizzle
+coverage
+backups
+e2e/test-results
+e2e/playwright-report

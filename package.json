@@ -1,0 +1,86 @@
+{
+  "name": "gruendungsplattform",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Plattform für die Gründungsberatung an Hochschulen",
+  "engines": {
+    "node": "^22.22.3 || ^24.15.0",
+    "pnpm": ">=10"
+  },
+  "scripts": {
+    "dev": "nuxt dev",
+    "build": "nuxt build",
+    "start": "node .output/server/index.mjs",
+    "postinstall": "nuxt prepare",
+    "prepare": "husky",
+    "typecheck": "nuxt typecheck && tsc --noEmit -p tsconfig.tools.json",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run --project unit",
+    "test:integration": "vitest run --project integration",
+    "test:e2e": "pnpm --filter @gp/e2e test",
+    "check": "pnpm typecheck && pnpm lint && pnpm format:check && pnpm test",
+    "services:up": "docker compose up -d --wait",
+    "services:down": "docker compose down",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "tsx scripts/db-migrate.ts",
+    "db:seed": "tsx scripts/db-seed.ts",
+    "db:reset": "tsx scripts/db-reset.ts && pnpm db:migrate && pnpm db:seed",
+    "demo:setup": "pnpm services:up && pnpm db:migrate && pnpm db:seed",
+    "docs:permissions": "tsx scripts/generate-permissions-doc.ts",
+    "backup": "bash scripts/backup.sh",
+    "restore": "bash scripts/restore.sh"
+  },
+  "lint-staged": {
+    "*.{ts,vue,mjs,js}": [
+      "eslint --fix",
+      "prettier --write"
+    ],
+    "*.{json,md,yml,yaml,css}": [
+      "prettier --write"
+    ]
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.14.0",
+    "@kern-ux/native": "^2.9.0",
+    "@material-symbols/svg-400": "^0.49.0",
+    "@nuxtjs/i18n": "^10.7.0",
+    "@tanstack/vue-table": "^9.3.1",
+    "aws4fetch": "^1.0.20",
+    "better-auth": "^1.7.28",
+    "drizzle-orm": "^0.45.4",
+    "markdown-it": "^15.0.3",
+    "nodemailer": "^10.6.1",
+    "nuxt": "^4.7.0",
+    "pg": "^8.23.1",
+    "pg-boss": "^12.40.0",
+    "unstorage": "^1.17.6",
+    "vue": "^3.5.46",
+    "vue-router": "^5.5.3",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "^21.2.4",
+    "@commitlint/config-conventional": "^21.2.4",
+    "@nuxt/eslint": "^1.17.0",
+    "@nuxt/kit": "^4.7.0",
+    "@types/markdown-it": "^14.2.0",
+    "@types/node": "^24.19.4",
+    "@types/nodemailer": "^8.0.2",
+    "@types/pg": "^8.23.1",
+    "dotenv": "^18.0.10",
+    "drizzle-kit": "^0.31.11",
+    "eslint": "^10.15.0",
+    "eslint-config-prettier": "^10.1.8",
+    "husky": "^9.1.7",
+    "lint-staged": "^17.6.2",
+    "prettier": "^3.10.1",
+    "tsx": "^4.23.15",
+    "typescript": "~6.0.3",
+    "vitest": "^5.1.2",
+    "vue-tsc": "^3.3.14"
+  }
+}

@@ -1,0 +1,48 @@
+<script setup lang="ts">
+const model = defineModel<string>({ default: '' })
+const props = withDefaults(
+  defineProps<{
+    label: string
+    hint?: string
+    error?: string | null
+    required?: boolean
+    rows?: number
+    maxlength?: number
+    placeholder?: string
+    hideLabel?: boolean
+  }>(),
+  { hint: undefined, error: undefined, rows: 4, maxlength: undefined, placeholder: undefined },
+)
+const id = useId()
+const describedBy = computed(
+  () =>
+    [props.hint && `${id}-hint`, props.error && `${id}-error`].filter(Boolean).join(' ') ||
+    undefined,
+)
+</script>
+
+<template>
+  <div class="kern-form-input" :class="{ 'kern-form-input--error': error }">
+    <label class="kern-label" :class="{ 'kern-sr-only': hideLabel }" :for="id">
+      {{ label }}
+      <span v-if="!required" class="kern-label__optional">– {{ $t('ui.form.optional') }}</span>
+    </label>
+    <div v-if="hint" :id="`${id}-hint`" class="kern-hint">{{ hint }}</div>
+    <textarea
+      :id="id"
+      v-model="model"
+      class="kern-form-input__input ui-textarea"
+      :class="{ 'kern-form-input__input--error': error }"
+      :rows="rows"
+      :required="required"
+      :maxlength="maxlength"
+      :placeholder="placeholder"
+      :aria-invalid="error ? 'true' : undefined"
+      :aria-describedby="describedBy"
+    />
+    <p v-if="error" :id="`${id}-error`" class="kern-error" role="alert">
+      <span class="kern-icon kern-icon--danger kern-icon--small" aria-hidden="true" />
+      <span class="kern-body">{{ error }}</span>
+    </p>
+  </div>
+</template>
