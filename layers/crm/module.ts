@@ -1,0 +1,118 @@
+import { defineModule } from '../core/shared/modules'
+import { rules } from '../core/shared/policy'
+
+/** CRM of the advisory team. Team create/update/move use `core.team.manage`. */
+export default defineModule({
+  id: 'crm',
+  nameKey: 'crm.module.name',
+  descriptionKey: 'crm.module.description',
+  status: 'active',
+  toggleable: false,
+  defaultEnabled: true,
+  permissions: {
+    'crm.board.read': {
+      rule: rules.advisorsOnly,
+      description: 'Teamübersicht als Tabelle und Kanban sowie Teamdetailseite öffnen',
+    },
+    'crm.note.read': {
+      rule: rules.advisorsOnly,
+      description: 'Interne Beratungsnotizen lesen (für Gründer:innen nie sichtbar)',
+    },
+    'crm.note.manage': {
+      rule: rules.advisorsOnly,
+      description: 'Interne Beratungsnotizen anlegen und löschen',
+    },
+    'crm.appointment.read': {
+      rule: rules.advisorsAndOwnTeam,
+      description: 'Termine ansehen (Gründer:innen: nur fürs eigene Team freigegebene)',
+    },
+    'crm.appointment.manage': {
+      rule: rules.advisorsOnly,
+      description: 'Termine und Fristen anlegen, ändern und löschen',
+    },
+    'crm.consultation.read': {
+      rule: rules.advisorsAndOwnTeam,
+      description: 'Gesprächsanfragen ansehen (Gründer:innen: nur die des eigenen Teams)',
+    },
+    'crm.consultation.create': {
+      rule: rules.advisorsAndOwnTeam,
+      description: 'Gesprächsanfrage stellen (Gründer:innen: nur fürs eigene Team)',
+    },
+    'crm.consultation.manage': {
+      rule: rules.advisorsOnly,
+      description: 'Gesprächsanfragen bearbeiten (terminieren, erledigen, verwerfen)',
+    },
+  },
+  nav: [
+    {
+      to: '/teams',
+      labelKey: 'crm.nav.teams',
+      icon: 'groups',
+      section: 'work',
+      order: 10,
+      permission: 'crm.board.read',
+    },
+    {
+      to: '/kalender',
+      labelKey: 'crm.nav.calendar',
+      icon: 'calendar-month',
+      section: 'work',
+      order: 30,
+      permission: 'crm.appointment.read',
+    },
+    {
+      to: '/anfragen',
+      labelKey: 'crm.nav.consultations',
+      icon: 'forum',
+      section: 'work',
+      order: 35,
+      permission: 'crm.consultation.manage',
+    },
+  ],
+  teamTabs: [
+    {
+      id: 'overview',
+      labelKey: 'crm.team.tabs.overview',
+      component: 'CrmTeamOverviewTab',
+      order: 0,
+      permission: 'crm.board.read',
+    },
+    {
+      id: 'notes',
+      labelKey: 'crm.team.tabs.notes',
+      component: 'CrmTeamNotesTab',
+      order: 20,
+      permission: 'crm.note.read',
+    },
+    {
+      id: 'appointments',
+      labelKey: 'crm.team.tabs.appointments',
+      component: 'CrmTeamAppointmentsTab',
+      order: 30,
+      permission: 'crm.appointment.read',
+    },
+  ],
+  dashboard: [
+    {
+      id: 'consultations',
+      component: 'CrmConsultationsWidget',
+      order: 10,
+      audience: 'advisory',
+      permission: 'crm.consultation.manage',
+    },
+    {
+      id: 'appointments',
+      component: 'CrmAppointmentsWidget',
+      order: 25,
+      audience: 'all',
+      permission: 'crm.appointment.read',
+    },
+    {
+      id: 'request-consultation',
+      component: 'CrmRequestConsultationWidget',
+      order: 35,
+      audience: 'founder',
+      permission: 'crm.consultation.create',
+    },
+  ],
+})

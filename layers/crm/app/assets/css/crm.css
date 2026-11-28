@@ -1,0 +1,279 @@
+/*
+ * CRM styles. Design tokens only (--kern-*, --gp-*); no inline styles.
+ */
+
+.crm-prewrap {
+  white-space: pre-line;
+  max-width: 46rem;
+}
+
+/* ---------- Team table ---------- */
+.crm-filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  align-items: end;
+  gap: var(--kern-metric-space-default);
+}
+.crm-filter-single {
+  max-width: 20rem;
+}
+.crm-columns__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--kern-metric-space-small) var(--kern-metric-space-large);
+}
+.crm-table__name {
+  text-align: left;
+  font-weight: inherit;
+  min-width: 14rem;
+}
+.crm-table__name > * {
+  display: block;
+}
+.crm-table__name .kern-link {
+  font-weight: 600;
+}
+.crm-sort-icon--asc {
+  transform: rotate(180deg);
+}
+.crm-sort-icon--idle {
+  color: var(--kern-color-layout-text-muted);
+}
+
+/* ---------- Kanban ---------- */
+.crm-kanban__hint {
+  margin: 0;
+  max-width: 60rem;
+}
+.crm-kanban {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--kern-metric-space-default);
+  overflow-x: auto;
+  padding-bottom: var(--kern-metric-space-default);
+}
+.crm-kanban__column {
+  flex: 0 0 17.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: var(--kern-metric-space-small);
+  padding: var(--kern-metric-space-small);
+  background: var(--kern-color-layout-background-default);
+  border: 2px solid var(--kern-color-layout-border);
+  border-radius: var(--kern-metric-border-radius-large);
+  min-height: 9rem;
+}
+.crm-kanban__column--over {
+  border-color: var(--gp-color-brand);
+  background: var(--gp-color-brand-soft);
+}
+.crm-kanban__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--kern-metric-space-small);
+  padding: var(--kern-metric-space-x-small);
+}
+.crm-kanban__header h2 {
+  margin: 0;
+}
+.crm-kanban__empty {
+  margin: 0;
+  padding: var(--kern-metric-space-default) var(--kern-metric-space-x-small);
+}
+.crm-kanban__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kern-metric-space-small);
+}
+.crm-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kern-metric-space-x-small);
+  padding: var(--kern-metric-space-small);
+  background: var(--kern-color-layout-background-hued);
+  border: 1px solid var(--kern-color-layout-border);
+  border-left: 4px solid var(--gp-color-brand-border);
+  border-radius: var(--kern-metric-border-radius-default);
+  cursor: grab;
+}
+.crm-card p {
+  margin: 0;
+}
+.crm-card--dragging {
+  opacity: 0.5;
+}
+.crm-card--grabbed {
+  border-color: var(--gp-color-brand);
+  border-left-color: var(--gp-color-brand);
+  box-shadow: var(--gp-focus-ring);
+}
+.crm-card__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--kern-metric-space-x-small);
+}
+.crm-card__name {
+  font-weight: 600;
+  padding-top: var(--kern-metric-space-x-small);
+}
+.crm-card__handle {
+  cursor: grab;
+}
+.crm-card__handle[aria-pressed='true'] {
+  background: var(--gp-color-brand-soft);
+}
+.crm-card__phase {
+  margin-top: var(--kern-metric-space-x-small);
+}
+
+/* ---------- Notes, appointments, requests ---------- */
+.crm-notes,
+.crm-appointments,
+.crm-requests {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kern-metric-space-small);
+}
+.crm-note,
+.crm-appointment,
+.crm-request {
+  padding: var(--kern-metric-space-default);
+  background: var(--kern-color-layout-background-default);
+  border: 1px solid var(--kern-color-layout-border);
+  border-radius: var(--kern-metric-border-radius-default);
+}
+.crm-note p,
+.crm-appointment p,
+.crm-request p,
+.crm-request h2,
+.crm-widget-appointment p {
+  margin: 0;
+}
+.crm-note {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kern-metric-space-x-small);
+}
+.crm-appointment,
+.crm-widget-appointment {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--kern-metric-space-small);
+}
+.crm-appointment__icon {
+  color: var(--gp-color-brand);
+  margin-top: 0.125rem;
+}
+.crm-appointment__main,
+.crm-request__main {
+  flex: 1 1 18rem;
+  display: flex;
+  flex-direction: column;
+  gap: var(--kern-metric-space-x-small);
+}
+.crm-request {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--kern-metric-space-default);
+}
+.crm-request__status {
+  min-width: 12rem;
+}
+
+/* ---------- Calendar ---------- */
+.crm-calendar__nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--kern-metric-space-small);
+}
+.crm-calendar__month {
+  margin: 0 0 0 var(--kern-metric-space-small);
+}
+.crm-calendar {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+.crm-calendar__weekday {
+  padding: var(--kern-metric-space-small);
+  text-align: left;
+  font-weight: 600;
+  background: var(--kern-color-layout-background-hued);
+  border-bottom: 1px solid var(--kern-color-layout-border);
+}
+.crm-calendar__day {
+  height: 7.5rem;
+  padding: var(--kern-metric-space-x-small);
+  vertical-align: top;
+  border: 1px solid var(--kern-color-layout-border);
+}
+.crm-calendar__day--outside {
+  background: var(--kern-color-layout-background-hued);
+}
+.crm-calendar__day--outside .crm-calendar__date {
+  color: var(--kern-color-layout-text-muted);
+}
+.crm-calendar__date {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.75rem;
+  height: 1.75rem;
+  padding: 0 var(--kern-metric-space-x-small);
+  font-weight: 600;
+  border-radius: var(--kern-metric-border-radius-default);
+}
+.crm-calendar__day--today {
+  box-shadow: inset 0 0 0 2px var(--gp-color-brand);
+}
+.crm-calendar__day--today .crm-calendar__date {
+  background: var(--gp-color-brand);
+  color: var(--gp-color-on-brand);
+}
+.crm-calendar__items {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: var(--kern-metric-space-x-small);
+}
+.crm-calendar__item {
+  appearance: none;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--kern-metric-space-x-small);
+  width: 100%;
+  min-height: 1.75rem;
+  padding: 2px var(--kern-metric-space-x-small);
+  font: inherit;
+  font-size: 0.8125rem;
+  line-height: 1.3;
+  text-align: left;
+  color: var(--kern-color-layout-text-default);
+  background: var(--gp-color-brand-soft);
+  border: 1px solid var(--gp-color-brand-border);
+  border-radius: var(--kern-metric-border-radius-small);
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+.crm-calendar__item:hover {
+  border-color: var(--gp-color-brand);
+}
+.crm-calendar__item:focus-visible {
+  outline: none;
+  box-shadow: var(--gp-focus-ring);
+}
+.crm-calendar__time {
+  font-weight: 600;
+}
+
+/* On small screens the list below the grid carries the same appointments. */
+@media (max-width: 48rem) {
+  .crm-calendar__wrap {
+    display: none;
+  }
+}

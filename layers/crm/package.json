@@ -1,0 +1,7 @@
+{
+  "name": "@gp/crm",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "CRM of the advisory team: teams as table and Kanban, notes, appointments, consultation requests"
+}
