@@ -6,7 +6,7 @@ import { checkPrimaryColor, isHexColor } from '../../../core/shared/color'
 import { invalid } from '../../../core/shared/errors'
 import type { LogoMimeType } from '../../shared/images'
 import type { BrandingDto, BrandingUpdateInput } from '../../shared/schemas'
-import { recordAudit } from './audit'
+import { recordAudit } from '../../../core/server/services/audit'
 
 type BrandingRow = typeof organizationBranding.$inferSelect
 

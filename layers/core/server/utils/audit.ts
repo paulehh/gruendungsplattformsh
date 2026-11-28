@@ -1,23 +1,14 @@
 import type { Tx } from '../db/client'
-import { auditLog } from '../db/schema'
+import type { AuditRecord } from '../services/audit'
+import { recordAudit } from '../services/audit'
 
-export interface AuditEntry {
-  /** `<module>.<entity>.<verb>`, e.g. `admin.member.role_changed`. */
-  action: string
-  entityType?: string
-  entityId?: string
-  /** Ids and codes only – no free text, no personal data. */
-  meta?: Record<string, unknown>
-}
+export type AuditEntry = Omit<AuditRecord, 'organizationId' | 'actorId'>
 
-/** Records a security relevant action in the organization's audit trail. */
+/** Records a security relevant action of the signed-in user in the audit trail. */
 export async function writeAudit(db: Tx, ctx: AppContext, entry: AuditEntry): Promise<void> {
-  await db.insert(auditLog).values({
+  await recordAudit(db, {
+    ...entry,
     organizationId: ctx.organization.id,
     actorId: ctx.user.id,
-    action: entry.action,
-    entityType: entry.entityType,
-    entityId: entry.entityId,
-    meta: entry.meta ?? {},
   })
 }

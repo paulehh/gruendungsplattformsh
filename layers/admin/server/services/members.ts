@@ -4,7 +4,7 @@ import { membership, team, teamMember, user } from '../../../core/server/db/sche
 import type { RequestContext } from '../../../core/server/services/context'
 import { conflict, notFound } from '../../../core/shared/errors'
 import type { MemberDto, MemberUpdateInput } from '../../shared/schemas'
-import { recordAudit } from './audit'
+import { recordAudit } from '../../../core/server/services/audit'
 
 /**
  * Members of the caller's organization. The organization filter is explicit

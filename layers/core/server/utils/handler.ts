@@ -95,6 +95,26 @@ export function defineApiHandler<T>(
   )
 }
 
+/**
+ * Handler for the few endpoints that work WITHOUT a session (accepting an
+ * invitation, calendar feeds). Rate limited per client address; errors are
+ * translated to HTTP the same way `defineApiHandler` does it. The handler
+ * must find the organization itself and open its own tenant transaction.
+ */
+export function definePublicHandler<T>(
+  options: { rateKey: string; limit: number },
+  handler: (event: H3Event) => Promise<T> | T,
+) {
+  return defineEventHandler<EventHandlerRequest, Promise<T>>(async (event) => {
+    try {
+      assertRateLimit(`${options.rateKey}:${getRequestIP(event) ?? 'unknown'}`, options.limit)
+      return await handler(event)
+    } catch (error) {
+      throw toHttpError(error)
+    }
+  })
+}
+
 /** Validates the JSON body with a Zod schema (400 `validation_failed`). */
 export async function parseBody<S extends z.ZodType>(
   event: H3Event,

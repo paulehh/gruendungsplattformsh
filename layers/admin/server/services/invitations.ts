@@ -26,7 +26,7 @@ import type {
   InvitationDto,
   InvitationInfoDto,
 } from '../../shared/schemas'
-import { recordAudit } from './audit'
+import { recordAudit } from '../../../core/server/services/audit'
 
 type InvitationRow = typeof invitation.$inferSelect
 

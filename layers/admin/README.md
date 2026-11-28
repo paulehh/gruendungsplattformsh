@@ -71,10 +71,10 @@ Die Modulliste kommt aus der Registry `#gp/modules`.
 ## Code-Hinweise
 
 - Services (`server/services/*`) nutzen nur explizite Imports und laufen ohne Nitro; Mailversand und
-  Dateiablage übernimmt der Handler. Deshalb gibt es hier `recordAudit()` statt des Nitro-Helfers
-  `writeAudit()`.
-- `defineAdminPublicHandler` (`server/utils/public-handler.ts`) ist der Wrapper für die beiden
-  Endpunkte ohne Sitzung (Rate-Limit pro Adresse, Fehlerübersetzung).
+  Dateiablage übernimmt der Handler. Deshalb nutzen sie `recordAudit()` aus
+  `layers/core/server/services/audit.ts` statt des Nitro-Helfers `writeAudit()`.
+- Die beiden Endpunkte ohne Sitzung nutzen `definePublicHandler` aus dem Kern (Rate-Limit pro
+  Adresse, Fehlerübersetzung).
 - Tests: `tests/unit/admin-helpers.test.ts`, `tests/integration/admin.test.ts` (Rollen, Mandanten,
   kompletter Einladungs-Lebenszyklus gegen echtes PostgreSQL).
 

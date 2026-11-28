@@ -6,7 +6,7 @@ import { conflict, notFound } from '../../../core/shared/errors'
 import type { ModuleDefinition } from '../../../core/shared/modules'
 import { resolveEnabledModules } from '../../../core/shared/modules'
 import type { ModuleStateDto } from '../../shared/schemas'
-import { recordAudit } from './audit'
+import { recordAudit } from '../../../core/server/services/audit'
 
 /**
  * Feature flags per organization. The list of modules comes from the module
