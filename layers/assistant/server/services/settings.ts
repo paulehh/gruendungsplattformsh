@@ -8,7 +8,7 @@ import { requireTeamAccess } from '#layers/core/server/services/teams'
 import { invalid } from '#layers/core/shared/errors'
 import { embeddingCoverage } from '#layers/knowledge/server/services/embeddings'
 import type { z } from 'zod'
-import type { ConsentArea, DataClass, ProviderId } from '../../shared/data-policy'
+import type { ConsentArea, DataClass, ProviderId, ProviderInfo } from '../../shared/data-policy'
 import { CONSENT_AREAS, DATA_CLASSES, EMBEDDING_OFF, resolveMatrix } from '../../shared/data-policy'
 import type {
   AiAuditEntryDto,
@@ -40,6 +40,18 @@ async function loadConfig(db: Tx) {
     chosenEmbedding: settings?.embeddingProviderId ?? null,
     policyRows,
   }
+}
+
+/** The model the organization uses and what it may receive (for transparency notices). */
+export async function activeProvider(
+  db: Tx,
+  env: Env,
+): Promise<{ provider: ProviderInfo; matrix: Record<DataClass, boolean> }> {
+  const config = await loadConfig(db)
+  const provider = listProviders(env).find(
+    (entry) => entry.id === resolveProviderId(env, config.chosen),
+  )!
+  return { provider, matrix: resolveMatrix(provider, config.policyRows) }
 }
 
 /** The embedding provider in use, or `null` when the semantic search is off (ADR 0016). */

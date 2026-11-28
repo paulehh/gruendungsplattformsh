@@ -35,6 +35,26 @@ export interface ChatMessageDto {
   createdAt: string
 }
 
+/** What the briefing of a team may draw on (H7), shown before it is created. */
+export interface BriefingInfoDto {
+  teamId: string
+  provider: { id: ProviderId; external: boolean }
+  matrix: Record<DataClass, boolean>
+  consent: Record<ConsentArea, boolean>
+}
+
+export interface TeamBriefingDto {
+  text: string
+  /** `no_data`: the team has released nothing the model may receive – no model was asked. */
+  status: 'complete' | 'cancelled' | 'refused' | 'no_data'
+  usedClasses: DataClass[]
+  /** Classes the organization does not release to this model. */
+  blockedClasses: DataClass[]
+  /** Areas left out because the team has not released them. */
+  withheldAreas: ConsentArea[]
+  createdAt: string
+}
+
 export interface ConversationDto {
   id: string
   title: string

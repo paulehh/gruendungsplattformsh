@@ -45,6 +45,15 @@ const DATA_CLASS_LABEL: Record<string, string> = {
 const AREA_LABEL: Record<string, string> = {
   readiness: 'Reifegrad-Bewertungen',
   tasks: 'Aufgaben und Meilensteine',
+  ip: 'Schutzrechte',
+  advisory: 'Beratungsgespräche (Notizen, Anfragen, Termine)',
+}
+/** Data classes of the context sources per area (see the plugins registering them). */
+const AREA_CLASSES: Record<string, string> = {
+  readiness: 'Teaminterna',
+  tasks: 'Teaminterna',
+  ip: 'Schutzrechte und Vertrauliches',
+  advisory: 'Personenbezogene Daten (Notizen, Anfragen), Teaminterna (Termine)',
 }
 
 const yes = (value: boolean) => (value ? 'ja' : 'nein')
@@ -141,7 +150,9 @@ lines.push(
   '',
   '| Bereich | Datenklasse | Voreinstellung |',
   '|---|---|---|',
-  ...CONSENT_AREAS.map((area) => `| ${AREA_LABEL[area]} (\`${area}\`) | Teaminterna | nein |`),
+  ...CONSENT_AREAS.map(
+    (area) => `| ${AREA_LABEL[area]} (\`${area}\`) | ${AREA_CLASSES[area]} | nein |`,
+  ),
   '',
   'Die eigene Nachricht im Chat geht immer an das gewählte Modell. Bei externen Diensten weist die',
   'Oberfläche darauf hin, keine vertraulichen Informationen einzugeben.',

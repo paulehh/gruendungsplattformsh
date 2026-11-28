@@ -24,6 +24,8 @@ jeden KI-Aufruf der Plattform.
 | Registry der Kontextquellen                                       | `server/services/context-sources.ts` (Module melden sich per Nitro-Plugin an) |
 | Chat (Abruf, Kontext, Eskalation)                                 | `server/services/chat.ts`                                                     |
 | Chat als Stream (Server-Sent Events, Abbruch)                     | `server/api/assistant/chat/stream.post.ts`, Parser `shared/sse.ts`            |
+| Team-Briefing für das Beratungsteam (H7)                          | `server/services/briefing.ts`, Tab `AssistantBriefingTab`                     |
+| Eigene Kontextquellen (Aufgaben, CRM)                             | `server/services/builtin-sources.ts`                                          |
 | Einstellungen, Opt-in, Audit-Liste                                | `server/services/settings.ts`                                                 |
 | Prompts (versioniert)                                             | `server/prompts/`                                                             |
 | Seiten                                                            | `/assistent`, `/admin/ki`                                                     |
@@ -66,6 +68,19 @@ registerAiContextSource({
 ```
 
 Ein neuer Bereich braucht einen Eintrag in `CONSENT_AREAS` und Texte unter `assistant.consent.area`.
-Bereiche heute: `readiness`, `tasks`, `ip` (Schutzrechte, Datenklasse `ip_confidential`, seit Session 3).
+Bereiche heute: `readiness`, `tasks`, `ip` (Schutzrechte, Datenklasse `ip_confidential`, seit Session 3),
+`advisory` (Notizen und Gesprächsanfragen als `personal`, Termine als `team_internal`, seit Session 4).
+Quellen für Kern und CRM meldet der Assistent selbst an (`builtin-sources.ts`), weil diese Layer unter
+ihm liegen; Tests rufen `registerBuiltinSources()` auf.
+
+## Team-Briefing (H7)
+
+Tab „KI-Briefing“ auf der Teamseite (`assistant.briefing.use`, nur Beratungsteam): Stand, offene Punkte
+und Vorschläge für das nächste Gespräch, gestreamt wie der Chat (`POST /api/assistant/teams/:id/briefing`).
+Grundlage sind die Kontextquellen des Teams mit den Rechten der Berater:in; Opt-in des Teams und
+Datenklassen-Matrix gelten wie bei jedem Aufruf (O4). Ohne freigegebene Teamdaten fragt die Plattform
+kein Modell (`runAi({ requires })`, Status `no_data`). Das Profil (Phase, Kurzbeschreibung, seit wann
+in Beratung) geht nur zusammen mit freigegebenen Daten hinaus, Namen nie. Das Briefing wird nicht
+gespeichert; die Berater:in kann es als interne Notiz übernehmen.
 
 Offene Punkte: Epic H in `BACKLOG.md` (Digest, News, Pseudonymisierung).

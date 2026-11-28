@@ -114,3 +114,16 @@
   clip-path: inset(50%);
   white-space: nowrap;
 }
+/* Team briefing (H7): the streamed and the finished briefing share one frame. */
+.as-briefing {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kern-metric-space-small);
+  padding: var(--kern-metric-space-default);
+  background: var(--kern-color-layout-background-default);
+  border: 1px solid var(--kern-color-layout-border);
+  border-radius: var(--kern-metric-border-radius-default);
+}
+.as-briefing p {
+  margin: 0;
+}

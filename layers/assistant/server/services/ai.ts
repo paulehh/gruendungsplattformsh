@@ -45,11 +45,19 @@ export interface AiRunInput {
   onText?: (delta: string) => void
   /** Aborts the model call: `runAi` then throws `ai_cancelled` (audit status `cancelled`). */
   signal?: AbortSignal
+  /**
+   * Whether the context that passed the policy is worth a call. If not, no
+   * model is asked and nothing is audited (`skipped`), e.g. a team briefing
+   * without any released team data.
+   */
+  requires?: (allowed: ContextItem[]) => boolean
 }
 
 export interface AiRunResult {
   text: string
   refused: boolean
+  /** `requires` said no: the model was not called. */
+  skipped: boolean
   provider: ProviderInfo
   allowed: ContextItem[]
   blocked: FilterResult['blocked']
@@ -103,6 +111,17 @@ export async function runAi(
 
   const { allowed, blocked } = filterContext(input.context, matrix, consent)
   const blockedClasses = classesOf(blocked.map((entry) => entry.item))
+  if (input.requires && !input.requires(allowed)) {
+    return {
+      text: '',
+      refused: false,
+      skipped: true,
+      provider: provider.info,
+      allowed,
+      blocked,
+      blockedClasses,
+    }
+  }
   const { messages, hint } = input.build(allowed)
 
   const startedAt = Date.now()
@@ -148,6 +167,7 @@ export async function runAi(
     return {
       text: response.text,
       refused: response.refused,
+      skipped: false,
       provider: provider.info,
       allowed,
       blocked,

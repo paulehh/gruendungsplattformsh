@@ -96,6 +96,36 @@
         "no_sources": "Zu Ihren Fragen finde ich in der Wissensdatenbank keine passenden Quellen."
       }
     },
+    "briefing": {
+      "tab": "KI-Briefing",
+      "lead": "Das Briefing fasst den Stand des Teams zusammen und schlägt Themen für das nächste Gespräch vor. Es nutzt nur Daten, die das Team für den Assistenten freigegeben hat, und wird nicht gespeichert.",
+      "released": "Vom Team freigegeben:",
+      "notReleased": "Nicht freigegeben:",
+      "none": "keine Bereiche",
+      "create": "Briefing erstellen",
+      "again": "Neues Briefing erstellen",
+      "cancel": "Briefing abbrechen",
+      "writing": "Das Briefing wird erstellt …",
+      "done": "Das Briefing ist fertig.",
+      "result": "KI-Briefing",
+      "createdWith": "Erstellt am {date} mit: {provider}",
+      "check": "Prüfen Sie die Angaben vor dem Gespräch – das Modell kann sich irren.",
+      "cancelled": "Das Briefing wurde abgebrochen.",
+      "refused": "Das Modell hat kein Briefing erstellt. Bereiten Sie das Gespräch bitte anhand der Teamseite vor.",
+      "withheld": "Nicht verwendet, weil das Team sie nicht freigegeben hat:",
+      "saveNote": "Als Notiz speichern",
+      "noteSaved": "Das Briefing ist als interne Notiz gespeichert.",
+      "noteSavedShort": "Als Notiz gespeichert",
+      "noteHeader": "KI-Briefing vom {date}",
+      "noData": {
+        "title": "Keine freigegebenen Daten",
+        "text": "Das Team hat dem Assistenten keine Bereiche freigegeben, die dieses Modell erhalten darf. Ohne Freigabe erstellt die Plattform kein Briefing. Sprechen Sie das Team gern darauf an – die Freigabe legt das Team selbst im KI-Assistenten fest."
+      },
+      "empty": {
+        "title": "Noch kein Briefing",
+        "text": "Erstellen Sie vor einem Gespräch ein Briefing. Es wird nicht gespeichert – übernehmen Sie es bei Bedarf als interne Notiz."
+      }
+    },
     "consent": {
       "title": "Datenfreigabe Ihres Teams",
       "text": "Sie entscheiden, welche Bereiche Ihres Teams der Assistent für Antworten und Empfehlungen verwenden darf. Ohne Freigabe arbeitet er nur mit der Wissensdatenbank.",
@@ -111,6 +141,10 @@
         "ip": {
           "name": "Schutzrechte",
           "hint": "Art, Status und Fristen Ihrer Schutzrechte – vertraulich, externe Modelle nur mit Zulassung durch die Organisation"
+        },
+        "advisory": {
+          "name": "Beratungsgespräche",
+          "hint": "Notizen, Gesprächsanfragen und Termine, die das Beratungsteam zu Ihrem Vorhaben führt – zum Beispiel für die Vorbereitung des nächsten Gesprächs"
         }
       }
     },
@@ -162,7 +196,8 @@
         "chat": "Chat",
         "readiness_suggestions": "Reifegrad-Vorschläge",
         "knowledge_index": "Wissensdatenbank indexieren",
-        "search": "Semantische Suche"
+        "search": "Semantische Suche",
+        "team_briefing": "Team-Briefing"
       },
       "statuses": {
         "ok": "erfolgreich",

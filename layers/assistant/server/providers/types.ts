@@ -13,6 +13,11 @@ export interface AiMessage {
 export type MockHint =
   | { kind: 'chat'; sources: Array<{ title: string; excerpt: string }>; teamFacts: string[] }
   | {
+      kind: 'briefing'
+      /** `section`: `profile`, `readiness`, `tasks`, `ip` or `advisory`. */
+      items: Array<{ section: string; title: string; text: string }>
+    }
+  | {
       kind: 'suggestions'
       items: Array<{
         dimensionKey: string

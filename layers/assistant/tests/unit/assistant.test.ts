@@ -184,6 +184,34 @@ describe('mock provider', () => {
     expect(response.refused).toBe(false)
   })
 
+  it('orders released team data into a briefing', async () => {
+    const response = await provider.generate({
+      system: 's',
+      messages: [{ role: 'user', content: 'x' }],
+      hint: {
+        kind: 'briefing',
+        items: [
+          { section: 'profile', title: 'Profil', text: 'Phase: Prototyp' },
+          { section: 'tasks', title: 'Offene Aufgabe', text: 'Feldtest auswerten' },
+          {
+            section: 'advisory',
+            title: 'Gesprächsanfrage vom 2026-11-20 (offen)',
+            text: 'Finanzierung und Förderung',
+          },
+        ],
+      },
+    })
+    expect(response.text.split('\n').filter((line) => line.startsWith('## '))).toEqual([
+      '## Stand des Vorhabens',
+      '## Offene Punkte',
+      '## Vorschläge für das Gespräch',
+    ])
+    expect(response.text).toContain('Phase: Prototyp')
+    expect(response.text).toContain('Zum Reifegrad liegen keine freigegebenen Daten vor.')
+    expect(response.text).toContain('Wie steht es um „Feldtest auswerten“?')
+    expect(response.text).toContain('Offene Anfrage besprechen: Finanzierung und Förderung')
+  })
+
   it('says so when there are no sources', async () => {
     const response = await provider.generate({
       system: 's',

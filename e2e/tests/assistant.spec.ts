@@ -3,12 +3,14 @@ import { expect, test } from '@playwright/test'
 import { expectNoAxeViolations, hydrated, signIn } from './helpers'
 
 /**
- * AI features in the browser: streamed chat answers with cancel, the semantic
+ * AI features in the browser: streamed chat answers with cancel, the team
+ * briefing of the advisory team, the semantic
  * search (indexing by the admin, hits with other wording in the knowledge
  * base) and the audit log. Runs with the demo model and the demo embedding –
  * no AI service is called.
  */
 const ADMIN = 'admin@nordstadt.example'
+const ADVISOR = 'beratung@nordstadt.example'
 const FOUNDER = 'team@nordstadt.example' // Lena Hoffmann, SolarSense
 
 const external: string[] = []
@@ -110,4 +112,52 @@ test('founders see the answer while it is written and can stop it', async ({ pag
     .click()
   await expect(log.getByText('Antwort abgebrochen.')).toBeVisible()
   await expect(log.getByText('Welche Finanzierungsformen gibt es für uns?')).toBeVisible()
+})
+
+async function openTeam(page: Page, name: string) {
+  await open(page, '/teams')
+  await page
+    .getByRole('table', { name: /Gründungsteams/ })
+    .getByRole('link', { name })
+    .click()
+  await expect(page.getByRole('heading', { level: 1, name })).toBeVisible()
+  await hydrated(page)
+}
+
+test('advisors prepare a consultation with the team briefing and keep it as a note', async ({
+  page,
+}) => {
+  await signIn(page, ADVISOR)
+  await openTeam(page, 'SolarSense')
+  await page.getByRole('tab', { name: 'KI-Briefing' }).click()
+  await expect(
+    page.getByText(
+      'Vom Team freigegeben: Reifegrad-Bewertungen, Aufgaben und Meilensteine, Beratungsgespräche.',
+    ),
+  ).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Noch kein Briefing' })).toBeVisible()
+  await expectNoAxeViolations(page, 'team briefing before creating it')
+
+  await page.getByRole('button', { name: 'Briefing erstellen' }).click()
+  await expect(page.getByTestId('briefing-draft')).toBeVisible()
+  const result = page.getByRole('article', { name: 'KI-Briefing' })
+  await expect(result.getByRole('heading', { level: 2, name: 'Stand des Vorhabens' })).toBeVisible({
+    timeout: 20_000,
+  })
+  await expect(result.getByRole('heading', { name: 'Vorschläge für das Gespräch' })).toBeVisible()
+  await expect(page.getByText('Das Briefing ist fertig.')).toBeVisible()
+  await expectNoAxeViolations(page, 'team briefing')
+
+  await result.getByRole('button', { name: 'Als Notiz speichern' }).click()
+  await expect(page.getByText('Das Briefing ist als interne Notiz gespeichert.')).toBeVisible()
+  await page.getByRole('tab', { name: 'Notizen' }).click()
+  await expect(page.getByText(/^KI-Briefing vom/).first()).toBeVisible()
+
+  // Without the team's opt-in there is no briefing – and no model call.
+  await openTeam(page, 'MediTrack')
+  await page.getByRole('tab', { name: 'KI-Briefing' }).click()
+  await expect(page.getByText('Vom Team freigegeben: keine Bereiche.')).toBeVisible()
+  await page.getByRole('button', { name: 'Briefing erstellen' }).click()
+  await expect(page.getByRole('heading', { name: 'Keine freigegebenen Daten' })).toBeVisible()
+  await expectNoAxeViolations(page, 'team briefing without released data')
 })

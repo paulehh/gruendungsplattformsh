@@ -36,6 +36,11 @@ export default defineModule({
       rule: rules.adminOnly,
       description: 'KI-Audit-Log einsehen',
     },
+    'assistant.briefing.use': {
+      rule: rules.advisorsOnly,
+      description:
+        'KI-Briefing zu einem Team erstellen (Stand und Gesprächsvorbereitung; nur vom Team freigegebene Daten)',
+    },
   },
   nav: [
     {
@@ -53,6 +58,15 @@ export default defineModule({
       section: 'admin',
       order: 60,
       permission: 'assistant.settings.manage',
+    },
+  ],
+  teamTabs: [
+    {
+      id: 'briefing',
+      labelKey: 'assistant.briefing.tab',
+      component: 'AssistantBriefingTab',
+      order: 40,
+      permission: 'assistant.briefing.use',
     },
   ],
 })

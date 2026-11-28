@@ -18,8 +18,12 @@ export const DATA_CLASSES = [
 ] as const
 export type DataClass = (typeof DATA_CLASSES)[number]
 
-/** Areas of a team's own data that the team can release to the assistant. */
-export const CONSENT_AREAS = ['readiness', 'tasks', 'ip'] as const
+/**
+ * Areas of a team's data that the team can release to the assistant.
+ * `advisory` is what the advisory team records about the team (notes,
+ * consultation requests, appointments) – the opt-in applies to it as well (O4).
+ */
+export const CONSENT_AREAS = ['readiness', 'tasks', 'ip', 'advisory'] as const
 export type ConsentArea = (typeof CONSENT_AREAS)[number]
 
 /** The closed list of permitted providers (ADR 0015) plus the demo model. */

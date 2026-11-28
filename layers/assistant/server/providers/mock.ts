@@ -88,5 +88,42 @@ function answer(request: AiRequest): string {
     const facts = hint.teamFacts.length ? `\n\nBezogen auf Ihr Vorhaben: ${hint.teamFacts[0]}` : ''
     return `In der Wissensdatenbank finde ich dazu Folgendes:\n\n${lines.join('\n')}${facts}\n\n_Antwort des Demo-Modells – es fasst nur die gefundenen Quellen zusammen._`
   }
+  if (hint?.kind === 'briefing') return briefing(hint.items)
   return 'Das Demo-Modell kann diese Anfrage nicht beantworten.'
+}
+
+/** Orders the released data under the headings of the briefing prompt. */
+function briefing(items: Array<{ section: string; title: string; text: string }>): string {
+  const of = (section: string) => items.filter((item) => item.section === section)
+  const line = (item: { title: string; text: string }) => `- ${item.title}: ${item.text}`
+  const readiness = of('readiness')
+  const open = [...of('tasks'), ...of('ip'), ...of('advisory')]
+  const status = [
+    ...of('profile').map((item) => item.text),
+    readiness.length
+      ? `Für ${readiness.length} Dimensionen liegt ein Reifegrad vor.`
+      : 'Zum Reifegrad liegen keine freigegebenen Daten vor.',
+  ]
+  const ideas = [
+    ...readiness
+      .filter((item) => item.text.includes('fehlt'))
+      .slice(0, 2)
+      .map((item) => `- Was fehlt noch für die nächste Stufe (${item.title})?`),
+    ...of('tasks')
+      .slice(0, 2)
+      .map((item) => `- Wie steht es um „${item.text}“?`),
+    ...of('advisory')
+      .filter((item) => item.title.startsWith('Gesprächsanfrage'))
+      .slice(0, 1)
+      .map((item) => `- Offene Anfrage besprechen: ${item.text}`),
+  ]
+  return [
+    '## Stand des Vorhabens',
+    status.join(' '),
+    '## Offene Punkte',
+    open.length ? open.map(line).join('\n') : 'Es liegen keine offenen Punkte vor.',
+    '## Vorschläge für das Gespräch',
+    ideas.length ? ideas.join('\n') : '- Fragen Sie nach den nächsten Schritten des Teams.',
+    '_Briefing des Demo-Modells – es ordnet nur die freigegebenen Daten._',
+  ].join('\n\n')
 }

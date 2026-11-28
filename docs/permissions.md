@@ -44,13 +44,14 @@ Modul `admin`, immer aktiv.
 
 Modul `assistant`, je Organisation abschaltbar.
 
-| Aktion                      | Bedeutung                                                                               | Admin              | Berater:in         | Gründer:in         |
-| --------------------------- | --------------------------------------------------------------------------------------- | ------------------ | ------------------ | ------------------ |
-| `assistant.chat.use`        | KI-Assistenten nutzen (eigene Unterhaltungen; Kontext nur im Rahmen der eigenen Rechte) | ganze Organisation | ganze Organisation | ganze Organisation |
-| `assistant.consent.read`    | Datenfreigabe eines Teams für den Assistenten einsehen                                  | ganze Organisation | ganze Organisation | eigenes Team       |
-| `assistant.consent.manage`  | Datenfreigabe des eigenen Teams für den Assistenten festlegen (Opt-in)                  | –                  | –                  | eigenes Team       |
-| `assistant.settings.manage` | KI-Provider und Datenklassen-Matrix der Organisation festlegen                          | ganze Organisation | –                  | –                  |
-| `assistant.audit.read`      | KI-Audit-Log einsehen                                                                   | ganze Organisation | –                  | –                  |
+| Aktion                      | Bedeutung                                                                                              | Admin              | Berater:in         | Gründer:in         |
+| --------------------------- | ------------------------------------------------------------------------------------------------------ | ------------------ | ------------------ | ------------------ |
+| `assistant.chat.use`        | KI-Assistenten nutzen (eigene Unterhaltungen; Kontext nur im Rahmen der eigenen Rechte)                | ganze Organisation | ganze Organisation | ganze Organisation |
+| `assistant.consent.read`    | Datenfreigabe eines Teams für den Assistenten einsehen                                                 | ganze Organisation | ganze Organisation | eigenes Team       |
+| `assistant.consent.manage`  | Datenfreigabe des eigenen Teams für den Assistenten festlegen (Opt-in)                                 | –                  | –                  | eigenes Team       |
+| `assistant.settings.manage` | KI-Provider und Datenklassen-Matrix der Organisation festlegen                                         | ganze Organisation | –                  | –                  |
+| `assistant.audit.read`      | KI-Audit-Log einsehen                                                                                  | ganze Organisation | –                  | –                  |
+| `assistant.briefing.use`    | KI-Briefing zu einem Team erstellen (Stand und Gesprächsvorbereitung; nur vom Team freigegebene Daten) | ganze Organisation | ganze Organisation | –                  |
 
 ### Business Model Canvas
 
@@ -208,11 +209,12 @@ durchkommt, wird nicht gesendet und im KI-Audit-Log als „zurückgehalten“ ve
 Teamdaten werden nur verwendet, wenn das Team den Bereich selbst freigegeben hat (Voreinstellung: nein).
 Die Freigabe ändern können nur Mitglieder des Teams (`assistant.consent.manage`).
 
-| Bereich                             | Datenklasse | Voreinstellung |
-| ----------------------------------- | ----------- | -------------- |
-| Reifegrad-Bewertungen (`readiness`) | Teaminterna | nein           |
-| Aufgaben und Meilensteine (`tasks`) | Teaminterna | nein           |
-| undefined (`ip`)                    | Teaminterna | nein           |
+| Bereich                                                      | Datenklasse                                                       | Voreinstellung |
+| ------------------------------------------------------------ | ----------------------------------------------------------------- | -------------- |
+| Reifegrad-Bewertungen (`readiness`)                          | Teaminterna                                                       | nein           |
+| Aufgaben und Meilensteine (`tasks`)                          | Teaminterna                                                       | nein           |
+| Schutzrechte (`ip`)                                          | Schutzrechte und Vertrauliches                                    | nein           |
+| Beratungsgespräche (Notizen, Anfragen, Termine) (`advisory`) | Personenbezogene Daten (Notizen, Anfragen), Teaminterna (Termine) | nein           |
 
 Die eigene Nachricht im Chat geht immer an das gewählte Modell. Bei externen Diensten weist die
 Oberfläche darauf hin, keine vertraulichen Informationen einzugeben.
