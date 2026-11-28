@@ -58,7 +58,12 @@ export async function listSuggestions(
     .select()
     .from(readinessSuggestion)
     .where(and(eq(readinessSuggestion.teamId, teamId), released))
-    .orderBy(asc(readinessSuggestion.targetLevel), asc(readinessSuggestion.createdAt))
+    // The id is the tiebreaker: suggestions of one run share a timestamp, and the order must not change when one is edited.
+    .orderBy(
+      asc(readinessSuggestion.targetLevel),
+      asc(readinessSuggestion.createdAt),
+      asc(readinessSuggestion.id),
+    )
   return rows.map(toDto)
 }
 

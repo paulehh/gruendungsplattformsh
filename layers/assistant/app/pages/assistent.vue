@@ -180,71 +180,70 @@ async function setConsent(
         </template>
       </UiEmptyState>
 
-      <ol
-        v-else
-        ref="log"
-        class="ui-plain-list as-log"
-        role="log"
-        aria-live="polite"
-        :aria-label="t('assistant.chat.log')"
-      >
-        <li
-          v-for="message in messages"
-          :key="message.id"
-          class="as-message"
-          :class="`as-message--${message.role}`"
-        >
-          <p class="kern-label as-message__author">
-            <UiIcon :name="message.role === 'user' ? 'account-circle' : 'auto-awesome'" size="sm" />
-            {{ t(`assistant.chat.author.${message.role}`) }}
-          </p>
-          <p v-if="message.role === 'user'" class="kern-body as-message__text">
-            {{ message.content }}
-          </p>
-          <UiMarkdown v-else-if="message.content" :source="message.content" />
-
-          <UiAlert
-            v-if="message.escalation"
-            variant="warning"
-            :title="t('assistant.escalation.title')"
-            class="as-message__escalation"
+      <!-- The live region wraps the list: role="log" on the <ol> itself would strip its list semantics. -->
+      <div v-else role="log" aria-live="polite" :aria-label="t('assistant.chat.log')">
+        <ol ref="log" class="ui-plain-list as-log">
+          <li
+            v-for="message in messages"
+            :key="message.id"
+            class="as-message"
+            :class="`as-message--${message.role}`"
           >
-            <p class="kern-body">
-              {{ t(`assistant.escalation.reason.${message.escalation.reason}`) }}
+            <p class="kern-label as-message__author">
+              <UiIcon
+                :name="message.role === 'user' ? 'account-circle' : 'auto-awesome'"
+                size="sm"
+              />
+              {{ t(`assistant.chat.author.${message.role}`) }}
             </p>
-            <p class="kern-body">
-              {{
-                message.escalation.requestCreated
-                  ? t('assistant.escalation.created')
-                  : t('assistant.escalation.alreadyInformed')
-              }}
+            <p v-if="message.role === 'user'" class="kern-body as-message__text">
+              {{ message.content }}
             </p>
-          </UiAlert>
+            <UiMarkdown v-else-if="message.content" :source="message.content" />
 
-          <div v-if="message.sources.length" class="as-message__sources">
-            <p class="kern-label kern-label--small">{{ t('assistant.chat.sources') }}</p>
-            <ol>
-              <li
-                v-for="source in message.sources"
-                :key="source.articleId"
-                class="kern-body kern-body--small"
-              >
-                <NuxtLink :to="`/wissen/${source.slug}`" class="kern-link">{{
-                  source.title
-                }}</NuxtLink>
-              </li>
-            </ol>
-          </div>
-          <p v-if="message.blockedClasses.length" class="kern-body kern-body--small ui-muted">
-            {{ t('assistant.chat.blocked') }}
-            {{
-              message.blockedClasses
-                .map((dataClass) => t(`assistant.dataClass.${dataClass}.name`))
-                .join(', ')
-            }}.
-          </p>
-        </li>
-      </ol>
+            <UiAlert
+              v-if="message.escalation"
+              variant="warning"
+              :title="t('assistant.escalation.title')"
+              class="as-message__escalation"
+            >
+              <p class="kern-body">
+                {{ t(`assistant.escalation.reason.${message.escalation.reason}`) }}
+              </p>
+              <p class="kern-body">
+                {{
+                  message.escalation.requestCreated
+                    ? t('assistant.escalation.created')
+                    : t('assistant.escalation.alreadyInformed')
+                }}
+              </p>
+            </UiAlert>
+
+            <div v-if="message.sources.length" class="as-message__sources">
+              <p class="kern-label kern-label--small">{{ t('assistant.chat.sources') }}</p>
+              <ol>
+                <li
+                  v-for="source in message.sources"
+                  :key="source.articleId"
+                  class="kern-body kern-body--small"
+                >
+                  <NuxtLink :to="`/wissen/${source.slug}`" class="kern-link">{{
+                    source.title
+                  }}</NuxtLink>
+                </li>
+              </ol>
+            </div>
+            <p v-if="message.blockedClasses.length" class="kern-body kern-body--small ui-muted">
+              {{ t('assistant.chat.blocked') }}
+              {{
+                message.blockedClasses
+                  .map((dataClass) => t(`assistant.dataClass.${dataClass}.name`))
+                  .join(', ')
+              }}.
+            </p>
+          </li>
+        </ol>
+      </div>
 
       <UiAlert v-if="failure" variant="danger" :title="failure" live="alert" />
 

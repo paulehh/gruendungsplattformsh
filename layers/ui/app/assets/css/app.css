@@ -16,6 +16,11 @@
     0 0 0 4px var(--kern-color-action-focus-default);
 }
 
+/* Keep focused and scrolled-to elements clear of the sticky header (WCAG 2.2 SC 2.4.11). */
+html {
+  scroll-padding-top: calc(var(--gp-header-height) + 1rem);
+}
+
 html,
 body {
   margin: 0;
@@ -64,6 +69,11 @@ body {
 .kern-btn--secondary .ui-icon,
 .kern-btn--tertiary .ui-icon {
   color: var(--kern-color-action-default);
+}
+/* KERN buttons are inline-flex; inside flex rows they must not be squeezed
+   below their content (labels would overlap neighbouring buttons). */
+.kern-btn {
+  flex-shrink: 0;
 }
 .ui-btn--icon-only {
   padding-inline: var(--kern-metric-space-small);
@@ -541,6 +551,7 @@ body {
   padding: var(--kern-metric-space-large) 0;
 }
 .ui-toaster {
+  pointer-events: none;
   position: fixed;
   right: var(--kern-metric-space-large);
   bottom: var(--kern-metric-space-large);
@@ -551,6 +562,7 @@ body {
   max-width: min(26rem, calc(100vw - 2rem));
 }
 .ui-toast {
+  pointer-events: auto;
   display: flex;
   align-items: center;
   gap: var(--kern-metric-space-small);

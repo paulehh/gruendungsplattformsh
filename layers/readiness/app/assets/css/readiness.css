@@ -170,10 +170,8 @@
 /* ---------- Suggestions ---------- */
 .rd-suggestion {
   display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: var(--kern-metric-space-default);
+  flex-direction: column;
+  gap: var(--kern-metric-space-small);
   padding: var(--kern-metric-space-default);
   background: var(--kern-color-layout-background-default);
   border: 1px solid var(--kern-color-layout-border);
@@ -183,7 +181,6 @@
   background: var(--kern-color-layout-background-hued);
 }
 .rd-suggestion__main {
-  flex: 1 1 22rem;
   display: flex;
   flex-direction: column;
   gap: var(--kern-metric-space-x-small);
@@ -192,10 +189,11 @@
   margin: 0;
   max-width: 46rem;
 }
+/* Actions sit below the text: four buttons never fit next to it. */
 .rd-suggestion__actions {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--kern-metric-space-x-small);
+  gap: var(--kern-metric-space-x-small) var(--kern-metric-space-small);
 }
 
 /* ---------- Wizard ---------- */
