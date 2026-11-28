@@ -1,0 +1,180 @@
+/*
+ * Knowledge base styles. Design tokens only (--kern-*, --gp-*), no inline
+ * styles – see AGENTS.md → Styles.
+ */
+
+/* ---------- Search form ---------- */
+.kb-search {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  align-items: end;
+  gap: var(--kern-metric-space-default);
+  padding: var(--kern-metric-space-default);
+  background: var(--kern-color-layout-background-default);
+  border: 1px solid var(--kern-color-layout-border);
+  border-radius: var(--kern-metric-border-radius-default);
+}
+.kb-search__query {
+  grid-column: 1 / -1;
+}
+.kb-search__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--kern-metric-space-small);
+}
+
+/* ---------- Result list ---------- */
+.kb-results {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kern-metric-space-small);
+}
+.kb-result {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kern-metric-space-x-small);
+  padding: var(--kern-metric-space-default);
+  background: var(--kern-color-layout-background-default);
+  border: 1px solid var(--kern-color-layout-border);
+  border-radius: var(--kern-metric-border-radius-default);
+}
+.kb-result h2,
+.kb-result p {
+  margin: 0;
+}
+.kb-result__title {
+  font-size: 1.125rem;
+  line-height: 1.3;
+}
+.kb-result__excerpt {
+  max-width: 52rem;
+}
+.kb-highlight {
+  background: var(--gp-color-brand-soft);
+  color: inherit;
+  font-weight: 600;
+  padding: 0 0.125em;
+  border-radius: var(--kern-metric-border-radius-small);
+}
+.kb-tag {
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.5rem;
+  font-size: 0.875rem;
+  color: var(--kern-color-action-default);
+}
+
+/* ---------- Article ---------- */
+.kb-article {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--kern-metric-space-large);
+}
+@media (min-width: 70rem) {
+  .kb-article {
+    grid-template-columns: minmax(0, 1fr) 20rem;
+    align-items: start;
+  }
+}
+.kb-article__body {
+  padding: var(--kern-metric-space-large);
+  background: var(--kern-color-layout-background-default);
+  border: 1px solid var(--kern-color-layout-border);
+  border-radius: var(--kern-metric-border-radius-default);
+}
+.kb-article__summary {
+  font-size: 1.125rem;
+  max-width: 46rem;
+}
+.kb-article__aside {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kern-metric-space-default);
+}
+.kb-meta {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--kern-metric-space-small);
+}
+.kb-meta dt {
+  font-size: 0.875rem;
+  color: var(--kern-color-layout-text-muted);
+}
+.kb-meta dd {
+  margin: 0;
+}
+
+/* ---------- Editor ---------- */
+.kb-form__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: var(--kern-metric-space-large);
+}
+.kb-form__preview {
+  min-height: 12rem;
+  padding: var(--kern-metric-space-default);
+  background: var(--kern-color-layout-background-default);
+  border: 1px solid var(--kern-color-layout-border);
+  border-radius: var(--kern-metric-border-radius-default);
+}
+.kb-links {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kern-metric-space-default);
+}
+.kb-links__row {
+  display: grid;
+  grid-template-columns: minmax(10rem, 2fr) minmax(7rem, 1fr) minmax(7rem, 1fr) auto;
+  align-items: end;
+  gap: var(--kern-metric-space-default);
+  margin: 0;
+  padding: var(--kern-metric-space-default);
+  border: 1px solid var(--kern-color-layout-border);
+  border-radius: var(--kern-metric-border-radius-default);
+  background: var(--kern-color-layout-background-default);
+}
+@media (max-width: 48rem) {
+  .kb-links__row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---------- Categories ---------- */
+.kb-categories {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kern-metric-space-small);
+}
+.kb-category {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--kern-metric-space-default);
+  padding: var(--kern-metric-space-default);
+  background: var(--kern-color-layout-background-default);
+  border: 1px solid var(--kern-color-layout-border);
+  border-radius: var(--kern-metric-border-radius-default);
+}
+.kb-category__main {
+  flex: 1 1 18rem;
+}
+.kb-category__main p {
+  margin: 0;
+}
+.kb-category__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--kern-metric-space-x-small);
+}
+
+/* ---------- Import ---------- */
+.kb-import__content textarea {
+  font-family: ui-monospace, 'Fira Mono', monospace;
+  font-size: 0.875rem;
+}
+.kb-import__errors {
+  margin: 0;
+  padding-left: 1.25rem;
+}

@@ -1,0 +1,240 @@
+{
+  "knowledge": {
+    "module": {
+      "name": "Wissensdatenbank",
+      "description": "Artikel, Vorlagen, Checklisten und Links – durchsuchbar und mit Readiness-Stufen verknüpft"
+    },
+    "nav": { "articles": "Wissensdatenbank" },
+    "title": "Wissensdatenbank",
+    "leadFounder": "Artikel, Vorlagen und Checklisten Ihres Beratungsteams – passend zu den Stufen Ihrer Readiness-Bewertung.",
+    "leadAdvisory": "Inhalte für Ihre Gründungsteams pflegen. Veröffentlichte Artikel sind auch die Wissensgrundlage des KI-Assistenten.",
+    "actions": {
+      "create": "Artikel anlegen",
+      "import": "Import",
+      "categories": "Kategorien",
+      "edit": "Bearbeiten",
+      "delete": "Löschen",
+      "openLink": "Link öffnen",
+      "newTab": "(öffnet in neuem Tab)",
+      "backToList": "Zur Wissensdatenbank",
+      "backToArticle": "Zurück zum Artikel"
+    },
+    "search": {
+      "label": "Suchbegriff",
+      "placeholder": "z. B. Kundeninterviews, Förderung, Patent",
+      "category": "Kategorie",
+      "allCategories": "Alle Kategorien",
+      "uncategorized": "Ohne Kategorie",
+      "type": "Art",
+      "allTypes": "Alle Arten",
+      "status": "Status",
+      "allStatuses": "Alle Status",
+      "submit": "Suchen",
+      "reset": "Filter zurücksetzen",
+      "formLabel": "Wissensdatenbank durchsuchen",
+      "results": "Keine Treffer | 1 Treffer | {count} Treffer",
+      "resultsFor": "Keine Treffer für „{query}“ | 1 Treffer für „{query}“ | {count} Treffer für „{query}“",
+      "tagFilter": "Schlagwort: {tag}",
+      "removeTag": "Schlagwort-Filter entfernen"
+    },
+    "empty": {
+      "noArticles": {
+        "title": "Noch keine Artikel",
+        "founder": "Ihr Beratungsteam hat noch keine Inhalte veröffentlicht. Fragen Sie gern direkt nach – oder schauen Sie später wieder vorbei.",
+        "advisory": "Legen Sie den ersten Artikel an oder importieren Sie bestehende Inhalte, zum Beispiel aus der bisherigen Gründerplattform."
+      },
+      "noResults": {
+        "title": "Keine Treffer",
+        "text": "Zu Ihrer Suche wurde nichts gefunden. Versuchen Sie es mit einem anderen oder kürzeren Begriff, oder setzen Sie die Filter zurück."
+      }
+    },
+    "type": {
+      "article": "Artikel",
+      "template": "Vorlage",
+      "checklist": "Checkliste",
+      "link": "Link"
+    },
+    "status": { "draft": "Entwurf", "published": "Veröffentlicht" },
+    "audience": {
+      "all": "Alle (Gründungsteams und Beratungsteam)",
+      "advisors": "Nur Beratungsteam",
+      "advisorsBadge": "Nur Beratungsteam"
+    },
+    "source": { "manual": "Manuell angelegt", "import": "Importiert" },
+    "dimensions": {
+      "customer": "Kunde",
+      "technology": "Technologie",
+      "business_model": "Geschäftsmodell",
+      "ip": "Schutzrechte",
+      "team": "Team",
+      "funding": "Finanzierung"
+    },
+    "links": {
+      "title": "Hilft bei diesen Readiness-Stufen",
+      "badge": "{dimension} · Stufe {min}–{max}",
+      "badgeSingle": "{dimension} · Stufe {min}",
+      "none": "Dieser Artikel ist mit keiner Readiness-Stufe verknüpft."
+    },
+    "article": {
+      "updated": "Zuletzt geändert",
+      "category": "Kategorie",
+      "tags": "Schlagworte",
+      "source": "Herkunft",
+      "externalId": "Externe ID",
+      "emptyBody": "Dieser Artikel hat noch keinen Text.",
+      "draftNotice": {
+        "title": "Entwurf",
+        "text": "Dieser Artikel ist noch nicht veröffentlicht und für Gründungsteams nicht sichtbar."
+      },
+      "advisorsNotice": {
+        "title": "Nur für das Beratungsteam",
+        "text": "Gründungsteams sehen diesen Artikel nicht – auch der KI-Assistent verwendet ihn nicht in Antworten an Gründungsteams."
+      },
+      "deleteConfirm": "Artikel „{title}“ wirklich löschen? Das kann nicht rückgängig gemacht werden.",
+      "deleted": "Der Artikel wurde gelöscht."
+    },
+    "form": {
+      "createTitle": "Artikel anlegen",
+      "editTitle": "Artikel bearbeiten",
+      "createLead": "Neue Inhalte starten als Entwurf. Veröffentlichte Artikel sehen je nach Zielgruppe auch die Gründungsteams.",
+      "title": "Titel",
+      "category": "Kategorie",
+      "noCategory": "Ohne Kategorie",
+      "type": "Art",
+      "summary": "Kurzbeschreibung",
+      "summaryHint": "Ein bis zwei Sätze. Erscheint in der Ergebnisliste und hat bei der Suche hohes Gewicht.",
+      "url": "Link (URL)",
+      "urlHint": "Vollständige Adresse mit https://. Pflicht bei der Art „Link“.",
+      "body": "Text",
+      "bodyHint": "Markdown wird unterstützt: # Überschrift, **fett**, Listen mit - und Links als [Text](https://…).",
+      "bodyTabs": "Text bearbeiten oder Vorschau ansehen",
+      "write": "Schreiben",
+      "preview": "Vorschau",
+      "previewEmpty": "Noch kein Text für die Vorschau vorhanden.",
+      "tags": "Schlagworte",
+      "tagsHint": "Mehrere Schlagworte mit Komma trennen.",
+      "status": "Status",
+      "audience": "Zielgruppe",
+      "audienceHint": "„Nur Beratungsteam“ eignet sich für interne Leitfäden.",
+      "linksLegend": "Verknüpfung mit Readiness-Stufen",
+      "linksHint": "Beantwortet die Frage „Was hilft mir für Stufe X in Dimension Y?“. Verknüpfte Artikel erscheinen bei den Vorschlägen fürs nächste Level.",
+      "dimension": "Dimension",
+      "levelMin": "Von Stufe",
+      "levelMax": "Bis Stufe",
+      "addLink": "Verknüpfung hinzufügen",
+      "removeLink": "Verknüpfung {index} entfernen",
+      "linkGroup": "Verknüpfung {index}",
+      "noLinks": "Noch keine Verknüpfung.",
+      "errors": {
+        "titleRequired": "Bitte geben Sie einen Titel ein.",
+        "urlRequired": "Bitte geben Sie für die Art „Link“ eine Adresse an.",
+        "urlInvalid": "Bitte geben Sie eine vollständige Adresse ein, die mit http:// oder https:// beginnt.",
+        "levelRange": "„Von Stufe“ darf nicht größer sein als „Bis Stufe“."
+      }
+    },
+    "categories": {
+      "title": "Kategorien",
+      "lead": "Kategorien gliedern die Wissensdatenbank. Die Reihenfolge hier bestimmt die Reihenfolge im Filter.",
+      "name": "Name",
+      "description": "Beschreibung",
+      "articleCount": "Kein Artikel | 1 Artikel | {count} Artikel",
+      "create": "Kategorie anlegen",
+      "createTitle": "Neue Kategorie",
+      "editTitle": "Kategorie bearbeiten",
+      "moveUp": "{name} nach oben verschieben",
+      "moveDown": "{name} nach unten verschieben",
+      "editAction": "{name} bearbeiten",
+      "deleteAction": "{name} löschen",
+      "deleteConfirm": "Kategorie „{name}“ wirklich löschen?",
+      "listLabel": "Kategorien in ihrer Reihenfolge",
+      "moved": "Reihenfolge geändert.",
+      "empty": {
+        "title": "Noch keine Kategorien",
+        "text": "Legen Sie Kategorien wie „Finanzierung & Förderung“ oder „Recht & Schutzrechte“ an, damit Gründungsteams Inhalte schneller finden."
+      },
+      "nameRequired": "Bitte geben Sie einen Namen ein."
+    },
+    "import": {
+      "title": "Artikel importieren",
+      "lead": "Übernehmen Sie bestehende Inhalte als JSON- oder CSV-Datei, zum Beispiel einen Export der bisherigen Gründerplattform. Erst prüfen, dann importieren.",
+      "format": "Format",
+      "formatJson": "JSON",
+      "formatCsv": "CSV (Trennzeichen Semikolon, Komma oder Tabulator)",
+      "file": "Datei auswählen",
+      "fileHint": "Die Datei wird nur in Ihrem Browser gelesen und unten eingefügt. Maximal 2 MB.",
+      "fileTooLarge": "Die Datei ist größer als 2 MB. Bitte teilen Sie den Import auf.",
+      "content": "Inhalt",
+      "contentHint": "Alternativ können Sie den Inhalt hier direkt einfügen.",
+      "defaultStatus": "Status importierter Artikel",
+      "defaultStatusHint": "Gilt für Zeilen ohne eigene Statusangabe. Bereits vorhandene Artikel behalten ihren Status.",
+      "check": "Prüfen (Vorschau)",
+      "run": "Kein gültiger Artikel | 1 Artikel importieren | {count} Artikel importieren",
+      "contentRequired": "Bitte wählen Sie eine Datei aus oder fügen Sie Inhalt ein.",
+      "help": {
+        "title": "Welche Felder werden gelesen?",
+        "intro": "Pflicht ist nur der Titel. Spaltennamen dürfen deutsch oder englisch sein; unbekannte Spalten werden ignoriert.",
+        "fields": {
+          "title": "title / Titel – Pflichtfeld",
+          "summary": "summary / Zusammenfassung – Kurzbeschreibung",
+          "body": "body / Inhalt – Text in Markdown",
+          "category": "category / Kategorie – wird bei Bedarf neu angelegt",
+          "tags": "tags / Schlagworte – mit Komma oder | getrennt",
+          "type": "type / Typ – Artikel, Vorlage, Checkliste oder Link",
+          "url": "url / Link – vollständige Adresse",
+          "externalId": "externalId / ID – vorhandene Artikel mit derselben ID werden aktualisiert",
+          "dimension": "dimensionKey / Dimension sowie levelMin / levelMax (Stufe von / Stufe bis) – Verknüpfung mit Readiness-Stufen"
+        }
+      },
+      "preview": {
+        "title": "Vorschau",
+        "caption": "Ergebnis der Prüfung je Zeile",
+        "summary": "{create} neu, {update} aktualisiert, {skip} übersprungen",
+        "row": "Zeile",
+        "articleTitle": "Titel",
+        "category": "Kategorie",
+        "categoryNew": "neu",
+        "externalId": "Externe ID",
+        "action": "Aktion",
+        "notes": "Hinweise",
+        "noTitle": "(ohne Titel)",
+        "ok": "In Ordnung"
+      },
+      "action": { "create": "Neu anlegen", "update": "Aktualisieren", "skip": "Überspringen" },
+      "done": {
+        "title": "Import abgeschlossen",
+        "text": "{created} angelegt, {updated} aktualisiert, {skipped} übersprungen."
+      },
+      "fileErrors": {
+        "invalid_json": "Die Datei enthält kein gültiges JSON.",
+        "not_a_list": "Im JSON wurde keine Liste von Artikeln gefunden.",
+        "no_rows": "Die Datei enthält keine Artikel.",
+        "missing_title_column": "Es fehlt eine Spalte „title“ bzw. „Titel“.",
+        "too_many_rows": "Die Datei enthält mehr als 500 Artikel. Bitte teilen Sie den Import auf.",
+        "unterminated_quote": "Ein Textfeld in Anführungszeichen wurde nicht geschlossen."
+      },
+      "errors": {
+        "title_required": "Titel fehlt",
+        "title_too_long": "Titel ist zu lang (maximal 200 Zeichen)",
+        "summary_too_long": "Kurzbeschreibung ist zu lang (maximal 500 Zeichen)",
+        "body_too_long": "Text ist zu lang",
+        "invalid_type": "Unbekannte Art",
+        "invalid_url": "Link ist keine gültige http(s)-Adresse",
+        "url_required": "Bei der Art „Link“ fehlt die Adresse",
+        "invalid_status": "Unbekannter Status",
+        "invalid_audience": "Unbekannte Zielgruppe",
+        "invalid_tags": "Zu viele oder zu lange Schlagworte",
+        "invalid_dimension": "Ungültiger Dimensionsschlüssel",
+        "invalid_level": "Stufen müssen zwischen 1 und 9 liegen (von ≤ bis)",
+        "level_without_dimension": "Stufe ohne Dimension angegeben",
+        "duplicate_external_id": "Externe ID kommt in der Datei mehrfach vor"
+      }
+    }
+  },
+  "errors": {
+    "article_not_found": "Der Artikel wurde nicht gefunden.",
+    "category_not_found": "Die Kategorie wurde nicht gefunden.",
+    "category_not_empty": "Die Kategorie enthält noch Artikel. Ordnen Sie diese zuerst einer anderen Kategorie zu.",
+    "category_exists": "Eine Kategorie mit diesem Namen gibt es bereits.",
+    "url_required": "Für die Art „Link“ wird eine Adresse benötigt."
+  }
+}

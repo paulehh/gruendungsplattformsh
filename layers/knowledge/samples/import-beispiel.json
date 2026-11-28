@@ -1,0 +1,40 @@
+{
+  "source": "Beispiel-Export Gründerplattform",
+  "articles": [
+    {
+      "externalId": "gp-1001",
+      "title": "Marktgröße abschätzen",
+      "summary": "Top-down und Bottom-up: zwei Wege zu einer belastbaren Marktgröße.",
+      "body": "## Bottom-up rechnen\n\nZählen Sie erreichbare Kund:innen und multiplizieren Sie mit einem realistischen Preis.\n\n## Top-down prüfen\n\nGleichen Sie das Ergebnis mit Branchenzahlen ab.",
+      "category": "Kunden & Markt",
+      "tags": ["Markt", "Marktgröße"],
+      "type": "article",
+      "dimensionKey": "customer",
+      "levelMin": 3,
+      "levelMax": 5
+    },
+    {
+      "externalId": "gp-1002",
+      "title": "Checkliste Förderantrag",
+      "summary": "Was vor dem Absenden eines Förderantrags geprüft sein sollte.",
+      "body": "- [ ] Förderfähigkeit mit dem Beratungsteam geklärt\n- [ ] Vorhaben noch nicht begonnen\n- [ ] Finanzplan und Arbeitsplan stimmen überein",
+      "category": "Finanzierung & Förderung",
+      "tags": "Förderung, Checkliste",
+      "type": "checklist",
+      "dimensionKey": "funding",
+      "levelMin": 2,
+      "levelMax": 4,
+      "status": "published"
+    },
+    {
+      "externalId": "gp-1003",
+      "title": "Deutsches Patent- und Markenamt",
+      "summary": "Recherche und Anmeldung von Schutzrechten beim DPMA.",
+      "type": "link",
+      "url": "https://www.dpma.de/",
+      "category": "Recht & Schutzrechte",
+      "tags": ["Schutzrechte"],
+      "dimensionKey": "ip"
+    }
+  ]
+}
