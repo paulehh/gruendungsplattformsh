@@ -24,7 +24,11 @@ const props = withDefaults(
     max?: number | string
     maxlength?: number
     disabled?: boolean
+    /** Shown and selectable, but not editable (e.g. a link to copy). */
+    readonly?: boolean
     hideLabel?: boolean
+    inputmode?: 'text' | 'decimal' | 'numeric' | 'email' | 'url' | 'search'
+    step?: number | string
   }>(),
   {
     type: 'text',
@@ -35,6 +39,8 @@ const props = withDefaults(
     min: undefined,
     max: undefined,
     maxlength: undefined,
+    inputmode: undefined,
+    step: undefined,
   },
 )
 const id = useId()
@@ -67,6 +73,9 @@ const describedBy = computed(
       :max="max"
       :maxlength="maxlength"
       :disabled="disabled"
+      :readonly="readonly"
+      :inputmode="inputmode"
+      :step="step"
       :aria-invalid="error ? 'true' : undefined"
       :aria-describedby="describedBy"
     />

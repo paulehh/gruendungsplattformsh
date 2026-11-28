@@ -12,6 +12,8 @@ const decimalFormat = new Intl.NumberFormat('de-DE', {
   minimumFractionDigits: 1,
   maximumFractionDigits: 1,
 })
+const currencyFormat = new Intl.NumberFormat('de-DE', { style: 'currency', currency: 'EUR' })
+const integerFormat = new Intl.NumberFormat('de-DE', { maximumFractionDigits: 1 })
 const timeFormat = new Intl.DateTimeFormat('de-DE', { timeStyle: 'short', timeZone: TIME_ZONE })
 
 export function useFormat() {
@@ -24,6 +26,13 @@ export function useFormat() {
     time: (value: string | Date) => timeFormat.format(new Date(value)),
     /** Number with one decimal place: 4.2 → "4,2". */
     decimal: (value: number) => decimalFormat.format(value),
+    /** Amount in euros: "1.250,00 €". Accepts decimal strings from the API. */
+    currency: (value: number | string) => currencyFormat.format(Number(value)),
+    /** File size: "820 KB", "4,2 MB". */
+    fileSize: (bytes: number) =>
+      bytes < 1024 * 1024
+        ? `${integerFormat.format(Math.max(1, Math.round(bytes / 1024)))} KB`
+        : `${integerFormat.format(bytes / (1024 * 1024))} MB`,
     /** Today as `YYYY-MM-DD` in the platform time zone. */
     today: () => new Intl.DateTimeFormat('sv-SE', { timeZone: TIME_ZONE }).format(new Date()),
   }
