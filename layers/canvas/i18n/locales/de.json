@@ -2,17 +2,121 @@
   "canvas": {
     "module": {
       "name": "Business Model Canvas",
-      "description": "Das Geschäftsmodell gemeinsam entwickeln: mehrere Personen arbeiten gleichzeitig am Canvas, Versionen halten Zwischenstände fest."
+      "description": "Das Geschäftsmodell gemeinsam entwickeln: mehrere Personen arbeiten gleichzeitig am Canvas, Versionen halten Zwischenstände fest, das Beratungsteam kommentiert einzelne Felder."
     },
     "nav": "Business Model Canvas",
     "title": "Business Model Canvas",
-    "description": "Das Geschäftsmodell gemeinsam entwickeln: mehrere Personen arbeiten gleichzeitig am Canvas, Versionen halten Zwischenstände fest.",
-    "features": {
-      "1": "Business Model Canvas je Team mit neun Feldern und Notizzetteln",
-      "2": "Versionen: benannte Zwischenstände speichern, vergleichen und wiederherstellen",
-      "3": "Gleichzeitiges Arbeiten in Echtzeit (Yjs) – auch per Tastatur bedienbar",
-      "4": "Kommentare des Beratungsteams je Feld",
-      "5": "Weitere Vorlagen: Lean Canvas und Value Proposition Canvas"
+    "attribution": "Vorlage: Business Model Canvas von Strategyzer AG (strategyzer.com), Lizenz CC BY-SA 3.0.",
+    "fields": {
+      "key_partners": {
+        "title": "Schlüsselpartnerschaften",
+        "hint": "Mit wem arbeiten Sie zusammen? Welche Partner und Lieferanten brauchen Sie?"
+      },
+      "key_activities": {
+        "title": "Schlüsselaktivitäten",
+        "hint": "Was müssen Sie besonders gut können, damit Ihr Angebot funktioniert?"
+      },
+      "key_resources": {
+        "title": "Schlüsselressourcen",
+        "hint": "Welche Mittel brauchen Sie: Wissen, Technik, Personen, Kapital, Rechte?"
+      },
+      "value_propositions": {
+        "title": "Wertangebote",
+        "hint": "Welches Problem lösen Sie? Welchen Nutzen haben Ihre Kund:innen?"
+      },
+      "customer_relationships": {
+        "title": "Kundenbeziehungen",
+        "hint": "Wie gewinnen, betreuen und halten Sie Ihre Kund:innen?"
+      },
+      "channels": {
+        "title": "Kanäle",
+        "hint": "Wie erfahren Kund:innen von Ihnen, und wie erhalten sie Ihr Angebot?"
+      },
+      "customer_segments": {
+        "title": "Kundensegmente",
+        "hint": "Für wen schaffen Sie Wert? Wer sind Ihre wichtigsten Kund:innen?"
+      },
+      "cost_structure": {
+        "title": "Kostenstruktur",
+        "hint": "Welche Kosten entstehen? Welche Ressourcen und Aktivitäten sind am teuersten?"
+      },
+      "revenue_streams": {
+        "title": "Einnahmequellen",
+        "hint": "Wofür zahlen Ihre Kund:innen, wie viel und auf welche Weise?"
+      }
+    },
+    "overview": {
+      "leadAdvisory": "Die Geschäftsmodelle der betreuten Teams. Öffnen Sie ein Canvas, um es zu lesen und einzelne Felder zu kommentieren.",
+      "leadTeam": "Das Geschäftsmodell Ihres Teams auf einen Blick.",
+      "caption": "Business Model Canvas der Gründungsteams",
+      "team": "Gründungsteam",
+      "phase": "Phase",
+      "filled": "Ausgefüllte Felder",
+      "filledValue": "{n} von 9",
+      "notes": "Notizen",
+      "openComments": "Offene Kommentare",
+      "updatedAt": "Zuletzt geändert",
+      "notCreated": "Noch nicht angelegt",
+      "empty": {
+        "title": "Keine Gründungsteams",
+        "advisory": "Sobald Gründungsteams angelegt sind, erscheinen ihre Canvas hier.",
+        "team": "Sie gehören noch keinem Gründungsteam an. Wenden Sie sich an Ihr Beratungsteam."
+      }
+    },
+    "board": {
+      "label": "Business Model Canvas von {team}",
+      "back": "Zur Übersicht",
+      "lastSaved": "Zuletzt gespeichert am {date} von {name}",
+      "lastSavedUnknown": "Zuletzt gespeichert am {date}",
+      "neverSaved": "Noch keine Einträge",
+      "readOnly": "Sie sehen das Canvas des Teams. Bearbeiten kann es nur das Team selbst; Sie können einzelne Felder kommentieren.",
+      "empty": {
+        "title": "Noch kein Business Model Canvas",
+        "team": "Im Canvas beschreiben Sie Ihr Geschäftsmodell auf einer Seite: neun Felder von Kundensegmenten bis Kostenstruktur. Legen Sie es an und beginnen Sie mit dem Feld, zu dem Sie am meisten wissen.",
+        "advisory": "Das Team hat noch kein Canvas angelegt. Sobald es angelegt ist, können Sie es hier lesen und kommentieren.",
+        "create": "Canvas anlegen"
+      },
+      "created": "Canvas angelegt."
+    },
+    "field": {
+      "empty": "Noch keine Notizen.",
+      "add": "Notiz hinzufügen",
+      "addTo": "zu {field}",
+      "newNote": "Neue Notiz in {field}",
+      "newNoteHint": "Eingabetaste speichert, Umschalt + Eingabetaste beginnt eine neue Zeile.",
+      "save": "Hinzufügen",
+      "cancel": "Fertig",
+      "full": "Dieses Feld ist voll (höchstens {n} Notizen).",
+      "notesLabel": "Notizen in {field}",
+      "count": "keine Notizen | eine Notiz | {n} Notizen"
+    },
+    "note": {
+      "edit": "Notiz bearbeiten: {text}",
+      "dialogTitle": "Notiz bearbeiten",
+      "text": "Text",
+      "field": "Feld",
+      "position": "Position im Feld",
+      "positionOption": "{n} von {total}",
+      "save": "Speichern",
+      "delete": "Notiz löschen",
+      "deleteConfirm": "Diese Notiz wirklich löschen?",
+      "required": "Bitte geben Sie einen Text ein.",
+      "dragHint": "Notizen lassen sich mit der Maus in ein anderes Feld ziehen. Ohne Ziehen: Notiz bearbeiten und Feld oder Position wählen.",
+      "added": "Notiz in {field} hinzugefügt.",
+      "saved": "Notiz gespeichert.",
+      "moved": "Notiz nach {field} verschoben, Position {position}.",
+      "deleted": "Notiz gelöscht."
+    },
+    "tab": {
+      "label": "Business Model Canvas",
+      "open": "Canvas öffnen",
+      "summary": "{filled} von 9 Feldern ausgefüllt, {notes}",
+      "empty": "Das Team hat noch kein Canvas angelegt."
     }
+  },
+  "errors": {
+    "canvas_not_found": "Das Canvas wurde nicht gefunden.",
+    "canvas_field_full": "Dieses Feld ist voll. Fassen Sie Notizen zusammen oder löschen Sie eine.",
+    "canvas_invalid_document": "Die Änderung wurde abgelehnt, weil sie das Canvas beschädigen würde."
   }
 }

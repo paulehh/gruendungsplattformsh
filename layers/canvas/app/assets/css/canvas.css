@@ -1,0 +1,169 @@
+/*
+ * Canvas styles. Design tokens only (--kern-*, --gp-*); no inline styles.
+ * The board follows the classic Business Model Canvas layout once there is
+ * room for it (container query) and stacks the fields otherwise.
+ */
+
+.cv-hint {
+  margin: 0;
+  max-width: 60rem;
+}
+
+.cv-board-wrap {
+  container-type: inline-size;
+}
+
+.cv-board {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--kern-metric-space-small);
+}
+
+@container (min-width: 36rem) {
+  .cv-board {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container (min-width: 56rem) {
+  .cv-board {
+    grid-template-columns: repeat(10, minmax(0, 1fr));
+    grid-template-areas:
+      'kp kp ka ka vp vp cr cr cs cs'
+      'kp kp kr kr vp vp ch ch cs cs'
+      'co co co co co rs rs rs rs rs';
+  }
+  .cv-field--key_partners {
+    grid-area: kp;
+  }
+  .cv-field--key_activities {
+    grid-area: ka;
+  }
+  .cv-field--key_resources {
+    grid-area: kr;
+  }
+  .cv-field--value_propositions {
+    grid-area: vp;
+  }
+  .cv-field--customer_relationships {
+    grid-area: cr;
+  }
+  .cv-field--channels {
+    grid-area: ch;
+  }
+  .cv-field--customer_segments {
+    grid-area: cs;
+  }
+  .cv-field--cost_structure {
+    grid-area: co;
+  }
+  .cv-field--revenue_streams {
+    grid-area: rs;
+  }
+}
+
+.cv-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kern-metric-space-small);
+  min-width: 0;
+  min-height: 10rem;
+  padding: var(--kern-metric-space-small);
+  background: var(--kern-color-layout-background-default);
+  border: 2px solid var(--kern-color-layout-border);
+  border-radius: var(--kern-metric-border-radius-large);
+}
+.cv-field--over {
+  border-color: var(--gp-color-brand);
+  background: var(--gp-color-brand-soft);
+}
+.cv-field__header > * {
+  margin: 0;
+}
+.cv-field__title {
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+.cv-field__hint {
+  margin-top: var(--kern-metric-space-x-small);
+}
+.cv-field__empty {
+  margin: 0;
+}
+.cv-field__actions,
+.cv-field__form {
+  margin-top: auto;
+}
+.cv-field__form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kern-metric-space-small);
+}
+.cv-field__drop-end {
+  height: 0;
+  border-top: 3px solid var(--gp-color-brand);
+}
+
+.cv-notes {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kern-metric-space-x-small);
+}
+/* Text on top over the full width (narrow columns), the edit button below. */
+.cv-note {
+  display: flex;
+  flex-direction: column;
+  padding: var(--kern-metric-space-x-small) var(--kern-metric-space-small) 0;
+  background: var(--kern-color-layout-background-hued);
+  border: 1px solid var(--kern-color-layout-border);
+  border-left: 4px solid var(--gp-color-brand-border);
+  border-radius: var(--kern-metric-border-radius-default);
+}
+.cv-note[draggable='true'] {
+  cursor: grab;
+}
+.cv-note--dragging {
+  opacity: 0.5;
+}
+.cv-note--drop-before {
+  box-shadow: 0 -3px 0 0 var(--gp-color-brand);
+}
+.cv-note__text {
+  margin: 0;
+  min-width: 0;
+  white-space: pre-line;
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+.cv-note__edit {
+  align-self: flex-end;
+  margin: 0 calc(var(--kern-metric-space-small) * -1) 0 0;
+}
+
+.cv-dialog-actions {
+  width: 100%;
+  flex-wrap: wrap;
+}
+
+.cv-meta {
+  margin: 0;
+}
+
+/* ---------- Read-only summary (team tab) ---------- */
+.cv-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+  gap: var(--kern-metric-space-small);
+}
+.cv-summary__field {
+  padding: var(--kern-metric-space-small);
+  border: 1px solid var(--kern-color-layout-border);
+  border-radius: var(--kern-metric-border-radius-default);
+}
+.cv-summary__field > * {
+  margin: 0;
+}
+.cv-summary__field ul {
+  margin-top: var(--kern-metric-space-x-small);
+  padding-left: var(--kern-metric-space-default);
+}
