@@ -3,11 +3,13 @@ import type { Tx } from '#layers/core/server/db/client'
 import { team, user } from '#layers/core/server/db/schema'
 import type { Env } from '#layers/core/server/env'
 import type { RequestContext } from '#layers/core/server/services/context'
+import { jobsRunning } from '#layers/core/server/services/jobs'
 import { requireTeamAccess } from '#layers/core/server/services/teams'
 import { invalid } from '#layers/core/shared/errors'
+import { embeddingCoverage } from '#layers/knowledge/server/services/embeddings'
 import type { z } from 'zod'
 import type { ConsentArea, DataClass, ProviderId } from '../../shared/data-policy'
-import { CONSENT_AREAS, DATA_CLASSES, resolveMatrix } from '../../shared/data-policy'
+import { CONSENT_AREAS, DATA_CLASSES, EMBEDDING_OFF, resolveMatrix } from '../../shared/data-policy'
 import type {
   AiAuditEntryDto,
   AiSettingsDto,
@@ -17,9 +19,15 @@ import type {
 } from '../../shared/types'
 import { aiAuditLog, aiDataPolicy, aiSettings, aiTeamConsent } from '../db/schema'
 import { listProviders, resolveProviderId } from '../providers'
+import { listEmbeddingProviders, resolveEmbeddingChoice } from '../providers/embeddings'
 
 async function loadConfig(db: Tx) {
-  const [settings] = await db.select({ providerId: aiSettings.providerId }).from(aiSettings)
+  const [settings] = await db
+    .select({
+      providerId: aiSettings.providerId,
+      embeddingProviderId: aiSettings.embeddingProviderId,
+    })
+    .from(aiSettings)
   const policyRows = await db
     .select({
       providerId: aiDataPolicy.providerId,
@@ -27,7 +35,20 @@ async function loadConfig(db: Tx) {
       allowed: aiDataPolicy.allowed,
     })
     .from(aiDataPolicy)
-  return { chosen: settings?.providerId ?? null, policyRows }
+  return {
+    chosen: settings?.providerId ?? null,
+    chosenEmbedding: settings?.embeddingProviderId ?? null,
+    policyRows,
+  }
+}
+
+/** The embedding provider in use, or `null` when the semantic search is off (ADR 0016). */
+function activeEmbedding(env: Env, config: Awaited<ReturnType<typeof loadConfig>>) {
+  const choice = resolveEmbeddingChoice(env, config.chosenEmbedding)
+  if (choice === EMBEDDING_OFF) return null
+  const provider = listEmbeddingProviders(env).find((entry) => entry.id === choice)!
+  // The index consists of the knowledge base: without that release there is none.
+  return resolveMatrix(provider, config.policyRows).knowledge ? provider : null
 }
 
 function emptyConsent(): Record<ConsentArea, boolean> {
@@ -67,8 +88,10 @@ export async function getAssistantStatus(
     db,
     ctx.teams.map((entry) => entry.id),
   )
+  const embedding = ctx.isModuleEnabled('knowledge') ? activeEmbedding(env, config) : null
   return {
     provider: { id: provider.id, model: provider.model, external: provider.external },
+    embedding: embedding ? { id: embedding.id, external: embedding.external } : null,
     matrix: resolveMatrix(provider, config.policyRows),
     teams: ctx.teams.map((entry) => ({
       id: entry.id,
@@ -119,12 +142,22 @@ export async function getAiSettings(db: Tx, ctx: RequestContext, env: Env): Prom
   ctx.authorize('assistant.settings.manage')
   const config = await loadConfig(db)
   const providers = listProviders(env)
+  const embedding = activeEmbedding(env, config)
+  const withKnowledge =
+    ctx.isModuleEnabled('knowledge') && ctx.canAccess('knowledge.article.manage')
   return {
     providerId: resolveProviderId(env, config.chosen),
     providers,
     matrix: Object.fromEntries(
       providers.map((provider) => [provider.id, resolveMatrix(provider, config.policyRows)]),
     ) as AiSettingsDto['matrix'],
+    embedding: {
+      choice: resolveEmbeddingChoice(env, config.chosenEmbedding),
+      providers: listEmbeddingProviders(env),
+      coverage:
+        withKnowledge && embedding ? await embeddingCoverage(db, ctx, embedding.model) : null,
+      jobsRunning: jobsRunning(),
+    },
   }
 }
 
@@ -137,13 +170,26 @@ export async function updateAiSettings(
   ctx.authorize('assistant.settings.manage')
   const provider = listProviders(env).find((entry) => entry.id === input.providerId)
   if (!provider?.configured) throw invalid('ai_provider_not_configured')
+  const embeddingId = input.embeddingProviderId
+  if (embeddingId && embeddingId !== EMBEDDING_OFF) {
+    const embedder = listEmbeddingProviders(env).find((entry) => entry.id === embeddingId)
+    if (!embedder?.configured) throw invalid('ai_provider_not_configured')
+  }
 
   await db
     .insert(aiSettings)
-    .values({ organizationId: ctx.organization.id, providerId: input.providerId })
+    .values({
+      organizationId: ctx.organization.id,
+      providerId: input.providerId,
+      ...(embeddingId ? { embeddingProviderId: embeddingId } : {}),
+    })
     .onConflictDoUpdate({
       target: aiSettings.organizationId,
-      set: { providerId: input.providerId, updatedAt: new Date() },
+      set: {
+        providerId: input.providerId,
+        ...(embeddingId ? { embeddingProviderId: embeddingId } : {}),
+        updatedAt: new Date(),
+      },
     })
 
   for (const [providerId, classes] of Object.entries(input.matrix) as Array<
@@ -159,6 +205,16 @@ export async function updateAiSettings(
           target: [aiDataPolicy.organizationId, aiDataPolicy.providerId, aiDataPolicy.dataClass],
           set: { allowed, updatedAt: new Date() },
         })
+    }
+  }
+
+  // A provider for the semantic search must be allowed to receive the knowledge base.
+  const config = await loadConfig(db)
+  const choice = resolveEmbeddingChoice(env, config.chosenEmbedding)
+  if (embeddingId && embeddingId !== EMBEDDING_OFF && choice !== EMBEDDING_OFF) {
+    const embedder = listEmbeddingProviders(env).find((entry) => entry.id === choice)!
+    if (!resolveMatrix(embedder, config.policyRows).knowledge) {
+      throw invalid('ai_embedding_knowledge_blocked')
     }
   }
   return getAiSettings(db, ctx, env)

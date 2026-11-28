@@ -161,7 +161,7 @@ export const knowledgeChunk = pgTable(
       (): SQL =>
         sql`setweight(to_tsvector('german', coalesce(${knowledgeChunk.heading}, '')), 'A') || setweight(to_tsvector('german', coalesce(${knowledgeChunk.content}, '')), 'B')`,
     ),
-    /** Prepared for hybrid search; stays NULL until embeddings are wired up. */
+    /** Hybrid search (ADR 0016): set by the indexing job of the assistant. */
     embedding: vector('embedding'),
     embeddingModel: text('embedding_model'),
     createdAt: createdAt(),
@@ -169,6 +169,7 @@ export const knowledgeChunk = pgTable(
   (t) => [
     index('knowledge_chunk_article_idx').on(t.articleId, t.position),
     index('knowledge_chunk_search_idx').using('gin', t.search),
+    index('knowledge_chunk_embedding_model_idx').on(t.organizationId, t.embeddingModel),
     tenantIsolation('knowledge_chunk', t.organizationId),
   ],
 )

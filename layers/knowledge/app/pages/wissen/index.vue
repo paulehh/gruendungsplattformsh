@@ -159,13 +159,19 @@ const total = computed(() => data.value?.total ?? 0)
   </form>
 
   <div class="ui-row ui-row--between">
-    <p class="kern-body" role="status">
-      {{
-        filters.q
-          ? t('knowledge.search.resultsFor', { count: total, query: filters.q }, total)
-          : t('knowledge.search.results', { count: total }, total)
-      }}
-    </p>
+    <div>
+      <p class="kern-body" role="status">
+        {{
+          filters.q
+            ? t('knowledge.search.resultsFor', { count: total, query: filters.q }, total)
+            : t('knowledge.search.results', { count: total }, total)
+        }}
+      </p>
+      <p v-if="filters.q && data?.semantic" class="kern-body kern-body--small ui-muted">
+        {{ t('knowledge.search.semantic.used') }}
+        {{ data.semantic.external ? t('knowledge.search.semantic.external') : '' }}
+      </p>
+    </div>
     <p v-if="filters.tag" class="ui-row">
       <UiBadge variant="info">{{ t('knowledge.search.tagFilter', { tag: filters.tag }) }}</UiBadge>
       <UiButton variant="tertiary" size="small" icon="close" @click="navigate({})">
@@ -211,6 +217,10 @@ const total = computed(() => data.value?.total ?? 0)
           </NuxtLink>
         </h2>
         <p class="kern-body kb-result__excerpt"><KnowledgeHighlight :text="item.excerpt" /></p>
+        <p v-if="item.match === 'meaning'" class="kern-body kern-body--small ui-muted">
+          <UiIcon name="auto-awesome" size="sm" />
+          {{ t('knowledge.search.semantic.meaningOnly') }}
+        </p>
         <KnowledgeLinkBadges :links="item.links" />
         <ul
           v-if="item.tags.length"

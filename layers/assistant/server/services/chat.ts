@@ -21,8 +21,10 @@ import type {
 import { aiConversation, aiMessage } from '../db/schema'
 import { ESCALATION_SUMMARY_LABELS, teamAdvisorPrompt } from '../prompts/team-advisor'
 import type { AiMessage, AiProvider } from '../providers/types'
+import type { EmbeddingProvider } from '../providers/embeddings'
 import { runAi } from './ai'
 import { loadTeamContext } from './context-sources'
+import { embedQuery } from './embeddings'
 
 type MessageRow = typeof aiMessage.$inferSelect
 
@@ -116,6 +118,8 @@ function renderContext(allowed: ContextItem[]): {
 export interface ChatOptions {
   /** Test seam: provider to use instead of the organization's. */
   provider?: AiProvider
+  /** Test seam: embedding provider for the hybrid retrieval. */
+  embedder?: EmbeddingProvider
 }
 
 /**
@@ -132,6 +136,12 @@ export async function chat(
 ): Promise<ChatResponseDto> {
   ctx.authorize('assistant.chat.use')
   const isFounder = ctx.actor.role === 'founder'
+  const useKnowledge = ctx.isModuleEnabled('knowledge') && ctx.canAccess('knowledge.article.read')
+
+  // --- 0. Vector of the question for the hybrid retrieval (a model call: no transaction) ---
+  const queryVector = useKnowledge
+    ? await embedQuery(db, ctx, env, input.message, options.embedder).catch(() => null)
+    : null
 
   // --- 1. Prepare: conversation, user message, history, candidate context ------------------
   const prepared = await withTenant(db, ctx.scope, async (tx) => {
@@ -176,14 +186,14 @@ export async function chat(
       })
       .returning()
 
-    const hits =
-      ctx.isModuleEnabled('knowledge') && ctx.canAccess('knowledge.article.read')
-        ? await retrieveForQuestion(tx, ctx, {
-            question: input.message,
-            limit: MAX_SOURCES,
-            minScore: MIN_SOURCE_SCORE,
-          })
-        : []
+    const hits = useKnowledge
+      ? await retrieveForQuestion(tx, ctx, {
+          question: input.message,
+          limit: MAX_SOURCES,
+          minScore: MIN_SOURCE_SCORE,
+          queryVector,
+        })
+      : []
     const knowledge: ContextItem[] = hits.map((hit) => ({
       dataClass: 'knowledge',
       ref: { type: 'knowledge_article', id: hit.articleId },

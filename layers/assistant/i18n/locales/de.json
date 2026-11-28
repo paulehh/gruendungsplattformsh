@@ -38,7 +38,8 @@
         "one": "Wie bereite ich Kundeninterviews vor?",
         "two": "Welche Finanzierungsformen gibt es für uns?",
         "three": "Was fehlt uns für die nächste Stufe bei den Schutzrechten?"
-      }
+      },
+      "embeddingExternal": "Für die Suche in der Wissensdatenbank geht Ihre Frage außerdem an: {provider}."
     },
     "provider": {
       "name": {
@@ -51,7 +52,8 @@
       "external": "externer Dienst",
       "notice": {
         "internal": "Antworten kommen von: {provider}. Es verlassen keine Daten die Infrastruktur Ihrer Organisation.",
-        "external": "Antworten kommen von einem externen Dienst: {provider}."
+        "external": "Antworten kommen von einem externen Dienst: {provider}.",
+        "externalSearch": "Antworten kommen von: {provider}. Für die Suche in der Wissensdatenbank geht Ihre Frage an einen externen Dienst."
       }
     },
     "dataClass": {
@@ -125,6 +127,18 @@
         "dataClass": "Datenklasse",
         "allow": "{dataClass} an {provider} senden",
         "consentNote": "Zusätzlich gilt die Freigabe des jeweiligen Gründungsteams: Teamdaten werden nur verwendet, wenn das Team den Bereich selbst freigegeben hat."
+      },
+      "embedding": {
+        "title": "Semantische Suche",
+        "text": "Findet Artikel der Wissensdatenbank auch dann, wenn sie andere Begriffe verwenden als die Suche oder die Frage an den Assistenten. Dafür berechnet ein Modell für jeden Abschnitt einen Vektor.",
+        "label": "Verfahren für die semantische Suche",
+        "hint": "Claude bietet keine eigenen Embedding-Modelle an. Das gewählte Verfahren erhält die Inhalte der Wissensdatenbank und die Suchbegriffe; dafür muss die Datenklasse „Wissensdatenbank“ freigegeben sein.",
+        "off": "Aus – nur Volltextsuche",
+        "coverage": "{embedded} von {total} Abschnitten der Wissensdatenbank sind indexiert.",
+        "inactive": "Die semantische Suche ist ausgeschaltet. Gesucht wird nur nach den eingegebenen Begriffen.",
+        "reindex": "Jetzt indexieren",
+        "queued": "Die Indexierung wurde gestartet. Sie läuft im Hintergrund weiter.",
+        "noJobs": "Auf diesem Server laufen keine Hintergrundjobs; die Indexierung übernimmt eine andere Instanz."
       }
     },
     "audit": {
@@ -142,7 +156,9 @@
       "escalated": "Übergabe",
       "purposes": {
         "chat": "Chat",
-        "readiness_suggestions": "Reifegrad-Vorschläge"
+        "readiness_suggestions": "Reifegrad-Vorschläge",
+        "knowledge_index": "Wissensdatenbank indexieren",
+        "search": "Semantische Suche"
       },
       "statuses": {
         "ok": "erfolgreich",
@@ -185,6 +201,8 @@
     "ai_unavailable": "Das KI-Modell ist gerade nicht erreichbar. Bitte versuchen Sie es später erneut.",
     "ai_misconfigured": "Das KI-Modell ist nicht korrekt eingerichtet. Bitte informieren Sie die Administrator:innen.",
     "ai_rate_limited": "Das KI-Modell ist gerade ausgelastet. Bitte versuchen Sie es in einer Minute erneut.",
-    "ai_provider_not_configured": "Dieses Modell ist in der Serverkonfiguration nicht eingerichtet."
+    "ai_provider_not_configured": "Dieses Modell ist in der Serverkonfiguration nicht eingerichtet.",
+    "ai_embedding_knowledge_blocked": "Das Verfahren für die semantische Suche braucht die Freigabe der Datenklasse „Wissensdatenbank“. Geben Sie sie frei oder wählen Sie ein anderes Verfahren.",
+    "jobs_unavailable": "Hintergrundjobs laufen auf diesem Server nicht. Bitte versuchen Sie es später erneut."
   }
 }

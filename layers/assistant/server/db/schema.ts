@@ -27,6 +27,8 @@ export const aiSettings = pgTable(
       .primaryKey()
       .references(() => organization.id, { onDelete: 'cascade' }),
     providerId: text('provider_id').notNull(),
+    /** Semantic search: `mock`, `local`, `mistral`, `none`; NULL = platform default (ADR 0016). */
+    embeddingProviderId: text('embedding_provider_id'),
     updatedAt: updatedAt(),
   },
   (t) => [tenantIsolation('ai_settings', t.organizationId)],

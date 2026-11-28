@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import type { DataClass, ProviderId } from '#layers/assistant/shared/data-policy'
-import { DATA_CLASSES } from '#layers/assistant/shared/data-policy'
+import type { DataClass, EmbeddingChoice, ProviderId } from '#layers/assistant/shared/data-policy'
+import { DATA_CLASSES, EMBEDDING_OFF } from '#layers/assistant/shared/data-policy'
 import type { AiAuditEntryDto, AiSettingsDto } from '#layers/assistant/shared/types'
 
 definePageMeta({ module: 'assistant', access: 'assistant.settings.manage' })
@@ -11,11 +11,12 @@ const toast = useToast()
 const apiError = useApiError()
 useHead({ title: () => t('assistant.settings.title') })
 
-const { data: settings } = await useFetch<AiSettingsDto>('/api/assistant/settings')
+const { data: settings, refresh } = await useFetch<AiSettingsDto>('/api/assistant/settings')
 if (!settings.value) throw createError({ statusCode: 404, fatal: true })
 
 const form = reactive({
   providerId: settings.value.providerId as ProviderId,
+  embeddingProviderId: settings.value.embedding.choice as EmbeddingChoice,
   matrix: JSON.parse(JSON.stringify(settings.value.matrix)) as AiSettingsDto['matrix'],
 })
 const saving = ref(false)
@@ -29,6 +30,42 @@ const providerOptions = computed(() =>
     disabled: !provider.configured,
   })),
 )
+
+const embeddingOptions = computed(() => [
+  { value: EMBEDDING_OFF, label: t('assistant.settings.embedding.off') },
+  ...(settings.value?.embedding.providers ?? []).map((provider) => ({
+    value: provider.id,
+    label: [
+      t(`assistant.provider.name.${provider.id}`),
+      provider.configured && provider.model ? provider.model : '',
+      provider.configured ? '' : t('assistant.settings.notConfigured'),
+    ]
+      .filter(Boolean)
+      .join(' – '),
+    disabled: !provider.configured,
+  })),
+])
+const coverage = computed(() => settings.value?.embedding.coverage ?? null)
+
+// Indexing runs in the background; the page looks again for a short while.
+const reindexing = ref(false)
+async function reindex() {
+  reindexing.value = true
+  try {
+    await $fetch('/api/assistant/settings/reindex', { method: 'POST' })
+    toast.success(t('assistant.settings.embedding.queued'))
+    for (let attempt = 0; attempt < 15; attempt++) {
+      await new Promise((resolve) => setTimeout(resolve, 2000))
+      await refresh()
+      const current = settings.value?.embedding.coverage
+      if (!current || current.embedded >= current.total) break
+    }
+  } catch (error) {
+    toast.error(apiError(error))
+  } finally {
+    reindexing.value = false
+  }
+}
 
 function toggle(providerId: ProviderId, dataClass: DataClass, allowed: boolean) {
   form.matrix[providerId][dataClass] = allowed
@@ -82,6 +119,48 @@ const classNames = (classes: string[]) =>
         />
         <p class="kern-body kern-body--small ui-muted">
           {{ t('assistant.settings.provider.permitted') }}
+        </p>
+      </div>
+    </UiCard>
+
+    <UiCard
+      :title="t('assistant.settings.embedding.title')"
+      :subline="t('assistant.settings.embedding.text')"
+    >
+      <div class="ui-form">
+        <UiSelect
+          v-model="form.embeddingProviderId"
+          :label="t('assistant.settings.embedding.label')"
+          :hint="t('assistant.settings.embedding.hint')"
+          :options="embeddingOptions"
+          required
+        />
+        <template v-if="coverage">
+          <p class="kern-body" role="status">
+            {{
+              t('assistant.settings.embedding.coverage', {
+                embedded: coverage.embedded,
+                total: coverage.total,
+              })
+            }}
+          </p>
+          <p v-if="!settings?.embedding.jobsRunning" class="kern-body kern-body--small ui-muted">
+            {{ t('assistant.settings.embedding.noJobs') }}
+          </p>
+          <div class="ui-row">
+            <UiButton
+              variant="secondary"
+              icon="refresh"
+              :loading="reindexing"
+              :disabled="!settings?.embedding.jobsRunning"
+              @click="reindex"
+            >
+              {{ t('assistant.settings.embedding.reindex') }}
+            </UiButton>
+          </div>
+        </template>
+        <p v-else class="kern-body kern-body--small ui-muted">
+          {{ t('assistant.settings.embedding.inactive') }}
         </p>
       </div>
     </UiCard>

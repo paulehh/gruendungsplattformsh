@@ -41,6 +41,16 @@ const schema = z.object({
   ANTHROPIC_API_KEY: optional,
   ANTHROPIC_MODEL: z.string().default('claude-opus-5-5'),
 
+  /** Semantic search (ADR 0016): `mock`, `local`, `mistral` or `none`. */
+  AI_DEFAULT_EMBEDDING_PROVIDER: z.string().default('mock'),
+  AI_LOCAL_EMBEDDING_MODEL: optional,
+  MISTRAL_EMBEDDING_MODEL: z.string().default('mistral-embed'),
+  /** Overrides the model-specific similarity threshold (0…1) of semantic hits. */
+  AI_EMBEDDING_MIN_SIMILARITY: z.preprocess(
+    (value) => (typeof value === 'string' && value.trim() === '' ? undefined : value),
+    z.coerce.number().min(0).max(1).optional(),
+  ),
+
   /** Shows the demo accounts on the login page. Never enable in production. */
   DEMO_MODE: z
     .enum(['true', 'false'])

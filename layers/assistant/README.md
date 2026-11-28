@@ -18,7 +18,9 @@ jeden KI-Aufruf der Plattform.
 | Datenklassen, Matrix, Opt-in, Filter (rein)                       | `shared/data-policy.ts`                                                       |
 | Eskalationsregeln (rein)                                          | `shared/escalation.ts`                                                        |
 | Provider: Demo-Modell, OpenAI-kompatibel (lokal, Mistral), Claude | `server/providers/*`                                                          |
+| Embeddings: Demo (Trigramme), lokal, Mistral                      | `server/providers/embeddings.ts`, `mock-embedding.ts`                         |
 | KI-Tor mit Audit                                                  | `server/services/ai.ts`                                                       |
+| Embedding-Tor, Indexierung der Wissensdatenbank                   | `server/services/embeddings.ts`, Job in `server/plugins/knowledge-index.ts`   |
 | Registry der Kontextquellen                                       | `server/services/context-sources.ts` (Module melden sich per Nitro-Plugin an) |
 | Chat (Abruf, Kontext, Eskalation)                                 | `server/services/chat.ts`                                                     |
 | Einstellungen, Opt-in, Audit-Liste                                | `server/services/settings.ts`                                                 |
@@ -27,13 +29,18 @@ jeden KI-Aufruf der Plattform.
 
 ## Modelle einrichten
 
-Über Umgebungsvariablen (siehe `.env.example`): `AI_LOCAL_BASE_URL` + `AI_LOCAL_MODEL` (z. B. Ollama
-unter `http://localhost:11434/v1`), `MISTRAL_API_KEY`, `ANTHROPIC_API_KEY`. Nur eingerichtete Modelle
-sind unter „KI-Einstellungen“ wählbar. Ohne Konfiguration antwortet das Demo-Modell, das lediglich die
+Zulässig sind nur Claude, Mistral und lokale Modelle (ADR 0015). Über Umgebungsvariablen (siehe
+`.env.example`): `AI_LOCAL_BASE_URL` + `AI_LOCAL_MODEL` (z. B. Ollama unter
+`http://localhost:11434/v1`), `MISTRAL_API_KEY`, `ANTHROPIC_API_KEY`. Nur eingerichtete Modelle sind
+unter „KI-Einstellungen“ wählbar. Ohne Konfiguration antwortet das Demo-Modell, das lediglich die
 gefundenen Quellen zusammenfasst.
 
-In Session 1 wurde ausschließlich mit dem Demo-Modell und mit Test-Providern geprüft; die Adapter für
-lokale Modelle, Mistral und Claude sind nicht gegen echte Dienste gelaufen.
+**Semantische Suche** (ADR 0016): `AI_LOCAL_EMBEDDING_MODEL` (z. B. `bge-m3`, `ollama pull bge-m3`)
+oder Mistral (`MISTRAL_EMBEDDING_MODEL`, Standard `mistral-embed`); Voreinstellung
+`AI_DEFAULT_EMBEDDING_PROVIDER` (`mock`, `local`, `mistral`, `none`). Claude bietet keine Embeddings an.
+
+Geprüft gegen echte Dienste: der lokale Embedding-Adapter mit `bge-m3` über Ollama (Session 4). Die
+Adapter für Mistral und Claude sind weiterhin nur mit Test-Providern geprüft.
 
 ## Neue Kontextquelle anmelden
 

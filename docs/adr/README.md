@@ -20,3 +20,4 @@ Neue ADRs fortlaufend nummerieren; überholte Entscheidungen nicht löschen, son
 | [0013](0013-erweiterungspunkte-zwischen-modulen.md)      | Erweiterungspunkte zwischen Modulen                            | angenommen                          |
 | [0014](0014-kalender-abo-mit-geheimem-link.md)           | Kalender-Abo mit geheimem Link                                 | angenommen                          |
 | [0015](0015-zulaessige-ki-anbieter.md)                   | Zulässige KI-Anbieter: Claude, Mistral und lokale Modelle      | angenommen                          |
+| [0016](0016-semantische-suche-mit-pgvector.md)           | Semantische Suche mit pgvector und hybrider Gewichtung         | angenommen                          |

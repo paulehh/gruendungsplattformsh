@@ -1,6 +1,6 @@
 # ADR 0011: Suche und RAG: PostgreSQL-Volltext jetzt, pgvector vorbereitet
 
-- **Status:** akzeptiert
+- **Status:** akzeptiert, ergänzt durch ADR 0016 (semantische Suche, Session 4)
 - **Datum:** 2026-11-28 (Session 1)
 
 ## Kontext

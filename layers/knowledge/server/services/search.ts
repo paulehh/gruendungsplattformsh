@@ -1,4 +1,5 @@
 import { and, asc, desc, eq, gte, lte, sql } from 'drizzle-orm'
+import type { SQL } from 'drizzle-orm'
 import type { Tx } from '../../../core/server/db/client'
 import type { RequestContext } from '../../../core/server/services/context'
 import { HIGHLIGHT_END, HIGHLIGHT_START } from '../../shared/schemas'
@@ -11,6 +12,7 @@ import {
   knowledgeChunk,
 } from '../db/schema'
 import { articleVisibility, defaultExcerpt, publishedOnly } from './articles'
+import type { QueryVector } from './embedder'
 
 /**
  * Search and retrieval over the knowledge base. This is the interface other
@@ -31,7 +33,14 @@ export interface KnowledgeHit {
   /** Relevance, higher is better. Only comparable within one result list. */
   score: number
   categoryName: string | null
+  /** How the hit was found: matching words, similar meaning (vectors) or both. */
+  match: 'text' | 'meaning' | 'both'
 }
+
+/** Share of the vector channel in the fused score (the word channel gets the rest). */
+const SEMANTIC_SHARE = 0.5
+/** Candidates per channel before fusion. */
+const CANDIDATES = 20
 
 export interface AudienceOption {
   /**
@@ -79,10 +88,122 @@ export async function searchKnowledge(
 
   return rows.map(({ body, headline, ...row }) => ({
     ...row,
+    match: 'text' as const,
     excerpt: headline.includes(HIGHLIGHT_START)
       ? stripHighlight(markdownToPlain(headline))
       : defaultExcerpt(row.summary, body),
   }))
+}
+
+export interface SemanticHit {
+  articleId: string
+  slug: string
+  title: string
+  summary: string
+  categoryName: string | null
+  /** Best matching chunk of the article. */
+  content: string
+  /** Cosine similarity of that chunk, -1…1. */
+  similarity: number
+}
+
+/**
+ * Nearest chunks by cosine distance, best chunk per article, only hits at or
+ * above the model's threshold. Exact search without an ANN index: knowledge
+ * bases of one organization are small (ADR 0016). Only chunks embedded by
+ * the same model and with the same dimension are compared.
+ */
+export async function semanticArticles(
+  db: Tx,
+  ctx: RequestContext,
+  queryVector: QueryVector,
+  options: { limit: number; published: boolean } & AudienceOption,
+): Promise<SemanticHit[]> {
+  ctx.authorize('knowledge.article.read')
+  const literal = `[${queryVector.vector.join(',')}]`
+  const distance: SQL<number> = sql<number>`(${knowledgeChunk.embedding} <=> ${literal}::vector)`
+
+  const best = db
+    .selectDistinctOn([knowledgeChunk.articleId], {
+      articleId: knowledgeChunk.articleId,
+      content: knowledgeChunk.content,
+      similarity: sql<number>`1 - ${distance}`.as('similarity'),
+      slug: knowledgeArticle.slug,
+      title: knowledgeArticle.title,
+      summary: knowledgeArticle.summary,
+      categoryName: knowledgeCategory.name,
+    })
+    .from(knowledgeChunk)
+    .innerJoin(knowledgeArticle, eq(knowledgeArticle.id, knowledgeChunk.articleId))
+    .leftJoin(knowledgeCategory, eq(knowledgeCategory.id, knowledgeArticle.categoryId))
+    .where(
+      and(
+        eq(knowledgeChunk.embeddingModel, queryVector.model),
+        sql`vector_dims(${knowledgeChunk.embedding}) = ${queryVector.vector.length}`,
+        options.published ? publishedOnly() : undefined,
+        articleVisibility(ctx, options),
+      ),
+    )
+    .orderBy(knowledgeChunk.articleId, distance, asc(knowledgeChunk.position))
+    .as('best')
+
+  const rows = await db
+    .select()
+    .from(best)
+    .where(gte(best.similarity, queryVector.minSimilarity))
+    .orderBy(desc(best.similarity), asc(best.title))
+    .limit(clampLimit(options.limit, CANDIDATES))
+  return rows.map((row) => ({ ...row, similarity: Number(row.similarity) }))
+}
+
+/**
+ * Relative score fusion of the word-based and the vector-based channel: each
+ * channel is scaled to 0…1 relative to its best hit (word score / best word
+ * score; similarity above the threshold / best similarity above the
+ * threshold) and the two are added with SEMANTIC_SHARE. Scaling instead of
+ * plain ranks keeps weak OR matches on common words ("Produkt") from
+ * outranking the clearly best vector hit (ADR 0016).
+ */
+export function fuseRankings(
+  lexical: KnowledgeHit[],
+  semantic: SemanticHit[],
+  minSimilarity: number,
+): KnowledgeHit[] {
+  const bestWord = Math.max(0, ...lexical.map((hit) => hit.score))
+  const bestMeaning = Math.max(0, ...semantic.map((hit) => hit.similarity - minSimilarity))
+  const wordScore = (score: number) => (bestWord > 0 ? score / bestWord : 1)
+  const meaningScore = (similarity: number) =>
+    bestMeaning > 0 ? Math.max(0, similarity - minSimilarity) / bestMeaning : 1
+
+  const fused = new Map<string, KnowledgeHit>()
+  for (const hit of lexical) {
+    fused.set(hit.articleId, {
+      ...hit,
+      match: 'text',
+      score: (1 - SEMANTIC_SHARE) * wordScore(hit.score),
+    })
+  }
+  for (const hit of semantic) {
+    const score = SEMANTIC_SHARE * meaningScore(hit.similarity)
+    const existing = fused.get(hit.articleId)
+    if (existing) {
+      fused.set(hit.articleId, { ...existing, match: 'both', score: existing.score + score })
+    } else {
+      fused.set(hit.articleId, {
+        articleId: hit.articleId,
+        slug: hit.slug,
+        title: hit.title,
+        summary: hit.summary,
+        categoryName: hit.categoryName,
+        excerpt: hit.content,
+        match: 'meaning',
+        score,
+      })
+    }
+  }
+  return [...fused.values()].sort(
+    (a, b) => b.score - a.score || a.title.localeCompare(b.title, 'de'),
+  )
 }
 
 /**
@@ -93,13 +214,42 @@ export async function searchKnowledge(
  *
  * `minScore` (0…1, default 0) drops weak matches – with OR semantics a single
  * shared word is already a match.
+ *
+ * With a `queryVector` the search is hybrid: the word ranking and the vector
+ * ranking (similarity at or above the model's threshold) are fused, so
+ * articles that use other words for the same thing are found as well.
  */
 export async function retrieveForQuestion(
   db: Tx,
   ctx: RequestContext,
-  options: { question: string; limit?: number; minScore?: number } & AudienceOption,
+  options: {
+    question: string
+    limit?: number
+    minScore?: number
+    /** Vector of the question (computed beforehand, outside the transaction): hybrid search. */
+    queryVector?: QueryVector | null
+  } & AudienceOption,
 ): Promise<KnowledgeHit[]> {
   ctx.authorize('knowledge.article.read')
+  const limit = clampLimit(options.limit, 5)
+  const lexical = await retrieveLexical(db, ctx, {
+    ...options,
+    limit: options.queryVector ? CANDIDATES : limit,
+  })
+  if (!options.queryVector) return lexical
+  const semantic = await semanticArticles(db, ctx, options.queryVector, {
+    limit: CANDIDATES,
+    published: true,
+    forFounders: options.forFounders,
+  })
+  return fuseRankings(lexical, semantic, options.queryVector.minSimilarity).slice(0, limit)
+}
+
+async function retrieveLexical(
+  db: Tx,
+  ctx: RequestContext,
+  options: { question: string; limit: number; minScore?: number } & AudienceOption,
+): Promise<KnowledgeHit[]> {
   const orQuery = questionToOrQuery(options.question)
   if (!orQuery) return []
 
@@ -138,7 +288,12 @@ export async function retrieveForQuestion(
     .orderBy(desc(best.score), asc(best.title))
     .limit(clampLimit(options.limit, 5))
 
-  return rows.map(({ content, ...row }) => ({ ...row, score: Number(row.score), excerpt: content }))
+  return rows.map(({ content, ...row }) => ({
+    ...row,
+    match: 'text' as const,
+    score: Number(row.score),
+    excerpt: content,
+  }))
 }
 
 /**
@@ -181,6 +336,7 @@ export async function findArticlesForReadiness(
 
   return rows.map(({ body, span: range, ...row }) => ({
     ...row,
+    match: 'text' as const,
     excerpt: defaultExcerpt(row.summary, body),
     // A link to exactly this level scores 1, the full range 1–9 scores 1/9.
     score: 1 / (1 + range),

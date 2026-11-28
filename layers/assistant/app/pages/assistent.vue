@@ -36,6 +36,14 @@ const pending = ref(false)
 const failure = ref<string | null>(null)
 const log = ref<HTMLElement | null>(null)
 
+// "internal" only when neither the answer nor the search leaves the organization.
+const noticeKind = computed(() =>
+  status.value?.provider.external
+    ? 'external'
+    : status.value?.embedding?.external
+      ? 'externalSearch'
+      : 'internal',
+)
 const usedClasses = computed(() =>
   DATA_CLASSES.filter((dataClass) => status.value?.matrix[dataClass]),
 )
@@ -111,9 +119,9 @@ async function setConsent(
 
   <UiAlert
     v-if="status"
-    :variant="status.provider.external ? 'warning' : 'info'"
+    :variant="noticeKind === 'internal' ? 'info' : 'warning'"
     :title="
-      t(`assistant.provider.notice.${status.provider.external ? 'external' : 'internal'}`, {
+      t(`assistant.provider.notice.${noticeKind}`, {
         provider: t(`assistant.provider.name.${status.provider.id}`),
       })
     "
@@ -122,6 +130,13 @@ async function setConsent(
       {{ t('assistant.chat.usedClasses') }}
       {{ usedClasses.map((dataClass) => t(`assistant.dataClass.${dataClass}.name`)).join(', ') }}.
       {{ status.provider.external ? t('assistant.chat.externalHint') : '' }}
+    </p>
+    <p v-if="status.embedding?.external" class="kern-body">
+      {{
+        t('assistant.chat.embeddingExternal', {
+          provider: t(`assistant.provider.name.${status.embedding.id}`),
+        })
+      }}
     </p>
   </UiAlert>
 

@@ -1,6 +1,18 @@
 import { z } from 'zod'
-import type { ConsentArea, DataClass, ProviderId } from './data-policy'
-import { CONSENT_AREAS, DATA_CLASSES, PROVIDER_IDS } from './data-policy'
+import type {
+  ConsentArea,
+  DataClass,
+  EmbeddingChoice,
+  EmbeddingProviderId,
+  ProviderId,
+} from './data-policy'
+import {
+  CONSENT_AREAS,
+  DATA_CLASSES,
+  EMBEDDING_OFF,
+  EMBEDDING_PROVIDER_IDS,
+  PROVIDER_IDS,
+} from './data-policy'
 import type { EscalationReason } from './escalation'
 
 export interface SourceDto {
@@ -43,6 +55,8 @@ export interface ChatResponseDto {
 /** What the user is told about where their data goes. */
 export interface AssistantStatusDto {
   provider: { id: ProviderId; model: string; external: boolean }
+  /** Provider that embeds the question for the semantic search; `null` = off. */
+  embedding: { id: EmbeddingProviderId; external: boolean } | null
   matrix: Record<DataClass, boolean>
   teams: Array<{ id: string; name: string; consent: Record<ConsentArea, boolean> }>
 }
@@ -57,10 +71,25 @@ export interface AiSettingsDto {
   providers: Array<{ id: ProviderId; model: string; external: boolean; configured: boolean }>
   /** providerId → data class → allowed */
   matrix: Record<ProviderId, Record<DataClass, boolean>>
+  /** Semantic search (ADR 0016). */
+  embedding: {
+    choice: EmbeddingChoice
+    providers: Array<{
+      id: EmbeddingProviderId
+      model: string
+      external: boolean
+      configured: boolean
+    }>
+    /** Chunks of the knowledge base and how many have a vector of the current model. */
+    coverage: { total: number; embedded: number } | null
+    /** Whether this instance runs background jobs (indexing needs them). */
+    jobsRunning: boolean
+  }
 }
 
 export const settingsUpdateSchema = z.object({
   providerId: z.enum(PROVIDER_IDS),
+  embeddingProviderId: z.enum([...EMBEDDING_PROVIDER_IDS, EMBEDDING_OFF]).optional(),
   matrix: z.partialRecord(z.enum(PROVIDER_IDS), z.partialRecord(z.enum(DATA_CLASSES), z.boolean())),
 })
 

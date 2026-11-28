@@ -4,7 +4,9 @@
       "name": "Wissensdatenbank",
       "description": "Artikel, Vorlagen, Checklisten und Links – durchsuchbar und mit Readiness-Stufen verknüpft"
     },
-    "nav": { "articles": "Wissensdatenbank" },
+    "nav": {
+      "articles": "Wissensdatenbank"
+    },
     "title": "Wissensdatenbank",
     "leadFounder": "Artikel, Vorlagen und Checklisten Ihres Beratungsteams – passend zu den Stufen Ihrer Readiness-Bewertung.",
     "leadAdvisory": "Inhalte für Ihre Gründungsteams pflegen. Veröffentlichte Artikel sind auch die Wissensgrundlage des KI-Assistenten.",
@@ -35,7 +37,12 @@
       "results": "Keine Treffer | 1 Treffer | {count} Treffer",
       "resultsFor": "Keine Treffer für „{query}“ | 1 Treffer für „{query}“ | {count} Treffer für „{query}“",
       "tagFilter": "Schlagwort: {tag}",
-      "removeTag": "Schlagwort-Filter entfernen"
+      "removeTag": "Schlagwort-Filter entfernen",
+      "semantic": {
+        "used": "Gesucht wurde nach den Begriffen und nach ähnlicher Bedeutung.",
+        "external": "Ihre Suchbegriffe wurden dafür an einen externen Dienst übermittelt.",
+        "meaningOnly": "Gefunden über ähnliche Bedeutung – der Artikel verwendet andere Begriffe."
+      }
     },
     "empty": {
       "noArticles": {
@@ -54,13 +61,19 @@
       "checklist": "Checkliste",
       "link": "Link"
     },
-    "status": { "draft": "Entwurf", "published": "Veröffentlicht" },
+    "status": {
+      "draft": "Entwurf",
+      "published": "Veröffentlicht"
+    },
     "audience": {
       "all": "Alle (Gründungsteams und Beratungsteam)",
       "advisors": "Nur Beratungsteam",
       "advisorsBadge": "Nur Beratungsteam"
     },
-    "source": { "manual": "Manuell angelegt", "import": "Importiert" },
+    "source": {
+      "manual": "Manuell angelegt",
+      "import": "Importiert"
+    },
     "dimensions": {
       "customer": "Kunde",
       "technology": "Technologie",
@@ -199,7 +212,11 @@
         "noTitle": "(ohne Titel)",
         "ok": "In Ordnung"
       },
-      "action": { "create": "Neu anlegen", "update": "Aktualisieren", "skip": "Überspringen" },
+      "action": {
+        "create": "Neu anlegen",
+        "update": "Aktualisieren",
+        "skip": "Überspringen"
+      },
       "done": {
         "title": "Import abgeschlossen",
         "text": "{created} angelegt, {updated} aktualisiert, {skipped} übersprungen."
@@ -235,6 +252,7 @@
     "category_not_found": "Die Kategorie wurde nicht gefunden.",
     "category_not_empty": "Die Kategorie enthält noch Artikel. Ordnen Sie diese zuerst einer anderen Kategorie zu.",
     "category_exists": "Eine Kategorie mit diesem Namen gibt es bereits.",
-    "url_required": "Für die Art „Link“ wird eine Adresse benötigt."
+    "url_required": "Für die Art „Link“ wird eine Adresse benötigt.",
+    "embedding_invalid": "Das Modell hat ungültige Vektoren geliefert."
   }
 }

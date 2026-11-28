@@ -148,6 +148,8 @@ export interface ArticleListItemDto {
   categoryName: string | null
   links: ArticleLinkDto[]
   updatedAt: string
+  /** Only in search results: found by matching words, by similar meaning or both. */
+  match?: 'text' | 'meaning' | 'both'
 }
 
 export interface ArticleDetailDto extends ArticleListItemDto {
@@ -163,6 +165,11 @@ export interface ArticleListDto {
   total: number
   page: number
   pageSize: number
+  /**
+   * Set when the search also looked for similar meaning (semantic search).
+   * `external`: the search terms went to an external service for that.
+   */
+  semantic?: { external: boolean } | null
 }
 
 export interface CategoryDto {

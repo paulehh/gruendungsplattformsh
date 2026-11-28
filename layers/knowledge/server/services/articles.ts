@@ -27,6 +27,9 @@ import {
   knowledgeCategory,
   knowledgeChunk,
 } from '../db/schema'
+import type { QueryVector } from './embedder'
+// Function-level cycle with search.ts (both only call each other at run time).
+import { semanticArticles } from './search'
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 const EXCERPT_LENGTH = 240
@@ -93,10 +96,18 @@ export function defaultExcerpt(summary: string, body: string): string {
   return truncate(summary || markdownToPlain(body), EXCERPT_LENGTH)
 }
 
+/** Weight of the vector similarity next to ts_rank (0…1) and the title bonus (0.5). */
+const SEMANTIC_WEIGHT = 0.5
+const SEMANTIC_CANDIDATES = 25
+
 export async function listArticles(
   db: Tx,
   ctx: RequestContext,
   query: ArticleListQuery,
+  options: {
+    /** Vector of `query.q` (computed outside the transaction): adds hits with similar meaning. */
+    queryVector?: QueryVector | null
+  } = {},
 ): Promise<ArticleListDto> {
   ctx.authorize('knowledge.article.read')
   const canManage = ctx.canAccess('knowledge.article.manage')
@@ -108,10 +119,53 @@ export async function listArticles(
   const titleMatch = term
     ? sql`${knowledgeArticle.title} ilike ${`%${escapeLike(term)}%`}`
     : undefined
+  const textMatch = term
+    ? sql`(${knowledgeArticle.search} @@ ${tsQuery} or ${titleMatch})`
+    : undefined
+
+  // Similar meaning: best chunk per article above the model's threshold,
+  // scaled to 0…1 relative to the best hit (as in fuseRankings).
+  const semantic =
+    term && options.queryVector
+      ? await semanticArticles(db, ctx, options.queryVector, {
+          limit: SEMANTIC_CANDIDATES,
+          published: false,
+        })
+      : []
+  const threshold = options.queryVector?.minSimilarity ?? 0
+  const best = Math.max(0, ...semantic.map((hit) => hit.similarity - threshold))
+  const semanticScore = new Map(
+    semantic.map((hit) => [
+      hit.articleId,
+      {
+        score: best > 0 ? Math.max(0, hit.similarity - threshold) / best : 1,
+        content: hit.content,
+      },
+    ]),
+  )
+  const semanticRank = semantic.length
+    ? sql`(case ${knowledgeArticle.id} ${sql.join(
+        semantic.map(
+          (hit) =>
+            sql`when ${hit.articleId}::uuid then ${semanticScore.get(hit.articleId)!.score}::real`,
+        ),
+        sql` `,
+      )} else 0 end)`
+    : sql`0`
 
   const where = and(
     articleVisibility(ctx),
-    term ? sql`(${knowledgeArticle.search} @@ ${tsQuery} or ${titleMatch})` : undefined,
+    term
+      ? semantic.length
+        ? or(
+            textMatch,
+            inArray(
+              knowledgeArticle.id,
+              semantic.map((hit) => hit.articleId),
+            ),
+          )
+        : textMatch
+      : undefined,
     query.categoryId ? eq(knowledgeArticle.categoryId, query.categoryId) : undefined,
     query.tag ? sql`${query.tag} = any(${knowledgeArticle.tags})` : undefined,
     query.type ? eq(knowledgeArticle.type, query.type) : undefined,
@@ -131,6 +185,7 @@ export async function listArticles(
       headline: term
         ? sql<string>`ts_headline('german', ${knowledgeArticle.summary} || ' ' || ${knowledgeArticle.body}, ${tsQuery}, ${HEADLINE_OPTIONS})`
         : sql<string>`''`,
+      textMatch: textMatch ? sql<boolean>`${textMatch}` : sql<boolean>`false`,
     })
     .from(knowledgeArticle)
     .leftJoin(knowledgeCategory, eq(knowledgeCategory.id, knowledgeArticle.categoryId))
@@ -139,7 +194,7 @@ export async function listArticles(
       ...(term
         ? [
             desc(
-              sql`ts_rank(${knowledgeArticle.search}, ${tsQuery}) + case when ${titleMatch} then 0.5 else 0 end`,
+              sql`ts_rank(${knowledgeArticle.search}, ${tsQuery}) + case when ${titleMatch} then 0.5 else 0 end + ${semanticRank} * ${SEMANTIC_WEIGHT}::real`,
             ),
           ]
         : [desc(knowledgeArticle.updatedAt)]),
@@ -153,17 +208,31 @@ export async function listArticles(
     rows.map((row) => row.id),
   )
 
-  const items: ArticleListItemDto[] = rows.map(({ body, headline, updatedAt, ...row }) => ({
-    ...row,
-    // Without a marker the headline is just the start of the text – prefer the summary then.
-    excerpt: headline.includes(HIGHLIGHT_START)
-      ? markdownToPlain(headline)
-      : defaultExcerpt(row.summary, body),
-    links: links.get(row.id) ?? [],
-    updatedAt: updatedAt.toISOString(),
-  }))
+  const items: ArticleListItemDto[] = rows.map(
+    ({ body, headline, textMatch: byText, updatedAt, ...row }) => {
+      const meaning = semanticScore.get(row.id)
+      return {
+        ...row,
+        // Without a marker the headline is just the start of the text – prefer the summary then.
+        excerpt: headline.includes(HIGHLIGHT_START)
+          ? markdownToPlain(headline)
+          : meaning && !byText
+            ? truncate(markdownToPlain(meaning.content), EXCERPT_LENGTH)
+            : defaultExcerpt(row.summary, body),
+        links: links.get(row.id) ?? [],
+        updatedAt: updatedAt.toISOString(),
+        ...(term ? { match: byText ? (meaning ? 'both' : 'text') : 'meaning' } : {}),
+      } satisfies ArticleListItemDto
+    },
+  )
 
-  return { items, total: count?.total ?? 0, page: query.page, pageSize: query.pageSize }
+  return {
+    items,
+    total: count?.total ?? 0,
+    page: query.page,
+    pageSize: query.pageSize,
+    semantic: term && options.queryVector ? { external: options.queryVector.external } : null,
+  }
 }
 
 /**

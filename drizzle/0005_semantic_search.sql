@@ -1,0 +1,2 @@
+ALTER TABLE "ai_settings" ADD COLUMN "embedding_provider_id" text;--> statement-breakpoint
+CREATE INDEX "knowledge_chunk_embedding_model_idx" ON "knowledge_chunk" USING btree ("organization_id","embedding_model");

@@ -64,6 +64,20 @@ sind. `<KnowledgeHighlight>` rendert daraus `<mark>` – der Server liefert nie 
 Zeichen gepackt (maximal 1200), Abschnittsüberschriften wandern mit. Die Kurzbeschreibung ist Teil des
 ersten Chunks.
 
+### Semantische Suche (seit Session 4, ADR 0016)
+
+- Vektoren je Chunk in `embedding` mit `embedding_model`. Berechnet werden sie ausschließlich vom
+  Assistenten: Er meldet sich über `registerKnowledgeEmbedder` (`server/services/embedder.ts`) an und
+  indexiert per Hintergrundjob über `listChunksToEmbed` / `storeChunkEmbeddings`
+  (`server/services/embeddings.ts`, Recht `knowledge.article.manage`).
+- Handler, die Artikel ändern, rufen nach dem Commit `requestKnowledgeIndexing(ctx)` auf.
+- Suchhandler berechnen den Vektor der Anfrage **vor** der Transaktion (`embedSearchQuery`) und geben ihn
+  als `queryVector` an `listArticles` bzw. `retrieveForQuestion` weiter. `semanticArticles` liefert den
+  besten Chunk je Artikel ab der Schwelle des Modells, mit derselben Sichtbarkeitsregel.
+- RAG fusioniert Wort- und Vektor-Kanal (`fuseRankings`, relativ skaliert, je zur Hälfte); die Liste
+  nimmt Artikel mit ähnlicher Bedeutung zu den Wort-Treffern hinzu (`match: 'meaning'`).
+- Ohne Embedder, bei abgeschalteter Suche oder Fehlern gilt nur der Volltext.
+
 ## API (`/api/knowledge`)
 
 | Methode + Pfad                                                   | Recht                       | Zweck                                          |
@@ -108,11 +122,8 @@ setzt. Zeilen ohne `externalId` werden immer neu angelegt.
 
 ## Offene Punkte
 
-- **Embeddings / hybride Suche:** `knowledge_chunk.embedding` (pgvector, ohne feste Dimension) und
-  `embedding_model` sind vorbereitet, bleiben aber leer. Nächster Schritt: Embeddings über die
-  Provider-Abstraktion des Assistenten als Hintergrundjob, Fusion mit der Volltextsuche (RRF), Index je
-  Modell. Deutsche Komposita („Kundeninterviews“ vs. „Interviews mit Kund:innen“) findet die
-  Volltextsuche nur eingeschränkt – das ist der wichtigste Grund für Embeddings.
+- **Semantische Suche:** Schwelle für Mistral mit echten Daten messen; ab sehr großen Beständen ein
+  Vektorindex je Modell (ADR 0016).
 - **Anhänge:** Dateien (PDF, Vorlagen zum Download) über die Speicher-Abstraktion des Kerns.
 - **Versionierung:** Änderungsverlauf und Wiederherstellen von Artikeln.
 - **Import:** echtes Exportformat der Gründerplattform abbilden, Bilder/Anhänge übernehmen, mehrere

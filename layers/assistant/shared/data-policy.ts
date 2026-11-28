@@ -22,8 +22,16 @@ export type DataClass = (typeof DATA_CLASSES)[number]
 export const CONSENT_AREAS = ['readiness', 'tasks', 'ip'] as const
 export type ConsentArea = (typeof CONSENT_AREAS)[number]
 
+/** The closed list of permitted providers (ADR 0015) plus the demo model. */
 export const PROVIDER_IDS = ['mock', 'local', 'mistral', 'anthropic'] as const
 export type ProviderId = (typeof PROVIDER_IDS)[number]
+
+/** Providers that can compute embeddings for the semantic search (ADR 0016). */
+export const EMBEDDING_PROVIDER_IDS = ['mock', 'local', 'mistral'] as const
+export type EmbeddingProviderId = (typeof EMBEDDING_PROVIDER_IDS)[number]
+/** Setting value that switches the semantic search off. */
+export const EMBEDDING_OFF = 'none'
+export type EmbeddingChoice = EmbeddingProviderId | typeof EMBEDDING_OFF
 
 export interface ProviderInfo {
   id: ProviderId

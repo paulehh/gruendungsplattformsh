@@ -1,8 +1,16 @@
 import { articleListQuerySchema } from '../../../../shared/schemas'
 import { listArticles } from '../../../services/articles'
+import { embedSearchQuery } from '../../../services/embedder'
 
-/** Paginated article list with optional full-text search and filters. */
-export default defineApiHandler(
+/**
+ * Paginated article list with optional search and filters. Runs without an
+ * open transaction: with semantic search the query is embedded first.
+ */
+export default defineContextHandler(
   { module: 'knowledge', access: 'knowledge.article.read' },
-  ({ event, ctx, db }) => listArticles(db, ctx, parseQuery(event, articleListQuerySchema)),
+  async ({ event, ctx }) => {
+    const query = parseQuery(event, articleListQuerySchema)
+    const queryVector = query.q ? await embedSearchQuery(ctx, query.q) : null
+    return withTenant(ctx.scope, (db) => listArticles(db, ctx, query, { queryVector }))
+  },
 )
