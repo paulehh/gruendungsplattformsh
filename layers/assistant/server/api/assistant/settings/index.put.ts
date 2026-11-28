@@ -13,7 +13,11 @@ export default defineContextHandler(
       await writeAudit(db, ctx, {
         action: 'assistant.settings.updated',
         entityType: 'ai_settings',
-        meta: { providerId: saved.providerId, embeddingProviderId: saved.embedding.choice },
+        meta: {
+          providerId: saved.providerId,
+          embeddingProviderId: saved.embedding.choice,
+          pseudonymize: saved.pseudonymize,
+        },
       })
       return saved
     })

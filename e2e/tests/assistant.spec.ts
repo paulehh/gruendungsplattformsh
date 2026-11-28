@@ -38,6 +38,10 @@ test('admin indexes the knowledge base, founders find articles with other wordin
   const card = page
     .locator('section')
     .filter({ has: page.getByRole('heading', { name: 'Semantische Suche' }) })
+  // Pseudonymization before external calls is on by default (H10).
+  await expect(
+    page.getByLabel('Namen und Kontaktdaten vor externen Anfragen durch Platzhalter ersetzen'),
+  ).toBeChecked()
   await expect(page.getByLabel('Verfahren für die semantische Suche')).toHaveValue('mock')
   await expect(
     page.getByRole('option', { name: 'Mistral API – nicht eingerichtet' }).last(),

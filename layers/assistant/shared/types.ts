@@ -77,6 +77,8 @@ export interface ChatResponseDto {
 /** What the user is told about where their data goes. */
 export interface AssistantStatusDto {
   provider: { id: ProviderId; model: string; external: boolean }
+  /** Names and contact data are replaced before they reach an external model (H10). */
+  pseudonymize: boolean
   /** Provider that embeds the question for the semantic search; `null` = off. */
   embedding: { id: EmbeddingProviderId; external: boolean } | null
   matrix: Record<DataClass, boolean>
@@ -91,6 +93,8 @@ export const consentUpdateSchema = z.object({
 export interface AiSettingsDto {
   providerId: ProviderId
   providers: Array<{ id: ProviderId; model: string; external: boolean; configured: boolean }>
+  /** Names and contact data become placeholders before external calls (H10). */
+  pseudonymize: boolean
   /** providerId → data class → allowed */
   matrix: Record<ProviderId, Record<DataClass, boolean>>
   /** Semantic search (ADR 0016). */
@@ -112,6 +116,7 @@ export interface AiSettingsDto {
 export const settingsUpdateSchema = z.object({
   providerId: z.enum(PROVIDER_IDS),
   embeddingProviderId: z.enum([...EMBEDDING_PROVIDER_IDS, EMBEDDING_OFF]).optional(),
+  pseudonymize: z.boolean().optional(),
   matrix: z.partialRecord(z.enum(PROVIDER_IDS), z.partialRecord(z.enum(DATA_CLASSES), z.boolean())),
 })
 
@@ -131,4 +136,5 @@ export interface AiAuditEntryDto {
   durationMs: number
   status: 'ok' | 'error' | 'refused' | 'cancelled'
   escalated: boolean
+  pseudonymized: boolean
 }

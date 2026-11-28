@@ -32,6 +32,9 @@ const today = todayKey()
 let nordId: string
 let teams: Record<string, string>
 let quietTeamId: string
+// Restored in afterAll: other test files share the seeded database.
+let restoreTask: (() => Promise<unknown>) | undefined
+const created: { note?: string; appointment?: string } = {}
 let admin: RequestContext
 let advisor: RequestContext
 let advisor2: RequestContext
@@ -67,27 +70,41 @@ beforeAll(async () => {
 
   // Progress this week: a task done and a note for SolarSense, a consultation in three days.
   const [someTask] = await owner.db
-    .select({ id: task.id })
+    .select({ id: task.id, status: task.status, completedAt: task.completedAt })
     .from(task)
     .where(eq(task.teamId, teams.SolarSense!))
+    .orderBy(task.id)
     .limit(1)
+  restoreTask = () =>
+    owner.db
+      .update(task)
+      .set({ status: someTask!.status, completedAt: someTask!.completedAt })
+      .where(eq(task.id, someTask!.id))
   await owner.db
     .update(task)
     .set({ status: 'done', completedAt: new Date() })
     .where(eq(task.id, someTask!.id))
-  await owner.db.insert(crmNote).values({
-    organizationId: nordId,
-    teamId: teams.SolarSense!,
-    authorId: advisor.user.id,
-    body: 'Feldtest besprochen.',
-  })
-  await owner.db.insert(crmAppointment).values({
-    organizationId: nordId,
-    teamId: teams.SolarSense!,
-    title: 'Digest-Termin',
-    kind: 'consultation',
-    startsAt: fromZonedInput(`${addDays(today, 3)}T10:00`),
-  })
+  const [note] = await owner.db
+    .insert(crmNote)
+    .values({
+      organizationId: nordId,
+      teamId: teams.SolarSense!,
+      authorId: advisor.user.id,
+      body: 'Feldtest besprochen.',
+    })
+    .returning({ id: crmNote.id })
+  created.note = note!.id
+  const [appointment] = await owner.db
+    .insert(crmAppointment)
+    .values({
+      organizationId: nordId,
+      teamId: teams.SolarSense!,
+      title: 'Digest-Termin',
+      kind: 'consultation',
+      startsAt: fromZonedInput(`${addDays(today, 3)}T10:00`),
+    })
+    .returning({ id: crmAppointment.id })
+  created.appointment = appointment!.id
   // A team that joined two months ago and has done nothing since.
   const [quiet] = await owner.db
     .insert(team)
@@ -101,6 +118,13 @@ beforeAll(async () => {
 })
 
 afterAll(async () => {
+  await restoreTask?.()
+  if (created.note) await owner.db.delete(crmNote).where(eq(crmNote.id, created.note))
+  if (created.appointment) {
+    await owner.db.delete(crmAppointment).where(eq(crmAppointment.id, created.appointment))
+  }
+  if (quietTeamId) await owner.db.delete(team).where(eq(team.id, quietTeamId))
+  await owner.db.delete(crmDigestDelivery).where(eq(crmDigestDelivery.organizationId, nordId))
   await app.close()
   await owner.close()
 })

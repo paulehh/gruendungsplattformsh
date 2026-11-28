@@ -10,10 +10,12 @@ import {
 } from '#layers/knowledge/server/services/embeddings'
 import type { DataClass } from '../../shared/data-policy'
 import { EMBEDDING_OFF, resolveMatrix } from '../../shared/data-policy'
+import { createPseudonymizer } from '../../shared/pseudonym'
 import { aiAuditLog, aiDataPolicy, aiSettings } from '../db/schema'
 import type { EmbeddingProvider } from '../providers/embeddings'
 import { createEmbeddingProvider, resolveEmbeddingChoice } from '../providers/embeddings'
 import { AiProviderError } from '../providers/types'
+import { loadKnownPeople } from './pseudonyms'
 
 /**
  * Gateway for embeddings – the counterpart of `runAi` (ADR 0016). Nothing
@@ -74,6 +76,25 @@ export async function runEmbedding(
   const dataClasses = [
     ...new Set(input.items.flatMap((item) => (item.dataClass ? [item.dataClass] : []))),
   ]
+  // H10: external embedders get names and contact data as placeholders. No
+  // mapping back is needed – vectors carry no text.
+  let texts = input.items.map((item) => item.text)
+  let pseudonymized = false
+  if (provider.info.external) {
+    const { pseudonymize, people } = await withTenant(db, ctx.scope, async (tx) => {
+      const [settings] = await tx.select({ pseudonymize: aiSettings.pseudonymize }).from(aiSettings)
+      const enabled = settings?.pseudonymize ?? true
+      return {
+        pseudonymize: enabled,
+        people: enabled ? await loadKnownPeople(tx, ctx.organization.id) : [],
+      }
+    })
+    if (pseudonymize) {
+      const pseudonyms = createPseudonymizer(people)
+      texts = texts.map((text) => pseudonyms.pseudonymize(text))
+      pseudonymized = pseudonyms.count > 0
+    }
+  }
   const audit = (status: 'ok' | 'error', inputTokens: number | null) =>
     withTenant(db, ctx.scope, (tx) =>
       tx.insert(aiAuditLog).values({
@@ -92,10 +113,11 @@ export async function runEmbedding(
         outputTokens: null,
         durationMs: Date.now() - startedAt,
         status,
+        pseudonymized,
       }),
     )
   try {
-    const result = await provider.embed(input.items.map((item) => item.text))
+    const result = await provider.embed(texts)
     if (result.vectors.length !== input.items.length) {
       throw new AiProviderError('ai_unavailable', 'Vector count does not match')
     }

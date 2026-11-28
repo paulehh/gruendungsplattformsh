@@ -26,6 +26,7 @@ jeden KI-Aufruf der Plattform.
 | Chat als Stream (Server-Sent Events, Abbruch)                     | `server/api/assistant/chat/stream.post.ts`, Parser `shared/sse.ts`            |
 | Team-Briefing für das Beratungsteam (H7)                          | `server/services/briefing.ts`, Tab `AssistantBriefingTab`                     |
 | Eigene Kontextquellen (Aufgaben, CRM)                             | `server/services/builtin-sources.ts`                                          |
+| Pseudonymisierung vor externen Aufrufen (H10)                     | `shared/pseudonym.ts`, Personen aus `server/services/pseudonyms.ts`           |
 | Einstellungen, Opt-in, Audit-Liste                                | `server/services/settings.ts`                                                 |
 | Prompts (versioniert)                                             | `server/prompts/`                                                             |
 | Seiten                                                            | `/assistent`, `/admin/ki`                                                     |
@@ -83,4 +84,20 @@ kein Modell (`runAi({ requires })`, Status `no_data`). Das Profil (Phase, Kurzbe
 in Beratung) geht nur zusammen mit freigegebenen Daten hinaus, Namen nie. Das Briefing wird nicht
 gespeichert; die Berater:in kann es als interne Notiz übernehmen.
 
-Offene Punkte: Epic H in `BACKLOG.md` (Digest, News, Pseudonymisierung).
+## Pseudonymisierung (H10)
+
+Vor jedem Aufruf eines **externen** Modells (Claude, Mistral – Chat und Embeddings) ersetzt `runAi`
+bzw. `runEmbedding` Namen aller Personen der Organisation (voller Name und Namensteile ab drei
+Zeichen, auch im Genitiv), E-Mail-Adressen und Telefonnummern durch Platzhalter (`[Person 1]`,
+`[E-Mail 1]`, `[Telefon 1]`). Die Zuordnung liegt nur im Speicher dieses einen Aufrufs; die Antwort
+wird lokal zurückübersetzt, beim Streaming hält die Plattform einen unvollständigen Platzhalter kurz
+zurück. Der Systemprompt bekommt einen Hinweis, Platzhalter unverändert zu übernehmen. Lokale Modelle
+bekommen den Originaltext. Der Audit-Eintrag vermerkt `pseudonymized`; die Organisation kann die
+Funktion unter „KI-Einstellungen“ abschalten (Standard: an, ADR 0017).
+
+Grenzen: Namen von Personen ohne Konto (z. B. Mentor:innen in einer Notiz) und Firmennamen erkennt die
+Plattform nicht; dafür bleibt die Datenklassen-Matrix die eigentliche Schranke. Namensteile unter drei
+Zeichen („Al“) ersetzt sie nur als Teil des vollen Namens; ein Name, der zugleich ein Wort ist („Koch“),
+trifft selten auch dieses Wort.
+
+Offene Punkte: Epic H in `BACKLOG.md` (News).

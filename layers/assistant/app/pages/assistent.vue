@@ -205,6 +205,9 @@ async function setConsent(
       {{ usedClasses.map((dataClass) => t(`assistant.dataClass.${dataClass}.name`)).join(', ') }}.
       {{ status.provider.external ? t('assistant.chat.externalHint') : '' }}
     </p>
+    <p v-if="status.pseudonymize" class="kern-body">
+      {{ t('assistant.chat.pseudonymized') }}
+    </p>
     <p v-if="status.embedding?.external" class="kern-body">
       {{
         t('assistant.chat.embeddingExternal', {

@@ -12,11 +12,13 @@ import type {
   TeamConsent,
 } from '../../shared/data-policy'
 import { classesOf, filterContext, resolveMatrix } from '../../shared/data-policy'
+import { createPseudonymizer, PSEUDONYM_NOTE } from '../../shared/pseudonym'
 import type { aiAuditStatus } from '../db/schema'
 import { aiAuditLog, aiDataPolicy, aiSettings, aiTeamConsent } from '../db/schema'
 import { createProvider, resolveProviderId } from '../providers'
 import type { AiMessage, AiProvider, AiRequest, AiResponse, MockHint } from '../providers/types'
 import { AiProviderError } from '../providers/types'
+import { loadKnownPeople } from './pseudonyms'
 
 type AiAuditStatus = (typeof aiAuditStatus.enumValues)[number]
 
@@ -70,6 +72,8 @@ export interface AiRunResult {
  *   - acts for a concrete user (`ctx`),
  *   - filters the context by the organization's data class matrix and the
  *     teams' opt-in before anything leaves the application,
+ *   - replaces names and contact data with placeholders before an external
+ *     call (if the organization keeps that on) and maps the answer back,
  *   - writes one audit log entry – also when the provider fails.
  */
 export async function runAi(
@@ -81,7 +85,9 @@ export async function runAi(
   const teamIds = [...new Set(input.context.flatMap((item) => (item.teamId ? [item.teamId] : [])))]
 
   const config = await withTenant(db, ctx.scope, async (tx) => {
-    const [settings] = await tx.select({ providerId: aiSettings.providerId }).from(aiSettings)
+    const [settings] = await tx
+      .select({ providerId: aiSettings.providerId, pseudonymize: aiSettings.pseudonymize })
+      .from(aiSettings)
     const policyRows = await tx
       .select({
         providerId: aiDataPolicy.providerId,
@@ -99,7 +105,12 @@ export async function runAi(
           .from(aiTeamConsent)
           .where(inArray(aiTeamConsent.teamId, teamIds))
       : []
-    return { providerId: settings?.providerId ?? null, policyRows, consentRows }
+    return {
+      providerId: settings?.providerId ?? null,
+      pseudonymize: settings?.pseudonymize ?? true,
+      policyRows,
+      consentRows,
+    }
   })
 
   const provider = input.provider ?? createProvider(env, resolveProviderId(env, config.providerId))
@@ -122,7 +133,23 @@ export async function runAi(
       blockedClasses,
     }
   }
-  const { messages, hint } = input.build(allowed)
+  const built = input.build(allowed)
+
+  // H10: before an external call, names and contact data become placeholders.
+  // The mapping stays in this function; the answer is mapped back here.
+  const pseudonyms =
+    provider.info.external && config.pseudonymize
+      ? createPseudonymizer(
+          await withTenant(db, ctx.scope, (tx) => loadKnownPeople(tx, ctx.organization.id)),
+        )
+      : null
+  const messages = pseudonyms
+    ? built.messages.map((message) => ({
+        ...message,
+        content: pseudonyms.pseudonymize(message.content),
+      }))
+    : built.messages
+  const pseudonymized = (pseudonyms?.count ?? 0) > 0
 
   const startedAt = Date.now()
   const audit = (
@@ -148,24 +175,29 @@ export async function runAi(
         durationMs: Date.now() - startedAt,
         status,
         escalated: input.escalated ?? false,
+        pseudonymized,
       }),
     )
 
   const request: AiRequest = {
-    system: input.prompt.text,
+    system: pseudonymized ? input.prompt.text + PSEUDONYM_NOTE : input.prompt.text,
     messages,
     maxTokens: input.maxTokens,
-    hint,
+    hint: built.hint,
   }
+  // Streamed pieces are mapped back as well; an incomplete placeholder waits for its end.
+  const streamed = pseudonyms && input.onText ? pseudonyms.stream(input.onText) : null
+  const onText = streamed ? (delta: string) => streamed.push(delta) : input.onText
   try {
     if (input.signal?.aborted) throw new AiProviderError('ai_cancelled', 'aborted')
-    const response = await call(provider, request, input.onText, input.signal)
+    const response = await call(provider, request, onText, input.signal)
+    streamed?.flush()
     await audit(response.refused ? 'refused' : 'ok', response.model, {
       input: response.inputTokens,
       output: response.outputTokens,
     })
     return {
-      text: response.text,
+      text: pseudonyms ? pseudonyms.reidentify(response.text) : response.text,
       refused: response.refused,
       skipped: false,
       provider: provider.info,
@@ -174,6 +206,8 @@ export async function runAi(
       blockedClasses,
     }
   } catch (error) {
+    // What was written until a cancel reaches the caller completely.
+    streamed?.flush()
     const cancelled = error instanceof AiProviderError && error.code === 'ai_cancelled'
     await audit(cancelled ? 'cancelled' : 'error', provider.info.model, {
       input: null,

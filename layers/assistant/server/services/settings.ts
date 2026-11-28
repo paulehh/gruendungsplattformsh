@@ -26,6 +26,7 @@ async function loadConfig(db: Tx) {
     .select({
       providerId: aiSettings.providerId,
       embeddingProviderId: aiSettings.embeddingProviderId,
+      pseudonymize: aiSettings.pseudonymize,
     })
     .from(aiSettings)
   const policyRows = await db
@@ -38,6 +39,7 @@ async function loadConfig(db: Tx) {
   return {
     chosen: settings?.providerId ?? null,
     chosenEmbedding: settings?.embeddingProviderId ?? null,
+    pseudonymize: settings?.pseudonymize ?? true,
     policyRows,
   }
 }
@@ -103,6 +105,7 @@ export async function getAssistantStatus(
   const embedding = ctx.isModuleEnabled('knowledge') ? activeEmbedding(env, config) : null
   return {
     provider: { id: provider.id, model: provider.model, external: provider.external },
+    pseudonymize: config.pseudonymize && (provider.external || Boolean(embedding?.external)),
     embedding: embedding ? { id: embedding.id, external: embedding.external } : null,
     matrix: resolveMatrix(provider, config.policyRows),
     teams: ctx.teams.map((entry) => ({
@@ -160,6 +163,7 @@ export async function getAiSettings(db: Tx, ctx: RequestContext, env: Env): Prom
   return {
     providerId: resolveProviderId(env, config.chosen),
     providers,
+    pseudonymize: config.pseudonymize,
     matrix: Object.fromEntries(
       providers.map((provider) => [provider.id, resolveMatrix(provider, config.policyRows)]),
     ) as AiSettingsDto['matrix'],
@@ -194,12 +198,14 @@ export async function updateAiSettings(
       organizationId: ctx.organization.id,
       providerId: input.providerId,
       ...(embeddingId ? { embeddingProviderId: embeddingId } : {}),
+      ...(input.pseudonymize === undefined ? {} : { pseudonymize: input.pseudonymize }),
     })
     .onConflictDoUpdate({
       target: aiSettings.organizationId,
       set: {
         providerId: input.providerId,
         ...(embeddingId ? { embeddingProviderId: embeddingId } : {}),
+        ...(input.pseudonymize === undefined ? {} : { pseudonymize: input.pseudonymize }),
         updatedAt: new Date(),
       },
     })
@@ -268,6 +274,7 @@ export async function listAiAudit(
       durationMs: entry.durationMs,
       status: entry.status,
       escalated: entry.escalated,
+      pseudonymized: entry.pseudonymized,
     })),
   }
 }

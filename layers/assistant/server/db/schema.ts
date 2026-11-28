@@ -29,6 +29,8 @@ export const aiSettings = pgTable(
     providerId: text('provider_id').notNull(),
     /** Semantic search: `mock`, `local`, `mistral`, `none`; NULL = platform default (ADR 0016). */
     embeddingProviderId: text('embedding_provider_id'),
+    /** Replace names and contact data before external calls (H10); on by default. */
+    pseudonymize: boolean('pseudonymize').notNull().default(true),
     updatedAt: updatedAt(),
   },
   (t) => [tenantIsolation('ai_settings', t.organizationId)],
@@ -152,6 +154,8 @@ export const aiAuditLog = pgTable(
     durationMs: integer('duration_ms').notNull(),
     status: aiAuditStatus('status').notNull(),
     escalated: boolean('escalated').notNull().default(false),
+    /** Names and contact data were replaced by placeholders before the call (H10). */
+    pseudonymized: boolean('pseudonymized').notNull().default(false),
     createdAt: createdAt(),
   },
   (t) => [

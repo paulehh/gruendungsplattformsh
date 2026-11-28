@@ -17,6 +17,7 @@ if (!settings.value) throw createError({ statusCode: 404, fatal: true })
 const form = reactive({
   providerId: settings.value.providerId as ProviderId,
   embeddingProviderId: settings.value.embedding.choice as EmbeddingChoice,
+  pseudonymize: settings.value.pseudonymize,
   matrix: JSON.parse(JSON.stringify(settings.value.matrix)) as AiSettingsDto['matrix'],
 })
 const saving = ref(false)
@@ -121,6 +122,17 @@ const classNames = (classes: string[]) =>
           {{ t('assistant.settings.provider.permitted') }}
         </p>
       </div>
+    </UiCard>
+
+    <UiCard
+      :title="t('assistant.settings.pseudonymize.title')"
+      :subline="t('assistant.settings.pseudonymize.text')"
+    >
+      <UiCheckbox
+        v-model="form.pseudonymize"
+        :label="t('assistant.settings.pseudonymize.label')"
+        :hint="t('assistant.settings.pseudonymize.hint')"
+      />
     </UiCard>
 
     <UiCard
@@ -295,6 +307,9 @@ const classNames = (classes: string[]) =>
                 </UiBadge>
                 <UiBadge v-if="entry.escalated" variant="info">{{
                   t('assistant.audit.escalated')
+                }}</UiBadge>
+                <UiBadge v-if="entry.pseudonymized" variant="neutral">{{
+                  t('assistant.audit.pseudonymized')
                 }}</UiBadge>
               </td>
             </tr>
