@@ -80,6 +80,9 @@ const classNames = (classes: string[]) =>
           :options="providerOptions"
           required
         />
+        <p class="kern-body kern-body--small ui-muted">
+          {{ t('assistant.settings.provider.permitted') }}
+        </p>
       </div>
     </UiCard>
 

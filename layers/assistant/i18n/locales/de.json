@@ -115,7 +115,8 @@
       "provider": {
         "title": "Modell",
         "text": "Zugangsdaten werden ausschließlich in der Serverkonfiguration hinterlegt. Nicht eingerichtete Modelle sind nicht wählbar.",
-        "label": "Modell für Ihre Organisation"
+        "label": "Modell für Ihre Organisation",
+        "permitted": "Zulässig sind Claude, Mistral und Modelle in der eigenen Infrastruktur. Bevor Sie Claude oder Mistral nutzen, schließt Ihre Organisation mit dem Anbieter einen Auftragsverarbeitungsvertrag ab und prüft, wo die Daten verarbeitet werden."
       },
       "matrix": {
         "title": "Datenklassen-Freigabe",
