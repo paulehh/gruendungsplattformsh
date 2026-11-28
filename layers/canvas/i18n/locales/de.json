@@ -69,14 +69,15 @@
       "lastSaved": "Zuletzt gespeichert am {date} von {name}",
       "lastSavedUnknown": "Zuletzt gespeichert am {date}",
       "neverSaved": "Noch keine Einträge",
-      "readOnly": "Sie sehen das Canvas des Teams. Bearbeiten kann es nur das Team selbst; Sie können einzelne Felder kommentieren.",
+      "readOnly": "Bearbeiten kann nur das Team selbst. Sie können einzelne Felder kommentieren; das Team sieht Ihre Kommentare direkt am Feld.",
       "empty": {
         "title": "Noch kein Business Model Canvas",
         "team": "Im Canvas beschreiben Sie Ihr Geschäftsmodell auf einer Seite: neun Felder von Kundensegmenten bis Kostenstruktur. Legen Sie es an und beginnen Sie mit dem Feld, zu dem Sie am meisten wissen.",
         "advisory": "Das Team hat noch kein Canvas angelegt. Sobald es angelegt ist, können Sie es hier lesen und kommentieren.",
         "create": "Canvas anlegen"
       },
-      "created": "Canvas angelegt."
+      "created": "Canvas angelegt.",
+      "readOnlyTitle": "Ansicht für das Beratungsteam"
     },
     "field": {
       "empty": "Noch keine Notizen.",
@@ -167,12 +168,41 @@
         "previousText": "Vorher: {text}",
         "previousField": "Vorher in {field}"
       }
+    },
+    "comments": {
+      "button": "Kommentare",
+      "buttonOpen": "Kommentare: {n} offen",
+      "add": "Kommentieren",
+      "context": "zu {field}",
+      "dialogTitle": "Kommentare zu {field}",
+      "listLabel": "Kommentare zu {field}",
+      "new": "Neuer Kommentar",
+      "newHint": "Das Team sieht Ihren Kommentar sofort und kann ihn als erledigt markieren.",
+      "submit": "Kommentar speichern",
+      "required": "Bitte geben Sie einen Kommentar ein.",
+      "saved": "Kommentar gespeichert.",
+      "by": "{name} am {date}",
+      "unknownAuthor": "Unbekannte Person",
+      "open": "Offen",
+      "resolved": "Erledigt",
+      "resolvedBy": "Erledigt am {date} von {name}",
+      "resolvedAt": "Erledigt am {date}",
+      "resolve": "Als erledigt markieren",
+      "reopen": "Wieder öffnen",
+      "resolvedToast": "Kommentar als erledigt markiert.",
+      "reopenedToast": "Kommentar wieder geöffnet.",
+      "delete": "Löschen",
+      "deleteConfirm": "Diesen Kommentar wirklich löschen?",
+      "deleted": "Kommentar gelöscht.",
+      "empty": "Zu diesem Feld gibt es noch keine Kommentare.",
+      "emptyAdvisory": "Zu diesem Feld gibt es noch keine Kommentare. Ihr Kommentar erscheint beim Team direkt am Feld."
     }
   },
   "errors": {
     "canvas_not_found": "Das Canvas wurde nicht gefunden.",
     "canvas_field_full": "Dieses Feld ist voll. Fassen Sie Notizen zusammen oder löschen Sie eine.",
     "canvas_invalid_document": "Die Änderung wurde abgelehnt, weil sie das Canvas beschädigen würde.",
-    "canvas_version_not_found": "Die Version wurde nicht gefunden."
+    "canvas_version_not_found": "Die Version wurde nicht gefunden.",
+    "canvas_comment_not_found": "Der Kommentar wurde nicht gefunden."
   }
 }

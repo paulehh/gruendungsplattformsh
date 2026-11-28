@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import type { FieldKey } from '#layers/canvas/shared/fields'
+
 definePageMeta({ module: 'canvas', access: 'canvas.board.read' })
 
 const { t } = useI18n()
@@ -6,7 +8,7 @@ const route = useRoute()
 const format = useFormat()
 const toast = useToast()
 const apiError = useApiError()
-const { isAdvisoryTeam } = usePermissions()
+const { isAdvisoryTeam, can } = usePermissions()
 
 const teamId = computed(() => String(route.params.teamId))
 const { data, error, board, content, editable, create, apply } = await useCanvasBoard(teamId)
@@ -15,6 +17,24 @@ if (error.value || !data.value) {
 }
 const teamName = computed(() => data.value?.team.name ?? '')
 useHead({ title: () => `${t('canvas.title')} – ${teamName.value}` })
+
+// --- comments ----------------------------------------------------------------------
+const comments = await useCanvasComments(() => board.value?.id ?? null)
+const canComment = computed(() => can('canvas.comment.manage', { teamId: teamId.value }))
+const commentField = ref<FieldKey | null>(null)
+const commentsOpen = ref(false)
+
+function commentLabel(field: FieldKey) {
+  const count = comments.openCount(field)
+  if (count > 0) return t('canvas.comments.buttonOpen', { n: count })
+  return canComment.value && comments.of(field).length === 0
+    ? t('canvas.comments.add')
+    : t('canvas.comments.button')
+}
+function openComments(field: FieldKey) {
+  commentField.value = field
+  commentsOpen.value = true
+}
 
 const versionOpen = ref(false)
 const creating = ref(false)
@@ -66,7 +86,9 @@ const lastSaved = computed(() => {
   </UiEmptyState>
 
   <template v-else>
-    <UiAlert v-if="!editable" variant="info" :title="t('canvas.board.readOnly')" />
+    <UiAlert v-if="!editable" variant="info" :title="t('canvas.board.readOnlyTitle')">
+      <p class="kern-body">{{ t('canvas.board.readOnly') }}</p>
+    </UiAlert>
     <p class="kern-body kern-body--small ui-muted cv-meta">{{ lastSaved }}</p>
     <div class="cv-board-wrap">
       <CanvasBoard
@@ -74,8 +96,29 @@ const lastSaved = computed(() => {
         :editable="editable"
         :label="t('canvas.board.label', { team: teamName })"
         :apply="apply"
-      />
+      >
+        <template #field-footer="{ field }">
+          <UiButton
+            v-if="canComment || comments.of(field).length"
+            variant="tertiary"
+            size="small"
+            icon="forum"
+            :aria-label="`${commentLabel(field)} ${t('canvas.comments.context', { field: t(`canvas.fields.${field}.title`) })}`"
+            @click="openComments(field)"
+          >
+            {{ commentLabel(field) }}
+          </UiButton>
+        </template>
+      </CanvasBoard>
     </div>
+    <CanvasCommentsDialog
+      v-model:open="commentsOpen"
+      :board-id="board.id"
+      :team-id="teamId"
+      :field="commentField"
+      :comments="commentField ? comments.of(commentField) : []"
+      @changed="comments.refresh()"
+    />
     <CanvasVersionDialog v-if="editable" v-model:open="versionOpen" :board-id="board.id" />
   </template>
 

@@ -213,3 +213,30 @@
   white-space: pre-line;
   overflow-wrap: break-word;
 }
+
+/* ---------- Comments ---------- */
+.cv-comments {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kern-metric-space-default);
+}
+.cv-comment {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kern-metric-space-x-small);
+  padding: var(--kern-metric-space-small) var(--kern-metric-space-default);
+  border: 1px solid var(--kern-color-layout-border);
+  border-left: 4px solid var(--kern-color-feedback-warning);
+  border-radius: var(--kern-metric-border-radius-default);
+}
+.cv-comment--resolved {
+  border-left-color: var(--kern-color-feedback-success);
+  border-left-style: dashed;
+}
+.cv-comment > p {
+  margin: 0;
+}
+.cv-comment__body {
+  white-space: pre-line;
+  overflow-wrap: break-word;
+}

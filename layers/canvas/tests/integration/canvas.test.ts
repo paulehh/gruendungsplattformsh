@@ -21,6 +21,12 @@ import {
   getTeamCanvas,
   listBoards,
 } from '../../server/services/boards'
+import {
+  createComment,
+  deleteComment,
+  listComments,
+  setCommentResolved,
+} from '../../server/services/comments'
 import { liveDocs } from '../../server/services/live'
 import {
   createVersion,
@@ -323,5 +329,51 @@ describe('versions', () => {
     const backup = await as(founder, (tx) => getVersion(tx, founder, restored.backup.id))
     expect(backup.content.cost_structure.map((note) => note.id)).toContain(extra)
     expect(backup.noteCount).toBe(restored.board.noteCount + 1)
+  })
+})
+
+describe('comments', () => {
+  it('shows the comments of the advisory team to the team, not to other teams or tenants', async () => {
+    const seen = await as(founder, (tx) => listComments(tx, founder, solarBoardId))
+    expect(seen.map((comment) => comment.field)).toEqual(['customer_segments', 'revenue_streams'])
+    expect(seen[0]!.resolvedByName).toBe(founder.user.name)
+    expect(seen[1]!.resolvedAt).toBeNull()
+    await expect(
+      as(otherFounder, (tx) => listComments(tx, otherFounder, solarBoardId)),
+    ).rejects.toThrow(ForbiddenError)
+    await expect(
+      as(suedAdvisor, (tx) => listComments(tx, suedAdvisor, solarBoardId)),
+    ).rejects.toThrow('canvas_not_found')
+  })
+
+  it('lets the advisory team write and delete, and both sides resolve', async () => {
+    const input = { field: 'channels' as const, body: 'Wie viele Baumärkte haben Sie angefragt?' }
+    await expect(
+      as(founder, (tx) => createComment(tx, founder, solarBoardId, input)),
+    ).rejects.toThrow(ForbiddenError)
+    const comment = await as(advisor, (tx) => createComment(tx, advisor, solarBoardId, input))
+    expect(comment.authorName).toBe(advisor.user.name)
+
+    const overview = await as(advisor, (tx) => listBoards(tx, advisor))
+    expect(overview.find((row) => row.boardId === solarBoardId)!.openComments).toBe(2)
+
+    const resolved = await as(founder, (tx) => setCommentResolved(tx, founder, comment.id, true))
+    expect(resolved.resolvedAt).not.toBeNull()
+    expect(resolved.resolvedByName).toBe(founder.user.name)
+    const reopened = await as(advisor, (tx) => setCommentResolved(tx, advisor, comment.id, false))
+    expect(reopened.resolvedAt).toBeNull()
+
+    await expect(
+      as(otherFounder, (tx) => setCommentResolved(tx, otherFounder, comment.id, true)),
+    ).rejects.toThrow(ForbiddenError)
+    await expect(
+      as(suedAdvisor, (tx) => setCommentResolved(tx, suedAdvisor, comment.id, true)),
+    ).rejects.toThrow('canvas_comment_not_found')
+    await expect(as(founder, (tx) => deleteComment(tx, founder, comment.id))).rejects.toThrow(
+      ForbiddenError,
+    )
+    await as(advisor, (tx) => deleteComment(tx, advisor, comment.id))
+    const after = await as(advisor, (tx) => listComments(tx, advisor, solarBoardId))
+    expect(after.some((entry) => entry.id === comment.id)).toBe(false)
   })
 })
