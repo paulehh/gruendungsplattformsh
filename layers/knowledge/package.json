@@ -1,0 +1,7 @@
+{
+  "name": "@gp/knowledge",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Knowledge base: articles, categories, full-text search, import, retrieval for the AI assistant"
+}
