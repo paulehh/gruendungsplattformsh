@@ -1,0 +1,99 @@
+/* Industrial property rights – only design tokens, no inline styles. */
+.ip-overview {
+  display: grid;
+  gap: var(--kern-metric-space-large);
+  grid-template-columns: minmax(0, 1fr);
+}
+@media (min-width: 72rem) {
+  .ip-overview {
+    grid-template-columns: minmax(0, 3fr) minmax(16rem, 1fr);
+    align-items: start;
+  }
+}
+.ip-filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  align-items: end;
+  gap: var(--kern-metric-space-default);
+}
+.ip-deadline-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--kern-metric-space-x-small) var(--kern-metric-space-small);
+  margin: var(--kern-metric-space-x-small) 0 0;
+}
+.ip-upcoming,
+.ip-document {
+  display: flex;
+  gap: var(--kern-metric-space-small);
+  align-items: flex-start;
+}
+.ip-upcoming__icon,
+.ip-document__icon {
+  flex: none;
+  margin-top: 0.125rem;
+}
+.ip-upcoming__main,
+.ip-document__main,
+.ip-deadline__main {
+  min-width: 0;
+  flex: 1 1 16rem;
+}
+.ip-upcoming p,
+.ip-document p,
+.ip-deadline p,
+.ip-suggestion p {
+  margin: 0;
+}
+.ip-deadline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--kern-metric-space-small) var(--kern-metric-space-large);
+  align-items: flex-start;
+}
+.ip-deadline--done .ip-deadline__main {
+  color: var(--kern-color-layout-text-muted);
+}
+.ip-deadline__actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kern-metric-space-x-small);
+}
+.ip-suggestions {
+  padding: var(--kern-metric-space-default);
+  border: 1px solid var(--kern-color-layout-border);
+  border-radius: var(--kern-metric-border-radius-default);
+}
+.ip-suggestion {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--kern-metric-space-small);
+}
+.ip-document__name {
+  overflow-wrap: anywhere;
+}
+.ip-document__actions {
+  flex-basis: 100%;
+}
+@media (min-width: 48rem) {
+  .ip-document__actions {
+    flex-basis: auto;
+  }
+}
+.ip-upload {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: var(--kern-metric-space-default);
+}
+.ip-reminders {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--kern-metric-space-small) var(--kern-metric-space-large);
+}
+.ip-prewrap {
+  white-space: pre-wrap;
+}

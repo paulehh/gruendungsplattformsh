@@ -6,13 +6,249 @@
     },
     "nav": "Schutzrechte",
     "title": "Gewerbliche Schutzrechte",
-    "description": "Patente, Gebrauchsmuster, Marken und Designs eines Gründungsvorhabens – mit Status, Fristen, Kosten und Dokumenten.",
-    "features": {
-      "1": "Schutzrechte je Team erfassen: Art, Titel, Anmelder:in, Aktenzeichen, Status",
-      "2": "Fristen (Prioritätsjahr, Prüfungsantrag, Jahresgebühren) mit Erinnerung und Eintrag im Kalender",
-      "3": "Kosten je Schutzrecht und Dokumentenablage",
-      "4": "Notizen zur Handlungsfreiheit (Freedom to operate)",
-      "5": "Verknüpfung mit der Reifegrad-Dimension „Schutzrechte“"
+    "kinds": {
+      "patent": "Patent",
+      "utility_model": "Gebrauchsmuster",
+      "trademark": "Marke",
+      "design": "Design"
+    },
+    "statuses": {
+      "idea": "Idee",
+      "in_preparation": "In Vorbereitung",
+      "filed": "Angemeldet",
+      "published": "Offengelegt",
+      "granted": "Erteilt bzw. eingetragen",
+      "rejected": "Zurückgewiesen",
+      "withdrawn": "Zurückgenommen",
+      "lapsed": "Erloschen"
+    },
+    "deadlineStates": {
+      "done": "Erledigt",
+      "overdue": "Überfällig",
+      "due_soon": "Bald fällig",
+      "upcoming": "Geplant"
+    },
+    "overview": {
+      "leadAdvisory": "Schutzrechte aller Teams Ihrer Organisation mit den nächsten Fristen.",
+      "leadTeam": "Wählen Sie ein Team, um seine Schutzrechte zu sehen.",
+      "filters": "Schutzrechte filtern",
+      "team": "Team",
+      "allTeams": "Alle Teams",
+      "kind": "Art",
+      "allKinds": "Alle Arten",
+      "status": "Status",
+      "allStatuses": "Alle Status",
+      "search": "Titel oder Aktenzeichen",
+      "apply": "Filtern",
+      "reset": "Filter zurücksetzen",
+      "caption": "Schutzrechte aller Teams",
+      "count": "Keine Schutzrechte | Ein Schutzrecht | {n} Schutzrechte",
+      "upcoming": "Fristen der nächsten 90 Tage",
+      "teams": "Ihre Teams",
+      "empty": {
+        "title": "Noch keine Schutzrechte erfasst",
+        "advisory": "Sobald Teams Patente, Gebrauchsmuster, Marken oder Designs erfassen, erscheinen sie hier. Sie können auch selbst eines erfassen: Öffnen Sie dazu die Schutzrechte eines Teams.",
+        "filtered": "Keine Schutzrechte passen zu den Filtern. Setzen Sie die Filter zurück oder wählen Sie andere.",
+        "team": "Sie sind noch keinem Team zugeordnet. Wenden Sie sich an Ihre Gründungsberatung."
+      }
+    },
+    "columns": {
+      "team": "Team",
+      "title": "Bezeichnung",
+      "kind": "Art",
+      "status": "Status",
+      "applicationNumber": "Aktenzeichen",
+      "nextDeadline": "Nächste Frist",
+      "documents": "Dokumente"
+    },
+    "noDeadline": "Keine offene Frist",
+    "team": {
+      "lead": "Patente, Gebrauchsmuster, Marken und Designs von {team} – mit Fristen und Unterlagen.",
+      "create": "Schutzrecht erfassen",
+      "caption": "Schutzrechte von {team}",
+      "back": "Alle Schutzrechte",
+      "upcoming": "Nächste Fristen",
+      "noUpcoming": "In den nächsten 90 Tagen stehen keine Fristen an.",
+      "empty": {
+        "title": "Noch keine Schutzrechte erfasst",
+        "text": "Erfassen Sie hier Patente, Gebrauchsmuster, Marken und Designs – auch Ideen, die Sie schützen lassen möchten. So behalten Sie Fristen, Kosten und Unterlagen im Blick.",
+        "readonly": "Das Team hat noch keine Schutzrechte erfasst.",
+        "warning": "Wichtig: Veröffentlichen Sie eine Erfindung oder ein Design nicht, bevor es angemeldet ist – sonst kann es nicht mehr geschützt werden."
+      }
+    },
+    "create": {
+      "title": "Schutzrecht erfassen",
+      "kind": "Art des Schutzrechts",
+      "name": "Bezeichnung",
+      "nameHint": "Zum Beispiel der Titel der Erfindung oder die Marke",
+      "status": "Status",
+      "submit": "Erfassen",
+      "created": "Schutzrecht erfasst.",
+      "nameRequired": "Bitte geben Sie eine Bezeichnung ein."
+    },
+    "detail": {
+      "back": "Zurück zu den Schutzrechten von {team}",
+      "lead": "{kind} von {team} · {status}",
+      "confidential": "Diese Angaben sehen nur Ihr Team und das Beratungsteam. Der KI-Assistent verwendet sie nur, wenn das Team den Bereich „Schutzrechte“ freigegeben hat und die Organisation das gewählte Modell für vertrauliche Schutzrechtsdaten zugelassen hat.",
+      "sections": {
+        "data": "Stammdaten",
+        "deadlines": "Fristen",
+        "documents": "Dokumente",
+        "fto": "Handlungsfreiheit (Freedom to operate)",
+        "delete": "Schutzrecht löschen"
+      },
+      "fields": {
+        "applicant": "Anmelder:in",
+        "applicantHint": "Person oder Organisation, die das Schutzrecht anmeldet bzw. hält",
+        "office": "Amt bzw. Region",
+        "officeHint": "Zum Beispiel DPMA, EPA, EUIPO oder WIPO (PCT)",
+        "applicationNumber": "Aktenzeichen",
+        "filingDate": "Anmeldetag",
+        "priorityDate": "Prioritätstag",
+        "priorityDateHint": "Nur wenn eine frühere Anmeldung in Anspruch genommen wird",
+        "publicationDate": "Offenlegung bzw. Veröffentlichung",
+        "grantDate": "Erteilung bzw. Eintragung",
+        "costsTotal": "Kosten bisher in Euro",
+        "costsTotalHint": "Amtsgebühren und Kanzleikosten zusammen",
+        "notes": "Notizen"
+      },
+      "summary": {
+        "applicationNumber": "Aktenzeichen",
+        "applicant": "Anmelder:in",
+        "office": "Amt bzw. Region",
+        "filingDate": "Anmeldetag",
+        "priorityDate": "Prioritätstag",
+        "publicationDate": "Offenlegung",
+        "grantDate": "Erteilung",
+        "costsTotal": "Kosten bisher",
+        "notes": "Notizen",
+        "empty": "–"
+      },
+      "save": "Stammdaten speichern",
+      "saved": "Gespeichert.",
+      "fto": {
+        "lead": "Halten Sie fest, welche Schutzrechte Dritter Ihr Vorhaben berühren könnten, wie Sie das Risiko einschätzen und was als Nächstes zu tun ist.",
+        "field": "Notizen zur Handlungsfreiheit",
+        "save": "Notizen speichern",
+        "empty": "Noch keine Notizen zur Handlungsfreiheit."
+      },
+      "delete": {
+        "text": "Löscht das Schutzrecht mit allen Fristen und Dokumenten. Das lässt sich nicht rückgängig machen.",
+        "button": "Schutzrecht löschen",
+        "dialogTitle": "Schutzrecht löschen?",
+        "dialogText": "„{title}“ wird mit allen Fristen und Dokumenten gelöscht.",
+        "confirm": "Endgültig löschen",
+        "deleted": "Schutzrecht gelöscht."
+      },
+      "confidentialTitle": "Vertraulich"
+    },
+    "deadlines": {
+      "listLabel": "Fristen",
+      "empty": "Noch keine Fristen. Tragen Sie eine Frist ein oder übernehmen Sie eine der typischen Fristen.",
+      "add": "Frist eintragen",
+      "addTitle": "Frist eintragen",
+      "editTitle": "Frist bearbeiten",
+      "name": "Bezeichnung der Frist",
+      "dueDate": "Fällig am",
+      "note": "Notiz",
+      "reminders": "Erinnerung per E-Mail",
+      "remindersHint": "An die Mitglieder des Teams und die zuständige Beratung, morgens am jeweiligen Tag",
+      "reminderOption": "am Tag der Frist | einen Tag vorher | {n} Tage vorher",
+      "reminderSummary": "Erinnerung: {days}",
+      "noReminder": "Keine Erinnerung",
+      "save": "Frist speichern",
+      "created": "Frist eingetragen.",
+      "saved": "Frist gespeichert.",
+      "deleted": "Frist gelöscht.",
+      "markDone": "Erledigt",
+      "doneSaved": "Frist als erledigt markiert.",
+      "reopened": "Frist wieder geöffnet.",
+      "edit": "Bearbeiten",
+      "editLabel": "Bearbeiten: Frist {title}",
+      "delete": "Löschen",
+      "deleteLabel": "Löschen: Frist {title}",
+      "relative": "heute | morgen | in {n} Tagen",
+      "overdueBy": "seit einem Tag überfällig | seit {n} Tagen überfällig",
+      "doneOn": "erledigt am {date}",
+      "nameRequired": "Bitte geben Sie eine Bezeichnung ein.",
+      "dueRequired": "Bitte geben Sie das Datum ein, an dem die Frist abläuft.",
+      "deleteConfirm": "Frist „{title}“ löschen?"
+    },
+    "suggestions": {
+      "title": "Typische Fristen",
+      "lead": "Aus Anmelde- und Prioritätstag berechnet. Prüfen Sie jede Frist mit Ihrer Patentanwaltskanzlei – es gibt Ausnahmen, Verlängerungen und andere Regeln je Amt.",
+      "none": "Tragen Sie in den Stammdaten den Anmeldetag ein, um typische Fristen vorgeschlagen zu bekommen.",
+      "allTaken": "Alle typischen Fristen sind eingetragen.",
+      "take": "Übernehmen",
+      "takeLabel": "Übernehmen: {title}",
+      "codes": {
+        "priority_period": "Prioritätsfrist für Nachanmeldungen",
+        "pct_national_phase": "Eintritt in die nationale bzw. regionale Phase (PCT)",
+        "examination_request": "Prüfungsantrag beim DPMA spätestens",
+        "renewal": "Verlängerung bzw. Aufrechterhaltung"
+      },
+      "basis": {
+        "filing": "ab Anmeldetag",
+        "priority": "ab Prioritätstag"
+      }
+    },
+    "documents": {
+      "lead": "PDF, Bilder (PNG, JPEG) und Office-Dokumente bis 20 MB, höchstens 50 je Schutzrecht.",
+      "listLabel": "Dokumente",
+      "file": "Datei",
+      "upload": "Hochladen",
+      "uploading": "Wird hochgeladen …",
+      "uploaded": "Dokument hochgeladen.",
+      "empty": "Noch keine Dokumente – zum Beispiel Anmeldeunterlagen, Bescheide oder Rechercheberichte.",
+      "meta": "{size} · {date}",
+      "metaBy": "{size} · {date} · {name}",
+      "download": "Herunterladen",
+      "downloadLabel": "Herunterladen: {name}",
+      "delete": "Löschen",
+      "deleteLabel": "Löschen: Dokument {name}",
+      "deleted": "Dokument gelöscht.",
+      "deleteConfirm": "Dokument „{name}“ löschen?"
+    },
+    "tab": {
+      "summary": "Noch keine Schutzrechte | Ein Schutzrecht | {n} Schutzrechte",
+      "open": "Zu den Schutzrechten",
+      "empty": "Das Team hat noch keine Schutzrechte erfasst."
+    },
+    "widget": {
+      "title": "Nächste Schutzrechtsfristen",
+      "empty": "In den nächsten 90 Tagen stehen keine Fristen bei Schutzrechten an.",
+      "all": "Alle Schutzrechte"
+    },
+    "readinessHint": {
+      "summary": "Schutzrechte: keine erfasst | Schutzrechte: eines erfasst, {active} davon angemeldet oder erteilt | Schutzrechte: {n} erfasst, {active} davon angemeldet oder erteilt",
+      "nextDeadline": "Nächste Frist am {date}: {title}",
+      "link": "Schutzrechte ansehen"
+    },
+    "calendar": {
+      "entry": "Frist: {title}",
+      "feedSummary": "Frist: {title} ({team})"
+    },
+    "mail": {
+      "reminder": {
+        "subject": "Erinnerung: Fristen bei Schutzrechten von {team}",
+        "greeting": "Guten Tag {name},",
+        "intro": "für das Team „{team}“ stehen folgende Fristen bei gewerblichen Schutzrechten an:",
+        "line": "– {date}: {title} ({kind}), {when}",
+        "today": "heute fällig",
+        "tomorrow": "morgen fällig",
+        "inDays": "fällig in {n} Tagen",
+        "details": "Einzelheiten und Unterlagen finden Sie in der Gründungsplattform:",
+        "footer": "Sie erhalten diese E-Mail als Mitglied des Teams bzw. als zuständige Gründungsberatung. Wann erinnert wird, legen Sie bei jeder Frist fest."
+      }
     }
+  },
+  "errors": {
+    "ip_right_not_found": "Das Schutzrecht wurde nicht gefunden.",
+    "ip_deadline_not_found": "Die Frist wurde nicht gefunden.",
+    "ip_document_not_found": "Das Dokument wurde nicht gefunden.",
+    "ip_document_missing": "Bitte wählen Sie eine Datei aus.",
+    "ip_document_too_large": "Die Datei ist größer als 20 MB.",
+    "ip_document_invalid_type": "Dieser Dateityp wird nicht unterstützt. Erlaubt sind PDF, PNG, JPEG und Office-Dokumente.",
+    "ip_document_limit_reached": "Es sind bereits 50 Dokumente hinterlegt. Löschen Sie nicht mehr benötigte Dokumente."
   }
 }
