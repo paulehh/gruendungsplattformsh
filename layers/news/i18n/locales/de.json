@@ -6,13 +6,240 @@
     },
     "nav": "News",
     "title": "News und Förderprogramme",
-    "description": "Neue Förderprogramme, Wettbewerbe und Fristen aus konfigurierbaren Quellen – zusammengefasst, kuratierbar und an Teams weiterleitbar.",
-    "features": {
-      "1": "Quellen verwalten (RSS-Feeds, Webseiten)",
-      "2": "Regelmäßiger Abruf als Hintergrundjob, Zusammenfassung durch den KI-Assistenten mit Link zur Quelle",
-      "3": "Kuratieren: übernehmen, verwerfen, Frist ergänzen",
-      "4": "Weiterleiten an passende Gründungsteams",
-      "5": "Wöchentlicher Digest für das Beratungsteam"
+    "lead": "Neue Meldungen aus Ihren Quellen: prüfen, übernehmen oder verwerfen und passende Programme an Gründungsteams weiterleiten.",
+    "newTab": "(öffnet in neuem Tab)",
+    "deadline": "Frist: {date}",
+    "team": {
+      "title": "Förderhinweise für Ihr Team",
+      "lead": "Förderprogramme, Wettbewerbe und Ausschreibungen, die Ihr Beratungsteam für Ihr Vorhaben ausgewählt hat.",
+      "empty": {
+        "title": "Noch keine Förderhinweise",
+        "text": "Sobald Ihr Beratungsteam ein passendes Programm für Ihr Vorhaben findet, erscheint es hier. Fragen Sie gern im nächsten Gespräch nach Fördermöglichkeiten."
+      }
+    },
+    "shared": {
+      "byOn": "Weitergeleitet von {name} am {date}",
+      "on": "Weitergeleitet am {date}",
+      "note": "Hinweis der Beratung:",
+      "remove": "Zurücknehmen"
+    },
+    "item": {
+      "manual": "Von Hand erfasst",
+      "published": "veröffentlicht am {date}",
+      "summary": "Zusammenfassung:",
+      "excerpt": "Auszug der Quelle:",
+      "noText": "Die Quelle liefert keinen Text. Öffnen Sie die Meldung oder lassen Sie sie zusammenfassen.",
+      "sharedWith": "Weitergeleitet an:"
+    },
+    "actions": {
+      "add": "Meldung erfassen",
+      "curate": "Übernehmen",
+      "share": "Weiterleiten",
+      "summarize": "Zusammenfassen",
+      "edit": "Bearbeiten",
+      "dismiss": "Verwerfen",
+      "restore": "Wiederherstellen",
+      "delete": "Löschen"
+    },
+    "tabs": {
+      "label": "Meldungen nach Status",
+      "new": "Neu ({n})",
+      "curated": "Übernommen ({n})",
+      "dismissed": "Verworfen ({n})",
+      "heading": {
+        "new": "Neue Meldungen",
+        "curated": "Übernommene Meldungen",
+        "dismissed": "Verworfene Meldungen"
+      }
+    },
+    "filters": {
+      "label": "Meldungen filtern",
+      "search": "Suche in Titel und Text",
+      "source": "Quelle",
+      "allSources": "Alle Quellen",
+      "reset": "Filter zurücksetzen"
+    },
+    "count": {
+      "new": "Keine neue Meldung | Eine neue Meldung | {n} neue Meldungen",
+      "curated": "Keine übernommene Meldung | Eine übernommene Meldung | {n} übernommene Meldungen",
+      "dismissed": "Keine verworfene Meldung | Eine verworfene Meldung | {n} verworfene Meldungen"
+    },
+    "empty": {
+      "new": {
+        "title": "Keine neuen Meldungen",
+        "text": "Neue Meldungen Ihrer Quellen erscheinen hier, sobald die Plattform sie abgerufen hat. Sie können eine Meldung auch selbst erfassen."
+      },
+      "curated": {
+        "title": "Noch nichts übernommen",
+        "text": "Übernehmen Sie passende Meldungen aus „Neu“ – danach können Sie sie an Gründungsteams weiterleiten. Fristen übernommener Meldungen stehen im Kalender."
+      },
+      "dismissed": {
+        "title": "Nichts verworfen",
+        "text": "Verworfene Meldungen landen hier. Sie können sie wiederherstellen oder löschen."
+      },
+      "filtered": "Keine Meldung passt zu den Filtern. Ändern oder setzen Sie die Filter zurück."
+    },
+    "noSources": {
+      "title": "Noch keine Quellen",
+      "text": "Legen Sie unter „Quellen verwalten“ Feeds oder Webseiten an, die die Plattform regelmäßig abruft."
+    },
+    "statusChanged": {
+      "new": "„{title}“ steht wieder unter „Neu“.",
+      "curated": "„{title}“ ist übernommen.",
+      "dismissed": "„{title}“ ist verworfen."
+    },
+    "summarized": "Die Zusammenfassung für „{title}“ ist fertig. Prüfen Sie sie bitte, bevor Sie sie weiterleiten.",
+    "deleted": "„{title}“ ist gelöscht.",
+    "confirmDelete": {
+      "title": "Meldung löschen?",
+      "text": "„{title}“ wird endgültig gelöscht – auch bei den Teams, an die sie weitergeleitet wurde."
+    },
+    "form": {
+      "addTitle": "Meldung erfassen",
+      "editTitle": "Meldung bearbeiten",
+      "addLead": "Für Programme, die keine Ihrer Quellen liefert. Die Meldung ist sofort übernommen und kann weitergeleitet werden.",
+      "title": "Titel",
+      "titleRequired": "Bitte geben Sie einen Titel an.",
+      "url": "Adresse der Meldung",
+      "urlHint": "Die Seite, auf der das Programm beschrieben ist, z. B. https://…",
+      "urlInvalid": "Bitte geben Sie eine Webadresse an, die mit https:// oder http:// beginnt.",
+      "summary": "Zusammenfassung",
+      "summaryHint": "Was wird gefördert, für wen und bis wann? Gründungsteams sehen diesen Text.",
+      "deadline": "Frist",
+      "deadlineHint": "Beim Abruf aus dem Text vorgeschlagen – bitte prüfen.",
+      "save": "Speichern",
+      "saved": "Die Meldung ist gespeichert.",
+      "created": "Die Meldung ist erfasst und übernommen."
+    },
+    "share": {
+      "title": "An Teams weiterleiten",
+      "lead": "Leiten Sie „{title}“ an Gründungsteams weiter. Die Teams sehen Titel, Link, Zusammenfassung, Frist und Ihren Hinweis.",
+      "current": "Bereits weitergeleitet an",
+      "teams": "Teams",
+      "teamsHint": "Wählen Sie ein oder mehrere Teams.",
+      "teamsRequired": "Bitte wählen Sie mindestens ein Team.",
+      "allTeams": "Die Meldung ist bereits an alle aktiven Teams weitergeleitet.",
+      "note": "Hinweis für die Teams",
+      "noteHint": "Optional, z. B. warum das Programm passt.",
+      "submit": "Weiterleiten",
+      "done": "An ein Team weitergeleitet. | An ein Team weitergeleitet. | An {n} Teams weitergeleitet.",
+      "removed": "Bei {team} zurückgenommen."
+    },
+    "fetch": {
+      "now": "Jetzt abrufen",
+      "queued": "Der Abruf ist gestartet. Neue Meldungen erscheinen in wenigen Minuten.",
+      "waiting": "Ein Abruf wartet bereits – er holt alle Quellen."
+    },
+    "sources": {
+      "title": "Quellen",
+      "lead": "Feeds und Webseiten, aus denen die Plattform neue Förderprogramme, Wettbewerbe und Ausschreibungen holt.",
+      "back": "Zurück zu den News",
+      "manage": "Quellen verwalten",
+      "add": "Quelle hinzufügen",
+      "addTitle": "Quelle hinzufügen",
+      "editTitle": "Quelle bearbeiten",
+      "name": "Name",
+      "nameRequired": "Bitte geben Sie einen Namen an.",
+      "kind": "Art",
+      "kinds": {
+        "rss": "Feed (RSS oder Atom)",
+        "web": "Webseite ohne Feed"
+      },
+      "url": "Adresse",
+      "urlHint": {
+        "rss": "Adresse des Feeds, meist auf „.xml“, „/feed“ oder „/rss“ endend.",
+        "web": "Seite mit einer Liste von Ausschreibungen. Beim ersten Abruf merkt sich die Plattform alle Links; jeder später hinzukommende Link wird eine Meldung."
+      },
+      "urlInvalid": "Bitte geben Sie eine Webadresse an, die mit https:// beginnt.",
+      "linkFilter": "Nur Links mit diesem Text in der Adresse",
+      "linkFilterHint": "Optional, z. B. „/ausschreibungen/“ – grenzt auf einen Bereich der Seite ein.",
+      "filterShort": "Filter: {filter}",
+      "active": "Regelmäßig abrufen",
+      "activeHint": "Dreimal täglich und mit „Jetzt abrufen“. Pausierte Quellen behalten ihre Meldungen.",
+      "save": "Speichern",
+      "saved": "Die Quelle ist gespeichert.",
+      "created": "Die Quelle ist angelegt. Der erste Abruf läuft im Hintergrund.",
+      "deleted": "Die Quelle „{name}“ ist gelöscht.",
+      "privacy": {
+        "title": "So werden Quellen abgerufen",
+        "text": "Nur der Server der Plattform ruft die Quellen ab – Ihr Browser verbindet sich nie mit ihnen. Gespeichert werden Titel, Link, ein kurzer Auszug und die Zusammenfassung, nie der ganze Text. Adressen im internen Netz sind gesperrt."
+      },
+      "empty": {
+        "title": "Noch keine Quellen",
+        "text": "Fügen Sie Feeds von Förderdatenbanken, Ministerien oder Wettbewerben hinzu. Neue Meldungen erscheinen danach unter „News“.",
+        "readOnly": "Quellen legt das Beratungsteam an."
+      },
+      "caption": "Quellen der News",
+      "state": "Status",
+      "isActive": "aktiv",
+      "isPaused": "pausiert",
+      "lastFetch": "Letzter Abruf",
+      "never": "noch nicht abgerufen",
+      "statusOk": "erfolgreich",
+      "items": "Meldungen",
+      "actions": "Aktionen",
+      "edit": "Bearbeiten",
+      "delete": "Löschen",
+      "confirmDelete": {
+        "title": "Quelle löschen?",
+        "text": "„{name}“ wird nicht mehr abgerufen. Neue und verworfene Meldungen der Quelle werden gelöscht, übernommene bleiben erhalten."
+      }
+    },
+    "teamTab": {
+      "label": "Förderhinweise",
+      "lead": "Förderprogramme und Wettbewerbe, die das Beratungsteam an dieses Team weitergeleitet hat. Das Team sieht dieselbe Liste.",
+      "empty": {
+        "title": "Noch keine Förderhinweise",
+        "text": "Leiten Sie passende Meldungen aus den News an dieses Team weiter."
+      },
+      "toNews": "Zu den übernommenen Meldungen"
+    },
+    "widget": {
+      "title": "Förderhinweise für Sie",
+      "empty": "Ihr Beratungsteam hat noch keine Förderprogramme für Sie ausgewählt.",
+      "all": "Alle Förderhinweise"
+    },
+    "calendar": {
+      "entry": "Frist: {title}",
+      "feedSummary": "Frist Förderprogramm: {title}",
+      "feedSummaryTeam": "Frist Förderprogramm ({team}): {title}"
     }
+  },
+  "assistant": {
+    "audit": {
+      "purposes": {
+        "news_summary": "News zusammenfassen"
+      }
+    }
+  },
+  "audit": {
+    "actions": {
+      "news": {
+        "source": {
+          "created": "News-Quelle angelegt",
+          "updated": "News-Quelle geändert",
+          "deleted": "News-Quelle gelöscht"
+        }
+      }
+    }
+  },
+  "errors": {
+    "news_source_not_found": "Die Quelle wurde nicht gefunden.",
+    "news_source_exists": "Diese Adresse ist bereits als Quelle angelegt.",
+    "news_item_not_found": "Die Meldung wurde nicht gefunden.",
+    "news_item_exists": "Eine Meldung mit dieser Adresse gibt es bereits.",
+    "news_share_not_found": "Die Weiterleitung wurde nicht gefunden.",
+    "news_feed_invalid": "Die Adresse liefert keinen lesbaren Feed (RSS oder Atom).",
+    "news_fetch_disabled": "Der Abruf von Quellen ist auf diesem Server abgeschaltet.",
+    "news_fetch_invalid_url": "Die Adresse ist nicht zulässig – Quellen müssen per https:// erreichbar sein.",
+    "news_fetch_blocked": "Die Adresse liegt im internen Netz und ist gesperrt.",
+    "news_fetch_timeout": "Die Quelle hat nicht rechtzeitig geantwortet.",
+    "news_fetch_too_large": "Die Antwort der Quelle ist zu groß.",
+    "news_fetch_type": "Die Quelle liefert keinen Text, sondern einen anderen Dateityp.",
+    "news_fetch_status": "Die Quelle hat mit einem Fehler geantwortet.",
+    "news_fetch_redirects": "Die Quelle leitet zu oft weiter.",
+    "news_fetch_failed": "Die Quelle war nicht erreichbar.",
+    "news_summary_no_text": "Zu dieser Meldung gibt es keinen Text, den das Modell zusammenfassen könnte.",
+    "news_summary_unavailable": "Das Modell hat keine Zusammenfassung erstellt. Prüfen Sie in den KI-Einstellungen, ob es die Wissensdatenbank erhalten darf."
   }
 }

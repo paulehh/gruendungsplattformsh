@@ -35,8 +35,8 @@ Jedes Fachmodul ist ein eigener Nuxt-Layer, damit neue Module ohne Eingriff in d
   KI-Assistent. Module deklarieren ihre Rechte in `module.ts`.
 - **Modul-Registry:** `layers/<modul>/module.ts` (Navigation, Rechte, Team-Tabs, Dashboard-Widgets,
   Feature-Flag) wird automatisch zu `#gp/modules` gebündelt.
-- **Layer heute:** `core`, `ui`, `readiness`, `crm`, `knowledge`, `assistant`, `admin`, `canvas`, `ip`
-  (aktiv) sowie `leads`, `finance`, `news`, `backup`, `transfer` (Platzhalter mit `schema.draft.ts`).
+- **Layer heute:** `core`, `ui`, `readiness`, `crm`, `knowledge`, `assistant`, `admin`, `canvas`, `ip`,
+  `news` (aktiv) sowie `leads`, `finance`, `backup`, `transfer` (Platzhalter mit `schema.draft.ts`).
 - **Echtzeit:** Yjs über einen eigenen WebSocket je Modul (`defineWebSocketHandler`, ADR 0007); Vorbild
   ist `layers/canvas` (Räume in `server/services/rooms.ts`).
 - **KI:** Alle Modellaufrufe laufen über `runAi` (`layers/assistant/server/services/ai.ts`), alle
@@ -62,6 +62,8 @@ Jedes Fachmodul ist ein eigener Nuxt-Layer, damit neue Module ohne Eingriff in d
   doppelt passieren darf, sichert der Job mit einem eindeutigen Schlüssel ab (Vorbild:
   `layers/ip/server/services/reminders.ts`, `layers/crm/server/services/digest-job.ts`); „höchstens ein
   Lauf je Organisation“ über `policy: 'stately'` und `enqueueJob(name, data, { singletonKey })`.
+- **Fremde Server** ruft nur der Server ab, nie der Browser – und nur über den abgesicherten Abrufer
+  `layers/news/server/services/fetcher.ts` (nur `https:`, keine internen Adressen, Limits; ADR 0019).
 - Entscheidungen und Begründungen: `docs/adr/`. Fachbegriffe und Datenmodell: `docs/domain.md`.
   Rechte-Matrix: `docs/permissions.md` (generiert).
 
@@ -91,8 +93,9 @@ docs/                   adr/, sessions/, domain.md, permissions.md
 ```
 
 Abhängigkeiten zwischen Layern (nur in diese Richtung): `core` ← `ui` ← Fachmodule;
-`knowledge` ← `assistant` ← `readiness`; `crm` ← `assistant`; `crm` ← `readiness` und `crm`,
-`readiness`, `assistant` ← `ip` (nur die Registry des Erweiterungspunkts und ihre Typen). Zugriff auf
+`knowledge` ← `assistant` ← `readiness`; `crm` ← `assistant`; `crm` ← `readiness`; `crm`,
+`readiness`, `assistant` ← `ip` (nur die Registry des Erweiterungspunkts und ihre Typen) und `crm`,
+`assistant` ← `news` (Kalenderquelle, `runAi`). Zugriff auf
 ein anderes Modul nur über dessen `server/services/*` oder `shared/*`, nie direkt auf dessen Tabellen.
 
 ## 5. Neues Modul anlegen (Schritt für Schritt)

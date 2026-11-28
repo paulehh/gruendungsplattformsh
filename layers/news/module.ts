@@ -1,31 +1,66 @@
 import { defineModule } from '../core/shared/modules'
 import { rules } from '../core/shared/policy'
 
-/** News und Förderprogramme – planned for session 4; ships data model draft, navigation and empty state. */
+/**
+ * News und Förderprogramme (H9): sources the advisory team maintains (RSS,
+ * Atom, web pages), fetched by the server as a background job (ADR 0019),
+ * summarized by the assistant, curated and forwarded to founding teams.
+ * Data class `knowledge` (public information).
+ */
 export default defineModule({
   id: 'news',
   nameKey: 'news.module.name',
   descriptionKey: 'news.module.description',
-  status: 'planned',
-  plannedSession: 4,
+  status: 'active',
   toggleable: true,
   defaultEnabled: true,
+  dependsOn: ['crm', 'assistant'],
   permissions: {
-    'news.item.read': { rule: rules.advisorsOnly, description: 'News und Förderhinweise ansehen' },
+    'news.item.read': {
+      rule: rules.advisorsOnly,
+      description: 'Neue und kuratierte Meldungen sowie Quellen ansehen',
+    },
     'news.item.manage': {
       rule: rules.advisorsOnly,
-      description: 'News kuratieren und an Teams weiterleiten',
+      description:
+        'Meldungen übernehmen, verwerfen, bearbeiten, zusammenfassen lassen, von Hand erfassen und an Teams weiterleiten',
     },
-    'news.source.manage': { rule: rules.advisorsOnly, description: 'Quellen verwalten' },
+    'news.source.manage': {
+      rule: rules.advisorsOnly,
+      description: 'Quellen anlegen, ändern, löschen und den Abruf starten',
+    },
+    'news.share.read': {
+      rule: rules.advisorsAndOwnTeam,
+      description: 'Förderhinweise ansehen, die das Beratungsteam an ein Team weitergeleitet hat',
+    },
   },
   nav: [
     {
       to: '/news',
       labelKey: 'news.nav',
       icon: 'newspaper',
-      section: 'planned',
-      order: 50,
-      permission: 'news.item.read',
+      section: 'knowledge',
+      order: 30,
+      // Founders see what was forwarded to their team on the same page.
+      permission: 'news.share.read',
+    },
+  ],
+  teamTabs: [
+    {
+      id: 'news',
+      labelKey: 'news.teamTab.label',
+      component: 'NewsTeamTab',
+      order: 19,
+      permission: 'news.share.read',
+    },
+  ],
+  dashboard: [
+    {
+      id: 'news-shared',
+      component: 'NewsSharedWidget',
+      order: 28,
+      audience: 'founder',
+      permission: 'news.share.read',
     },
   ],
 })

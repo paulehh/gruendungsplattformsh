@@ -65,6 +65,25 @@ const schema = z.object({
     .default('true')
     .transform((value) => value === 'true'),
 
+  /** News (ADR 0019): the server fetches feeds and pages of the sources. `false` stops every fetch. */
+  NEWS_FETCH_ENABLED: z
+    .enum(['true', 'false'])
+    .default('true')
+    .transform((value) => value === 'true'),
+  /**
+   * Hosts (comma-separated) that may resolve to internal addresses and may use
+   * `http:` – e.g. the university's intranet. Everything else must be public `https:`.
+   */
+  NEWS_FETCH_PRIVATE_HOSTS: z
+    .string()
+    .default('')
+    .transform((value) =>
+      value
+        .split(',')
+        .map((host) => host.trim().toLowerCase())
+        .filter(Boolean),
+    ),
+
   AUTH_RATE_LIMIT_MAX: z.coerce.number().int().positive().default(10),
   AI_RATE_LIMIT_MAX: z.coerce.number().int().positive().default(20),
 })

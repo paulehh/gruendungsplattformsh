@@ -58,10 +58,14 @@ Stand: Session 1. Bei jedem neuen Modul ergänzen.
 | **Kalender-Abo**             | `crm_calendar_feed`                        | Persönlicher geheimer Link, über den Kalender-Apps Termine und Fristen abrufen. Gespeichert ist nur der Hash.                                                |
 | **Kalenderquelle**           | `registerCalendarSource()`                 | Erweiterungspunkt des CRM: Module zeigen eigene Daten (z. B. Fristen) im Kalender und im Abo.                                                                |
 | **Hintergrundjob**           | `registerJob()`, Schema `pgboss`           | Arbeit außerhalb einer Anfrage, z. B. die tägliche Fristenerinnerung; wiederholt sich bei Fehlern.                                                           |
+| **Quelle** (News)            | `news_source`                              | Feed (RSS/Atom) oder Webseite ohne Feed, die der Server dreimal täglich abruft. Bei Webseiten wird jeder neu hinzukommende Link eine Meldung.                |
+| **Meldung** (News)           | `news_item`                                | Förderprogramm, Wettbewerb oder Ausschreibung aus einer Quelle oder von Hand erfasst: Titel, Link, kurzer Auszug, Zusammenfassung, Frist. Nie der Volltext.  |
+| **Kuratieren**               | `news_item.status`                         | Eine neue Meldung übernehmen oder verwerfen. Nur übernommene Meldungen gehen an Teams und in den Kalender.                                                   |
+| **Förderhinweis**            | `news_share`                               | An ein Gründungsteam weitergeleitete Meldung mit einem Hinweis des Beratungsteams; das Team sieht sie auf der Startseite und unter „News“.                   |
 
 ## Datenmodell (umgesetzt)
 
-45 Tabellen (dazu die Tabellen der Job-Warteschlange im Schema `pgboss`). Alle außer den vier
+48 Tabellen (dazu die Tabellen der Job-Warteschlange im Schema `pgboss`). Alle außer den vier
 Identitätstabellen tragen `organization_id` und eine Row-Level-Security-Policy; diese Spalte ist im
 Diagramm weggelassen.
 
@@ -119,6 +123,10 @@ erDiagram
   IP_RIGHT ||--o{ IP_DEADLINE : Fristen
   IP_DEADLINE ||--o{ IP_DEADLINE_REMINDER : "versandte Stufen"
   IP_RIGHT ||--o{ IP_DOCUMENT : Dokumente
+  ORGANIZATION ||--o{ NEWS_SOURCE : "News-Quellen"
+  NEWS_SOURCE ||--o{ NEWS_ITEM : liefert
+  NEWS_ITEM ||--o{ NEWS_SHARE : "weitergeleitet an"
+  TEAM ||--o{ NEWS_SHARE : "Förderhinweise"
 
   TEAM { uuid id text name text tagline uuid phase_id uuid university_id enum status }
   TASK { text title enum kind enum audience enum status date due_date text source_type }
@@ -138,8 +146,11 @@ erDiagram
   IP_DOCUMENT { text name text file_key text mime int size_bytes }
   CRM_CALENDAR_FEED { text token_hash timestamptz last_used_at }
   CRM_DIGEST_DELIVERY { text week timestamptz created_at }
+  NEWS_SOURCE { text name text url enum kind text link_filter boolean active text_array known_links text last_status }
+  NEWS_ITEM { text title text url text excerpt text summary date deadline enum status }
+  NEWS_SHARE { text note timestamptz shared_at }
   AI_SETTINGS { text provider_id text embedding_provider_id boolean pseudonymize }
-  AI_AUDIT_LOG { text purpose text provider_id text_array data_classes text_array blocked_data_classes jsonb record_refs enum status boolean pseudonymized }
+  AI_AUDIT_LOG { text purpose text provider_id text_array data_classes text_array blocked_data_classes jsonb record_refs enum status boolean pseudonymized boolean consent_waived }
 ```
 
 Hinweise:
@@ -164,7 +175,6 @@ ER-Diagramm im README des Layers:
 
 | Modul      | Tabellen im Entwurf                                       | Geplant für |
 | ---------- | --------------------------------------------------------- | ----------- |
-| `news`     | `news_source`, `news_item`, `news_share`                  | Session 5   |
 | `leads`    | `leads_stage`, `leads_contact`, `leads_activity`          | Session 5   |
 | `finance`  | `finance_scenario`, `finance_line`, `finance_price_model` | Session 6   |
 | `backup`   | `backup_run`                                              | Session 7   |
@@ -203,3 +213,11 @@ ER-Diagramm im README des Layers:
     Woche; schlägt der Versand fehl, wird er beim nächsten Lauf nachgeholt.
 17. Namen und Kontaktdaten gehen an externe Modelle nur als Platzhalter, solange die Organisation die
     Pseudonymisierung nicht abschaltet; lokale Modelle erhalten den Originaltext.
+18. News-Quellen ruft nur der Server ab, nie der Browser (ADR 0019): nur `https:`, keine Adressen im
+    internen Netz (Ausnahme: `NEWS_FETCH_PRIVATE_HOSTS`), jede Weiterleitung wird erneut geprüft.
+    Gespeichert werden Titel, Link, Auszug (höchstens 500 Zeichen) und Zusammenfassung, nie der Volltext.
+19. Die Frist einer Meldung schlägt eine Regel aus dem Text vor (Datum nach „Frist“, „bis zum“ …); das
+    Beratungsteam bestätigt sie beim Kuratieren. Zusammenfassungen schreibt das Modell im Namen der
+    Person, die die Quelle angelegt hat – nur solange sie Meldungen noch kuratieren darf.
+20. Weiterleiten übernimmt eine Meldung; Teams sehen nur, was an sie weitergeleitet wurde. Wird eine
+    Quelle gelöscht, bleiben übernommene Meldungen (und damit die Förderhinweise der Teams) erhalten.

@@ -89,6 +89,10 @@ function answer(request: AiRequest): string {
     return `In der Wissensdatenbank finde ich dazu Folgendes:\n\n${lines.join('\n')}${facts}\n\n_Antwort des Demo-Modells – es fasst nur die gefundenen Quellen zusammen._`
   }
   if (hint?.kind === 'briefing') return briefing(hint.items)
+  if (hint?.kind === 'summary') {
+    const text = firstSentences(hint.text, 2)
+    return text || hint.title
+  }
   return 'Das Demo-Modell kann diese Anfrage nicht beantworten.'
 }
 

@@ -71,6 +71,13 @@
       "when": 1795904854440,
       "tag": "0009_consent_waiver",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1795905399230,
+      "tag": "0010_news",
+      "breakpoints": true
     }
   ]
 }

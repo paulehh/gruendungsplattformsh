@@ -64,6 +64,8 @@ export default defineConfig({
       // Slow enough to see the answer being written and to stop it.
       AI_MOCK_STREAM_DELAY_MS: '40',
       STORAGE_FS_PATH: '.data/storage-e2e',
+      // The news test serves a feed on this machine (e2e/tests/news.spec.ts).
+      NEWS_FETCH_PRIVATE_HOSTS: '127.0.0.1',
     },
   },
 })

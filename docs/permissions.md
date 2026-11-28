@@ -115,6 +115,17 @@ Modul `knowledge`, je Organisation abschaltbar.
 | `knowledge.category.manage` | Kategorien der Wissensdatenbank verwalten                                                | ganze Organisation | ganze Organisation | –                  |
 | `knowledge.import.run`      | Artikel aus JSON/CSV importieren                                                         | ganze Organisation | ganze Organisation | –                  |
 
+### News und Förderprogramme
+
+Modul `news`, je Organisation abschaltbar.
+
+| Aktion               | Bedeutung                                                                                                       | Admin              | Berater:in         | Gründer:in   |
+| -------------------- | --------------------------------------------------------------------------------------------------------------- | ------------------ | ------------------ | ------------ |
+| `news.item.read`     | Neue und kuratierte Meldungen sowie Quellen ansehen                                                             | ganze Organisation | ganze Organisation | –            |
+| `news.item.manage`   | Meldungen übernehmen, verwerfen, bearbeiten, zusammenfassen lassen, von Hand erfassen und an Teams weiterleiten | ganze Organisation | ganze Organisation | –            |
+| `news.source.manage` | Quellen anlegen, ändern, löschen und den Abruf starten                                                          | ganze Organisation | ganze Organisation | –            |
+| `news.share.read`    | Förderhinweise ansehen, die das Beratungsteam an ein Team weitergeleitet hat                                    | ganze Organisation | ganze Organisation | eigenes Team |
+
 ### Reifegrad (Readiness-Modell)
 
 Modul `readiness`, je Organisation abschaltbar.
@@ -156,16 +167,6 @@ Modul `leads`, je Organisation abschaltbar.
 | ---------------------- | ----------------------------------------- | ------------------ | ------------------ | ------------ |
 | `leads.contact.read`   | Kontakte und Pipeline eines Teams ansehen | ganze Organisation | ganze Organisation | eigenes Team |
 | `leads.contact.manage` | Kontakte des eigenen Teams pflegen        | –                  | –                  | eigenes Team |
-
-### News und Förderprogramme – in Vorbereitung (Session 4)
-
-Modul `news`, je Organisation abschaltbar.
-
-| Aktion               | Bedeutung                                 | Admin              | Berater:in         | Gründer:in |
-| -------------------- | ----------------------------------------- | ------------------ | ------------------ | ---------- |
-| `news.item.read`     | News und Förderhinweise ansehen           | ganze Organisation | ganze Organisation | –          |
-| `news.item.manage`   | News kuratieren und an Teams weiterleiten | ganze Organisation | ganze Organisation | –          |
-| `news.source.manage` | Quellen verwalten                         | ganze Organisation | ganze Organisation | –          |
 
 ### Import/Export – in Vorbereitung (Session 7)
 

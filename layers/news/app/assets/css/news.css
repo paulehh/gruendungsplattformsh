@@ -1,0 +1,40 @@
+/* News und Förderprogramme – only design tokens, no inline styles. */
+.news-filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  align-items: end;
+  gap: var(--kern-metric-space-default);
+}
+.news-list {
+  display: grid;
+  gap: var(--kern-metric-space-default);
+}
+.news-item {
+  padding: var(--kern-metric-space-default);
+  border: var(--kern-metric-border-width-default) solid var(--kern-color-layout-border);
+  border-radius: var(--kern-metric-border-radius-default);
+  background: var(--kern-color-layout-background-default);
+}
+.news-item__title {
+  margin: 0;
+}
+.news-item__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--kern-metric-space-x-small) var(--kern-metric-space-small);
+  margin: var(--kern-metric-space-x-small) 0 0;
+}
+.news-item__label {
+  font-weight: var(--kern-typography-font-weight-body-strong);
+}
+.news-item__actions {
+  margin-top: var(--kern-metric-space-small);
+}
+.news-team-list {
+  display: grid;
+  gap: var(--kern-metric-space-small);
+}
+.news-url {
+  overflow-wrap: anywhere;
+}

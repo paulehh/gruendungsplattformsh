@@ -18,6 +18,12 @@ export type MockHint =
       items: Array<{ section: string; title: string; text: string }>
     }
   | {
+      /** Short summary of a public text (news module). */
+      kind: 'summary'
+      title: string
+      text: string
+    }
+  | {
       kind: 'suggestions'
       items: Array<{
         dimensionKey: string
