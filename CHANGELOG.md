@@ -3,6 +3,38 @@
 Alle nennenswerten Änderungen an diesem Projekt. Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/),
 Versionierung nach [SemVer](https://semver.org/lang/de/).
 
+## [0.5.0] – 2026-11-29 – Session 5: News, Mini-CRM der Teams, Betreuungsphasen
+
+### Hinzugefügt
+
+- **News und Förderprogramme** (`/news`, Layer `news`, ADR 0019): Das Beratungsteam pflegt Quellen
+  (RSS 2.0, RSS 1.0, Atom oder Webseiten ohne Feed); der Server ruft sie dreimal täglich als
+  Hintergrundjob ab, schlägt Fristen aus dem Text vor und lässt neue Meldungen über `runAi`
+  zusammenfassen. Meldungen werden übernommen oder verworfen, bearbeitet, von Hand erfasst und mit
+  einem Hinweis an Teams weitergeleitet. Teams sehen ihre Förderhinweise auf der Startseite und unter
+  `/news`, das Beratungsteam im Reiter „Förderhinweise“ der Teamseite; Fristen stehen im Kalender und
+  im iCal-Abo. Abruf mit SSRF-Schutz (nur `https:`, keine internen Adressen, Prüfung beim Verbinden und
+  nach jeder Weiterleitung, Größen- und Zeitlimit), `NEWS_FETCH_ENABLED`, `NEWS_FETCH_PRIVATE_HOSTS`.
+- **Kontakte und Pipeline der Gründungsteams** (`/kontakte`, Layer `leads`, C1–C3): Kontakte mit
+  Organisation, Rolle, Art (Kund:in, Partner, Investor:in), E-Mail, Telefon, nächstem Schritt, Notizen
+  und Aktivitäten (Telefonat, Treffen, E-Mail, Notiz); Liste mit Suche, Filtern und Sortierung, eigene
+  Pipeline je Team als Kanban mit vorgeschlagenen Phasen. Das Beratungsteam liest im Reiter „Kontakte“
+  der Teamseite und auf den Seiten des Teams mit, bearbeitet aber nichts.
+- **Betreuungsphasen konfigurieren** (`/admin/betreuungsphasen`, B8): anlegen, umbenennen, sortieren,
+  leere Phasen entfernen; Teams behalten ihre Phase, jede Änderung steht im Protokoll.
+- UI-Layer: **`UiKanban`** (Ziehen, Auswahlfeld je Karte, Tastatur, Ansagen, Zurückrollen, nur lesend)
+  und **`UiListEditor`** (geordnete Liste umbenennen und per Schaltflächen umsortieren); Icons
+  `arrow-upward`, `arrow-downward`, `call`; `UiInput` mit `type="tel"`.
+
+### Geändert
+
+- **Team-Opt-in nur für externe Modelle** (O4, ADR 0018): Mit einem Modell in der eigenen
+  Infrastruktur nutzen Admins und Berater:innen auch nicht freigegebene Bereiche; das KI-Audit-Log
+  vermerkt das. Externe Modelle erhalten weiterhin nur Freigegebenes. Für Gründer:innen gilt ihre
+  eigene Freigabe immer.
+- Das Kanban des Berater-CRM nutzt `UiKanban`; die reinen Kanban-Helfer liegen in `layers/ui/shared/kanban.ts`.
+- Der Wochenüberblick bleibt bei allen Admins und Berater:innen (O13 entschieden).
+
 ## [0.4.0] – 2026-11-28 – Session 4: KI-Ausbau
 
 ### Hinzugefügt
