@@ -1,5 +1,9 @@
 import { describe, expect, it } from 'vitest'
-import { insertAt, keyboardTarget, locateCard, moveCard } from '../../shared/kanban'
+import { insertAt, keyboardTarget, locateCard, moveCard, planColumns } from '../../shared/kanban'
+
+const ID_A = '00000000-0000-4000-8000-00000000000a'
+const ID_B = '00000000-0000-4000-8000-00000000000b'
+const ID_C = '00000000-0000-4000-8000-00000000000c'
 
 const card = (id: string) => ({ id })
 const board = () => [
@@ -85,5 +89,37 @@ describe('keyboard moves', () => {
     expect(keyboardTarget(board(), 'a', 'left', ['none'])).toBeNull()
     expect(keyboardTarget(board(), 'x', 'right', ['none'])).toEqual({ columnId: 'idea', index: 0 })
     expect(keyboardTarget(board(), 'x', 'down', ['none'])).toBeNull()
+  })
+})
+
+describe('planColumns', () => {
+  it('creates every stage of a new pipeline in order', () => {
+    expect(planColumns([], [{ name: 'Erstkontakt' }, { name: 'Angebot' }])).toEqual({
+      update: [],
+      create: [
+        { name: 'Erstkontakt', position: 0 },
+        { name: 'Angebot', position: 1 },
+      ],
+      remove: [],
+      unknown: [],
+    })
+  })
+
+  it('renames, reorders, adds and removes in one go', () => {
+    const plan = planColumns(
+      [{ id: ID_A }, { id: ID_B }, { id: ID_C }],
+      [{ id: ID_C, name: 'Gewonnen' }, { name: 'Neu' }, { id: ID_A, name: 'Recherche' }],
+    )
+    expect(plan.update).toEqual([
+      { id: ID_C, name: 'Gewonnen', position: 0 },
+      { id: ID_A, name: 'Recherche', position: 2 },
+    ])
+    expect(plan.create).toEqual([{ name: 'Neu', position: 1 }])
+    expect(plan.remove).toEqual([ID_B])
+    expect(plan.unknown).toEqual([])
+  })
+
+  it('reports ids that are not stages of the team', () => {
+    expect(planColumns([{ id: ID_A }], [{ id: ID_B, name: 'Fremd' }]).unknown).toEqual([ID_B])
   })
 })

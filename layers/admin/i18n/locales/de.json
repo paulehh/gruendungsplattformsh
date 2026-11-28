@@ -8,7 +8,8 @@
       "members": "Nutzer:innen",
       "branding": "Erscheinungsbild",
       "modules": "Module",
-      "audit": "Protokoll"
+      "audit": "Protokoll",
+      "phases": "Betreuungsphasen"
     },
     "members": {
       "title": "Nutzer:innen",
@@ -27,7 +28,10 @@
       },
       "you": "Sie",
       "noTeams": "Kein Team",
-      "status": { "active": "Aktiv", "deactivated": "Deaktiviert" },
+      "status": {
+        "active": "Aktiv",
+        "deactivated": "Deaktiviert"
+      },
       "roleOf": "Rolle von {name}",
       "deactivate": "Deaktivieren",
       "reactivate": "Reaktivieren",
@@ -199,6 +203,18 @@
         "title": "Noch keine Einträge",
         "text": "Sobald Rollen geändert, Personen eingeladen oder Einstellungen angepasst werden, erscheinen die Aktionen hier."
       }
+    },
+    "phases": {
+      "title": "Betreuungsphasen",
+      "lead": "Die Phasen, die Gründungsteams in Ihrer Organisation durchlaufen – die Spalten des Kanbans im CRM, von links nach rechts. Umbenennen und Umsortieren ändert nichts an der Zuordnung der Teams.",
+      "name": "Name der Phase {position}",
+      "unnamed": "Phase {position}",
+      "add": "Phase hinzufügen",
+      "teams": "kein Team in dieser Phase | 1 Team in dieser Phase | {count} Teams in dieser Phase",
+      "inUse": "Entfernen geht erst, wenn kein Team mehr in dieser Phase ist. Verschieben Sie die Teams vorher im Kanban.",
+      "atLeastOne": "Es muss mindestens eine Phase geben.",
+      "save": "Phasen speichern",
+      "saved": "Die Betreuungsphasen sind gespeichert."
     }
   },
   "audit": {
@@ -222,6 +238,9 @@
         "module": {
           "enabled": "Modul eingeschaltet",
           "disabled": "Modul ausgeschaltet"
+        },
+        "phase": {
+          "updated": "Betreuungsphasen geändert"
         }
       }
     }
@@ -243,6 +262,8 @@
     "logo_too_large": "Die Datei ist zu groß (höchstens 512 KB).",
     "logo_invalid_type": "Bitte wählen Sie eine PNG-, JPEG- oder WebP-Datei.",
     "module_not_found": "Das Modul wurde nicht gefunden.",
-    "module_not_toggleable": "Dieses Modul gehört zur Basis und kann nicht ausgeschaltet werden."
+    "module_not_toggleable": "Dieses Modul gehört zur Basis und kann nicht ausgeschaltet werden.",
+    "team_phase_in_use": "In einer der entfernten Phasen sind noch Teams. Verschieben Sie sie vorher in eine andere Phase.",
+    "team_phase_invalid": "Eine der Phasen gibt es nicht mehr. Bitte laden Sie die Seite neu."
   }
 }

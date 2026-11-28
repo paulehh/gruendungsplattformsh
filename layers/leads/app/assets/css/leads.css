@@ -46,15 +46,3 @@
 .leads-activity p {
   margin: 0;
 }
-.leads-stage {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  gap: var(--kern-metric-space-small);
-}
-.leads-stage__name {
-  flex: 1 1 14rem;
-}
-.leads-stage__actions {
-  padding-bottom: var(--kern-metric-space-x-small);
-}

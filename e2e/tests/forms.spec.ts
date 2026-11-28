@@ -5,7 +5,8 @@ import { expectNoAxeViolations, hydrated, signIn } from './helpers'
 /**
  * Forms and settings beyond the main workflows: team and appointment
  * dialogs, dragging on the Kanban board, the article form and import,
- * logo upload, module switches, the readiness model and the AI settings.
+ * logo upload, module switches, support phases, the readiness model and the
+ * AI settings.
  * Every test puts shared settings back, so later tests see the seed.
  */
 const ADMIN = 'admin@nordstadt.example'
@@ -131,6 +132,43 @@ test('admin switches a module off and on again', async ({ page }) => {
   await canvas.check()
   await expect(page.getByText('Modul „Business Model Canvas“ eingeschaltet.')).toBeVisible()
   await expect(nav.getByRole('link', { name: 'Business Model Canvas' })).toBeVisible()
+})
+
+test('admin configures the support phases', async ({ page }) => {
+  await signIn(page, ADMIN)
+  await page
+    .getByRole('navigation', { name: 'Hauptnavigation' })
+    .getByRole('link', { name: 'Betreuungsphasen' })
+    .click()
+  await hydrated(page)
+  await expect(page.getByRole('heading', { level: 1, name: 'Betreuungsphasen' })).toBeVisible()
+  await expect(page.getByLabel('Name der Phase 1')).toHaveValue('Erstkontakt')
+  // A phase with teams cannot be removed; the reason stands at the row.
+  await expect(page.getByRole('button', { name: 'Entfernen: Ideenschärfung' })).toBeDisabled()
+  await expectNoAxeViolations(page, 'support phases')
+
+  await page.getByRole('button', { name: 'Phase hinzufügen' }).click()
+  await expect(page.getByLabel('Name der Phase 7')).toBeFocused()
+  await page.getByRole('button', { name: 'Phasen speichern' }).click()
+  await expect(page.getByText('Bitte geben Sie einen Namen an.')).toBeVisible()
+  await page.getByLabel('Name der Phase 7').fill('Nachbetreuung')
+  await page.getByRole('button', { name: 'Nach oben: Nachbetreuung' }).click()
+  await expect(page.getByLabel('Name der Phase 6')).toHaveValue('Nachbetreuung')
+  await page.getByRole('button', { name: 'Phasen speichern' }).click()
+  await expect(page.getByText('Die Betreuungsphasen sind gespeichert.')).toBeVisible()
+
+  // The Kanban of the CRM shows the new column in its place.
+  await open(page, '/teams?ansicht=kanban')
+  const board = page.getByRole('group', { name: 'Kanban nach Betreuungsphasen' })
+  await expect(board.getByRole('heading', { name: 'Nachbetreuung' })).toBeVisible()
+  await expect(board.getByRole('heading', { level: 2 }).nth(5)).toHaveText('Nachbetreuung')
+
+  // Put the seed back for later tests.
+  await open(page, '/admin/betreuungsphasen')
+  await page.getByRole('button', { name: 'Entfernen: Nachbetreuung' }).click()
+  await page.getByRole('button', { name: 'Phasen speichern' }).click()
+  await expect(page.getByText('Die Betreuungsphasen sind gespeichert.')).toBeVisible()
+  await expect(page.getByLabel('Name der Phase 7')).toHaveCount(0)
 })
 
 test('admin edits the readiness model', async ({ page }) => {

@@ -30,6 +30,10 @@ export default defineModule({
       rule: rules.adminOnly,
       description: 'Module für die Organisation ein- und ausschalten',
     },
+    'admin.phase.manage': {
+      rule: rules.adminOnly,
+      description: 'Betreuungsphasen anlegen, umbenennen, sortieren und entfernen',
+    },
     'admin.audit.read': {
       rule: rules.adminOnly,
       description: 'Protokoll sicherheitsrelevanter Aktionen einsehen',
@@ -51,6 +55,14 @@ export default defineModule({
       section: 'admin',
       order: 20,
       permission: 'admin.branding.manage',
+    },
+    {
+      to: '/admin/betreuungsphasen',
+      labelKey: 'admin.nav.phases',
+      icon: 'view-kanban',
+      section: 'admin',
+      order: 25,
+      permission: 'admin.phase.manage',
     },
     {
       to: '/admin/module',

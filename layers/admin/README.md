@@ -13,6 +13,7 @@ Der Layer bringt **keine eigenen Tabellen** mit. Er arbeitet auf den Kern-Tabell
 | ------------------------- | -------------------------------------------------------------------------- |
 | `/admin/nutzer`           | Mitglieder mit Rolle/Status, Einladen, offene und frühere Einladungen      |
 | `/admin/erscheinungsbild` | Logo, Primärfarbe mit Live-Kontrastprüfung, Impressum und Datenschutz      |
+| `/admin/betreuungsphasen` | Betreuungsphasen anlegen, umbenennen, sortieren, leere entfernen (B8)      |
 | `/admin/module`           | Fachmodule pro Organisation ein-/ausschalten                               |
 | `/admin/protokoll`        | Audit-Log, paginiert, neueste zuerst                                       |
 | `/einladung/<token>`      | Öffentlich: Einladung annehmen (Konto anlegen oder bestehendes verknüpfen) |
@@ -27,6 +28,7 @@ Der Layer bringt **keine eigenen Tabellen** mit. Er arbeitet auf den Kern-Tabell
 | `DELETE /api/admin/invitations/:id`    | `admin.invitation.manage` |
 | `GET/PUT /api/admin/branding`          | `admin.branding.manage`   |
 | `POST/DELETE /api/admin/branding/logo` | `admin.branding.manage`   |
+| `GET/PUT /api/admin/phases`            | `admin.phase.manage`      |
 | `GET /api/admin/modules`, `PUT …/:id`  | `admin.module.manage`     |
 | `GET /api/admin/audit?page=`           | `admin.audit.read`        |
 | `GET /api/invitations/:token`          | öffentlich, Rate-Limit    |
@@ -60,6 +62,13 @@ Logos: PNG, JPEG oder WebP bis 512 KB, erkannt an den Magic Bytes – Dateiname 
 Browsers zählen nicht, SVG wird bewusst abgelehnt. Jede Änderung setzt `updated_at`; das ist der
 Cache-Buster für `/api/branding/theme.css` und das Logo. Die Seiten rufen danach
 `useSession().refresh()` auf, dadurch wirkt die Änderung ohne Neuladen.
+
+**Betreuungsphasen.** Gespeichert wird die ganze Liste auf einmal (`PUT`, Reihenfolge = Liste,
+`planColumns` aus `ui/shared/kanban.ts`). Umbenennen und Umsortieren lassen die Zuordnung der Teams
+unberührt. Eine Phase, in der noch Teams sind, lässt sich nicht entfernen (`team_phase_in_use`, 409);
+die Seite sperrt dann „Entfernen“ und nennt den Grund. Mindestens eine, höchstens zwölf Phasen.
+Jede Änderung schreibt `admin.phase.updated` ins Protokoll (Anzahl neu, umbenannt, entfernt).
+Der Editor ist `UiListEditor` (Umsortieren per Schaltflächen, Ansage in einer Live-Region).
 
 **Module.** Nur Module mit `toggleable: true` lassen sich schalten (`module_not_toggleable` sonst).
 Die Modulliste kommt aus der Registry `#gp/modules`.

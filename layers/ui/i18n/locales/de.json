@@ -29,6 +29,14 @@
       "moved": "{name} steht jetzt in „{column}“.",
       "moveFailed": "Das Verschieben hat nicht geklappt, die Karte wurde zurückgesetzt."
     },
+    "listEditor": {
+      "up": "Nach oben: {name}",
+      "down": "Nach unten: {name}",
+      "remove": "Entfernen: {name}",
+      "moved": "{name}: Position {position} von {total}.",
+      "required": "Bitte geben Sie einen Namen an.",
+      "duplicate": "Diesen Namen gibt es in der Liste schon."
+    },
     "pagination": {
       "label": "Seitennavigation",
       "range": "{from}–{to} von {total}",

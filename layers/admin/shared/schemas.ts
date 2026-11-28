@@ -121,3 +121,39 @@ export interface AuditPageDto {
   page: number
   pageSize: number
 }
+
+// --- support phases (B8) ------------------------------------------------------
+
+export const MAX_PHASES = 12
+
+/**
+ * All support phases at once, in order: entries with an `id` are kept
+ * (renamed, moved), new ones are created, missing ones are removed – which
+ * is refused while teams are in them.
+ */
+export const phasesUpdateSchema = z.object({
+  phases: z
+    .array(z.object({ id: z.uuid().optional(), name: z.string().trim().min(1).max(60) }))
+    .min(1)
+    .max(MAX_PHASES)
+    .refine(
+      (phases) =>
+        new Set(phases.map((phase) => phase.name.toLocaleLowerCase('de'))).size === phases.length,
+      { message: 'duplicate_name' },
+    )
+    .refine(
+      (phases) => {
+        const ids = phases.flatMap((phase) => (phase.id ? [phase.id] : []))
+        return new Set(ids).size === ids.length
+      },
+      { message: 'duplicate_id' },
+    ),
+})
+export type PhasesUpdateInput = z.input<typeof phasesUpdateSchema>
+
+export interface AdminPhaseDto {
+  id: string
+  name: string
+  position: number
+  teamCount: number
+}

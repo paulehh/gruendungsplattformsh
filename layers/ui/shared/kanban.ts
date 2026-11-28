@@ -87,3 +87,42 @@ export function keyboardTarget<T extends { id: string }>(
   }
   return null
 }
+
+/** A column (stage, phase) while its list is being edited (`UiListEditor`). */
+export interface EditableColumn {
+  /** Stable key for rendering; the id for stored columns. */
+  key: string
+  /** Set for stored columns, missing for new ones. */
+  id?: string
+  name: string
+  error: string | null
+}
+
+export interface ColumnPlan {
+  update: Array<{ id: string; name: string; position: number }>
+  create: Array<{ name: string; position: number }>
+  remove: string[]
+  /** Ids in the input that are not stored columns (of this team or organization). */
+  unknown: string[]
+}
+
+/**
+ * What to change so that the stored columns become `wanted` (in this order):
+ * entries with a known id are renamed and moved, the others are created,
+ * stored columns missing from `wanted` are removed.
+ */
+export function planColumns(
+  existing: ReadonlyArray<{ id: string }>,
+  wanted: ReadonlyArray<{ id?: string; name: string }>,
+): ColumnPlan {
+  const known = new Set(existing.map((column) => column.id))
+  const plan: ColumnPlan = { update: [], create: [], remove: [], unknown: [] }
+  for (const [position, column] of wanted.entries()) {
+    if (!column.id) plan.create.push({ name: column.name, position })
+    else if (known.has(column.id)) plan.update.push({ id: column.id, name: column.name, position })
+    else plan.unknown.push(column.id)
+  }
+  const kept = new Set(plan.update.map((column) => column.id))
+  plan.remove = existing.map((column) => column.id).filter((id) => !kept.has(id))
+  return plan
+}

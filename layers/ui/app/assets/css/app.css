@@ -924,3 +924,21 @@ body {
 .ui-kanban-card__column {
   margin-top: var(--kern-metric-space-x-small);
 }
+
+/* ---------- List editor ---------- */
+.ui-list-editor__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--kern-metric-space-small);
+}
+.ui-list-editor__name {
+  flex: 1 1 14rem;
+}
+.ui-list-editor__actions {
+  padding-bottom: var(--kern-metric-space-x-small);
+}
+.ui-list-editor__note {
+  flex-basis: 100%;
+  margin: 0;
+}

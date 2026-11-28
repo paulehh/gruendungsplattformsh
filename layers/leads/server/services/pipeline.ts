@@ -5,8 +5,7 @@ import type { RequestContext } from '../../../core/server/services/context'
 import { requireTeamAccess } from '../../../core/server/services/teams'
 import { invalid } from '../../../core/shared/errors'
 import { addDays, todayKey } from '../../../core/shared/time'
-import { insertAt } from '../../../ui/shared/kanban'
-import { planStages } from '../../shared/pipeline'
+import { insertAt, planColumns } from '../../../ui/shared/kanban'
 import type {
   contactMoveSchema,
   LeadsBoardCard,
@@ -52,7 +51,7 @@ export async function replaceStages(
     .select({ id: leadsStage.id })
     .from(leadsStage)
     .where(eq(leadsStage.teamId, teamId))
-  const plan = planStages(existing, input.stages)
+  const plan = planColumns(existing, input.stages)
   if (plan.unknown.length) throw invalid('leads_stage_invalid')
 
   if (plan.remove.length) {

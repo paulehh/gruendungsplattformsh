@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { DEFAULT_STAGE_KEYS, planStages } from '../../shared/pipeline'
+import { DEFAULT_STAGE_KEYS } from '../../shared/pipeline'
 import {
   contactCreateSchema,
   contactListQuerySchema,
@@ -9,41 +9,9 @@ import {
 } from '../../shared/schemas'
 
 const ID_A = '00000000-0000-4000-8000-00000000000a'
-const ID_B = '00000000-0000-4000-8000-00000000000b'
-const ID_C = '00000000-0000-4000-8000-00000000000c'
 
-describe('planStages', () => {
-  it('creates every stage of a new pipeline in order', () => {
-    expect(planStages([], [{ name: 'Erstkontakt' }, { name: 'Angebot' }])).toEqual({
-      update: [],
-      create: [
-        { name: 'Erstkontakt', position: 0 },
-        { name: 'Angebot', position: 1 },
-      ],
-      remove: [],
-      unknown: [],
-    })
-  })
-
-  it('renames, reorders, adds and removes in one go', () => {
-    const plan = planStages(
-      [{ id: ID_A }, { id: ID_B }, { id: ID_C }],
-      [{ id: ID_C, name: 'Gewonnen' }, { name: 'Neu' }, { id: ID_A, name: 'Recherche' }],
-    )
-    expect(plan.update).toEqual([
-      { id: ID_C, name: 'Gewonnen', position: 0 },
-      { id: ID_A, name: 'Recherche', position: 2 },
-    ])
-    expect(plan.create).toEqual([{ name: 'Neu', position: 1 }])
-    expect(plan.remove).toEqual([ID_B])
-    expect(plan.unknown).toEqual([])
-  })
-
-  it('reports ids that are not stages of the team', () => {
-    expect(planStages([{ id: ID_A }], [{ id: ID_B, name: 'Fremd' }]).unknown).toEqual([ID_B])
-  })
-
-  it('suggests a handful of default stages', () => {
+describe('default pipeline', () => {
+  it('suggests a handful of stages', () => {
     expect(DEFAULT_STAGE_KEYS.length).toBeGreaterThan(2)
     expect(DEFAULT_STAGE_KEYS.length).toBeLessThanOrEqual(LEADS_MAX_STAGES)
   })

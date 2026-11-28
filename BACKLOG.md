@@ -54,7 +54,7 @@ Neu aus Session 4: O13 (Empfänger:innen des Wochenüberblicks) und O14 (Umfang 
 | B5  | Als Berater:in verwalte ich Personen und Hochschulen.                    | Eigene Listen; Personen ohne Konto; Zuordnung zu Teams                                 | Next  | ⬜     | M     |
 | B6  | Als Berater:in abonniere ich Termine und Fristen per iCal.               | Feed-URL mit Token; nur eigene Organisation                                            | Now   | ✅     | S     |
 | B7  | Als Berater:in speichere ich Tabellenansichten (Filter, Spalten).        | Je Person gespeichert; Standardansicht wählbar                                         | Next  | ⬜     | S     |
-| B8  | Als Admin konfiguriere ich die Betreuungsphasen.                         | Anlegen, umbenennen, sortieren; Teams behalten ihre Phase                              | Next  | ⬜     | S     |
+| B8  | Als Admin konfiguriere ich die Betreuungsphasen.                         | Anlegen, umbenennen, sortieren; Teams behalten ihre Phase                              | Next  | ✅     | S     |
 | B9  | Als Berater:in plane ich aus einer Gesprächsanfrage direkt einen Termin. | Termin mit Bezug zur Anfrage; Status „terminiert“                                      | Next  | ⬜     | S     |
 | B10 | Als Berater:in sehe ich Wochen- und Tagesansicht im Kalender.            | Umschaltbar; Tastaturbedienung                                                         | Later | ⬜     | M     |
 

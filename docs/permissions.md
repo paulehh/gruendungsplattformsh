@@ -38,6 +38,7 @@ Modul `admin`, immer aktiv.
 | `admin.invitation.manage` | Personen einladen, Einladungen ansehen und widerrufen         | ganze Organisation | –          | –          |
 | `admin.branding.manage`   | Logo, Primärfarbe, Impressum und Datenschutzerklärung pflegen | ganze Organisation | –          | –          |
 | `admin.module.manage`     | Module für die Organisation ein- und ausschalten              | ganze Organisation | –          | –          |
+| `admin.phase.manage`      | Betreuungsphasen anlegen, umbenennen, sortieren und entfernen | ganze Organisation | –          | –          |
 | `admin.audit.read`        | Protokoll sicherheitsrelevanter Aktionen einsehen             | ganze Organisation | –          | –          |
 
 ### KI-Assistent
