@@ -1,0 +1,155 @@
+// Relative imports on purpose: drizzle-kit loads this file and does not resolve the #layers alias.
+import {
+  boolean,
+  index,
+  integer,
+  jsonb,
+  pgEnum,
+  pgTable,
+  text,
+  uniqueIndex,
+  uuid,
+} from 'drizzle-orm/pg-core'
+import { createdAt, id, tenantIsolation, updatedAt } from '../../../core/server/db/helpers'
+import { organization, team, user } from '../../../core/server/db/schema'
+import type { SourceDto } from '../../shared/types'
+
+const organizationRef = () =>
+  uuid('organization_id')
+    .notNull()
+    .references(() => organization.id, { onDelete: 'cascade' })
+
+/** Which provider an organization uses. API keys never live here – only in the environment. */
+export const aiSettings = pgTable(
+  'ai_settings',
+  {
+    organizationId: uuid('organization_id')
+      .primaryKey()
+      .references(() => organization.id, { onDelete: 'cascade' }),
+    providerId: text('provider_id').notNull(),
+    updatedAt: updatedAt(),
+  },
+  (t) => [tenantIsolation('ai_settings', t.organizationId)],
+)
+
+/** Release matrix: which data class may be sent to which provider. */
+export const aiDataPolicy = pgTable(
+  'ai_data_policy',
+  {
+    id: id(),
+    organizationId: organizationRef(),
+    providerId: text('provider_id').notNull(),
+    dataClass: text('data_class').notNull(),
+    allowed: boolean('allowed').notNull(),
+    updatedAt: updatedAt(),
+  },
+  (t) => [
+    uniqueIndex('ai_data_policy_unique').on(t.organizationId, t.providerId, t.dataClass),
+    tenantIsolation('ai_data_policy', t.organizationId),
+  ],
+)
+
+/** Opt-in of a founding team: which of its own areas the assistant may use. */
+export const aiTeamConsent = pgTable(
+  'ai_team_consent',
+  {
+    id: id(),
+    organizationId: organizationRef(),
+    teamId: uuid('team_id')
+      .notNull()
+      .references(() => team.id, { onDelete: 'cascade' }),
+    area: text('area').notNull(),
+    allowed: boolean('allowed').notNull(),
+    updatedBy: uuid('updated_by').references(() => user.id, { onDelete: 'set null' }),
+    updatedAt: updatedAt(),
+  },
+  (t) => [
+    uniqueIndex('ai_team_consent_unique').on(t.teamId, t.area),
+    tenantIsolation('ai_team_consent', t.organizationId),
+  ],
+)
+
+/** Conversations are private to the user who started them. */
+export const aiConversation = pgTable(
+  'ai_conversation',
+  {
+    id: id(),
+    organizationId: organizationRef(),
+    userId: uuid('user_id')
+      .notNull()
+      .references(() => user.id, { onDelete: 'cascade' }),
+    teamId: uuid('team_id').references(() => team.id, { onDelete: 'set null' }),
+    title: text('title').notNull(),
+    createdAt: createdAt(),
+    updatedAt: updatedAt(),
+  },
+  (t) => [
+    index('ai_conversation_user_idx').on(t.userId, t.updatedAt),
+    tenantIsolation('ai_conversation', t.organizationId),
+  ],
+)
+
+export const aiMessageRole = pgEnum('ai_message_role', ['user', 'assistant'])
+
+export interface AiMessageMeta {
+  escalation?: { reason: string; requestId: string | null }
+  blockedClasses?: string[]
+}
+
+export const aiMessage = pgTable(
+  'ai_message',
+  {
+    id: id(),
+    organizationId: organizationRef(),
+    conversationId: uuid('conversation_id')
+      .notNull()
+      .references(() => aiConversation.id, { onDelete: 'cascade' }),
+    role: aiMessageRole('role').notNull(),
+    content: text('content').notNull(),
+    sources: jsonb('sources').$type<SourceDto[]>().notNull().default([]),
+    meta: jsonb('meta').$type<AiMessageMeta>().notNull().default({}),
+    createdAt: createdAt(),
+  },
+  (t) => [
+    index('ai_message_conversation_idx').on(t.conversationId, t.createdAt),
+    tenantIsolation('ai_message', t.organizationId),
+  ],
+)
+
+export const aiAuditStatus = pgEnum('ai_audit_status', ['ok', 'error', 'refused'])
+
+/**
+ * One row per request to a model: who, which provider, which data classes
+ * and records were in the context. Never contains prompts or answers.
+ */
+export const aiAuditLog = pgTable(
+  'ai_audit_log',
+  {
+    id: id(),
+    organizationId: organizationRef(),
+    userId: uuid('user_id').references(() => user.id, { onDelete: 'set null' }),
+    purpose: text('purpose').notNull(),
+    providerId: text('provider_id').notNull(),
+    model: text('model').notNull(),
+    external: boolean('external').notNull(),
+    dataClasses: text('data_classes').array().notNull(),
+    blockedDataClasses: text('blocked_data_classes').array().notNull(),
+    /** `{ type, id }` of every record that was part of the context. */
+    recordRefs: jsonb('record_refs')
+      .$type<Array<{ type: string; id: string }>>()
+      .notNull()
+      .default([]),
+    promptId: text('prompt_id').notNull(),
+    promptVersion: integer('prompt_version').notNull(),
+    inputTokens: integer('input_tokens'),
+    outputTokens: integer('output_tokens'),
+    durationMs: integer('duration_ms').notNull(),
+    status: aiAuditStatus('status').notNull(),
+    escalated: boolean('escalated').notNull().default(false),
+    createdAt: createdAt(),
+  },
+  (t) => [
+    index('ai_audit_log_org_created_idx').on(t.organizationId, t.createdAt),
+    tenantIsolation('ai_audit_log', t.organizationId),
+  ],
+)

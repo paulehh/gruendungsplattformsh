@@ -12,7 +12,7 @@ export default defineModule({
   status: 'active',
   toggleable: true,
   defaultEnabled: true,
-  dependsOn: ['core'],
+  dependsOn: ['core', 'knowledge', 'assistant'],
   permissions: {
     'readiness.model.read': {
       rule: rules.everyone,

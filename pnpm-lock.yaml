@@ -129,6 +129,8 @@ importers:
 
   layers/admin: {}
 
+  layers/assistant: {}
+
   layers/core: {}
 
   layers/crm: {}

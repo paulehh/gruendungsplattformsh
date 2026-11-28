@@ -1,0 +1,168 @@
+{
+  "assistant": {
+    "module": {
+      "name": "KI-Assistent",
+      "description": "Assistent auf Basis der Wissensdatenbank – mit Datenklassen-Freigabe, Opt-in je Team, Audit-Log und Übergabe an das Beratungsteam"
+    },
+    "nav": { "chat": "KI-Assistent", "settings": "KI-Einstellungen" },
+    "chat": {
+      "title": "KI-Assistent",
+      "lead": "Fragen Sie nach Wissen aus der Wissensdatenbank. Der Assistent nennt seine Quellen und gibt an das Beratungsteam weiter, wenn er an seine Grenzen kommt.",
+      "usedClasses": "Für Antworten darf er verwenden:",
+      "externalHint": "Geben Sie hier keine vertraulichen Informationen ein – Ihre Nachrichten werden an den externen Dienst übertragen.",
+      "conversations": "Bisherige Unterhaltungen",
+      "noConversations": "Noch keine Unterhaltungen.",
+      "new": "Neue Unterhaltung",
+      "current": "Aktuelle Unterhaltung",
+      "team": "Bezug auf ein Gründungsteam",
+      "teamHint": "Der Assistent bezieht dann den Stand des Teams ein, soweit das Team diese Daten freigegeben hat.",
+      "noTeam": "Kein Team – nur Wissensdatenbank",
+      "log": "Verlauf der Unterhaltung",
+      "author": { "user": "Sie", "assistant": "Assistent" },
+      "sources": "Quellen",
+      "blocked": "Nicht verwendet (Datenfreigabe oder Einstellungen Ihrer Organisation):",
+      "input": "Ihre Frage",
+      "inputHint": "Zum Beispiel zu Kundeninterviews, Förderprogrammen, Schutzrechten oder dem nächsten Schritt Ihres Vorhabens.",
+      "send": "Senden",
+      "empty": {
+        "title": "Womit kann ich helfen?",
+        "text": "Stellen Sie eine Frage oder wählen Sie ein Beispiel. Antworten stützen sich auf die Wissensdatenbank Ihrer Organisation."
+      },
+      "examples": {
+        "one": "Wie bereite ich Kundeninterviews vor?",
+        "two": "Welche Finanzierungsformen gibt es für uns?",
+        "three": "Was fehlt uns für die nächste Stufe bei den Schutzrechten?"
+      }
+    },
+    "provider": {
+      "name": {
+        "mock": "Demo-Modell (ohne KI)",
+        "local": "Eigenes Modell (lokal betrieben)",
+        "mistral": "Mistral API",
+        "anthropic": "Claude API"
+      },
+      "internal": "läuft in der eigenen Infrastruktur",
+      "external": "externer Dienst",
+      "notice": {
+        "internal": "Antworten kommen von: {provider}. Es verlassen keine Daten die Infrastruktur Ihrer Organisation.",
+        "external": "Antworten kommen von einem externen Dienst: {provider}."
+      }
+    },
+    "dataClass": {
+      "knowledge": {
+        "name": "Wissensdatenbank",
+        "hint": "Artikel, Vorlagen und Checklisten Ihrer Organisation"
+      },
+      "team_internal": {
+        "name": "Teaminterna",
+        "hint": "Reifegrad-Bewertungen, Begründungen, Aufgaben eines Teams"
+      },
+      "personal": {
+        "name": "Personenbezogene Daten",
+        "hint": "Namen, Kontaktdaten, Gesprächsnotizen"
+      },
+      "financial": {
+        "name": "Finanzdaten",
+        "hint": "Preismodelle, Finanzplanung, Finanzierungsstand"
+      },
+      "ip_confidential": {
+        "name": "Schutzrechte und Vertrauliches",
+        "hint": "Erfindungen, Anmeldungen, Vertragsinhalte"
+      }
+    },
+    "escalation": {
+      "title": "An Ihr Beratungsteam weitergegeben",
+      "created": "Ich habe eine Gesprächsanfrage mit einer Zusammenfassung Ihres Anliegens angelegt. Ihr Beratungsteam meldet sich bei Ihnen.",
+      "alreadyInformed": "Ihr Beratungsteam ist zu diesem Anliegen bereits informiert.",
+      "reason": {
+        "explicit_request": "Sie möchten mit einer Beraterin oder einem Berater sprechen.",
+        "legal_tax": "Bei rechtlichen und steuerlichen Detailfragen komme ich an meine Grenzen – dafür braucht es ein persönliches Gespräch.",
+        "ip_strategy": "Fragen zur Schutzrechtsstrategie hängen stark vom Einzelfall ab und gehören in ein persönliches Gespräch.",
+        "funding_decision": "Finanzierungsentscheidungen sollten Sie nicht auf Grundlage einer KI-Antwort treffen.",
+        "distress": "Das klingt nach einer belastenden Situation. Dafür ist ein persönliches Gespräch der bessere Rahmen.",
+        "dissatisfaction": "Meine Antworten helfen Ihnen offenbar nicht weiter.",
+        "no_sources": "Zu Ihren Fragen finde ich in der Wissensdatenbank keine passenden Quellen."
+      }
+    },
+    "consent": {
+      "title": "Datenfreigabe Ihres Teams",
+      "text": "Sie entscheiden, welche Bereiche Ihres Teams der Assistent für Antworten und Empfehlungen verwenden darf. Ohne Freigabe arbeitet er nur mit der Wissensdatenbank.",
+      "area": {
+        "readiness": {
+          "name": "Reifegrad-Bewertungen",
+          "hint": "Stufen und Begründungen Ihrer Bewertungsrunden"
+        },
+        "tasks": {
+          "name": "Aufgaben und Meilensteine",
+          "hint": "Titel und Fristen der offenen Aufgaben Ihres Teams"
+        }
+      }
+    },
+    "settings": {
+      "title": "KI-Einstellungen",
+      "lead": "Legen Sie fest, welches Modell Ihre Organisation nutzt und welche Datenklassen es erhalten darf. Jede Anfrage wird im Audit-Log festgehalten.",
+      "notConfigured": "nicht eingerichtet",
+      "provider": {
+        "title": "Modell",
+        "text": "Zugangsdaten werden ausschließlich in der Serverkonfiguration hinterlegt. Nicht eingerichtete Modelle sind nicht wählbar.",
+        "label": "Modell für Ihre Organisation"
+      },
+      "matrix": {
+        "title": "Datenklassen-Freigabe",
+        "text": "Welche Daten dürfen an welches Modell gesendet werden? Nicht freigegebene Daten werden vor dem Senden entfernt.",
+        "caption": "Freigabe der Datenklassen je Modell",
+        "dataClass": "Datenklasse",
+        "allow": "{dataClass} an {provider} senden",
+        "consentNote": "Zusätzlich gilt die Freigabe des jeweiligen Gründungsteams: Teamdaten werden nur verwendet, wenn das Team den Bereich selbst freigegeben hat."
+      }
+    },
+    "audit": {
+      "title": "KI-Audit-Log",
+      "text": "Wer hat wann welches Modell mit welchen Datenklassen angefragt. Inhalte von Fragen und Antworten werden hier nicht gespeichert.",
+      "time": "Zeitpunkt",
+      "user": "Person",
+      "purpose": "Zweck",
+      "provider": "Modell",
+      "sent": "Gesendete Datenklassen",
+      "withheld": "Zurückgehalten",
+      "records": "Datensätze",
+      "tokens": "Token (ein/aus)",
+      "status": "Status",
+      "escalated": "Übergabe",
+      "purposes": { "chat": "Chat", "readiness_suggestions": "Reifegrad-Vorschläge" },
+      "statuses": { "ok": "erfolgreich", "error": "Fehler", "refused": "abgelehnt" },
+      "empty": {
+        "title": "Noch keine KI-Anfragen",
+        "text": "Sobald jemand den Assistenten nutzt oder KI-Vorschläge erzeugt, erscheint hier ein Eintrag."
+      }
+    }
+  },
+  "crm": {
+    "consultations": {
+      "reasons": {
+        "explicit_request": "Gesprächswunsch (über den Assistenten)",
+        "legal_tax": "Recht und Steuern (über den Assistenten)",
+        "ip_strategy": "Schutzrechtsstrategie (über den Assistenten)",
+        "funding_decision": "Finanzierungsentscheidung (über den Assistenten)",
+        "distress": "Belastende Situation (über den Assistenten)",
+        "dissatisfaction": "Assistent konnte nicht helfen",
+        "no_sources": "Keine Quellen in der Wissensdatenbank"
+      }
+    }
+  },
+  "audit": {
+    "actions": {
+      "assistant": {
+        "consent": { "updated": "KI-Datenfreigabe eines Teams geändert" },
+        "settings": { "updated": "KI-Einstellungen geändert" }
+      }
+    }
+  },
+  "errors": {
+    "conversation_not_found": "Die Unterhaltung wurde nicht gefunden.",
+    "ai_unavailable": "Das KI-Modell ist gerade nicht erreichbar. Bitte versuchen Sie es später erneut.",
+    "ai_misconfigured": "Das KI-Modell ist nicht korrekt eingerichtet. Bitte informieren Sie die Administrator:innen.",
+    "ai_rate_limited": "Das KI-Modell ist gerade ausgelastet. Bitte versuchen Sie es in einer Minute erneut.",
+    "ai_provider_not_configured": "Dieses Modell ist in der Serverkonfiguration nicht eingerichtet."
+  }
+}

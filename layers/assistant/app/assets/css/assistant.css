@@ -1,0 +1,116 @@
+/* Assistant module. Tokens only, no inline styles (see AGENTS.md). */
+.as-layout {
+  display: grid;
+  grid-template-columns: minmax(12rem, 16rem) minmax(0, 1fr);
+  gap: var(--kern-metric-space-large);
+  align-items: start;
+}
+@media (max-width: 60rem) {
+  .as-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.as-side {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kern-metric-space-small);
+}
+.as-side h2 {
+  margin: var(--kern-metric-space-small) 0 0;
+}
+.as-side__list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.as-side__item {
+  appearance: none;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: var(--kern-metric-space-small);
+  min-height: 2.75rem;
+  background: none;
+  border: 0;
+  border-left: 4px solid transparent;
+  border-radius: var(--kern-metric-border-radius-default);
+  font: inherit;
+  color: var(--kern-color-layout-text-default);
+  text-align: left;
+  cursor: pointer;
+}
+.as-side__item:hover,
+.as-side__item[aria-current='true'] {
+  background: var(--gp-color-brand-soft);
+}
+.as-side__item[aria-current='true'] {
+  border-left-color: var(--gp-color-brand);
+  font-weight: 600;
+}
+.as-side__item:focus-visible {
+  outline: none;
+  box-shadow: var(--gp-focus-ring);
+}
+.as-main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kern-metric-space-default);
+  min-width: 0;
+}
+.as-log {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kern-metric-space-default);
+}
+.as-message {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kern-metric-space-small);
+  padding: var(--kern-metric-space-default);
+  background: var(--kern-color-layout-background-default);
+  border: 1px solid var(--kern-color-layout-border);
+  border-radius: var(--kern-metric-border-radius-default);
+}
+.as-message--user {
+  background: var(--gp-color-brand-soft);
+  border-color: var(--gp-color-brand-border);
+}
+.as-message p {
+  margin: 0;
+}
+.as-message__author {
+  display: flex;
+  align-items: center;
+  gap: var(--kern-metric-space-x-small);
+}
+.as-message__text {
+  white-space: pre-line;
+}
+.as-message__sources ol {
+  margin: var(--kern-metric-space-x-small) 0 0;
+  padding-left: 1.5rem;
+}
+.as-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kern-metric-space-small);
+}
+.as-consent {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--kern-metric-space-small);
+}
+/* Matrix cells: the checkbox carries its full label for assistive tech only. */
+.as-matrix__check .kern-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

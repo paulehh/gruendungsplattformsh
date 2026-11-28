@@ -1,0 +1,312 @@
+import { and, asc, desc, eq } from 'drizzle-orm'
+import type { Database, Tx } from '#layers/core/server/db/client'
+import { withTenant } from '#layers/core/server/db/client'
+import type { Env } from '#layers/core/server/env'
+import type { RequestContext } from '#layers/core/server/services/context'
+import { requireTeamAccess } from '#layers/core/server/services/teams'
+import { DomainError, notFound } from '#layers/core/shared/errors'
+import { createConsultationRequest } from '#layers/crm/server/services/consultations'
+import { retrieveForQuestion } from '#layers/knowledge/server/services/search'
+import type { z } from 'zod'
+import type { ContextItem, DataClass } from '../../shared/data-policy'
+import type { Escalation, EscalationReason } from '../../shared/escalation'
+import { detectEscalation, ESCALATION_REASONS } from '../../shared/escalation'
+import type {
+  chatRequestSchema,
+  ChatMessageDto,
+  ChatResponseDto,
+  ConversationDto,
+  SourceDto,
+} from '../../shared/types'
+import { aiConversation, aiMessage } from '../db/schema'
+import { ESCALATION_SUMMARY_LABELS, teamAdvisorPrompt } from '../prompts/team-advisor'
+import type { AiMessage, AiProvider } from '../providers/types'
+import { runAi } from './ai'
+import { loadTeamContext } from './context-sources'
+
+type MessageRow = typeof aiMessage.$inferSelect
+
+const HISTORY_LIMIT = 10
+const MAX_SOURCES = 4
+/** Retrieval hits below this relevance are noise for OR-combined queries. */
+const MIN_SOURCE_SCORE = 0.05
+
+function toMessageDto(row: MessageRow): ChatMessageDto {
+  const reason = row.meta.escalation?.reason
+  return {
+    id: row.id,
+    role: row.role,
+    content: row.content,
+    sources: row.sources,
+    escalation:
+      reason && (ESCALATION_REASONS as readonly string[]).includes(reason)
+        ? {
+            reason: reason as EscalationReason,
+            requestCreated: Boolean(row.meta.escalation?.requestId),
+          }
+        : null,
+    blockedClasses: (row.meta.blockedClasses ?? []) as DataClass[],
+    createdAt: row.createdAt.toISOString(),
+  }
+}
+
+/** Conversations are private: only the user who started one can see it. */
+export async function listConversations(db: Tx, ctx: RequestContext): Promise<ConversationDto[]> {
+  const rows = await db
+    .select()
+    .from(aiConversation)
+    .where(eq(aiConversation.userId, ctx.user.id))
+    .orderBy(desc(aiConversation.updatedAt))
+    .limit(30)
+  return rows.map((row) => ({
+    id: row.id,
+    title: row.title,
+    teamId: row.teamId,
+    updatedAt: row.updatedAt.toISOString(),
+  }))
+}
+
+async function loadOwnConversation(db: Tx, ctx: RequestContext, conversationId: string) {
+  const [row] = await db
+    .select()
+    .from(aiConversation)
+    .where(and(eq(aiConversation.id, conversationId), eq(aiConversation.userId, ctx.user.id)))
+  if (!row) throw notFound('conversation_not_found')
+  return row
+}
+
+export async function getConversation(
+  db: Tx,
+  ctx: RequestContext,
+  conversationId: string,
+): Promise<{ conversation: ConversationDto; messages: ChatMessageDto[] }> {
+  const row = await loadOwnConversation(db, ctx, conversationId)
+  const messages = await db
+    .select()
+    .from(aiMessage)
+    .where(eq(aiMessage.conversationId, conversationId))
+    .orderBy(asc(aiMessage.createdAt))
+  return {
+    conversation: {
+      id: row.id,
+      title: row.title,
+      teamId: row.teamId,
+      updatedAt: row.updatedAt.toISOString(),
+    },
+    messages: messages.map(toMessageDto),
+  }
+}
+
+function renderContext(allowed: ContextItem[]): {
+  block: string
+  sources: ContextItem[]
+  teamFacts: ContextItem[]
+} {
+  const sources = allowed.filter((item) => item.dataClass === 'knowledge')
+  const teamFacts = allowed.filter((item) => item.dataClass !== 'knowledge')
+  const parts: string[] = []
+  sources.forEach((item, index) => parts.push(`[${index + 1}] ${item.title}\n${item.text}`))
+  if (teamFacts.length)
+    parts.push(
+      `Zum Vorhaben:\n${teamFacts.map((item) => `- ${item.title}: ${item.text}`).join('\n')}`,
+    )
+  return { block: parts.join('\n\n'), sources, teamFacts }
+}
+
+export interface ChatOptions {
+  /** Test seam: provider to use instead of the organization's. */
+  provider?: AiProvider
+}
+
+/**
+ * One chat turn: retrieval over the knowledge base, team context from the
+ * registered sources, policy-filtered model call, escalation to the advisory
+ * team when the assistant reaches its limits.
+ */
+export async function chat(
+  db: Database,
+  ctx: RequestContext,
+  env: Env,
+  input: z.output<typeof chatRequestSchema>,
+  options: ChatOptions = {},
+): Promise<ChatResponseDto> {
+  ctx.authorize('assistant.chat.use')
+  const isFounder = ctx.actor.role === 'founder'
+
+  // --- 1. Prepare: conversation, user message, history, candidate context ------------------
+  const prepared = await withTenant(db, ctx.scope, async (tx) => {
+    const existing = input.conversationId
+      ? await loadOwnConversation(tx, ctx, input.conversationId)
+      : null
+    // Founders always talk about their own team; advisors may pick one.
+    const teamId =
+      existing?.teamId ?? input.teamId ?? (isFounder ? (ctx.teams[0]?.id ?? null) : null)
+    if (teamId) await requireTeamAccess(tx, ctx, teamId, 'core.team.read')
+
+    const conversation =
+      existing ??
+      (
+        await tx
+          .insert(aiConversation)
+          .values({
+            organizationId: ctx.organization.id,
+            userId: ctx.user.id,
+            teamId,
+            title: input.message.slice(0, 80),
+          })
+          .returning()
+      )[0]!
+
+    const history = (
+      await tx
+        .select()
+        .from(aiMessage)
+        .where(eq(aiMessage.conversationId, conversation.id))
+        .orderBy(desc(aiMessage.createdAt))
+        .limit(HISTORY_LIMIT)
+    ).reverse()
+
+    const [userMessage] = await tx
+      .insert(aiMessage)
+      .values({
+        organizationId: ctx.organization.id,
+        conversationId: conversation.id,
+        role: 'user',
+        content: input.message,
+      })
+      .returning()
+
+    const hits =
+      ctx.isModuleEnabled('knowledge') && ctx.canAccess('knowledge.article.read')
+        ? await retrieveForQuestion(tx, ctx, {
+            question: input.message,
+            limit: MAX_SOURCES,
+            minScore: MIN_SOURCE_SCORE,
+          })
+        : []
+    const knowledge: ContextItem[] = hits.map((hit) => ({
+      dataClass: 'knowledge',
+      ref: { type: 'knowledge_article', id: hit.articleId },
+      title: hit.title,
+      text: hit.excerpt,
+    }))
+    const teamContext = teamId ? await loadTeamContext(tx, ctx, teamId) : []
+    const slugs = new Map(hits.map((hit) => [hit.articleId, hit.slug]))
+    return {
+      conversation,
+      history,
+      userMessage: userMessage!,
+      knowledge,
+      teamContext,
+      teamId,
+      slugs,
+    }
+  })
+
+  // --- 2. Escalation: decided by rules, before and independent of the model ---------------
+  let escalation: Escalation | null = null
+  let requestId: string | null = null
+  if (isFounder && prepared.teamId) {
+    escalation = detectEscalation({
+      message: input.message,
+      previousUserMessages: prepared.history
+        .filter((row) => row.role === 'user')
+        .map((row) => row.content),
+      sourcesFound: prepared.knowledge.length,
+      previousAnswersWithoutSources: prepared.history.filter(
+        (row) => row.role === 'assistant' && row.sources.length === 0,
+      ).length,
+    })
+    const alreadyEscalated = prepared.history.some(
+      (row) => row.meta.escalation?.reason === escalation?.reason,
+    )
+    if (escalation && !alreadyEscalated && ctx.isModuleEnabled('crm')) {
+      const reason = escalation.reason
+      const created = await withTenant(db, ctx.scope, (tx) =>
+        createConsultationRequest(tx, ctx, {
+          teamId: prepared.teamId!,
+          source: 'assistant',
+          reason,
+          summary: `Vom KI-Assistenten weitergeleitet. ${ESCALATION_SUMMARY_LABELS[reason] ?? ''}\n\nAnliegen: ${input.message.slice(0, 600)}`,
+        }),
+      )
+      requestId = created.id
+    }
+  }
+
+  // --- 3. Model call through the policy-checked gateway --------------------------------------
+  let text = ''
+  let sources: SourceDto[] = []
+  let blockedClasses: DataClass[] = []
+  try {
+    const result = await runAi(db, ctx, env, {
+      purpose: 'chat',
+      prompt: teamAdvisorPrompt,
+      context: [...prepared.knowledge, ...prepared.teamContext],
+      escalated: Boolean(escalation),
+      provider: options.provider,
+      maxTokens: 1500,
+      build: (allowed) => {
+        const rendered = renderContext(allowed)
+        const messages: AiMessage[] = [
+          ...prepared.history.map((row) => ({ role: row.role, content: row.content })),
+          {
+            role: 'user',
+            content: rendered.block
+              ? `<kontext>\n${rendered.block}\n</kontext>\n\nFrage: ${input.message}`
+              : `<kontext>\n(keine passenden Quellen gefunden)\n</kontext>\n\nFrage: ${input.message}`,
+          },
+        ]
+        return {
+          messages,
+          hint: {
+            kind: 'chat',
+            sources: rendered.sources.map((item) => ({ title: item.title, excerpt: item.text })),
+            teamFacts: rendered.teamFacts.map((item) => `${item.title}: ${item.text}`),
+          },
+        }
+      },
+    })
+    text = result.refused ? '' : result.text
+    blockedClasses = result.blockedClasses
+    sources = result.allowed
+      .filter((item) => item.dataClass === 'knowledge')
+      .map((item) => ({
+        articleId: item.ref.id,
+        slug: prepared.slugs.get(item.ref.id) ?? '',
+        title: item.title,
+      }))
+  } catch (error) {
+    // If the model is down but the matter was handed over, the user still gets that answer.
+    if (!(error instanceof DomainError) || !escalation) throw error
+  }
+
+  // --- 4. Store the answer -----------------------------------------------------------------
+  const assistantMessage = await withTenant(db, ctx.scope, async (tx) => {
+    const [row] = await tx
+      .insert(aiMessage)
+      .values({
+        organizationId: ctx.organization.id,
+        conversationId: prepared.conversation.id,
+        role: 'assistant',
+        content: text,
+        sources,
+        meta: {
+          ...(escalation ? { escalation: { reason: escalation.reason, requestId } } : {}),
+          ...(blockedClasses.length ? { blockedClasses } : {}),
+        },
+      })
+      .returning()
+    await tx
+      .update(aiConversation)
+      .set({ updatedAt: new Date() })
+      .where(eq(aiConversation.id, prepared.conversation.id))
+    return row!
+  })
+
+  return {
+    conversationId: prepared.conversation.id,
+    user: toMessageDto(prepared.userMessage),
+    assistant: toMessageDto(assistantMessage),
+  }
+}

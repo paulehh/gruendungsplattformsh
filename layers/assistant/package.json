@@ -1,0 +1,7 @@
+{
+  "name": "@gp/assistant",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "AI assistant: provider abstraction, data class policy, team opt-in, audit log, chat with RAG and escalation"
+}

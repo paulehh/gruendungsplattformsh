@@ -1,0 +1,286 @@
+<script setup lang="ts">
+import type { ConsentArea } from '#layers/assistant/shared/data-policy'
+import { CONSENT_AREAS, DATA_CLASSES } from '#layers/assistant/shared/data-policy'
+import type {
+  AssistantStatusDto,
+  ChatMessageDto,
+  ChatResponseDto,
+  ConversationDto,
+} from '#layers/assistant/shared/types'
+
+definePageMeta({ module: 'assistant', access: 'assistant.chat.use' })
+
+const { t } = useI18n()
+const format = useFormat()
+const toast = useToast()
+const apiError = useApiError()
+const { isAdvisoryTeam } = usePermissions()
+useHead({ title: () => t('assistant.chat.title') })
+
+const { data: status, refresh: refreshStatus } =
+  await useFetch<AssistantStatusDto>('/api/assistant/status')
+const { data: conversations, refresh: refreshConversations } = await useFetch<ConversationDto[]>(
+  '/api/assistant/conversations',
+  { default: () => [] },
+)
+const { data: teams } = await useFetch<Array<{ id: string; name: string }>>('/api/teams', {
+  default: () => [],
+  immediate: isAdvisoryTeam.value,
+})
+
+const conversationId = ref<string | null>(null)
+const messages = ref<ChatMessageDto[]>([])
+const input = ref('')
+const teamId = ref('')
+const pending = ref(false)
+const failure = ref<string | null>(null)
+const log = ref<HTMLElement | null>(null)
+
+const usedClasses = computed(() =>
+  DATA_CLASSES.filter((dataClass) => status.value?.matrix[dataClass]),
+)
+const examples = computed(() => [
+  t('assistant.chat.examples.one'),
+  t('assistant.chat.examples.two'),
+  t('assistant.chat.examples.three'),
+])
+
+function startNew() {
+  conversationId.value = null
+  messages.value = []
+  failure.value = null
+}
+
+async function open(id: string) {
+  try {
+    const loaded = await $fetch<{ conversation: ConversationDto; messages: ChatMessageDto[] }>(
+      `/api/assistant/conversations/${id}`,
+    )
+    conversationId.value = id
+    messages.value = loaded.messages
+    teamId.value = loaded.conversation.teamId ?? ''
+    failure.value = null
+  } catch (error) {
+    toast.error(apiError(error))
+  }
+}
+
+async function send() {
+  const message = input.value.trim()
+  if (!message || pending.value) return
+  pending.value = true
+  failure.value = null
+  try {
+    const response = await $fetch<ChatResponseDto>('/api/assistant/chat', {
+      method: 'POST',
+      body: { conversationId: conversationId.value, teamId: teamId.value || null, message },
+    })
+    conversationId.value = response.conversationId
+    messages.value = [...messages.value, response.user, response.assistant]
+    input.value = ''
+    await refreshConversations()
+    await nextTick()
+    log.value?.lastElementChild?.scrollIntoView({ block: 'nearest' })
+  } catch (error) {
+    failure.value = apiError(error)
+  } finally {
+    pending.value = false
+  }
+}
+
+async function setConsent(
+  team: AssistantStatusDto['teams'][number],
+  area: ConsentArea,
+  allowed: boolean,
+) {
+  try {
+    await $fetch(`/api/assistant/consent/${team.id}`, {
+      method: 'PUT',
+      body: { areas: { [area]: allowed } },
+    })
+    toast.success(t('ui.saved'))
+  } catch (error) {
+    toast.error(apiError(error))
+  }
+  await refreshStatus()
+}
+</script>
+
+<template>
+  <UiPageHeader :title="t('assistant.chat.title')" :lead="t('assistant.chat.lead')" />
+
+  <UiAlert
+    v-if="status"
+    :variant="status.provider.external ? 'warning' : 'info'"
+    :title="
+      t(`assistant.provider.notice.${status.provider.external ? 'external' : 'internal'}`, {
+        provider: t(`assistant.provider.name.${status.provider.id}`),
+      })
+    "
+  >
+    <p class="kern-body">
+      {{ t('assistant.chat.usedClasses') }}
+      {{ usedClasses.map((dataClass) => t(`assistant.dataClass.${dataClass}.name`)).join(', ') }}.
+      {{ status.provider.external ? t('assistant.chat.externalHint') : '' }}
+    </p>
+  </UiAlert>
+
+  <div class="as-layout">
+    <aside class="as-side" :aria-label="t('assistant.chat.conversations')">
+      <UiButton variant="secondary" icon="add" block @click="startNew">{{
+        t('assistant.chat.new')
+      }}</UiButton>
+      <h2 class="kern-label">{{ t('assistant.chat.conversations') }}</h2>
+      <p v-if="conversations.length === 0" class="kern-body kern-body--small ui-muted">
+        {{ t('assistant.chat.noConversations') }}
+      </p>
+      <ul v-else class="ui-plain-list as-side__list">
+        <li v-for="conversation in conversations" :key="conversation.id">
+          <button
+            type="button"
+            class="as-side__item"
+            :aria-current="conversation.id === conversationId ? 'true' : undefined"
+            @click="open(conversation.id)"
+          >
+            <span>{{ conversation.title }}</span>
+            <span class="kern-body kern-body--small ui-muted">{{
+              format.date(conversation.updatedAt)
+            }}</span>
+          </button>
+        </li>
+      </ul>
+    </aside>
+
+    <section class="as-main" :aria-label="t('assistant.chat.current')">
+      <UiSelect
+        v-if="isAdvisoryTeam && !conversationId"
+        v-model="teamId"
+        :label="t('assistant.chat.team')"
+        :hint="t('assistant.chat.teamHint')"
+        :options="teams.map((team) => ({ value: team.id, label: team.name }))"
+        :placeholder="t('assistant.chat.noTeam')"
+      />
+
+      <UiEmptyState
+        v-if="messages.length === 0"
+        icon="auto-awesome"
+        :title="t('assistant.chat.empty.title')"
+      >
+        <p>{{ t('assistant.chat.empty.text') }}</p>
+        <template #actions>
+          <UiButton
+            v-for="example in examples"
+            :key="example"
+            variant="secondary"
+            size="small"
+            @click="input = example"
+          >
+            {{ example }}
+          </UiButton>
+        </template>
+      </UiEmptyState>
+
+      <ol
+        v-else
+        ref="log"
+        class="ui-plain-list as-log"
+        role="log"
+        aria-live="polite"
+        :aria-label="t('assistant.chat.log')"
+      >
+        <li
+          v-for="message in messages"
+          :key="message.id"
+          class="as-message"
+          :class="`as-message--${message.role}`"
+        >
+          <p class="kern-label as-message__author">
+            <UiIcon :name="message.role === 'user' ? 'account-circle' : 'auto-awesome'" size="sm" />
+            {{ t(`assistant.chat.author.${message.role}`) }}
+          </p>
+          <p v-if="message.role === 'user'" class="kern-body as-message__text">
+            {{ message.content }}
+          </p>
+          <UiMarkdown v-else-if="message.content" :source="message.content" />
+
+          <UiAlert
+            v-if="message.escalation"
+            variant="warning"
+            :title="t('assistant.escalation.title')"
+            class="as-message__escalation"
+          >
+            <p class="kern-body">
+              {{ t(`assistant.escalation.reason.${message.escalation.reason}`) }}
+            </p>
+            <p class="kern-body">
+              {{
+                message.escalation.requestCreated
+                  ? t('assistant.escalation.created')
+                  : t('assistant.escalation.alreadyInformed')
+              }}
+            </p>
+          </UiAlert>
+
+          <div v-if="message.sources.length" class="as-message__sources">
+            <p class="kern-label kern-label--small">{{ t('assistant.chat.sources') }}</p>
+            <ol>
+              <li
+                v-for="source in message.sources"
+                :key="source.articleId"
+                class="kern-body kern-body--small"
+              >
+                <NuxtLink :to="`/wissen/${source.slug}`" class="kern-link">{{
+                  source.title
+                }}</NuxtLink>
+              </li>
+            </ol>
+          </div>
+          <p v-if="message.blockedClasses.length" class="kern-body kern-body--small ui-muted">
+            {{ t('assistant.chat.blocked') }}
+            {{
+              message.blockedClasses
+                .map((dataClass) => t(`assistant.dataClass.${dataClass}.name`))
+                .join(', ')
+            }}.
+          </p>
+        </li>
+      </ol>
+
+      <UiAlert v-if="failure" variant="danger" :title="failure" live="alert" />
+
+      <form class="as-form" novalidate @submit.prevent="send">
+        <UiTextarea
+          v-model="input"
+          :label="t('assistant.chat.input')"
+          :hint="t('assistant.chat.inputHint')"
+          :rows="3"
+          :maxlength="4000"
+          required
+        />
+        <div class="ui-row ui-row--end">
+          <UiButton type="submit" icon="send" :loading="pending">{{
+            t('assistant.chat.send')
+          }}</UiButton>
+        </div>
+      </form>
+    </section>
+  </div>
+
+  <UiCard
+    v-if="status && status.teams.length"
+    :title="t('assistant.consent.title')"
+    :subline="t('assistant.consent.text')"
+  >
+    <fieldset v-for="team in status.teams" :key="team.id" class="kern-fieldset as-consent">
+      <legend class="kern-label">{{ team.name }}</legend>
+      <UiCheckbox
+        v-for="area in CONSENT_AREAS"
+        :key="area"
+        :model-value="team.consent[area]"
+        :label="t(`assistant.consent.area.${area}.name`)"
+        :hint="t(`assistant.consent.area.${area}.hint`)"
+        @update:model-value="setConsent(team, area, $event)"
+      />
+    </fieldset>
+  </UiCard>
+</template>

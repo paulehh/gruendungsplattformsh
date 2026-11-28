@@ -1,3 +1,5 @@
+CREATE TYPE "public"."ai_audit_status" AS ENUM('ok', 'error', 'refused');--> statement-breakpoint
+CREATE TYPE "public"."ai_message_role" AS ENUM('user', 'assistant');--> statement-breakpoint
 CREATE TYPE "public"."membership_status" AS ENUM('active', 'deactivated');--> statement-breakpoint
 CREATE TYPE "public"."member_role" AS ENUM('admin', 'advisor', 'founder');--> statement-breakpoint
 CREATE TYPE "public"."task_audience" AS ENUM('team', 'advisors');--> statement-breakpoint
@@ -16,6 +18,79 @@ CREATE TYPE "public"."readiness_assessment_status" AS ENUM('draft', 'submitted')
 CREATE TYPE "public"."readiness_round_status" AS ENUM('open', 'closed');--> statement-breakpoint
 CREATE TYPE "public"."readiness_suggestion_source" AS ENUM('rule', 'ai', 'manual');--> statement-breakpoint
 CREATE TYPE "public"."readiness_suggestion_status" AS ENUM('proposed', 'approved', 'rejected', 'converted');--> statement-breakpoint
+CREATE TABLE "ai_audit_log" (
+	"id" uuid PRIMARY KEY DEFAULT gen_random_uuid() NOT NULL,
+	"organization_id" uuid NOT NULL,
+	"user_id" uuid,
+	"purpose" text NOT NULL,
+	"provider_id" text NOT NULL,
+	"model" text NOT NULL,
+	"external" boolean NOT NULL,
+	"data_classes" text[] NOT NULL,
+	"blocked_data_classes" text[] NOT NULL,
+	"record_refs" jsonb DEFAULT '[]'::jsonb NOT NULL,
+	"prompt_id" text NOT NULL,
+	"prompt_version" integer NOT NULL,
+	"input_tokens" integer,
+	"output_tokens" integer,
+	"duration_ms" integer NOT NULL,
+	"status" "ai_audit_status" NOT NULL,
+	"escalated" boolean DEFAULT false NOT NULL,
+	"created_at" timestamp with time zone DEFAULT now() NOT NULL
+);
+--> statement-breakpoint
+ALTER TABLE "ai_audit_log" ENABLE ROW LEVEL SECURITY;--> statement-breakpoint
+CREATE TABLE "ai_conversation" (
+	"id" uuid PRIMARY KEY DEFAULT gen_random_uuid() NOT NULL,
+	"organization_id" uuid NOT NULL,
+	"user_id" uuid NOT NULL,
+	"team_id" uuid,
+	"title" text NOT NULL,
+	"created_at" timestamp with time zone DEFAULT now() NOT NULL,
+	"updated_at" timestamp with time zone DEFAULT now() NOT NULL
+);
+--> statement-breakpoint
+ALTER TABLE "ai_conversation" ENABLE ROW LEVEL SECURITY;--> statement-breakpoint
+CREATE TABLE "ai_data_policy" (
+	"id" uuid PRIMARY KEY DEFAULT gen_random_uuid() NOT NULL,
+	"organization_id" uuid NOT NULL,
+	"provider_id" text NOT NULL,
+	"data_class" text NOT NULL,
+	"allowed" boolean NOT NULL,
+	"updated_at" timestamp with time zone DEFAULT now() NOT NULL
+);
+--> statement-breakpoint
+ALTER TABLE "ai_data_policy" ENABLE ROW LEVEL SECURITY;--> statement-breakpoint
+CREATE TABLE "ai_message" (
+	"id" uuid PRIMARY KEY DEFAULT gen_random_uuid() NOT NULL,
+	"organization_id" uuid NOT NULL,
+	"conversation_id" uuid NOT NULL,
+	"role" "ai_message_role" NOT NULL,
+	"content" text NOT NULL,
+	"sources" jsonb DEFAULT '[]'::jsonb NOT NULL,
+	"meta" jsonb DEFAULT '{}'::jsonb NOT NULL,
+	"created_at" timestamp with time zone DEFAULT now() NOT NULL
+);
+--> statement-breakpoint
+ALTER TABLE "ai_message" ENABLE ROW LEVEL SECURITY;--> statement-breakpoint
+CREATE TABLE "ai_settings" (
+	"organization_id" uuid PRIMARY KEY NOT NULL,
+	"provider_id" text NOT NULL,
+	"updated_at" timestamp with time zone DEFAULT now() NOT NULL
+);
+--> statement-breakpoint
+ALTER TABLE "ai_settings" ENABLE ROW LEVEL SECURITY;--> statement-breakpoint
+CREATE TABLE "ai_team_consent" (
+	"id" uuid PRIMARY KEY DEFAULT gen_random_uuid() NOT NULL,
+	"organization_id" uuid NOT NULL,
+	"team_id" uuid NOT NULL,
+	"area" text NOT NULL,
+	"allowed" boolean NOT NULL,
+	"updated_by" uuid,
+	"updated_at" timestamp with time zone DEFAULT now() NOT NULL
+);
+--> statement-breakpoint
+ALTER TABLE "ai_team_consent" ENABLE ROW LEVEL SECURITY;--> statement-breakpoint
 CREATE TABLE "account" (
 	"id" uuid PRIMARY KEY DEFAULT gen_random_uuid() NOT NULL,
 	"user_id" uuid NOT NULL,
@@ -396,6 +471,18 @@ CREATE TABLE "readiness_suggestion" (
 );
 --> statement-breakpoint
 ALTER TABLE "readiness_suggestion" ENABLE ROW LEVEL SECURITY;--> statement-breakpoint
+ALTER TABLE "ai_audit_log" ADD CONSTRAINT "ai_audit_log_organization_id_organization_id_fk" FOREIGN KEY ("organization_id") REFERENCES "public"."organization"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
+ALTER TABLE "ai_audit_log" ADD CONSTRAINT "ai_audit_log_user_id_user_id_fk" FOREIGN KEY ("user_id") REFERENCES "public"."user"("id") ON DELETE set null ON UPDATE no action;--> statement-breakpoint
+ALTER TABLE "ai_conversation" ADD CONSTRAINT "ai_conversation_organization_id_organization_id_fk" FOREIGN KEY ("organization_id") REFERENCES "public"."organization"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
+ALTER TABLE "ai_conversation" ADD CONSTRAINT "ai_conversation_user_id_user_id_fk" FOREIGN KEY ("user_id") REFERENCES "public"."user"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
+ALTER TABLE "ai_conversation" ADD CONSTRAINT "ai_conversation_team_id_team_id_fk" FOREIGN KEY ("team_id") REFERENCES "public"."team"("id") ON DELETE set null ON UPDATE no action;--> statement-breakpoint
+ALTER TABLE "ai_data_policy" ADD CONSTRAINT "ai_data_policy_organization_id_organization_id_fk" FOREIGN KEY ("organization_id") REFERENCES "public"."organization"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
+ALTER TABLE "ai_message" ADD CONSTRAINT "ai_message_organization_id_organization_id_fk" FOREIGN KEY ("organization_id") REFERENCES "public"."organization"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
+ALTER TABLE "ai_message" ADD CONSTRAINT "ai_message_conversation_id_ai_conversation_id_fk" FOREIGN KEY ("conversation_id") REFERENCES "public"."ai_conversation"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
+ALTER TABLE "ai_settings" ADD CONSTRAINT "ai_settings_organization_id_organization_id_fk" FOREIGN KEY ("organization_id") REFERENCES "public"."organization"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
+ALTER TABLE "ai_team_consent" ADD CONSTRAINT "ai_team_consent_organization_id_organization_id_fk" FOREIGN KEY ("organization_id") REFERENCES "public"."organization"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
+ALTER TABLE "ai_team_consent" ADD CONSTRAINT "ai_team_consent_team_id_team_id_fk" FOREIGN KEY ("team_id") REFERENCES "public"."team"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
+ALTER TABLE "ai_team_consent" ADD CONSTRAINT "ai_team_consent_updated_by_user_id_fk" FOREIGN KEY ("updated_by") REFERENCES "public"."user"("id") ON DELETE set null ON UPDATE no action;--> statement-breakpoint
 ALTER TABLE "account" ADD CONSTRAINT "account_user_id_user_id_fk" FOREIGN KEY ("user_id") REFERENCES "public"."user"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
 ALTER TABLE "audit_log" ADD CONSTRAINT "audit_log_organization_id_organization_id_fk" FOREIGN KEY ("organization_id") REFERENCES "public"."organization"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
 ALTER TABLE "audit_log" ADD CONSTRAINT "audit_log_actor_id_user_id_fk" FOREIGN KEY ("actor_id") REFERENCES "public"."user"("id") ON DELETE set null ON UPDATE no action;--> statement-breakpoint
@@ -462,6 +549,11 @@ ALTER TABLE "readiness_suggestion" ADD CONSTRAINT "readiness_suggestion_dimensio
 ALTER TABLE "readiness_suggestion" ADD CONSTRAINT "readiness_suggestion_task_id_task_id_fk" FOREIGN KEY ("task_id") REFERENCES "public"."task"("id") ON DELETE set null ON UPDATE no action;--> statement-breakpoint
 ALTER TABLE "readiness_suggestion" ADD CONSTRAINT "readiness_suggestion_created_by_user_id_fk" FOREIGN KEY ("created_by") REFERENCES "public"."user"("id") ON DELETE set null ON UPDATE no action;--> statement-breakpoint
 ALTER TABLE "readiness_suggestion" ADD CONSTRAINT "readiness_suggestion_updated_by_user_id_fk" FOREIGN KEY ("updated_by") REFERENCES "public"."user"("id") ON DELETE set null ON UPDATE no action;--> statement-breakpoint
+CREATE INDEX "ai_audit_log_org_created_idx" ON "ai_audit_log" USING btree ("organization_id","created_at");--> statement-breakpoint
+CREATE INDEX "ai_conversation_user_idx" ON "ai_conversation" USING btree ("user_id","updated_at");--> statement-breakpoint
+CREATE UNIQUE INDEX "ai_data_policy_unique" ON "ai_data_policy" USING btree ("organization_id","provider_id","data_class");--> statement-breakpoint
+CREATE INDEX "ai_message_conversation_idx" ON "ai_message" USING btree ("conversation_id","created_at");--> statement-breakpoint
+CREATE UNIQUE INDEX "ai_team_consent_unique" ON "ai_team_consent" USING btree ("team_id","area");--> statement-breakpoint
 CREATE INDEX "account_user_idx" ON "account" USING btree ("user_id");--> statement-breakpoint
 CREATE INDEX "audit_log_org_created_idx" ON "audit_log" USING btree ("organization_id","created_at");--> statement-breakpoint
 CREATE INDEX "invitation_org_idx" ON "invitation" USING btree ("organization_id");--> statement-breakpoint
@@ -501,6 +593,12 @@ CREATE UNIQUE INDEX "readiness_rating_unique" ON "readiness_rating" USING btree 
 CREATE INDEX "readiness_round_team_idx" ON "readiness_round" USING btree ("team_id","started_at");--> statement-breakpoint
 CREATE UNIQUE INDEX "readiness_round_open_unique" ON "readiness_round" USING btree ("team_id") WHERE "readiness_round"."status" = 'open';--> statement-breakpoint
 CREATE INDEX "readiness_suggestion_team_idx" ON "readiness_suggestion" USING btree ("team_id","round_id");--> statement-breakpoint
+CREATE POLICY "ai_audit_log_tenant_isolation" ON "ai_audit_log" AS PERMISSIVE FOR ALL TO public USING ("ai_audit_log"."organization_id" = nullif(current_setting('app.org_id', true), '')::uuid) WITH CHECK ("ai_audit_log"."organization_id" = nullif(current_setting('app.org_id', true), '')::uuid);--> statement-breakpoint
+CREATE POLICY "ai_conversation_tenant_isolation" ON "ai_conversation" AS PERMISSIVE FOR ALL TO public USING ("ai_conversation"."organization_id" = nullif(current_setting('app.org_id', true), '')::uuid) WITH CHECK ("ai_conversation"."organization_id" = nullif(current_setting('app.org_id', true), '')::uuid);--> statement-breakpoint
+CREATE POLICY "ai_data_policy_tenant_isolation" ON "ai_data_policy" AS PERMISSIVE FOR ALL TO public USING ("ai_data_policy"."organization_id" = nullif(current_setting('app.org_id', true), '')::uuid) WITH CHECK ("ai_data_policy"."organization_id" = nullif(current_setting('app.org_id', true), '')::uuid);--> statement-breakpoint
+CREATE POLICY "ai_message_tenant_isolation" ON "ai_message" AS PERMISSIVE FOR ALL TO public USING ("ai_message"."organization_id" = nullif(current_setting('app.org_id', true), '')::uuid) WITH CHECK ("ai_message"."organization_id" = nullif(current_setting('app.org_id', true), '')::uuid);--> statement-breakpoint
+CREATE POLICY "ai_settings_tenant_isolation" ON "ai_settings" AS PERMISSIVE FOR ALL TO public USING ("ai_settings"."organization_id" = nullif(current_setting('app.org_id', true), '')::uuid) WITH CHECK ("ai_settings"."organization_id" = nullif(current_setting('app.org_id', true), '')::uuid);--> statement-breakpoint
+CREATE POLICY "ai_team_consent_tenant_isolation" ON "ai_team_consent" AS PERMISSIVE FOR ALL TO public USING ("ai_team_consent"."organization_id" = nullif(current_setting('app.org_id', true), '')::uuid) WITH CHECK ("ai_team_consent"."organization_id" = nullif(current_setting('app.org_id', true), '')::uuid);--> statement-breakpoint
 CREATE POLICY "audit_log_tenant_isolation" ON "audit_log" AS PERMISSIVE FOR ALL TO public USING ("audit_log"."organization_id" = nullif(current_setting('app.org_id', true), '')::uuid) WITH CHECK ("audit_log"."organization_id" = nullif(current_setting('app.org_id', true), '')::uuid);--> statement-breakpoint
 CREATE POLICY "invitation_tenant_isolation" ON "invitation" AS PERMISSIVE FOR ALL TO public USING ("invitation"."organization_id" = nullif(current_setting('app.org_id', true), '')::uuid) WITH CHECK ("invitation"."organization_id" = nullif(current_setting('app.org_id', true), '')::uuid);--> statement-breakpoint
 CREATE POLICY "invitation_token_lookup" ON "invitation" AS PERMISSIVE FOR SELECT TO public USING ("invitation"."token_hash" = nullif(current_setting('app.invitation_token_hash', true), ''));--> statement-breakpoint
