@@ -30,6 +30,9 @@ import check from '@material-symbols/svg-400/outlined/check.svg?raw'
 import search from '@material-symbols/svg-400/outlined/search.svg?raw'
 import arrowForward from '@material-symbols/svg-400/outlined/arrow_forward.svg?raw'
 import arrowBack from '@material-symbols/svg-400/outlined/arrow_back.svg?raw'
+import arrowUpward from '@material-symbols/svg-400/outlined/arrow_upward.svg?raw'
+import arrowDownward from '@material-symbols/svg-400/outlined/arrow_downward.svg?raw'
+import call from '@material-symbols/svg-400/outlined/call.svg?raw'
 import chevronRight from '@material-symbols/svg-400/outlined/chevron_right.svg?raw'
 import chevronLeft from '@material-symbols/svg-400/outlined/chevron_left.svg?raw'
 import expandMore from '@material-symbols/svg-400/outlined/keyboard_arrow_down.svg?raw'
@@ -100,6 +103,9 @@ export const icons = {
   search: search,
   'arrow-forward': arrowForward,
   'arrow-back': arrowBack,
+  'arrow-upward': arrowUpward,
+  'arrow-downward': arrowDownward,
+  call: call,
   'chevron-right': chevronRight,
   'chevron-left': chevronLeft,
   'expand-more': expandMore,

@@ -115,6 +115,15 @@ Modul `knowledge`, je Organisation abschaltbar.
 | `knowledge.category.manage` | Kategorien der Wissensdatenbank verwalten                                                | ganze Organisation | ganze Organisation | –                  |
 | `knowledge.import.run`      | Artikel aus JSON/CSV importieren                                                         | ganze Organisation | ganze Organisation | –                  |
 
+### Kontakte (Mini-CRM der Teams)
+
+Modul `leads`, je Organisation abschaltbar.
+
+| Aktion                 | Bedeutung                                                    | Admin              | Berater:in         | Gründer:in   |
+| ---------------------- | ------------------------------------------------------------ | ------------------ | ------------------ | ------------ |
+| `leads.contact.read`   | Kontakte, Aktivitäten und Pipeline eines Teams ansehen       | ganze Organisation | ganze Organisation | eigenes Team |
+| `leads.contact.manage` | Kontakte, Aktivitäten und Pipeline des eigenen Teams pflegen | –                  | –                  | eigenes Team |
+
 ### News und Förderprogramme
 
 Modul `news`, je Organisation abschaltbar.
@@ -158,15 +167,6 @@ Modul `finance`, je Organisation abschaltbar.
 | --------------------- | ----------------------------------------------------------- | ------------------ | ------------------ | ------------ |
 | `finance.plan.read`   | Preismodelle und Finanzplanung eines Teams ansehen          | ganze Organisation | ganze Organisation | eigenes Team |
 | `finance.plan.manage` | Preismodelle und Finanzplanung des eigenen Teams bearbeiten | –                  | –                  | eigenes Team |
-
-### Kontakte (Mini-CRM der Teams) – in Vorbereitung (Session 5)
-
-Modul `leads`, je Organisation abschaltbar.
-
-| Aktion                 | Bedeutung                                 | Admin              | Berater:in         | Gründer:in   |
-| ---------------------- | ----------------------------------------- | ------------------ | ------------------ | ------------ |
-| `leads.contact.read`   | Kontakte und Pipeline eines Teams ansehen | ganze Organisation | ganze Organisation | eigenes Team |
-| `leads.contact.manage` | Kontakte des eigenen Teams pflegen        | –                  | –                  | eigenes Team |
 
 ### Import/Export – in Vorbereitung (Session 7)
 

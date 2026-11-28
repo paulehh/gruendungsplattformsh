@@ -11,6 +11,7 @@ const props = withDefaults(
       | 'date'
       | 'datetime-local'
       | 'url'
+      | 'tel'
       | 'search'
       | 'color'
     hint?: string

@@ -36,7 +36,7 @@ Jedes Fachmodul ist ein eigener Nuxt-Layer, damit neue Module ohne Eingriff in d
 - **Modul-Registry:** `layers/<modul>/module.ts` (Navigation, Rechte, Team-Tabs, Dashboard-Widgets,
   Feature-Flag) wird automatisch zu `#gp/modules` gebündelt.
 - **Layer heute:** `core`, `ui`, `readiness`, `crm`, `knowledge`, `assistant`, `admin`, `canvas`, `ip`,
-  `news` (aktiv) sowie `leads`, `finance`, `backup`, `transfer` (Platzhalter mit `schema.draft.ts`).
+  `news`, `leads` (aktiv) sowie `finance`, `backup`, `transfer` (Platzhalter mit `schema.draft.ts`).
 - **Echtzeit:** Yjs über einen eigenen WebSocket je Modul (`defineWebSocketHandler`, ADR 0007); Vorbild
   ist `layers/canvas` (Räume in `server/services/rooms.ts`).
 - **KI:** Alle Modellaufrufe laufen über `runAi` (`layers/assistant/server/services/ai.ts`), alle
@@ -181,7 +181,7 @@ Sonderzeichen von vue-i18n. Texte außerhalb des Browsers (E-Mails, iCal) liest 
 
 **Barrierefreiheit (WCAG 2.2 AA / BITV):** KERN-UX-Komponenten bzw. `Ui*` verwenden; jedes Formularfeld
 hat ein Label; Fehler stehen am Feld (`aria-describedby`); alles ist per Tastatur bedienbar, Drag &
-Drop hat immer eine Alternative ohne Ziehen (SC 2.5.7); Information nie nur über Farbe; Statusmeldungen
+Drop hat immer eine Alternative ohne Ziehen (SC 2.5.7; Kanban immer über `UiKanban`); Information nie nur über Farbe; Statusmeldungen
 über `useToast()` (Live-Region); Überschriftenhierarchie pro Seite mit genau einem `h1`
 (`UiPageHeader`). Leerzustände erklären, was hierher gehört und was der nächste Schritt ist
 (`UiEmptyState`). Kein `role`, das die Semantik von Listen oder Tabellen überschreibt (Live-Region als

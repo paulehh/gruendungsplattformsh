@@ -1,6 +1,6 @@
 # Fachliches Glossar und Datenmodell
 
-Stand: Session 1. Bei jedem neuen Modul ergänzen.
+Stand: Session 5. Bei jedem neuen Modul ergänzen.
 
 ## Glossar
 
@@ -62,10 +62,13 @@ Stand: Session 1. Bei jedem neuen Modul ergänzen.
 | **Meldung** (News)           | `news_item`                                | Förderprogramm, Wettbewerb oder Ausschreibung aus einer Quelle oder von Hand erfasst: Titel, Link, kurzer Auszug, Zusammenfassung, Frist. Nie der Volltext.  |
 | **Kuratieren**               | `news_item.status`                         | Eine neue Meldung übernehmen oder verwerfen. Nur übernommene Meldungen gehen an Teams und in den Kalender.                                                   |
 | **Förderhinweis**            | `news_share`                               | An ein Gründungsteam weitergeleitete Meldung mit einem Hinweis des Beratungsteams; das Team sieht sie auf der Startseite und unter „News“.                   |
+| **Kontakt** (Mini-CRM)       | `leads_contact`                            | Person oder Organisation, mit der ein Gründungsteam über sein Vorhaben spricht: Kund:in, Partner, Investor:in. Personenbezogene Daten Dritter.               |
+| **Pipeline**, Phase          | `leads_stage`                              | Eigene Phasen eines Gründungsteams (Spalten seines Kanbans), z. B. Erstkontakt → Angebot → Gewonnen. Ein Kontakt steht in höchstens einer Phase.             |
+| **Aktivität**                | `leads_activity`                           | Telefonat, Treffen, E-Mail oder Notiz zu einem Kontakt mit Datum; dazu je Kontakt ein „nächster Schritt“ mit Fälligkeit.                                     |
 
 ## Datenmodell (umgesetzt)
 
-48 Tabellen (dazu die Tabellen der Job-Warteschlange im Schema `pgboss`). Alle außer den vier
+51 Tabellen (dazu die Tabellen der Job-Warteschlange im Schema `pgboss`). Alle außer den vier
 Identitätstabellen tragen `organization_id` und eine Row-Level-Security-Policy; diese Spalte ist im
 Diagramm weggelassen.
 
@@ -127,6 +130,10 @@ erDiagram
   NEWS_SOURCE ||--o{ NEWS_ITEM : liefert
   NEWS_ITEM ||--o{ NEWS_SHARE : "weitergeleitet an"
   TEAM ||--o{ NEWS_SHARE : "Förderhinweise"
+  TEAM ||--o{ LEADS_STAGE : "Pipeline"
+  TEAM ||--o{ LEADS_CONTACT : Kontakte
+  LEADS_STAGE ||--o{ LEADS_CONTACT : "Phase"
+  LEADS_CONTACT ||--o{ LEADS_ACTIVITY : "Aktivitäten"
 
   TEAM { uuid id text name text tagline uuid phase_id uuid university_id enum status }
   TASK { text title enum kind enum audience enum status date due_date text source_type }
@@ -149,6 +156,9 @@ erDiagram
   NEWS_SOURCE { text name text url enum kind text link_filter boolean active text_array known_links text last_status }
   NEWS_ITEM { text title text url text excerpt text summary date deadline enum status }
   NEWS_SHARE { text note timestamptz shared_at }
+  LEADS_STAGE { text name int position }
+  LEADS_CONTACT { text name text company text role text email text phone enum kind int position text next_step date next_step_on text notes }
+  LEADS_ACTIVITY { enum kind text body date happened_on }
   AI_SETTINGS { text provider_id text embedding_provider_id boolean pseudonymize }
   AI_AUDIT_LOG { text purpose text provider_id text_array data_classes text_array blocked_data_classes jsonb record_refs enum status boolean pseudonymized boolean consent_waived }
 ```
@@ -175,7 +185,6 @@ ER-Diagramm im README des Layers:
 
 | Modul      | Tabellen im Entwurf                                       | Geplant für |
 | ---------- | --------------------------------------------------------- | ----------- |
-| `leads`    | `leads_stage`, `leads_contact`, `leads_activity`          | Session 5   |
 | `finance`  | `finance_scenario`, `finance_line`, `finance_price_model` | Session 6   |
 | `backup`   | `backup_run`                                              | Session 7   |
 | `transfer` | `transfer_job`                                            | Session 7   |
@@ -221,3 +230,8 @@ ER-Diagramm im README des Layers:
     Person, die die Quelle angelegt hat – nur solange sie Meldungen noch kuratieren darf.
 20. Weiterleiten übernimmt eine Meldung; Teams sehen nur, was an sie weitergeleitet wurde. Wird eine
     Quelle gelöscht, bleiben übernommene Meldungen (und damit die Förderhinweise der Teams) erhalten.
+21. Kontakte pflegt nur das Team selbst; das Beratungsteam liest sie (Reiter „Kontakte“ der Teamseite),
+    andere Teams sehen nichts. Kontakte sind personenbezogene Daten Dritter (KI-Datenklasse `personal`)
+    und gehen an kein Modell – es gibt keine Kontextquelle. Sie werden mit dem Team gelöscht.
+22. Die Pipeline wird als Ganzes gespeichert: Wird eine Phase entfernt, verlassen ihre Kontakte die
+    Pipeline (sie bleiben in der Liste, im Kanban unter „Nicht in der Pipeline“).

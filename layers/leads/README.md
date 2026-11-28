@@ -1,46 +1,78 @@
-# Modul `leads` – Kontakte und Leads
+# Modul `leads` – Kontakte und Pipeline der Gründungsteams
 
-**Status:** in Vorbereitung, eingeplant für Session 5 (siehe `BACKLOG.md`).
+**Status:** aktiv seit Session 5 (C1–C3).
 
-Das kleine CRM für Gründungsteams: potenzielle Kund:innen, Partner und Investor:innen mit Status und nächstem Schritt.
+Das kleine CRM für Gründungsteams: potenzielle Kund:innen, Partner und Investor:innen mit Phase in
+einer eigenen Pipeline, nächstem Schritt und Aktivitäten. Bearbeiten kann nur das Team selbst; das
+Beratungsteam liest mit.
 
-In Session 1 angelegt: Layer, Moduldefinition mit Rechten und Navigation, Seite mit Leerzustand
-(`/kontakte`) und der Datenmodell-Entwurf in `server/db/schema.draft.ts`. Es gibt noch keine
-Tabellen, keine API und keine Fachlogik.
+## Oberfläche
 
-## Geplanter Umfang
+- `/kontakte` – Gründer:innen mit einem Team landen direkt auf dessen Seite, sonst Auswahl der Teams.
+  Der Navigationseintrag gilt nur Gründer:innen; das Beratungsteam kommt über die Teamseite.
+- `/kontakte/:teamId` – Reiter **Liste** (Suche, Filter nach Art und Phase, Sortierung, Seiten) und
+  **Kanban** (`?ansicht=kanban`). Das Kanban ist `UiKanban` aus dem UI-Layer: Ziehen, Auswahlfeld
+  „Phase ändern“ je Karte und Tastatur. Kontakte ohne Phase stehen in der Spalte „Nicht in der
+  Pipeline“, die nichts aufnimmt. „Pipeline einrichten“ schlägt sechs Phasen vor
+  (`shared/pipeline.ts`); Phasen umbenennen, mit Schaltflächen umsortieren, hinzufügen, entfernen.
+- `/kontakte/:teamId/:contactId` – Angaben, nächster Schritt, Notizen, Aktivitäten (erfassen, löschen).
+- Reiter **Kontakte** auf der Teamseite (`LeadsTeamTab`): Anzahl nach Art, Kontakte je Phase und die
+  nächsten Schritte der kommenden 14 Tage (inkl. überfälliger).
+- Für das Beratungsteam ist alles lesend: keine Schaltflächen, kein Verschieben.
 
-- Kontakte mit Organisation, Rolle und Art (Kund:in, Partner, Investor:in)
-- Eigene Pipeline je Team als Liste und Kanban
-- Aktivitäten und nächster Schritt je Kontakt
-- Einsicht für das Beratungsteam, Bearbeitung nur durch das Team
-- Verknüpfung mit der Reifegrad-Dimension „Kund:innen und Markt“
+## Rechte
 
-## Rechte (bereits registriert)
+| Aktion                 | Bedeutung                                                    | Regel                      |
+| ---------------------- | ------------------------------------------------------------ | -------------------------- |
+| `leads.contact.read`   | Kontakte, Aktivitäten und Pipeline eines Teams ansehen       | `rules.advisorsAndOwnTeam` |
+| `leads.contact.manage` | Kontakte, Aktivitäten und Pipeline des eigenen Teams pflegen | `rules.ownTeamOnly`        |
 
-| Aktion                 | Bedeutung                                 | Regel                      |
-| ---------------------- | ----------------------------------------- | -------------------------- |
-| `leads.contact.read`   | Kontakte und Pipeline eines Teams ansehen | `rules.advisorsAndOwnTeam` |
-| `leads.contact.manage` | Kontakte des eigenen Teams pflegen        | `rules.ownTeamOnly`        |
+Fremde Organisation → 404, fremdes Team derselben Organisation → 403. Eine Phase aus der Eingabe wird
+unter RLS geladen und muss zum selben Team gehören (`leads_stage_invalid`).
 
-**KI-Datenklasse:** `personal` – Kontextquelle für den Assistenten erst mit Team-Opt-in registrieren.
-
-## Datenmodell-Entwurf
+## Datenmodell
 
 ```mermaid
 erDiagram
   TEAM ||--o{ LEADS_STAGE : "Pipeline"
   TEAM ||--o{ LEADS_CONTACT : hat
-  LEADS_STAGE ||--o{ LEADS_CONTACT : "Status"
+  LEADS_STAGE ||--o{ LEADS_CONTACT : "Phase"
   LEADS_CONTACT ||--o{ LEADS_ACTIVITY : "Aktivitäten"
-  LEADS_CONTACT { text name text company text email enum kind timestamptz next_step_at }
+  LEADS_STAGE { text name int position }
+  LEADS_CONTACT { text name text company text role text email text phone enum kind int position text next_step date next_step_on text notes }
+  LEADS_ACTIVITY { enum kind text body date happened_on }
 ```
 
-Der Entwurf ist typgeprüft, wird aber nicht migriert: drizzle-kit liest nur `schema.ts`.
-Zum Start der Umsetzung `schema.draft.ts` in `schema.ts` umbenennen, `pnpm db:generate` ausführen
-und in `module.ts` den Status auf `active` setzen.
+- `leads_contact.stage_id` wird beim Entfernen der Phase `null`; `position` ordnet die Karten einer
+  Phase (wie `team.phase_position` im Berater-CRM).
+- `leads_activity.team_id` steht redundant am Datensatz, damit die Rechteprüfung ohne Join auskommt.
+- Alles hängt am Team (`on delete cascade`): Wird ein Team gelöscht, sind seine Kontakte weg.
+
+## API
+
+| Endpunkt                                     | Zweck                                                                  |
+| -------------------------------------------- | ---------------------------------------------------------------------- |
+| `GET /api/leads/teams/:teamId`               | Kopf der Seite und Team-Reiter: Phasen, Zahlen, Fälliges               |
+| `GET/POST /api/leads/teams/:teamId/contacts` | Liste (`q`, `kind`, `stage` = id oder `none`, `sort`, `page`), Anlegen |
+| `GET /api/leads/teams/:teamId/board`         | Kanban: Phasen mit Karten, Kontakte ohne Phase                         |
+| `PUT /api/leads/teams/:teamId/stages`        | Ganze Pipeline speichern (Reihenfolge = Liste)                         |
+| `GET/PATCH/DELETE /api/leads/contacts/:id`   | Kontakt mit Aktivitäten                                                |
+| `POST /api/leads/contacts/:id/move`          | Kanban: `{ stageId, position }`                                        |
+| `POST /api/leads/contacts/:id/activities`    | Aktivität erfassen                                                     |
+| `DELETE /api/leads/activities/:id`           | Aktivität löschen                                                      |
+
+## Datenschutz
+
+Kontakte sind personenbezogene Daten Dritter (KI-Datenklasse `personal`). Es gibt **keine**
+Kontextquelle für den Assistenten; die Seite erinnert das Team daran, nur das Nötige zu erfassen und
+nicht mehr benötigte Kontakte zu löschen. Logs enthalten nur IDs.
 
 ## Offene Punkte
 
-- Löschfristen für Kontaktdaten Dritter (DSGVO) und Auskunftsexport.
-- Gemeinsame Kanban-Komponente mit dem Berater-CRM in den UI-Layer ziehen.
+- Löschfristen für Kontaktdaten Dritter und Auskunftsexport (DSGVO), z. B. Hinweis auf Kontakte ohne
+  Aktivität seit 12 Monaten.
+- Nächste Schritte als Kalenderquelle (`registerCalendarSource`) und als Widget auf der Startseite.
+- Kontextquelle für den Assistenten nur mit Team-Opt-in und Pseudonymisierung.
+- Verknüpfung mit der Reifegrad-Dimension „Kund:innen und Markt“ (Hinweis über
+  `registerDimensionHintSource`, z. B. „12 Gespräche mit Kund:innen, 2 Angebote“).
+- Import aus CSV/vCard.
