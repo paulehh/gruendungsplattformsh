@@ -1,0 +1,213 @@
+# BACKLOG
+
+Lebendes Dokument: am Ende jeder Session Status aktualisieren, Neues ergänzen.
+
+**Priorität:** Now (nächste 1–2 Sessions) · Next (danach) · Later (bewusst zurückgestellt)
+**Status:** ✅ erledigt · 🔶 teilweise · ⬜ offen
+**Größe:** S (< ½ Session) · M (~ ½ Session) · L (ganze Session oder mehr)
+
+## Reihenfolge der nächsten Sessions (Vorschlag)
+
+| Session | Ziel                                                                       | Wichtigste Stories          |
+| ------- | -------------------------------------------------------------------------- | --------------------------- |
+| 2       | **Business Model Canvas** – erst Versionen, dann Echtzeit                  | F1–F4, dazu Schulden T1, T2 |
+| 3       | **Schutzrechte** mit Fristen im Kalender                                   | E1–E4, B6 (iCal)            |
+| 4       | **KI-Ausbau:** Hintergrundjobs, semantische Suche, Digest, News            | H6–H10, D5, T5              |
+| 5       | **Mini-CRM der Teams** und CRM-Ausbau                                      | C1–C3, B5, B7, B8           |
+| 6       | **Preismodell und Finanzplanung**                                          | G1–G4                       |
+| 7       | **Import/Export, DSGVO-Auskunft, Backup-Oberfläche**                       | J1–J4, K1–K3, M3            |
+| 8       | **Userverwaltung:** Passwort-Reset, 2FA, SSO, Org-Wechsel, Super-Admin     | I4–I9                       |
+| 9       | **Härtung und Betrieb:** BITV-Prüfung, Dunkelmodus, Monitoring, Skalierung | M1, M2, M4–M7, L4           |
+
+Vor Session 2 klären: offene Fragen O1 (Modell-Lizenz) und O3 (KI-Anbieter und AV-Verträge).
+
+---
+
+## A · Reifegrad / Innovation Readiness Level (Fokus)
+
+| ID  | Story                                                                                                 | Akzeptanzkriterien                                                                                                                                                | Prio  | Status | Größe |
+| --- | ----------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----- | ------ | ----- |
+| A1  | Als Admin passe ich das Reifegrad-Modell meiner Organisation an.                                      | 6 Dimensionen × 9 Stufen als Vorgabe; Namen, Beschreibungen, Kriterien editierbar; jede Organisation hat ihr eigenes Modell                                       | Now   | ✅     | M     |
+| A2  | Als Gründer:in bewerte ich mein Vorhaben geführt selbst.                                              | Wizard mit einem Schritt je Dimension; Stufe und Begründung Pflicht, Belege optional; Zwischenspeichern; nach Abgabe unveränderlich                               | Now   | ✅     | L     |
+| A3  | Als Berater:in bewerte ich ein Team und sehe dessen Selbstbewertung daneben.                          | Selbstbewertung erst nach Abgabe sichtbar; eigene Stufe und Begründung je Dimension                                                                               | Now   | ✅     | M     |
+| A4  | Als Team und Beratung sehen wir den Vergleich.                                                        | Radar-Chart Selbst/Fremd; Abweichungen ab 2 Stufen hervorgehoben; Begründungen beider Seiten; Tabellenansicht; Team sieht Fremdbewertung erst nach eigener Abgabe | Now   | ✅     | L     |
+| A5  | Als Team und Beratung sehen wir den Verlauf über mehrere Runden.                                      | Diagramm je Dimension; Rundenliste; neue Runde nach Abschluss startbar                                                                                            | Now   | ✅     | M     |
+| A6  | Als Berater:in erhalte ich Vorschläge fürs nächste Level.                                             | Regelbasiert aus den Kriterien der nächsten Stufe; KI-Empfehlungen nur mit Quelle aus der Wissensdatenbank; keine Dubletten                                       | Now   | ✅     | L     |
+| A7  | Als Berater:in bearbeite ich Vorschläge, gebe sie frei und weise sie als Aufgabe oder Meilenstein zu. | Team sieht nur Freigegebenes; Aufgabe erscheint beim Team mit Herkunft                                                                                            | Now   | ✅     | M     |
+| A8  | Als Admin ändere ich die Struktur des Modells (Dimension hinzufügen/entfernen).                       | Neue Modellversion; alte Runden bleiben mit ihrer Version lesbar                                                                                                  | Next  | ⬜     | L     |
+| A9  | Als Berater:in ergänze ich eigene Vorschläge von Hand.                                                | Quelle „Vom Beratungsteam“; gleiche Freigabe-Logik                                                                                                                | Next  | ⬜     | S     |
+| A10 | Als Gründer:in hake ich beim Bewerten die Kriterien einzeln ab.                                       | Checkliste je Stufe; Vorschlag der Stufe aus erfüllten Kriterien                                                                                                  | Next  | ⬜     | M     |
+| A11 | Als Gründer:in lade ich Belege als Datei hoch.                                                        | Datei je Dimension; Zugriff nur Team und Beratung; im Dateispeicher mit Org-Präfix                                                                                | Next  | ⬜     | M     |
+| A12 | Als Berater:in exportiere ich den Vergleich als PDF für das Beratungsgespräch.                        | Barrierearmes PDF mit Profil, Tabelle, Begründungen                                                                                                               | Later | ⬜     | M     |
+| A13 | Als Berater:in werde ich erinnert, wenn eine Fremdbewertung länger aussteht.                          | Hinweis auf der Startseite ✅; E-Mail-Erinnerung per Hintergrundjob                                                                                               | Later | 🔶     | S     |
+| A14 | Als Berater:in vergleiche ich zwei Runden direkt miteinander.                                         | Auswahl zweier Runden; Veränderung je Dimension                                                                                                                   | Later | ⬜     | M     |
+
+## B · CRM Beratungsteam
+
+| ID  | Story                                                                    | Akzeptanzkriterien                                                                     | Prio  | Status | Größe |
+| --- | ------------------------------------------------------------------------ | -------------------------------------------------------------------------------------- | ----- | ------ | ----- |
+| B1  | Als Berater:in sehe ich alle Teams als Tabelle.                          | Serverseitig sortier-, filter-, paginierbar; Spalten ein-/ausblendbar                  | Now   | ✅     | M     |
+| B2  | Als Berater:in sehe ich die Teams als Kanban nach Betreuungsphase.       | Drag & Drop; Alternative ohne Ziehen (Auswahl, Tastatur); Ansage der Änderung          | Now   | ✅     | M     |
+| B3  | Als Berater:in sehe ich auf der Teamseite alles zu einem Team.           | Reiter Übersicht, Reifegrad, Notizen, Termine, Aufgaben; Module ergänzen eigene Reiter | Now   | ✅     | M     |
+| B4  | Als Berater:in pflege ich Termine und sehe sie im Kalender.              | Monatsansicht und Liste; Team sieht nur freigegebene Termine                           | Now   | ✅     | M     |
+| B5  | Als Berater:in verwalte ich Personen und Hochschulen.                    | Eigene Listen; Personen ohne Konto; Zuordnung zu Teams                                 | Next  | ⬜     | M     |
+| B6  | Als Berater:in abonniere ich Termine und Fristen per iCal.               | Feed-URL mit Token; nur eigene Organisation                                            | Next  | ⬜     | S     |
+| B7  | Als Berater:in speichere ich Tabellenansichten (Filter, Spalten).        | Je Person gespeichert; Standardansicht wählbar                                         | Next  | ⬜     | S     |
+| B8  | Als Admin konfiguriere ich die Betreuungsphasen.                         | Anlegen, umbenennen, sortieren; Teams behalten ihre Phase                              | Next  | ⬜     | S     |
+| B9  | Als Berater:in plane ich aus einer Gesprächsanfrage direkt einen Termin. | Termin mit Bezug zur Anfrage; Status „terminiert“                                      | Next  | ⬜     | S     |
+| B10 | Als Berater:in sehe ich Wochen- und Tagesansicht im Kalender.            | Umschaltbar; Tastaturbedienung                                                         | Later | ⬜     | M     |
+
+## C · Mini-CRM der Gründungsteams (Layer `leads`, Entwurf vorhanden)
+
+| ID  | Story                                                                      | Akzeptanzkriterien                                                        | Prio | Status | Größe |
+| --- | -------------------------------------------------------------------------- | ------------------------------------------------------------------------- | ---- | ------ | ----- |
+| C1  | Als Gründer:in lege ich Kontakte (Kund:innen, Partner, Investor:innen) an. | Felder laut Entwurf; nur eigenes Team; Datenklasse „personenbezogen“      | Next | ⬜     | M     |
+| C2  | Als Gründer:in führe ich eine eigene Pipeline.                             | Phasen je Team; Liste und Kanban (Komponente aus dem CRM wiederverwenden) | Next | ⬜     | M     |
+| C3  | Als Berater:in sehe ich die Kontakte eines Teams (nur lesend).             | Reiter auf der Teamseite                                                  | Next | ⬜     | S     |
+
+## D · Wissensdatenbank
+
+| ID  | Story                                                                          | Akzeptanzkriterien                                                                          | Prio  | Status | Größe |
+| --- | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------- | ----- | ------ | ----- |
+| D1  | Als Berater:in lege ich Artikel, Vorlagen, Checklisten und Links an.           | Markdown; Kategorie, Schlagwörter, Status, Sichtbarkeit                                     | Now   | ✅     | M     |
+| D2  | Als Nutzer:in durchsuche ich die Wissensdatenbank.                             | Deutsche Volltextsuche mit Treffer-Auszug; Filter; Gründer:innen sehen nur Veröffentlichtes | Now   | ✅     | M     |
+| D3  | Als Berater:in verknüpfe ich Artikel mit Reifegrad-Stufen.                     | Dimension und Stufenbereich; Grundlage der KI-Vorschläge                                    | Now   | ✅     | S     |
+| D4  | Als Berater:in importiere ich Inhalte per JSON/CSV.                            | Vorschau mit Fehlerbericht; Aktualisierung über externe ID                                  | Now   | 🔶     | M     |
+| D5  | Als Nutzer:in finde ich Inhalte auch bei anderer Wortwahl (semantische Suche). | Embeddings in pgvector; Hybrid aus Volltext und Vektor; Modell austauschbar                 | Next  | ⬜     | L     |
+| D6  | Als Berater:in importiere ich den Export der bestehenden Gründerplattform.     | Echtes Exportformat abbilden (noch unbekannt, siehe O5); Anhänge                            | Next  | ⬜     | M     |
+| D7  | Als Berater:in hänge ich Dateien an Artikel an.                                | Upload in den Dateispeicher; Virenprüfung klären                                            | Later | ⬜     | M     |
+| D8  | Als Berater:in sehe ich frühere Fassungen eines Artikels.                      | Versionen mit Wiederherstellen                                                              | Later | ⬜     | M     |
+
+## E · Gewerbliche Schutzrechte (Layer `ip`, Entwurf vorhanden)
+
+| ID  | Story                                                                        | Akzeptanzkriterien                                         | Prio | Status | Größe |
+| --- | ---------------------------------------------------------------------------- | ---------------------------------------------------------- | ---- | ------ | ----- |
+| E1  | Als Team erfasse ich Patente, Gebrauchsmuster, Marken und Designs.           | Art, Status, Anmelder:in, Aktenzeichen, Daten, Kosten      | Next | ⬜     | M     |
+| E2  | Als Team sehe ich Fristen und werde erinnert.                                | Fristen im Kalender; Erinnerung per E-Mail                 | Next | ⬜     | M     |
+| E3  | Als Team lege ich Dokumente und FTO-Notizen ab.                              | Datenklasse „vertraulich“; nie an externe KI ohne Freigabe | Next | ⬜     | M     |
+| E4  | Als Berater:in sehe ich den Schutzrechtsstand neben der Reifegrad-Dimension. | Reiter auf der Teamseite; Hinweis im Vergleich             | Next | ⬜     | S     |
+
+## F · Business Model Canvas (Layer `canvas`, Entwurf vorhanden)
+
+| ID  | Story                                                        | Akzeptanzkriterien                                                                 | Prio  | Status | Größe |
+| --- | ------------------------------------------------------------ | ---------------------------------------------------------------------------------- | ----- | ------ | ----- |
+| F1  | Als Team fülle ich ein Business Model Canvas aus.            | Neun Felder mit Notizzetteln; per Tastatur bedienbar                               | Now   | ⬜     | M     |
+| F2  | Als Team speichere ich Versionen und stelle sie wieder her.  | Benannte Schnappschüsse; Vergleich zweier Versionen                                | Now   | ⬜     | M     |
+| F3  | Als Team arbeiten wir gleichzeitig am Canvas.                | Yjs über eigenen WebSocket; Rechteprüfung beim Verbinden; Persistenz in PostgreSQL | Now   | ⬜     | L     |
+| F4  | Als Berater:in kommentiere ich einzelne Felder.              | Kommentare je Feld; erledigt markieren                                             | Now   | ⬜     | S     |
+| F5  | Als Team nutze ich Lean Canvas und Value Proposition Canvas. | Vorlagen über dieselbe Komponente                                                  | Later | ⬜     | M     |
+
+## G · Preismodell und Finanzplanung (Layer `finance`, Entwurf vorhanden)
+
+| ID  | Story                                                            | Akzeptanzkriterien                                            | Prio | Status | Größe |
+| --- | ---------------------------------------------------------------- | ------------------------------------------------------------- | ---- | ------ | ----- |
+| G1  | Als Team kalkuliere ich Preise.                                  | Kosten, Marge, Preis je Einheit; Annahmen dokumentiert        | Next | ⬜     | M     |
+| G2  | Als Team plane ich Umsatz, Kosten und Liquidität über 3–5 Jahre. | Monatswerte; Summen je Jahr; Beträge in Cent                  | Next | ⬜     | L     |
+| G3  | Als Team vergleiche ich Szenarien.                               | Basis, vorsichtig, optimistisch; Diagramm mit Tabellenansicht | Next | ⬜     | M     |
+| G4  | Als Team exportiere ich die Planung.                             | XLSX und CSV                                                  | Next | ⬜     | S     |
+
+## H · KI-Assistent
+
+| ID  | Story                                                                                         | Akzeptanzkriterien                                                                                                                                       | Prio  | Status | Größe |
+| --- | --------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- | ----- | ------ | ----- |
+| H1  | Als Organisation wähle ich das Modell und was es sehen darf.                                  | Provider aus der Serverkonfiguration; Datenklassen-Matrix je Modell                                                                                      | Now   | ✅     | M     |
+| H2  | Als Team entscheide ich, welche unserer Bereiche der Assistent nutzt.                         | Opt-in je Bereich; ohne Freigabe nur Wissensdatenbank                                                                                                    | Now   | ✅     | S     |
+| H3  | Als Nutzer:in frage ich den Assistenten und sehe die Quellen.                                 | Abruf aus der Wissensdatenbank; Quellenlinks; Kontext nur im Rahmen meiner Rechte                                                                        | Now   | ✅     | L     |
+| H4  | Als Admin sehe ich im Audit-Log jede KI-Anfrage.                                              | Person, Modell, Datenklassen, zurückgehaltene Klassen, Datensätze, Token, Zeit; keine Inhalte                                                            | Now   | ✅     | M     |
+| H5  | Als Team werde ich an Menschen übergeben, wenn der Assistent an Grenzen kommt.                | Regeln für Recht/Steuern, Schutzrechtsstrategie, Finanzierung, Belastung, Unzufriedenheit, fehlende Quellen; Gesprächsanfrage im CRM; offen kommuniziert | Now   | ✅     | M     |
+| H6  | Als Nutzer:in sehe ich die Antwort, während sie entsteht (Streaming).                         | Server-Sent Events; Abbruch möglich                                                                                                                      | Next  | ⬜     | M     |
+| H7  | Als Berater:in erhalte ich eine Zusammenfassung zu einem Team und eine Gesprächsvorbereitung. | Aus Reifegrad, Aufgaben, Notizen – je nach Freigabe                                                                                                      | Next  | ⬜     | M     |
+| H8  | Als Beratungsteam erhalten wir einen wöchentlichen Digest.                                    | Hintergrundjob (pg-boss); Fortschritt, Stillstand, offene Anfragen                                                                                       | Next  | ⬜     | M     |
+| H9  | Als Berater:in erhalte ich News zu Förderprogrammen (Layer `news`).                           | Quellen (RSS/Web); Zusammenfassung mit Link; kuratieren und an Teams weiterleiten                                                                        | Next  | ⬜     | L     |
+| H10 | Als Organisation lasse ich Personendaten vor externen Aufrufen pseudonymisieren.              | Namen und Kontaktdaten ersetzt; Rückabbildung nur lokal                                                                                                  | Next  | ⬜     | M     |
+| H11 | Als Berater:in sehe ich die Abweichungsanalyse Selbst/Fremd als Text.                         | KI-Zusammenfassung mit Bezug auf Begründungen                                                                                                            | Later | ⬜     | S     |
+| H12 | Als Admin sehe ich Kosten und Nutzung je Modell.                                              | Auswertung des Audit-Logs                                                                                                                                | Later | ⬜     | S     |
+
+## I · Userverwaltung
+
+| ID  | Story                                                                       | Akzeptanzkriterien                                                  | Prio | Status | Größe |
+| --- | --------------------------------------------------------------------------- | ------------------------------------------------------------------- | ---- | ------ | ----- |
+| I1  | Als Admin lade ich Personen ein.                                            | E-Mail mit Link; Rolle und optional Team; einmalig gültig, 7 Tage   | Now  | ✅     | M     |
+| I2  | Als Admin ändere ich Rollen und deaktiviere Zugänge.                        | Schutz des letzten Admins und vor Selbständerung; Protokoll         | Now  | ✅     | S     |
+| I3  | Als Nutzer:in melde ich mich mit E-Mail und Passwort an.                    | Rate-Limit; Sitzungen                                               | Now  | ✅     | S     |
+| I4  | Als Nutzer:in setze ich mein Passwort zurück.                               | Serverseitig vorbereitet (Mailversand); Seiten fehlen               | Next | 🔶     | S     |
+| I5  | Als Nutzer:in sichere ich mein Konto mit 2FA.                               | TOTP über Better Auth                                               | Next | ⬜     | M     |
+| I6  | Als Hochschule melde ich mich per SSO an.                                   | OIDC und SAML; Shibboleth/DFN-AAI prüfen                            | Next | ⬜     | L     |
+| I7  | Als Nutzer:in mehrerer Organisationen wechsle ich die Organisation.         | Auswahl in der Kopfzeile (Datenmodell erlaubt es bereits)           | Next | ⬜     | S     |
+| I8  | Als Betreiber verwalte ich Organisationen als Super-Admin.                  | Eigene Rolle über allen Organisationen; jeder Zugriff protokolliert | Next | ⬜     | L     |
+| I9  | Als Admin entferne ich Mitglieder vollständig und sende Einladungen erneut. | Löschen mit Anonymisierung der Historie                             | Next | ⬜     | S     |
+
+## J · Import/Export (Layer `transfer`, Entwurf vorhanden)
+
+| ID  | Story                                                                    | Akzeptanzkriterien                                | Prio | Status | Größe |
+| --- | ------------------------------------------------------------------------ | ------------------------------------------------- | ---- | ------ | ----- |
+| J1  | Als Berater:in exportiere ich CRM-Daten als CSV/XLSX/JSON.               | Je Liste; Hintergrundjob bei großen Mengen        | Next | ⬜     | M     |
+| J2  | Als Admin importiere ich CRM-Daten.                                      | Vorschau, Fehlerbericht, Dublettenprüfung         | Next | ⬜     | M     |
+| J3  | Als Admin erzeuge ich die Datenauskunft für eine Person (DSGVO Art. 15). | Alle Daten der Person aus allen Modulen als Paket | Next | ⬜     | L     |
+| J4  | Als Team exportiere ich alle Daten unseres Vorhabens.                    | Ein Paket je Team                                 | Next | ⬜     | M     |
+
+## K · Backup (Layer `backup`, Entwurf vorhanden)
+
+| ID  | Story                                                                                   | Akzeptanzkriterien                                         | Prio | Status | Größe |
+| --- | --------------------------------------------------------------------------------------- | ---------------------------------------------------------- | ---- | ------ | ----- |
+| K1  | Als Betreiber sichere ich Datenbank und Dateien per Kommando und stelle sie wieder her. | `pnpm backup` / `pnpm restore`; Wiederherstellung getestet | Now  | ✅     | S     |
+| K2  | Als Betreiber laufen Sicherungen automatisch.                                           | Zeitplan als Hintergrundjob; Aufbewahrung; Verschlüsselung | Next | ⬜     | M     |
+| K3  | Als Admin sehe ich Sicherungen und exportiere meine Organisation.                       | Übersicht mit Status; Organisations-Export                 | Next | ⬜     | M     |
+
+## L · Erscheinungsbild
+
+| ID  | Story                                                    | Akzeptanzkriterien                                                   | Prio  | Status | Größe |
+| --- | -------------------------------------------------------- | -------------------------------------------------------------------- | ----- | ------ | ----- |
+| L1  | Als Admin setze ich Logo und Primärfarbe.                | Wirkt sofort; Kontrastprüfung; Logo nur PNG/JPEG/WebP                | Now   | ✅     | M     |
+| L2  | Als Admin pflege ich Impressum und Datenschutzerklärung. | Markdown; öffentlich erreichbar                                      | Now   | 🔶     | S     |
+| L3  | Als Organisation nutze ich eine eigene Domain.           | Organisation aus der Domain; Login-Seite im eigenen Erscheinungsbild | Later | ⬜     | M     |
+| L4  | Als Nutzer:in verwende ich den Dunkelmodus.              | KERN-Dunkelthema; Kontrastprüfung der Primärfarbe für beide Modi     | Later | ⬜     | M     |
+
+Zu L2: Abgemeldete Besucher:innen sehen den Plattform-Hinweis statt des Organisationstexts, weil die
+Organisation ohne Anmeldung noch nicht bestimmbar ist (hängt an L3).
+
+## M · Querschnitt: Sicherheit, Barrierefreiheit, Betrieb
+
+| ID  | Story                                                    | Akzeptanzkriterien                                                     | Prio  | Status | Größe |
+| --- | -------------------------------------------------------- | ---------------------------------------------------------------------- | ----- | ------ | ----- |
+| M1  | Externe BITV/WCAG-Prüfung mit Screenreader-Tests.        | Manuelle Prüfung der Kernabläufe (NVDA, VoiceOver); Befunde im Backlog | Next  | ⬜     | M     |
+| M2  | Rate-Limits und Sitzungsdaten für mehrere App-Instanzen. | Zähler in PostgreSQL statt im Speicher                                 | Later | ⬜     | S     |
+| M3  | Löschkonzept und Aufbewahrungsfristen.                   | Je Tabelle Frist und Löschweg dokumentiert und umgesetzt               | Next  | ⬜     | M     |
+| M4  | Monitoring und Fehlerberichte ohne Drittanbieter.        | Metrik-Endpunkt; Log-Auswertung selbst gehostet                        | Later | ⬜     | M     |
+| M5  | CI-Pipeline.                                             | `pnpm check`, Integrations- und E2E-Tests bei jedem Push               | Next  | ⬜     | S     |
+| M6  | Team-Ebene zusätzlich in der Datenbank absichern.        | RLS-Policies je Team als dritte Verteidigungslinie                     | Later | ⬜     | L     |
+| M7  | Englische Oberfläche.                                    | Zweite Sprachdatei je Layer; Sprachwahl                                | Later | ⬜     | M     |
+
+---
+
+## Technische Schulden
+
+| ID  | Thema                                                                       | Details                                                                                                                                                                                                                                                                                                                                                                                                                 | Prio        |
+| --- | --------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- |
+| T1  | **Oberflächen nur teilweise im Browser geprüft**                            | End-to-End abgedeckt: Reifegrad komplett, Aufgaben, Assistent, Branding, Einladung, Team-Tabelle, Kanban (Auswahl-Alternative), Teamseite, Kalender (Anzeige), Wissenssuche. **Nicht** im Browser geprüft: Drag & Drop im Kanban, Termin- und Team-Dialoge, Artikel-Formular und Import-Oberfläche, Logo-Upload, Modul-Schalter, Modell-Maske, KI-Einstellungen. Diese Teile sind per API und Integrationstest geprüft. | Now         |
+| T2  | **Prüfung der Übersetzungsschlüssel fehlt**                                 | Skript, das alle `t('…')`-Schlüssel gegen die `de.json`-Dateien prüft; in `pnpm check` aufnehmen.                                                                                                                                                                                                                                                                                                                       | Now         |
+| T3  | **Hintergrundjobs nicht verdrahtet**                                        | pg-boss ist installiert, aber ungenutzt (ADR 0012). E-Mails und KI-Vorschläge laufen synchron.                                                                                                                                                                                                                                                                                                                          | Next        |
+| T4  | **Identitätstabellen ohne RLS**                                             | `user`, `session`, `account`, `verification` sind global; Schutz nur in der Anwendung. Eigene Datenbankrolle für die Anmeldung prüfen.                                                                                                                                                                                                                                                                                  | Next        |
+| T5  | **Embeddings leer**                                                         | Spalte `knowledge_chunk.embedding` vorbereitet, Suche nutzt nur Volltext. Treffer bei natürlichen Fragen sind teils unscharf.                                                                                                                                                                                                                                                                                           | Next        |
+| T6  | **Fremdschlüssel prüfen nicht den Mandanten**                               | Zusammengesetzte Fremdschlüssel `(organization_id, id)` einführen; bis dahin gilt die Regel „IDs erst unter RLS laden“.                                                                                                                                                                                                                                                                                                 | Next        |
+| T7  | **`membership` ist für die eigene Person organisationsübergreifend lesbar** | Notwendig für die Kontextauflösung. Jede Abfrage auf `membership` braucht einen expliziten Organisationsfilter.                                                                                                                                                                                                                                                                                                         | Now (Regel) |
+| T8  | **Kleine Kern-Erweiterungen aus den Modulen**                               | `recordAudit` und ein Wrapper für öffentliche Endpunkte liegen im Layer `admin` und gehören nach `core`; `UiInput` braucht `readonly`; Icons `arrow-upward`/`arrow-downward` fehlen.                                                                                                                                                                                                                                    | Next        |
+| T9  | **E-Mail-Texte im Servercode**                                              | Einladung und Passwort-Reset als deutsche Strings; Vorlagen-Mechanismus einführen.                                                                                                                                                                                                                                                                                                                                      | Later       |
+| T10 | **Modell-Maske ist groß**                                                   | 162 Eingabefelder auf einer Seite; in Schritte je Dimension aufteilen.                                                                                                                                                                                                                                                                                                                                                  | Later       |
+| T11 | **S3-Treiber nicht zur Laufzeit geprüft**                                   | Standard ist das Dateisystem. SeaweedFS läuft in Compose, der S3-Pfad wurde nicht durchgetestet.                                                                                                                                                                                                                                                                                                                        | Next        |
+| T12 | **TypeScript 6 statt 7, Node 24 statt 26**                                  | Anheben, sobald `typescript-eslint` TS 7 unterstützt bzw. Node 26 LTS ist (ADR 0001).                                                                                                                                                                                                                                                                                                                                   | Later       |
+| T13 | **Layer-Abhängigkeiten nicht technisch erzwungen**                          | Die erlaubte Richtung steht in `AGENTS.md`; eine Lint-Regel fehlt.                                                                                                                                                                                                                                                                                                                                                      | Later       |
+
+## Offene Fragen (brauchen eine Entscheidung von Menschen)
+
+| ID  | Frage                                                                                                                            | Hintergrund                                                                                                                                                                                                                                                                                 |
+| --- | -------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| O1  | **Lizenz und Marke des Reifegrad-Modells.** Dürfen Aufbau und Bezeichnungen am KTH Innovation Readiness Level angelehnt bleiben? | Das mitgelieferte Modell ist eigenständig formuliert und im Code neutral als „Readiness-Modell“ benannt. Aufbau (sechs Dimensionen, neun Stufen) und der Begriff „Innovation Readiness Level“ sind angelehnt. Vor produktivem Einsatz Lizenz- und Markenlage des KTH-Modells prüfen lassen. |
+| O2  | **Rolle Admin:** Soll es Admins ohne Einblick in Fachdaten geben?                                                                | Aktuell gehört der Admin zum Beratungsteam und sieht alles in der Organisation.                                                                                                                                                                                                             |
+| O3  | **Externe KI-Anbieter:** Welche sind zulässig, mit welchem Auftragsverarbeitungsvertrag und welcher Datenhaltung?                | Voreinstellung: externe Dienste erhalten nur die Wissensdatenbank. Die Chat-Nachricht selbst geht immer an das gewählte Modell.                                                                                                                                                             |
+| O4  | **Gilt das Team-Opt-in auch für das Beratungsteam?**                                                                             | Aktuell ja: Ohne Freigabe verarbeitet die KI keine Teamdaten, auch nicht im Auftrag von Berater:innen.                                                                                                                                                                                      |
+| O5  | **Exportformat der bestehenden Gründerplattform.**                                                                               | Der Import ist ein Platzhalter mit eigenem JSON/CSV-Format.                                                                                                                                                                                                                                 |
+| O6  | **Objektspeicher in Produktion.**                                                                                                | MinIO-Images sind nicht mehr öffentlich abrufbar (ADR 0010). Lokal läuft SeaweedFS; für den Betrieb entscheiden (Hoster-S3, SeaweedFS, Garage).                                                                                                                                             |
+| O7  | **Hosting und Betrieb:** on-premise oder deutscher Hoster, wer betreibt Backups und Updates?                                     | Bestimmt Session 9.                                                                                                                                                                                                                                                                         |
+| O8  | **Wer darf Bewertungsrunden starten und abschließen?**                                                                           | Aktuell startet jede Seite ihre Bewertung; die Runde schließt automatisch, wenn beide abgegeben sind.                                                                                                                                                                                       |
+| O9  | **Aufbewahrung:** Wie lange bleiben Bewertungen, Chats und Audit-Logs gespeichert?                                               | Grundlage für M3.                                                                                                                                                                                                                                                                           |

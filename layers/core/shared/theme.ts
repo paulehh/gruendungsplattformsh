@@ -15,7 +15,9 @@ export function buildThemeCss(primaryColor: string | null | undefined): string {
       : DEFAULT_PRIMARY_COLOR
   const { onColor } = checkPrimaryColor(color)
   return [
-    ':root, [data-kern-theme="light"] {',
+    // `html:root` outranks both KERN's theme selectors and our own `:root`
+    // defaults, so the theme wins whatever order the stylesheets load in.
+    'html:root {',
     `  --kern-color-action-default: ${color};`,
     `  --kern-color-action-on-default: ${onColor};`,
     `  --gp-color-brand: ${color};`,

@@ -194,6 +194,11 @@ test('another organization cannot see the team', async ({ page }) => {
   // Own branding is applied: Südhafen uses its own primary color.
   const theme = await page.request.get('/api/branding/theme.css')
   expect(await theme.text()).toContain('#0b6b5c')
+  expect(
+    await page.evaluate(() =>
+      getComputedStyle(document.documentElement).getPropertyValue('--gp-color-brand').trim(),
+    ),
+  ).toBe('#0b6b5c')
 
   await page.goto(teamUrl)
   await expect(page.getByRole('heading', { name: 'Seite nicht gefunden' })).toBeVisible()

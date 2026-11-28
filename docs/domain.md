@@ -1,0 +1,138 @@
+# Fachliches Glossar und Datenmodell
+
+Stand: Session 1. Bei jedem neuen Modul ergänzen.
+
+## Glossar
+
+| Begriff (UI)                 | Im Code                                    | Bedeutung                                                                                                                                                    |
+| ---------------------------- | ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Organisation**             | `organization`                             | Mandant: ein Gründungszentrum bzw. eine Hochschuleinheit mit strikt getrenntem Datenbereich, eigenem Erscheinungsbild und eigenen Einstellungen.             |
+| **Hochschule**               | `university`                               | Hochschule, aus der ein Gründungsteam stammt. Ein Datensatz im CRM – **kein** Mandant. Beratungsteams betreuen auch Teams anderer Hochschulen.               |
+| **Beratungsteam**            | Rollen `advisor`, `admin`                  | Projektmanager:innen bzw. Gründungsberater:innen einer Organisation. Sehen alles innerhalb der eigenen Organisation.                                         |
+| **Administrator:in**         | Rolle `admin`                              | Verwaltet Nutzer:innen, Erscheinungsbild, Module und KI-Einstellungen. Gehört derzeit zum Beratungsteam.                                                     |
+| **Gründungsteam**, Team      | `team`, `team_member`                      | Ein Gründungsvorhaben mit seinen Mitgliedern.                                                                                                                |
+| **Gründer:in**               | Rolle `founder`                            | Mitglied eines Gründungsteams. Sieht nur das eigene Team.                                                                                                    |
+| **Mitgliedschaft**           | `membership`                               | Zugehörigkeit einer Person zu einer Organisation mit Rolle und Status. Eine Person kann mehreren Organisationen angehören.                                   |
+| **Einladung**                | `invitation`                               | Einmaliger Link, über den ein Konto mit Rolle (und optional Team) entsteht.                                                                                  |
+| **Betreuungsphase**          | `team_phase`                               | Spalte des Kanban-Boards, je Organisation konfigurierbar.                                                                                                    |
+| **Aufgabe**, **Meilenstein** | `task` (`kind`)                            | Arbeitspaket. Sichtbarkeit `team` (fürs Team) oder `advisors` (intern). Herkunft: manuell, aus einem Reifegrad-Vorschlag oder vom Assistenten.               |
+| **Reifegrad**, IRL           | Modul `readiness`                          | Mehrdimensionales Reifegradmodell (Innovation Readiness Level). Im Code neutral „Readiness-Modell“.                                                          |
+| **Reifegrad-Modell**         | `readiness_model`                          | Dimensionen, Stufen und Kriterien einer Organisation.                                                                                                        |
+| **Dimension**                | `readiness_dimension`                      | Betrachtungsachse, z. B. Kund:innen und Markt, Technologie, Geschäftsmodell, Schutzrechte, Team, Finanzierung. Hat einen stabilen Schlüssel (`customer`, …). |
+| **Stufe**, Level             | `readiness_level`                          | Stufe 1–9 einer Dimension mit Titel, Beschreibung und Kriterien.                                                                                             |
+| **Kriterium**                | `readiness_level.criteria`                 | Was erfüllt sein muss, um eine Stufe erreicht zu haben. Aus den Kriterien der nächsten Stufe entstehen Vorschläge.                                           |
+| **Bewertungsrunde**          | `readiness_round`                          | Ein Durchgang für ein Team: eine Selbst- und eine Fremdbewertung, die verglichen werden. Schließt automatisch, wenn beide abgegeben sind.                    |
+| **Selbstbewertung**          | `readiness_assessment` (`kind = self`)     | Einschätzung des Gründungsteams je Dimension mit Begründung und Belegen.                                                                                     |
+| **Fremdbewertung**           | `readiness_assessment` (`kind = external`) | Einschätzung des Beratungsteams. Maßgeblich für Vorschläge und Übersichten.                                                                                  |
+| **Abweichung**               | `shared/logic.ts`                          | Differenz zwischen Selbst- und Fremdbewertung; ab zwei Stufen „deutlich“.                                                                                    |
+| **Vorschlag**                | `readiness_suggestion`                     | Maßnahme fürs nächste Level, regelbasiert oder von der KI (mit Quelle). Status: Vorschlag → freigegeben / abgelehnt → als Aufgabe zugewiesen.                |
+| **Notiz**                    | `crm_note`                                 | Interne Notiz des Beratungsteams zu einem Team. Für Gründer:innen unsichtbar.                                                                                |
+| **Termin**                   | `crm_appointment`                          | Beratungstermin, Frist oder Veranstaltung; optional für das Team sichtbar.                                                                                   |
+| **Gesprächsanfrage**         | `crm_consultation_request`                 | Bitte um ein Beratungsgespräch – vom Team gestellt oder vom Assistenten bei einer Eskalation erzeugt. Erzeugt eine interne Aufgabe.                          |
+| **Wissensdatenbank**         | Modul `knowledge`                          | Artikel, Vorlagen, Checklisten und Links; Grundlage für Suche und Assistent.                                                                                 |
+| **Abschnitt**                | `knowledge_chunk`                          | Teilstück eines Artikels für den Abruf durch den Assistenten (RAG).                                                                                          |
+| **KI-Assistent**             | Modul `assistant`                          | Chat auf Basis der Wissensdatenbank; arbeitet immer im Namen einer konkreten Person.                                                                         |
+| **Modell**, Provider         | `ProviderId`                               | Wer die Antworten erzeugt: Demo-Modell, lokales Modell, Mistral API, Claude API.                                                                             |
+| **Datenklasse**              | `DataClass`                                | Einstufung von Kontextdaten: Wissensdatenbank, Teaminterna, personenbezogen, Finanzdaten, Schutzrechte/vertraulich.                                          |
+| **Datenfreigabe**, Opt-in    | `ai_team_consent`                          | Entscheidung eines Teams, welche seiner Bereiche der Assistent nutzen darf.                                                                                  |
+| **Eskalation**, Übergabe     | `shared/escalation.ts`                     | Der Assistent erkennt seine Grenzen und gibt an das Beratungsteam weiter.                                                                                    |
+| **KI-Audit-Log**             | `ai_audit_log`                             | Protokoll jeder Anfrage an ein Modell – ohne Inhalte.                                                                                                        |
+| **Protokoll**                | `audit_log`                                | Protokoll sicherheitsrelevanter Aktionen (Rollen, Einladungen, Erscheinungsbild, Einstellungen).                                                             |
+| **Modul**                    | `layers/<id>`, `organization_module`       | Fachlicher Baustein der Plattform; je Organisation ein- und ausschaltbar.                                                                                    |
+
+## Datenmodell (umgesetzt)
+
+35 Tabellen. Alle außer den vier Identitätstabellen tragen `organization_id` und eine
+Row-Level-Security-Policy; diese Spalte ist im Diagramm weggelassen.
+
+```mermaid
+erDiagram
+  USER ||--o{ SESSION : "meldet sich an"
+  USER ||--o{ ACCOUNT : "hat Zugang"
+  ORGANIZATION ||--|| ORGANIZATION_BRANDING : "Erscheinungsbild"
+  ORGANIZATION ||--o{ ORGANIZATION_MODULE : "Modul-Schalter"
+  ORGANIZATION ||--o{ MEMBERSHIP : hat
+  USER ||--o{ MEMBERSHIP : "ist Mitglied"
+  ORGANIZATION ||--o{ INVITATION : "lädt ein"
+  ORGANIZATION ||--o{ UNIVERSITY : kennt
+  ORGANIZATION ||--o{ TEAM_PHASE : "Betreuungsphasen"
+  ORGANIZATION ||--o{ TEAM : betreut
+  UNIVERSITY ||--o{ TEAM : "Herkunft"
+  TEAM_PHASE ||--o{ TEAM : "Phase"
+  TEAM ||--o{ TEAM_MEMBER : besteht_aus
+  USER ||--o{ TEAM_MEMBER : "gehört zu"
+  TEAM ||--o{ TASK : "Aufgaben"
+  ORGANIZATION ||--o{ AUDIT_LOG : protokolliert
+
+  ORGANIZATION ||--o{ READINESS_MODEL : "eigenes Modell"
+  READINESS_MODEL ||--|{ READINESS_DIMENSION : "6 Dimensionen"
+  READINESS_DIMENSION ||--|{ READINESS_LEVEL : "9 Stufen"
+  TEAM ||--o{ READINESS_ROUND : "Bewertungsrunden"
+  READINESS_ROUND ||--o{ READINESS_ASSESSMENT : "Selbst / Fremd"
+  READINESS_ASSESSMENT ||--o{ READINESS_RATING : "je Dimension"
+  READINESS_DIMENSION ||--o{ READINESS_RATING : bewertet
+  READINESS_ROUND ||--o{ READINESS_SUGGESTION : "Vorschläge"
+  READINESS_SUGGESTION |o--o| TASK : "wird zu"
+
+  TEAM ||--o{ CRM_NOTE : "Notizen"
+  TEAM ||--o{ CRM_APPOINTMENT : "Termine"
+  TEAM ||--o{ CRM_CONSULTATION_REQUEST : "Gesprächsanfragen"
+  CRM_CONSULTATION_REQUEST |o--o| TASK : "interne Aufgabe"
+
+  KNOWLEDGE_CATEGORY ||--o{ KNOWLEDGE_ARTICLE : ordnet
+  KNOWLEDGE_ARTICLE ||--o{ KNOWLEDGE_ARTICLE_LINK : "Bezug zu Stufen"
+  KNOWLEDGE_ARTICLE ||--o{ KNOWLEDGE_CHUNK : "Abschnitte"
+
+  ORGANIZATION ||--o| AI_SETTINGS : "gewähltes Modell"
+  ORGANIZATION ||--o{ AI_DATA_POLICY : "Datenklassen-Matrix"
+  TEAM ||--o{ AI_TEAM_CONSENT : "Datenfreigabe"
+  USER ||--o{ AI_CONVERSATION : "private Unterhaltung"
+  AI_CONVERSATION ||--o{ AI_MESSAGE : enthält
+  ORGANIZATION ||--o{ AI_AUDIT_LOG : protokolliert
+
+  TEAM { uuid id text name text tagline uuid phase_id uuid university_id enum status }
+  TASK { text title enum kind enum audience enum status date due_date text source_type }
+  MEMBERSHIP { enum role enum status }
+  READINESS_ROUND { text title enum status timestamptz closed_at }
+  READINESS_ASSESSMENT { enum kind enum status timestamptz submitted_at }
+  READINESS_RATING { int level text rationale text evidence }
+  READINESS_SUGGESTION { int target_level enum source enum status jsonb sources }
+  KNOWLEDGE_ARTICLE { text title text slug enum type enum status enum audience tsvector search }
+  KNOWLEDGE_ARTICLE_LINK { text dimension_key int level_min int level_max }
+  KNOWLEDGE_CHUNK { text content vector embedding }
+  AI_AUDIT_LOG { text purpose text provider_id text_array data_classes text_array blocked_data_classes jsonb record_refs enum status }
+```
+
+Hinweise:
+
+- Die Verknüpfung Wissensdatenbank ↔ Reifegrad läuft lose über den **Schlüssel der Dimension**
+  (`dimension_key`), nicht über einen Fremdschlüssel – die Wissensdatenbank kennt das Reifegrad-Modul nicht.
+- `task.source_type`/`source_id` zeigen auf die Herkunft (Vorschlag, Gesprächsanfrage), ebenfalls ohne
+  Fremdschlüssel, damit der Kern keine Module kennt.
+- Identität (`user`, `session`, `account`, `verification`) gehört Better Auth und ist global.
+
+## Datenmodell (Entwürfe für geplante Module)
+
+Typgeprüfte Entwürfe ohne Migration liegen in `layers/<modul>/server/db/schema.draft.ts`, jeweils mit
+ER-Diagramm im README des Layers:
+
+| Modul      | Tabellen im Entwurf                                       | Geplant für |
+| ---------- | --------------------------------------------------------- | ----------- |
+| `canvas`   | `canvas_board`, `canvas_version`, `canvas_comment`        | Session 2   |
+| `ip`       | `ip_right`, `ip_deadline`, `ip_document`                  | Session 3   |
+| `news`     | `news_source`, `news_item`, `news_share`                  | Session 4   |
+| `leads`    | `leads_stage`, `leads_contact`, `leads_activity`          | Session 5   |
+| `finance`  | `finance_scenario`, `finance_line`, `finance_price_model` | Session 6   |
+| `backup`   | `backup_run`                                              | Session 7   |
+| `transfer` | `transfer_job`                                            | Session 7   |
+
+## Fachliche Regeln, die leicht übersehen werden
+
+1. Eine Bewertungsrunde hat höchstens eine Selbst- und eine Fremdbewertung; je Team gibt es höchstens
+   eine offene Runde.
+2. Abgegebene Bewertungen sind unveränderlich. Eine neue Einschätzung braucht eine neue Runde.
+3. Das Team sieht die Fremdbewertung erst nach eigener Abgabe (unbeeinflusste Selbsteinschätzung).
+4. Für Vorschläge und Übersichten zählt die Fremdbewertung; fehlt sie, die Selbstbewertung.
+5. KI-Empfehlungen werden nur mit mindestens einer Quelle aus der Wissensdatenbank übernommen.
+6. Eine Eskalation des Assistenten erzeugt je Unterhaltung und Grund höchstens eine Gesprächsanfrage.
+7. Unterhaltungen mit dem Assistenten sind privat – auch gegenüber Admins.

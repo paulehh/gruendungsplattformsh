@@ -1,0 +1,19 @@
+# Architecture Decision Records
+
+Je Entscheidung eine Datei: Kontext, Entscheidung, Alternativen, Konsequenzen.
+Neue ADRs fortlaufend nummerieren; überholte Entscheidungen nicht löschen, sondern mit Status „abgelöst durch …“ versehen.
+
+| Nr.                                                      | Thema                                                          | Status                                 |
+| -------------------------------------------------------- | -------------------------------------------------------------- | -------------------------------------- |
+| [0001](0001-tech-stack-und-versionen.md)                 | Tech-Stack und Versionen                                       | akzeptiert                             |
+| [0002](0002-modularisierung-ueber-nuxt-layers.md)        | Modularisierung über Nuxt Layers und Modul-Registry            | akzeptiert                             |
+| [0003](0003-mandantentrennung-mit-row-level-security.md) | Mandantentrennung mit organization_id und Row Level Security   | akzeptiert                             |
+| [0004](0004-authentifizierung-mit-better-auth.md)        | Authentifizierung mit Better Auth, eigene Mitgliedschaften     | akzeptiert                             |
+| [0005](0005-deklarative-policy-schicht.md)               | Eine deklarative Policy-Schicht für UI, API und KI             | akzeptiert                             |
+| [0006](0006-ki-provider-und-datenklassen.md)             | KI: Provider-Abstraktion, Datenklassen, Opt-in und Audit       | akzeptiert                             |
+| [0007](0007-echtzeit-kollaboration-mit-yjs.md)           | Echtzeit-Kollaboration mit Yjs (geplant)                       | vorgeschlagen – Umsetzung in Session 2 |
+| [0008](0008-kern-ux-und-ui-bibliotheken.md)              | KERN UX, Theming und Auswahl der UI-Bibliotheken               | akzeptiert                             |
+| [0009](0009-sicherheit-im-browser.md)                    | Sicherheit im Browser: CSP, keine CDNs, CSRF, Rate-Limits      | akzeptiert                             |
+| [0010](0010-objektspeicher-seaweedfs-statt-minio.md)     | Objektspeicher: SeaweedFS statt MinIO für die lokale Umgebung  | akzeptiert                             |
+| [0011](0011-suche-und-rag-mit-postgres-volltext.md)      | Suche und RAG: PostgreSQL-Volltext jetzt, pgvector vorbereitet | akzeptiert                             |
+| [0012](0012-hintergrundjobs-mit-pg-boss.md)              | Hintergrundjobs mit pg-boss (noch nicht verdrahtet)            | akzeptiert – Umsetzung in Session 4    |

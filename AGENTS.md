@@ -16,8 +16,10 @@ Jedes Fachmodul ist ein eigener Nuxt-Layer, damit neue Module ohne Eingriff in d
 
 1. **Start:** `AGENTS.md`, `BACKLOG.md` und das letzte Protokoll in `docs/sessions/` lesen. Ziel der
    Session festlegen: 1 Epic bzw. wenige zusammenhängende Stories.
-2. **Arbeit:** kleine, getestete Schritte; Conventional Commits (`feat(readiness): …`).
-3. **Ende:** `pnpm check` und `pnpm test:integration` grün, Status in `BACKLOG.md` aktualisieren,
+2. **Arbeit:** kleine, getestete Schritte; Conventional Commits (`feat(readiness): …`). Nacheinander
+   arbeiten: parallele Sub-Agents haben in Session 1 zweimal das Nutzungslimit ausgeschöpft – höchstens
+   einen parallelen Strang starten und vorher committen.
+3. **Ende:** `pnpm check`, `pnpm test:integration` und `pnpm test:e2e` grün, Status in `BACKLOG.md` aktualisieren,
    Protokoll `docs/sessions/NNNN-titel.md` schreiben, `CHANGELOG.md` ergänzen, ADR bei
    Grundsatzentscheidungen, `AGENTS.md` anpassen, wenn sich Konventionen geändert haben.
 
@@ -33,6 +35,10 @@ Jedes Fachmodul ist ein eigener Nuxt-Layer, damit neue Module ohne Eingriff in d
   KI-Assistent. Module deklarieren ihre Rechte in `module.ts`.
 - **Modul-Registry:** `layers/<modul>/module.ts` (Navigation, Rechte, Team-Tabs, Dashboard-Widgets,
   Feature-Flag) wird automatisch zu `#gp/modules` gebündelt.
+- **Layer heute:** `core`, `ui`, `readiness`, `crm`, `knowledge`, `assistant`, `admin` (aktiv) sowie
+  `ip`, `canvas`, `leads`, `finance`, `news`, `backup`, `transfer` (Platzhalter mit `schema.draft.ts`).
+- **KI:** Alle Modellaufrufe laufen über `runAi` (`layers/assistant/server/services/ai.ts`). Module
+  melden Kontext über `registerAiContextSource` an und halten ihre Prompts in `server/prompts/`.
 - Entscheidungen und Begründungen: `docs/adr/`. Fachbegriffe und Datenmodell: `docs/domain.md`.
   Rechte-Matrix: `docs/permissions.md` (generiert).
 
@@ -79,7 +85,9 @@ permissions, nav, teamTabs?, dashboard? })`. Rechte heißen `<id>.<entität>.<ve
    `(db: Tx, ctx: RequestContext, …)`. `server/api/**`: `defineApiHandler({ module: '<id>', access }, …)`.
 5. Seiten unter `app/pages/` mit `definePageMeta({ module: '<id>', access: '<id>.x.read' })`.
    Texte in `i18n/locales/de.json` unter dem Schlüssel `<id>`.
-6. Tests: `tests/unit/` für Logik, `tests/integration/` für Rechte und Mandantentrennung.
+6. Tests: `tests/unit/` für Logik, `tests/integration/` für Rechte und Mandantentrennung, dazu
+   mindestens ein Browser-Test in `e2e/tests/` für jede neue Oberfläche (auf `html[data-hydrated]`
+   warten, Elemente über Rolle und Beschriftung ansprechen, `expectNoAxeViolations` aufrufen).
 7. `pnpm docs:permissions` ausführen, `BACKLOG.md` und `docs/domain.md` ergänzen.
 
 Der Kern (`layers/core`, `layers/ui`) wird dafür **nicht** angefasst.
@@ -108,6 +116,10 @@ Tabellen ohne Präfix. Komponenten `PascalCase`; Basiskomponenten `Ui*`. Global 
 - Listen: `ctx.teamScope('<aktion>')` + `teamCondition(scope, tabelle.teamId)`.
 - IDs aus Nutzereingaben **erst unter RLS laden**, dann verwenden (Fremdschlüssel-Prüfungen umgehen RLS).
 - Fremde Organisation → 404 (Existenz nicht verraten), fremdes Team derselben Organisation → 403.
+- **`membership` immer mit Organisationsfilter abfragen:** RLS lässt jede Person ihre eigenen
+  Mitgliedschaften in allen Organisationen lesen (nötig für die Kontextauflösung).
+- Listen brauchen eine **stabile Sortierung** (letztes Kriterium: `id`), sonst springen Einträge nach
+  einer Bearbeitung.
 - UI nutzt dieselbe Policy über `usePermissions()`; Ausblenden im UI ersetzt nie die Serverprüfung.
 
 **Fehlerbehandlung:** Services werfen `DomainError(code, status)` (`notFound()`, `conflict()`,
@@ -116,14 +128,22 @@ wird im Client über `errors.<code>` übersetzt (`useApiError()`). Keine Nutzert
 Logs strukturiert über `logger` – nur IDs und Codes, **keine personenbezogenen Daten**.
 
 **i18n:** Kein fest verdrahteter UI-Text in Komponenten; alles über `$t()`/`useI18n()`. Datums- und
-Zahlenformate über `useFormat()`.
+Zahlenformate über `useFormat()`. Bezeichnungen für Protokoll-Aktionen liegen unter
+`audit.actions.<code>`; ein Layer darf Schlüssel eines anderen ergänzen, wenn dieser sie als
+Erweiterungspunkt vorsieht (z. B. Gründe von Gesprächsanfragen). In Texten sind `@`, `{`, `}` und `|`
+Sonderzeichen von vue-i18n.
+
+**Validierung (Zod 4):** Für Teilmengen mit festen Schlüsseln `z.partialRecord(z.enum(…), …)` verwenden –
+`z.record` mit Enum-Schlüsseln verlangt **alle** Schlüssel.
 
 **Barrierefreiheit (WCAG 2.2 AA / BITV):** KERN-UX-Komponenten bzw. `Ui*` verwenden; jedes Formularfeld
 hat ein Label; Fehler stehen am Feld (`aria-describedby`); alles ist per Tastatur bedienbar, Drag &
 Drop hat immer eine Alternative ohne Ziehen (SC 2.5.7); Information nie nur über Farbe; Statusmeldungen
 über `useToast()` (Live-Region); Überschriftenhierarchie pro Seite mit genau einem `h1`
 (`UiPageHeader`). Leerzustände erklären, was hierher gehört und was der nächste Schritt ist
-(`UiEmptyState`).
+(`UiEmptyState`). Kein `role`, das die Semantik von Listen oder Tabellen überschreibt (Live-Region als
+eigenes Element darum legen). Mehrere Schaltflächen je Zeile gehören in eine eigene umbrechende Zeile.
+Diagramme: nie Farbe allein (Linienart, Markerform), immer mit Legende und Tabellenansicht.
 
 **Styles:** Nur Design-Tokens (`--kern-*`, `--gp-*`). **Keine Inline-Styles**: kein `:style`, kein
 `v-show` auf serverseitig gerenderten Elementen (CSP `style-src 'self'`). Dynamik über Klassen,
@@ -133,8 +153,10 @@ Attribute oder SVG-Attribute.
 
 - **Keine CDNs, keine externen Browser-Requests.** Fonts, Icons, CSS, JS kommen aus npm und werden
   selbst ausgeliefert. Die CSP (`default-src 'self'`) setzt `layers/core/server/middleware/00.security.ts`.
-- **Niemals Daten an einen KI-Provider ohne Policy-Check.** Jeder KI-Aufruf läuft über den Dienst im
+- **Niemals Daten an einen KI-Provider ohne Policy-Check.** Jeder KI-Aufruf läuft über `runAi` im
   Layer `assistant` (Datenklassen-Matrix, Team-Opt-in, Audit-Log) und im Namen eines konkreten Nutzers.
+  Neue Daten bekommen eine Datenklasse; Teamdaten sind Opt-in. Modellaufrufe nie innerhalb einer
+  Datenbank-Transaktion.
 - **Mandantentrennung:** `organization_id` + RLS in jeder fachlichen Tabelle; Tenant-Daten nur innerhalb
   von `withTenant`. `pnpm db:migrate` bricht ab, wenn eine Tabelle mit `organization_id` kein RLS hat.
 - **Secrets nur über ENV** (`layers/core/server/env.ts` ist die einzige Stelle, die `process.env` liest).
@@ -160,12 +182,15 @@ Attribute oder SVG-Attribute.
 | Backup / Restore                              | `pnpm backup` / `pnpm restore <datei>` |
 
 Node 24 LTS verwenden (`nvm use`). Ports und Zugangsdaten stehen in `.env` (Vorlage `.env.example`).
+`pnpm test:e2e` baut die Anwendung, legt eine eigene Datenbank (`…_e2e`) an und startet den
+Produktions-Build auf Port 3410; der Dev-Server muss dafür gestoppt sein (gemeinsames `.nuxt`).
+Nach neuen Layern oder Änderungen an `module.ts` den Dev-Server neu starten.
 
 ## 9. Definition of Done
 
 - [ ] Akzeptanzkriterien der Story erfüllt, im Browser durchgeklickt (alle betroffenen Rollen).
-- [ ] `pnpm check` und `pnpm test:integration` grün; neue Logik hat Unit-Tests, neue Rechte/Tabellen
-      haben einen Integrationstest (Mandant + Rolle).
+- [ ] `pnpm check`, `pnpm test:integration` und `pnpm test:e2e` grün; neue Logik hat Unit-Tests, neue
+      Rechte/Tabellen haben einen Integrationstest (Mandant + Rolle), neue Oberflächen einen Browser-Test.
 - [ ] Rechteprüfung serverseitig vorhanden; RLS-Policy für neue Tabellen; `docs/permissions.md` aktuell.
 - [ ] UI-Texte in `de.json`, Leerzustände vorhanden, Tastaturbedienung geprüft, axe ohne Verstöße.
 - [ ] Keine neuen externen Requests, keine Inline-Styles, keine Secrets im Code.
