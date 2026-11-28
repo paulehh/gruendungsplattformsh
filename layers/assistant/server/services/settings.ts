@@ -275,6 +275,7 @@ export async function listAiAudit(
       status: entry.status,
       escalated: entry.escalated,
       pseudonymized: entry.pseudonymized,
+      consentWaived: entry.consentWaived,
     })),
   }
 }

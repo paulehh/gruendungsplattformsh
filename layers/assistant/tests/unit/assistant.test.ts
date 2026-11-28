@@ -1,6 +1,12 @@
 import { describe, expect, it } from 'vitest'
 import type { ContextItem } from '../../shared/data-policy'
-import { classesOf, defaultMatrix, filterContext, resolveMatrix } from '../../shared/data-policy'
+import {
+  classesOf,
+  defaultMatrix,
+  filterContext,
+  resolveMatrix,
+  waivesConsent,
+} from '../../shared/data-policy'
 import type { EscalationInput } from '../../shared/escalation'
 import { detectEscalation } from '../../shared/escalation'
 import { createMockProvider } from '../../server/providers/mock'
@@ -90,6 +96,27 @@ describe('context filter', () => {
     // Another team's opt-in does not count.
     const other = filterContext([readiness], open, { 'team-2': { readiness: true } })
     expect(other.allowed).toHaveLength(0)
+  })
+
+  it('lets the advisory team use a local model without the opt-in, never an external one (O4)', () => {
+    expect(waivesConsent({ external: false }, 'advisor')).toBe(true)
+    expect(waivesConsent({ external: false }, 'admin')).toBe(true)
+    expect(waivesConsent({ external: false }, 'founder')).toBe(false)
+    expect(waivesConsent({ external: true }, 'advisor')).toBe(false)
+
+    const waived = filterContext([knowledge, readiness, tasks], open, {}, { waiveConsent: true })
+    expect(waived.allowed).toEqual([knowledge, readiness, tasks])
+    expect(waived.waived).toEqual([readiness, tasks])
+    expect(waived.blocked).toHaveLength(0)
+
+    // The organization's matrix still applies.
+    const matrix = { ...open, team_internal: false }
+    const limited = filterContext([readiness], matrix, {}, { waiveConsent: true })
+    expect(limited.blocked).toEqual([{ item: readiness, reason: 'matrix' }])
+    expect(limited.waived).toHaveLength(0)
+
+    // Released areas are not counted as waived.
+    expect(filterContext([readiness], open, consentAll, { waiveConsent: true }).waived).toEqual([])
   })
 
   it('blocks team data that names no area', () => {

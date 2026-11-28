@@ -41,6 +41,8 @@ export interface BriefingInfoDto {
   provider: { id: ProviderId; external: boolean }
   matrix: Record<DataClass, boolean>
   consent: Record<ConsentArea, boolean>
+  /** The model runs on the operator's infrastructure: the team's opt-in does not bind the advisory team (O4). */
+  waivesConsent: boolean
 }
 
 export interface TeamBriefingDto {
@@ -52,6 +54,8 @@ export interface TeamBriefingDto {
   blockedClasses: DataClass[]
   /** Areas left out because the team has not released them. */
   withheldAreas: ConsentArea[]
+  /** Areas used without the team's opt-in (local model – O4). */
+  waivedAreas: ConsentArea[]
   createdAt: string
 }
 
@@ -137,4 +141,5 @@ export interface AiAuditEntryDto {
   status: 'ok' | 'error' | 'refused' | 'cancelled'
   escalated: boolean
   pseudonymized: boolean
+  consentWaived: boolean
 }

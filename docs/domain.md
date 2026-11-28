@@ -195,8 +195,10 @@ ER-Diagramm im README des Layers:
     kann eine noch geheime Erfindung verraten.
 14. Das Kalender-Abo zeigt genau, was die Person im Kalender sieht; mit Deaktivierung der
     Mitgliedschaft, Widerruf oder neuem Link liefert es sofort nichts mehr.
-15. Das Team-Opt-in gilt auch für das Beratungsteam: Ein KI-Briefing nutzt nur freigegebene Bereiche;
-    ohne freigegebene Teamdaten wird kein Modell gefragt.
+15. Das Team-Opt-in bindet das Beratungsteam nur bei externen Modellen (ADR 0018): Ein Modell in der
+    eigenen Infrastruktur darf für Admins und Berater:innen auch nicht freigegebene Bereiche nutzen
+    (im KI-Audit-Log vermerkt); externe Modelle erhalten nur Freigegebenes, sonst wird kein Modell
+    gefragt. Für Gründer:innen gilt ihre eigene Freigabe immer.
 16. Jede Person bekommt ihren eigenen Wochenüberblick mit ihren eigenen Rechten – höchstens einmal je
     Woche; schlägt der Versand fehl, wird er beim nächsten Lauf nachgeholt.
 17. Namen und Kontaktdaten gehen an externe Modelle nur als Platzhalter, solange die Organisation die

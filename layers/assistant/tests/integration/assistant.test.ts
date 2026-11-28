@@ -18,6 +18,7 @@ import type { AiProvider, AiRequest } from '../../server/providers/types'
 import { AiProviderError } from '../../server/providers/types'
 import { chat, getConversation, listConversations } from '../../server/services/chat'
 import { registerAiContextSource } from '../../server/services/context-sources'
+import { releaseClasses } from './matrix-fixture'
 import {
   getAssistantStatus,
   listAiAudit,
@@ -454,9 +455,9 @@ describe('AI suggestions for the next readiness level', () => {
       status: 'ok',
     })
 
-    // MediTrack has not opted in: the rationale stays out.
-    const hidden = recordingProvider(false)
-    await createAiSuggester(app.db, advisor, env, { provider: hidden })({
+    // MediTrack has not opted in. A local model may still use the rationale
+    // for the advisory team (O4) – the audit log says so.
+    const meditrack = {
       teamId: teams.MediTrack!,
       teamName: 'MediTrack',
       dimensions: [
@@ -470,8 +471,31 @@ describe('AI suggestions for the next readiness level', () => {
           externalRationale: '',
         },
       ],
-    }).catch(() => undefined)
-    expect(hidden.requests[0]!.messages[0]!.content).not.toContain('Vertrauliche Begründung.')
-    expect((await lastAudit()).blockedDataClasses).toEqual(['team_internal'])
+    }
+    const local = recordingProvider(false)
+    await createAiSuggester(app.db, advisor, env, { provider: local })(meditrack).catch(
+      () => undefined,
+    )
+    expect(local.requests[0]!.messages[0]!.content).toContain('Vertrauliche Begründung.')
+    expect(await lastAudit()).toMatchObject({ consentWaived: true, blockedDataClasses: [] })
+
+    // An external model never gets it without the opt-in – even if the
+    // organization releases the data class to it.
+    const restore = await releaseClasses(owner.db, advisor.organization.id, 'mistral', [
+      'team_internal',
+    ])
+    try {
+      const hidden = recordingProvider(true)
+      await createAiSuggester(app.db, advisor, env, { provider: hidden })(meditrack).catch(
+        () => undefined,
+      )
+      expect(hidden.requests[0]!.messages[0]!.content).not.toContain('Vertrauliche Begründung.')
+      expect(await lastAudit()).toMatchObject({
+        consentWaived: false,
+        blockedDataClasses: ['team_internal'],
+      })
+    } finally {
+      await restore()
+    }
   })
 })

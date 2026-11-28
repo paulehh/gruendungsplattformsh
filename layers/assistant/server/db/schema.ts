@@ -156,6 +156,8 @@ export const aiAuditLog = pgTable(
     escalated: boolean('escalated').notNull().default(false),
     /** Names and contact data were replaced by placeholders before the call (H10). */
     pseudonymized: boolean('pseudonymized').notNull().default(false),
+    /** Team data went to a local model for the advisory team without the team's opt-in (O4). */
+    consentWaived: boolean('consent_waived').notNull().default(false),
     createdAt: createdAt(),
   },
   (t) => [

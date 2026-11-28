@@ -6,7 +6,7 @@ import { getTeam, requireTeamAccess } from '#layers/core/server/services/teams'
 import { DomainError } from '#layers/core/shared/errors'
 import { zonedDayKey } from '#layers/core/shared/time'
 import type { ConsentArea, ContextItem } from '../../shared/data-policy'
-import { CONSENT_AREAS, classesOf } from '../../shared/data-policy'
+import { CONSENT_AREAS, classesOf, waivesConsent } from '../../shared/data-policy'
 import type { BriefingInfoDto, TeamBriefingDto } from '../../shared/types'
 import { BRIEFING_SECTIONS, teamBriefingPrompt } from '../prompts/team-briefing'
 import type { AiProvider } from '../providers/types'
@@ -31,7 +31,13 @@ export async function getBriefingInfo(
   await requireTeamAccess(db, ctx, teamId, 'assistant.briefing.use')
   const { consent } = await getTeamConsent(db, ctx, teamId)
   const { provider, matrix } = await activeProvider(db, env)
-  return { teamId, provider: { id: provider.id, external: provider.external }, matrix, consent }
+  return {
+    teamId,
+    provider: { id: provider.id, external: provider.external },
+    matrix,
+    consent,
+    waivesConsent: waivesConsent(provider, ctx.actor.role),
+  }
 }
 
 type Section = keyof typeof BRIEFING_SECTIONS
@@ -50,8 +56,9 @@ function render(allowed: ContextItem[]): string {
 
 /**
  * Summary of a team and preparation for the next consultation (H7). Built
- * from the team's context sources with the advisor's own rights; the team's
- * opt-in and the organization's matrix apply as for every AI call (O4).
+ * from the team's context sources with the advisor's own rights; the
+ * organization's matrix applies as for every AI call, the team's opt-in for
+ * external models (O4, ADR 0018).
  * Not stored: the advisor reads it and may keep it as a note.
  */
 export async function createTeamBriefing(
@@ -129,6 +136,7 @@ export async function createTeamBriefing(
         reason === 'consent' && item.area ? [item.area] : [],
       ),
     )
+    const waived = new Set(result.waived.flatMap((item) => (item.area ? [item.area] : [])))
     return {
       ...base,
       text: result.refused ? '' : result.text,
@@ -136,6 +144,7 @@ export async function createTeamBriefing(
       usedClasses: classesOf(result.allowed),
       blockedClasses: result.blockedClasses,
       withheldAreas: CONSENT_AREAS.filter((area: ConsentArea) => withheld.has(area)),
+      waivedAreas: CONSENT_AREAS.filter((area: ConsentArea) => waived.has(area)),
     }
   } catch (error) {
     if (!(error instanceof DomainError) || error.code !== 'ai_cancelled') throw error
@@ -146,6 +155,7 @@ export async function createTeamBriefing(
       usedClasses: classesOf(sent),
       blockedClasses: [],
       withheldAreas: [],
+      waivedAreas: [],
     }
   }
 }

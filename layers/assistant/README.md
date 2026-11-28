@@ -7,7 +7,9 @@ jeden KI-Aufruf der Plattform.
 
 1. **Ein Tor:** Nur `runAi` (`server/services/ai.ts`) spricht mit einem Modell.
 2. **Im Namen einer Person:** Kontext wird mit dem Request-Kontext dieser Person geladen (Policy und RLS).
-3. **Zwei Filter vor jedem Aufruf:** Datenklassen-Matrix der Organisation je Modell, dann Opt-in des Teams.
+3. **Zwei Filter vor jedem Aufruf:** Datenklassen-Matrix der Organisation je Modell, dann Opt-in des
+   Teams. Das Opt-in bindet das Beratungsteam nur bei externen Modellen (`waivesConsent`, ADR 0018);
+   das Audit-Log vermerkt jede Anfrage, die Teamdaten ohne Freigabe genutzt hat (`consent_waived`).
 4. **Audit-Eintrag je Aufruf** – auch bei Fehlern, ohne Inhalte.
 5. **Eskalation nach Regeln**, unabhängig vom Modell; sie erzeugt eine Gesprächsanfrage im CRM.
 
@@ -78,9 +80,9 @@ ihm liegen; Tests rufen `registerBuiltinSources()` auf.
 
 Tab „KI-Briefing“ auf der Teamseite (`assistant.briefing.use`, nur Beratungsteam): Stand, offene Punkte
 und Vorschläge für das nächste Gespräch, gestreamt wie der Chat (`POST /api/assistant/teams/:id/briefing`).
-Grundlage sind die Kontextquellen des Teams mit den Rechten der Berater:in; Opt-in des Teams und
-Datenklassen-Matrix gelten wie bei jedem Aufruf (O4). Ohne freigegebene Teamdaten fragt die Plattform
-kein Modell (`runAi({ requires })`, Status `no_data`). Das Profil (Phase, Kurzbeschreibung, seit wann
+Grundlage sind die Kontextquellen des Teams mit den Rechten der Berater:in; die Datenklassen-Matrix
+gilt wie bei jedem Aufruf, das Opt-in des Teams bei externen Modellen (O4, ADR 0018). Ohne verwendbare
+Teamdaten fragt die Plattform kein Modell (`runAi({ requires })`, Status `no_data`). Das Profil (Phase, Kurzbeschreibung, seit wann
 in Beratung) geht nur zusammen mit freigegebenen Daten hinaus, Namen nie. Das Briefing wird nicht
 gespeichert; die Berater:in kann es als interne Notiz übernehmen.
 

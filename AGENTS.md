@@ -198,8 +198,8 @@ Attribute oder SVG-Attribute.
   selbst ausgeliefert. Die CSP (`default-src 'self'`) setzt `layers/core/server/middleware/00.security.ts`.
 - **Niemals Daten an einen KI-Provider ohne Policy-Check.** Jeder KI-Aufruf läuft über `runAi` im
   Layer `assistant` (Datenklassen-Matrix, Team-Opt-in, Audit-Log) und im Namen eines konkreten Nutzers.
-  Neue Daten bekommen eine Datenklasse; Teamdaten sind Opt-in. Modellaufrufe nie innerhalb einer
-  Datenbank-Transaktion.
+  Neue Daten bekommen eine Datenklasse; Teamdaten sind Opt-in (für das Beratungsteam nur bei externen
+  Modellen, ADR 0018). Modellaufrufe nie innerhalb einer Datenbank-Transaktion.
 - **Mandantentrennung:** `organization_id` + RLS in jeder fachlichen Tabelle; Tenant-Daten nur innerhalb
   von `withTenant`. `pnpm db:migrate` bricht ab, wenn eine Tabelle mit `organization_id` kein RLS hat.
 - **Secrets nur über ENV** (`layers/core/server/env.ts` ist die einzige Stelle, die `process.env` liest).

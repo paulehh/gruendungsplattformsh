@@ -11,7 +11,7 @@ import type {
   ProviderInfo,
   TeamConsent,
 } from '../../shared/data-policy'
-import { classesOf, filterContext, resolveMatrix } from '../../shared/data-policy'
+import { classesOf, filterContext, resolveMatrix, waivesConsent } from '../../shared/data-policy'
 import { createPseudonymizer, PSEUDONYM_NOTE } from '../../shared/pseudonym'
 import type { aiAuditStatus } from '../db/schema'
 import { aiAuditLog, aiDataPolicy, aiSettings, aiTeamConsent } from '../db/schema'
@@ -63,6 +63,8 @@ export interface AiRunResult {
   provider: ProviderInfo
   allowed: ContextItem[]
   blocked: FilterResult['blocked']
+  /** Team data used without the team's opt-in (local model, advisory team – O4). */
+  waived: ContextItem[]
   blockedClasses: DataClass[]
 }
 
@@ -71,7 +73,8 @@ export interface AiRunResult {
  * provider. Every call
  *   - acts for a concrete user (`ctx`),
  *   - filters the context by the organization's data class matrix and the
- *     teams' opt-in before anything leaves the application,
+ *     teams' opt-in before anything leaves the application (the opt-in binds
+ *     the advisory team only for external models – O4, ADR 0018),
  *   - replaces names and contact data with placeholders before an external
  *     call (if the organization keeps that on) and maps the answer back,
  *   - writes one audit log entry – also when the provider fails.
@@ -120,7 +123,11 @@ export async function runAi(
     consent[row.teamId] = { ...consent[row.teamId], [row.area]: row.allowed }
   }
 
-  const { allowed, blocked } = filterContext(input.context, matrix, consent)
+  // O4 (ADR 0018): on the operator's own infrastructure the advisory team
+  // works without the team's opt-in; it is recorded in the audit log.
+  const { allowed, blocked, waived } = filterContext(input.context, matrix, consent, {
+    waiveConsent: waivesConsent(provider.info, ctx.actor.role),
+  })
   const blockedClasses = classesOf(blocked.map((entry) => entry.item))
   if (input.requires && !input.requires(allowed)) {
     return {
@@ -130,6 +137,7 @@ export async function runAi(
       provider: provider.info,
       allowed,
       blocked,
+      waived,
       blockedClasses,
     }
   }
@@ -176,6 +184,7 @@ export async function runAi(
         status,
         escalated: input.escalated ?? false,
         pseudonymized,
+        consentWaived: waived.length > 0,
       }),
     )
 
@@ -203,6 +212,7 @@ export async function runAi(
       provider: provider.info,
       allowed,
       blocked,
+      waived,
       blockedClasses,
     }
   } catch (error) {

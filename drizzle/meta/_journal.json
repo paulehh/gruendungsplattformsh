@@ -64,6 +64,13 @@
       "when": 1795901009489,
       "tag": "0008_pseudonymization",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1795904854440,
+      "tag": "0009_consent_waiver",
+      "breakpoints": true
     }
   ]
 }

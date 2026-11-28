@@ -22,3 +22,4 @@ Neue ADRs fortlaufend nummerieren; überholte Entscheidungen nicht löschen, son
 | [0015](0015-zulaessige-ki-anbieter.md)                     | Zulässige KI-Anbieter: Claude, Mistral und lokale Modelle      | angenommen                          |
 | [0016](0016-semantische-suche-mit-pgvector.md)             | Semantische Suche mit pgvector und hybrider Gewichtung         | angenommen                          |
 | [0017](0017-pseudonymisierung-vor-externen-ki-aufrufen.md) | Pseudonymisierung vor externen KI-Aufrufen                     | angenommen                          |
+| [0018](0018-team-opt-in-nur-fuer-externe-modelle.md)       | Team-Opt-in bindet das Beratungsteam nur bei externen Modellen | angenommen                          |

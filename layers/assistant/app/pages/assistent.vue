@@ -386,6 +386,7 @@ async function setConsent(
     :title="t('assistant.consent.title')"
     :subline="t('assistant.consent.text')"
   >
+    <p class="kern-body kern-body--small">{{ t('assistant.consent.advisoryNote') }}</p>
     <fieldset v-for="team in status.teams" :key="team.id" class="kern-fieldset as-consent">
       <legend class="kern-label">{{ team.name }}</legend>
       <UiCheckbox

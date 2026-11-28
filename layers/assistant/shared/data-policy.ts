@@ -5,9 +5,11 @@
  * with a data class. Before a request leaves the application, the items are
  * filtered twice:
  *   1. the organization's matrix: which data class may go to which provider,
- *   2. the team's opt-in: which of its own areas the assistant may use at all.
+ *   2. the team's opt-in: which of its own areas the assistant may use at all
+ *      (for external models; see `waivesConsent`).
  * What does not pass is dropped and recorded in the audit log.
  */
+import type { Role } from '../../core/shared/policy'
 
 export const DATA_CLASSES = [
   'knowledge',
@@ -97,6 +99,8 @@ export type BlockReason = 'matrix' | 'consent'
 export interface FilterResult {
   allowed: ContextItem[]
   blocked: Array<{ item: ContextItem; reason: BlockReason }>
+  /** Team data that passed without the team's opt-in (see `waivesConsent`). */
+  waived: ContextItem[]
 }
 
 /** Team data is opt-in: without an explicit "yes" for the area it is not used. */
@@ -108,17 +112,32 @@ export function hasConsent(
   return area !== undefined && consent[teamId]?.[area] === true
 }
 
+/**
+ * O4 (ADR 0018): the team's opt-in protects its data from leaving the
+ * operator's infrastructure. A model on the operator's own infrastructure may
+ * work for the advisory team (admins, advisors) without it; external models
+ * never. Founders keep their own choice – for them the opt-in always applies.
+ * The organization's matrix applies in every case.
+ */
+export function waivesConsent(provider: Pick<ProviderInfo, 'external'>, role: Role): boolean {
+  return !provider.external && role !== 'founder'
+}
+
 export function filterContext(
   items: readonly ContextItem[],
   matrix: DataMatrix,
   consent: TeamConsent,
+  options: { waiveConsent?: boolean } = {},
 ): FilterResult {
-  const result: FilterResult = { allowed: [], blocked: [] }
+  const result: FilterResult = { allowed: [], blocked: [], waived: [] }
   for (const item of items) {
     if (!matrix[item.dataClass]) result.blocked.push({ item, reason: 'matrix' })
-    else if (item.teamId && !hasConsent(consent, item.teamId, item.area))
-      result.blocked.push({ item, reason: 'consent' })
-    else result.allowed.push(item)
+    else if (item.teamId && !hasConsent(consent, item.teamId, item.area)) {
+      if (options.waiveConsent) {
+        result.allowed.push(item)
+        result.waived.push(item)
+      } else result.blocked.push({ item, reason: 'consent' })
+    } else result.allowed.push(item)
   }
   return result
 }

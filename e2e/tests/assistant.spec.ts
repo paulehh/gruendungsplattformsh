@@ -157,11 +157,17 @@ test('advisors prepare a consultation with the team briefing and keep it as a no
   await page.getByRole('tab', { name: 'Notizen' }).click()
   await expect(page.getByText(/^KI-Briefing vom/).first()).toBeVisible()
 
-  // Without the team's opt-in there is no briefing – and no model call.
+  // Without the team's opt-in a model on the operator's infrastructure still
+  // prepares the briefing for the advisory team (O4) and says what it used.
   await openTeam(page, 'MediTrack')
   await page.getByRole('tab', { name: 'KI-Briefing' }).click()
   await expect(page.getByText('Vom Team freigegeben: keine Bereiche.')).toBeVisible()
+  await expect(page.getByText(/auch Bereiche, die das Team nicht freigegeben hat/)).toBeVisible()
   await page.getByRole('button', { name: 'Briefing erstellen' }).click()
-  await expect(page.getByRole('heading', { name: 'Keine freigegebenen Daten' })).toBeVisible()
+  await expect(
+    page
+      .getByRole('article', { name: 'KI-Briefing' })
+      .getByText(/^Ohne Freigabe des Teams verwendet/),
+  ).toBeVisible({ timeout: 20_000 })
   await expectNoAxeViolations(page, 'team briefing without released data')
 })

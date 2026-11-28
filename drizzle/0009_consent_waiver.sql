@@ -1,0 +1,1 @@
+ALTER TABLE "ai_audit_log" ADD COLUMN "consent_waived" boolean DEFAULT false NOT NULL;

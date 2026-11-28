@@ -311,6 +311,9 @@ const classNames = (classes: string[]) =>
                 <UiBadge v-if="entry.pseudonymized" variant="neutral">{{
                   t('assistant.audit.pseudonymized')
                 }}</UiBadge>
+                <UiBadge v-if="entry.consentWaived" variant="neutral">{{
+                  t('assistant.audit.consentWaived')
+                }}</UiBadge>
               </td>
             </tr>
           </tbody>

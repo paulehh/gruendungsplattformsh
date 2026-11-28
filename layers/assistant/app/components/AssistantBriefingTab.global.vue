@@ -92,6 +92,7 @@ async function create() {
         usedClasses: [],
         blockedClasses: [],
         withheldAreas: [],
+        waivedAreas: [],
         createdAt: new Date().toISOString(),
       }
     } else {
@@ -145,6 +146,9 @@ async function saveNote() {
       <p class="kern-body">
         {{ t('assistant.briefing.notReleased') }} {{ areaNames(notReleased) }}.
       </p>
+      <p v-if="info.waivesConsent && notReleased.length" class="kern-body">
+        {{ t('assistant.briefing.waivesConsent') }}
+      </p>
     </UiAlert>
 
     <div class="ui-row">
@@ -187,6 +191,9 @@ async function saveNote() {
       </p>
       <p v-else-if="briefing.status === 'refused'" class="kern-body">
         {{ t('assistant.briefing.refused') }}
+      </p>
+      <p v-if="briefing.waivedAreas.length" class="kern-body kern-body--small ui-muted">
+        {{ t('assistant.briefing.waived') }} {{ areaNames(briefing.waivedAreas) }}.
       </p>
       <p v-if="briefing.withheldAreas.length" class="kern-body kern-body--small ui-muted">
         {{ t('assistant.briefing.withheld') }} {{ areaNames(briefing.withheldAreas) }}.

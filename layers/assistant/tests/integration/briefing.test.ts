@@ -14,6 +14,7 @@ import type { AiProvider, AiRequest } from '../../server/providers/types'
 import { createTeamBriefing, getBriefingInfo } from '../../server/services/briefing'
 import { updateTeamConsent } from '../../server/services/settings'
 import { registerBuiltinSources } from '../../server/services/builtin-sources'
+import { releaseClasses } from './matrix-fixture'
 
 /**
  * Team briefing for the advisory team (H7) against a real PostgreSQL: built
@@ -120,17 +121,38 @@ describe('team briefing', () => {
     expect([...types]).toEqual(expect.arrayContaining(['team', 'task', 'crm_note']))
   })
 
-  it('asks no model when the team has released nothing', async () => {
+  it('uses unreleased areas on a local model for the advisory team and records it (O4)', async () => {
     // MediTrack has not opted in to any area.
     const local = recordingProvider(false)
-    const before = await auditCount()
     const briefing = await createTeamBriefing(app.db, advisor, env, teams.MediTrack!, {
       provider: local,
     })
-    expect(briefing).toMatchObject({ status: 'no_data', text: '' })
-    expect(briefing.withheldAreas).toEqual(expect.arrayContaining(['tasks', 'advisory']))
-    expect(local.requests).toHaveLength(0)
-    expect(await auditCount()).toBe(before)
+    expect(briefing.status).toBe('complete')
+    expect(briefing.withheldAreas).toEqual([])
+    expect(briefing.waivedAreas).toEqual(expect.arrayContaining(['tasks', 'advisory']))
+    expect(local.requests).toHaveLength(1)
+    expect(await lastAudit()).toMatchObject({ purpose: 'team_briefing', consentWaived: true })
+  })
+
+  it('asks no external model when the team has released nothing', async () => {
+    // The organization releases team data to Mistral – the opt-in of MediTrack still applies.
+    const external = recordingProvider(true)
+    const restore = await releaseClasses(owner.db, advisor.organization.id, 'mistral', [
+      'team_internal',
+      'personal',
+    ])
+    try {
+      const before = await auditCount()
+      const briefing = await createTeamBriefing(app.db, advisor, env, teams.MediTrack!, {
+        provider: external,
+      })
+      expect(briefing).toMatchObject({ status: 'no_data', text: '', waivedAreas: [] })
+      expect(briefing.withheldAreas).toEqual(expect.arrayContaining(['tasks', 'advisory']))
+      expect(external.requests).toHaveLength(0)
+      expect(await auditCount()).toBe(before)
+    } finally {
+      await restore()
+    }
   })
 
   it('keeps notes away from external models unless the organization releases them', async () => {
@@ -165,6 +187,7 @@ describe('team briefing', () => {
       getBriefingInfo(tx, advisor, env, teams.SolarSense!),
     )
     expect(info.provider).toEqual({ id: 'mock', external: false })
+    expect(info.waivesConsent).toBe(true)
     expect(info.consent).toEqual({ readiness: true, tasks: true, ip: false, advisory: true })
   })
 
