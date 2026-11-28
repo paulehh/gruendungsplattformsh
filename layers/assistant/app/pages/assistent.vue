@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import type { ConsentArea } from '#layers/assistant/shared/data-policy'
 import { CONSENT_AREAS, DATA_CLASSES } from '#layers/assistant/shared/data-policy'
+import { readSse } from '#layers/assistant/shared/sse'
 import type {
   AssistantStatusDto,
   ChatMessageDto,
-  ChatResponseDto,
   ConversationDto,
 } from '#layers/assistant/shared/types'
 
@@ -35,6 +35,9 @@ const teamId = ref('')
 const pending = ref(false)
 const failure = ref<string | null>(null)
 const log = ref<HTMLElement | null>(null)
+/** Answer while it is being written; `null` when no answer is under way. */
+const draft = ref<string | null>(null)
+let controller: AbortController | null = null
 
 // "internal" only when neither the answer nor the search leaves the organization.
 const noticeKind = computed(() =>
@@ -73,28 +76,99 @@ async function open(id: string) {
   }
 }
 
+/** Same shape as an API error from `$fetch`, so `useApiError` can translate it. */
+const codeError = (code: string, statusCode?: number) => ({ statusCode, data: { data: { code } } })
+
+async function scrollToEnd() {
+  await nextTick()
+  log.value?.lastElementChild?.scrollIntoView({ block: 'nearest' })
+}
+
+/**
+ * Sends the question and shows the answer while the model writes it
+ * (server-sent events). The partial text stays outside the live region; the
+ * finished answer is added to the log and announced once.
+ */
 async function send() {
   const message = input.value.trim()
   if (!message || pending.value) return
   pending.value = true
   failure.value = null
+  controller = new AbortController()
+  let started = false
+  let answer: ChatMessageDto | null = null
+  let errorCode: string | null = null
   try {
-    const response = await $fetch<ChatResponseDto>('/api/assistant/chat', {
+    const response = await fetch('/api/assistant/chat/stream', {
       method: 'POST',
-      body: { conversationId: conversationId.value, teamId: teamId.value || null, message },
+      headers: { 'content-type': 'application/json', accept: 'text/event-stream' },
+      body: JSON.stringify({
+        conversationId: conversationId.value,
+        teamId: teamId.value || null,
+        message,
+      }),
+      signal: controller.signal,
     })
-    conversationId.value = response.conversationId
-    messages.value = [...messages.value, response.user, response.assistant]
-    input.value = ''
-    await refreshConversations()
-    await nextTick()
-    log.value?.lastElementChild?.scrollIntoView({ block: 'nearest' })
+    if (!response.ok || !response.body) {
+      const body = await response.json().catch(() => null)
+      failure.value = apiError({ statusCode: response.status, data: body })
+      return
+    }
+    await readSse(response.body, ({ event, data }) => {
+      const payload = JSON.parse(data)
+      if (event === 'start') {
+        started = true
+        conversationId.value = payload.conversationId
+        messages.value = [...messages.value, payload.user as ChatMessageDto]
+        input.value = ''
+        draft.value = ''
+      } else if (event === 'delta') {
+        draft.value = (draft.value ?? '') + payload.text
+      } else if (event === 'done') {
+        answer = payload as ChatMessageDto
+      } else if (event === 'error') {
+        errorCode = payload.code
+      }
+    })
+    if (answer) messages.value = [...messages.value, answer]
+    else failure.value = apiError(codeError(errorCode ?? 'unknown'))
   } catch (error) {
-    failure.value = apiError(error)
+    if (controller?.signal.aborted) {
+      // The server stores the partial answer as cancelled; show the same here.
+      if (started) {
+        messages.value = [
+          ...messages.value,
+          {
+            id: `cancelled-${Date.now()}`,
+            role: 'assistant',
+            content: draft.value ?? '',
+            sources: [],
+            escalation: null,
+            blockedClasses: [],
+            status: 'cancelled',
+            createdAt: new Date().toISOString(),
+          },
+        ]
+      }
+    } else {
+      failure.value = apiError(error)
+    }
   } finally {
+    draft.value = null
+    controller = null
     pending.value = false
+    if (started) {
+      await refreshConversations()
+      await scrollToEnd()
+    }
   }
 }
+
+function cancel() {
+  controller?.abort()
+}
+
+onBeforeUnmount(cancel)
 
 async function setConsent(
   team: AssistantStatusDto['teams'][number],
@@ -215,6 +289,12 @@ async function setConsent(
               {{ message.content }}
             </p>
             <UiMarkdown v-else-if="message.content" :source="message.content" />
+            <p v-if="message.status === 'cancelled'" class="kern-body kern-body--small ui-muted">
+              {{ t('assistant.chat.cancelled') }}
+            </p>
+            <p v-else-if="message.status === 'refused'" class="kern-body">
+              {{ t('assistant.chat.refused') }}
+            </p>
 
             <UiAlert
               v-if="message.escalation"
@@ -260,6 +340,21 @@ async function setConsent(
         </ol>
       </div>
 
+      <!-- Not a live region: screen readers hear the finished answer once, from the log. -->
+      <div
+        v-if="draft !== null"
+        class="as-message as-message--assistant"
+        aria-busy="true"
+        data-testid="draft"
+      >
+        <p class="kern-label as-message__author">
+          <UiIcon name="auto-awesome" size="sm" />
+          {{ t('assistant.chat.author.assistant') }}
+        </p>
+        <UiMarkdown v-if="draft" :source="draft" />
+        <p v-else class="kern-body ui-muted">{{ t('assistant.chat.writing') }}</p>
+      </div>
+
       <UiAlert v-if="failure" variant="danger" :title="failure" live="alert" />
 
       <form class="as-form" novalidate @submit.prevent="send">
@@ -272,6 +367,9 @@ async function setConsent(
           required
         />
         <div class="ui-row ui-row--end">
+          <UiButton v-if="pending" variant="secondary" icon="close" @click="cancel">{{
+            t('assistant.chat.cancel')
+          }}</UiButton>
           <UiButton type="submit" icon="send" :loading="pending">{{
             t('assistant.chat.send')
           }}</UiButton>

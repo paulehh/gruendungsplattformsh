@@ -96,6 +96,10 @@ export const aiMessageRole = pgEnum('ai_message_role', ['user', 'assistant'])
 export interface AiMessageMeta {
   escalation?: { reason: string; requestId: string | null }
   blockedClasses?: string[]
+  /** The user stopped the answer; `content` holds what was written until then. */
+  cancelled?: boolean
+  /** The model declined to answer. */
+  refused?: boolean
 }
 
 export const aiMessage = pgTable(
@@ -118,7 +122,7 @@ export const aiMessage = pgTable(
   ],
 )
 
-export const aiAuditStatus = pgEnum('ai_audit_status', ['ok', 'error', 'refused'])
+export const aiAuditStatus = pgEnum('ai_audit_status', ['ok', 'error', 'refused', 'cancelled'])
 
 /**
  * One row per request to a model: who, which provider, which data classes

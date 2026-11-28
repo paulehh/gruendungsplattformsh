@@ -30,6 +30,10 @@
       "input": "Ihre Frage",
       "inputHint": "Zum Beispiel zu Kundeninterviews, Förderprogrammen, Schutzrechten oder dem nächsten Schritt Ihres Vorhabens.",
       "send": "Senden",
+      "cancel": "Antwort abbrechen",
+      "writing": "Der Assistent schreibt …",
+      "cancelled": "Antwort abgebrochen.",
+      "refused": "Der Assistent hat diese Frage nicht beantwortet. Formulieren Sie sie bitte anders oder wenden Sie sich an Ihr Beratungsteam.",
       "empty": {
         "title": "Womit kann ich helfen?",
         "text": "Stellen Sie eine Frage oder wählen Sie ein Beispiel. Antworten stützen sich auf die Wissensdatenbank Ihrer Organisation."
@@ -163,7 +167,8 @@
       "statuses": {
         "ok": "erfolgreich",
         "error": "Fehler",
-        "refused": "abgelehnt"
+        "refused": "abgelehnt",
+        "cancelled": "abgebrochen"
       },
       "empty": {
         "title": "Noch keine KI-Anfragen",
@@ -201,6 +206,7 @@
     "ai_unavailable": "Das KI-Modell ist gerade nicht erreichbar. Bitte versuchen Sie es später erneut.",
     "ai_misconfigured": "Das KI-Modell ist nicht korrekt eingerichtet. Bitte informieren Sie die Administrator:innen.",
     "ai_rate_limited": "Das KI-Modell ist gerade ausgelastet. Bitte versuchen Sie es in einer Minute erneut.",
+    "ai_cancelled": "Die Anfrage wurde abgebrochen.",
     "ai_provider_not_configured": "Dieses Modell ist in der Serverkonfiguration nicht eingerichtet.",
     "ai_embedding_knowledge_blocked": "Das Verfahren für die semantische Suche braucht die Freigabe der Datenklasse „Wissensdatenbank“. Geben Sie sie frei oder wählen Sie ein anderes Verfahren.",
     "jobs_unavailable": "Hintergrundjobs laufen auf diesem Server nicht. Bitte versuchen Sie es später erneut."

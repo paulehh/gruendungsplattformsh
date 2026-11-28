@@ -48,6 +48,7 @@ function toMessageDto(row: MessageRow): ChatMessageDto {
           }
         : null,
     blockedClasses: (row.meta.blockedClasses ?? []) as DataClass[],
+    status: row.meta.cancelled ? 'cancelled' : row.meta.refused ? 'refused' : 'complete',
     createdAt: row.createdAt.toISOString(),
   }
 }
@@ -120,6 +121,15 @@ export interface ChatOptions {
   provider?: AiProvider
   /** Test seam: embedding provider for the hybrid retrieval. */
   embedder?: EmbeddingProvider
+  /** Streaming: called once the question is stored, before the model is asked. */
+  onStart?: (start: { conversationId: string; user: ChatMessageDto }) => void
+  /** Streaming: called with each piece of the answer as it is written. */
+  onText?: (delta: string) => void
+  /**
+   * Stops the answer (the user cancelled or went away). What was written until
+   * then is stored as the answer, marked as cancelled.
+   */
+  signal?: AbortSignal
 }
 
 /**
@@ -212,6 +222,10 @@ export async function chat(
       slugs,
     }
   })
+  options.onStart?.({
+    conversationId: prepared.conversation.id,
+    user: toMessageDto(prepared.userMessage),
+  })
 
   // --- 2. Escalation: decided by rules, before and independent of the model ---------------
   let escalation: Escalation | null = null
@@ -246,8 +260,13 @@ export async function chat(
 
   // --- 3. Model call through the policy-checked gateway --------------------------------------
   let text = ''
-  let sources: SourceDto[] = []
+  let partial = ''
+  let refused = false
+  let cancelled = false
+  // What passed the policy – known from `build`, so also after a cancel.
+  let sent: ContextItem[] = []
   let blockedClasses: DataClass[] = []
+  const onText = options.onText
   try {
     const result = await runAi(db, ctx, env, {
       purpose: 'chat',
@@ -256,7 +275,15 @@ export async function chat(
       escalated: Boolean(escalation),
       provider: options.provider,
       maxTokens: 1500,
+      signal: options.signal,
+      onText: onText
+        ? (delta) => {
+            partial += delta
+            onText(delta)
+          }
+        : undefined,
       build: (allowed) => {
+        sent = allowed
         const rendered = renderContext(allowed)
         const messages: AiMessage[] = [
           ...prepared.history.map((row) => ({ role: row.role, content: row.content })),
@@ -277,19 +304,27 @@ export async function chat(
         }
       },
     })
-    text = result.refused ? '' : result.text
+    refused = result.refused
+    text = refused ? '' : result.text
     blockedClasses = result.blockedClasses
-    sources = result.allowed
-      .filter((item) => item.dataClass === 'knowledge')
-      .map((item) => ({
-        articleId: item.ref.id,
-        slug: prepared.slugs.get(item.ref.id) ?? '',
-        title: item.title,
-      }))
   } catch (error) {
-    // If the model is down but the matter was handed over, the user still gets that answer.
-    if (!(error instanceof DomainError) || !escalation) throw error
+    if (error instanceof DomainError && error.code === 'ai_cancelled') {
+      cancelled = true
+      text = partial
+    } else if (error instanceof DomainError && escalation) {
+      // The model is down but the matter was handed over: the user still gets that answer.
+      sent = []
+    } else {
+      throw error
+    }
   }
+  const sources: SourceDto[] = sent
+    .filter((item) => item.dataClass === 'knowledge')
+    .map((item) => ({
+      articleId: item.ref.id,
+      slug: prepared.slugs.get(item.ref.id) ?? '',
+      title: item.title,
+    }))
 
   // --- 4. Store the answer -----------------------------------------------------------------
   const assistantMessage = await withTenant(db, ctx.scope, async (tx) => {
@@ -304,6 +339,8 @@ export async function chat(
         meta: {
           ...(escalation ? { escalation: { reason: escalation.reason, requestId } } : {}),
           ...(blockedClasses.length ? { blockedClasses } : {}),
+          ...(cancelled ? { cancelled } : {}),
+          ...(refused ? { refused } : {}),
         },
       })
       .returning()

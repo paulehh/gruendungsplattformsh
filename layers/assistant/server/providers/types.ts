@@ -39,12 +39,26 @@ export interface AiResponse {
   refused: boolean
 }
 
+export interface AiStreamOptions {
+  /** Called with each piece of text as the model writes it. */
+  onText(delta: string): void
+  /** Aborts the request; the provider then throws `ai_cancelled`. */
+  signal?: AbortSignal
+}
+
 export interface AiProvider {
   info: ProviderInfo
   generate(request: AiRequest): Promise<AiResponse>
+  /**
+   * Same as `generate`, but hands out the text while it is written. The
+   * resolved response holds the complete text (empty on a refusal).
+   * Providers without it are called with `generate` (one piece at the end).
+   */
+  stream?(request: AiRequest, options: AiStreamOptions): Promise<AiResponse>
 }
 
-export type AiProviderErrorCode = 'ai_unavailable' | 'ai_misconfigured' | 'ai_rate_limited'
+export type AiProviderErrorCode =
+  'ai_unavailable' | 'ai_misconfigured' | 'ai_rate_limited' | 'ai_cancelled'
 
 /** Failure of a provider, already classified for the caller. */
 export class AiProviderError extends Error {

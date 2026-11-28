@@ -40,6 +40,8 @@ const schema = z.object({
   MISTRAL_MODEL: z.string().default('mistral-large-latest'),
   ANTHROPIC_API_KEY: optional,
   ANTHROPIC_MODEL: z.string().default('claude-opus-5-5'),
+  /** Pause between the words of a streamed demo answer (ms), so streaming is visible. */
+  AI_MOCK_STREAM_DELAY_MS: z.coerce.number().int().min(0).max(1000).default(25),
 
   /** Semantic search (ADR 0016): `mock`, `local`, `mistral` or `none`. */
   AI_DEFAULT_EMBEDDING_PROVIDER: z.string().default('mock'),

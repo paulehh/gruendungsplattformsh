@@ -3,9 +3,10 @@ import { expect, test } from '@playwright/test'
 import { expectNoAxeViolations, hydrated, signIn } from './helpers'
 
 /**
- * AI features in the browser: the semantic search (indexing by the admin,
- * hits with other wording in the knowledge base) and the audit log. Runs with
- * the demo model and the demo embedding – no AI service is called.
+ * AI features in the browser: streamed chat answers with cancel, the semantic
+ * search (indexing by the admin, hits with other wording in the knowledge
+ * base) and the audit log. Runs with the demo model and the demo embedding –
+ * no AI service is called.
  */
 const ADMIN = 'admin@nordstadt.example'
 const FOUNDER = 'team@nordstadt.example' // Lena Hoffmann, SolarSense
@@ -68,4 +69,45 @@ test('admin indexes the knowledge base, founders find articles with other wordin
   })
   await expect(hit.getByText('Gefunden über ähnliche Bedeutung', { exact: false })).toBeVisible()
   await expectNoAxeViolations(page, 'knowledge search with semantic hits')
+})
+
+test('founders see the answer while it is written and can stop it', async ({ page }) => {
+  await signIn(page, FOUNDER)
+  await open(page, '/assistent')
+  await expectNoAxeViolations(page, 'assistant without conversation')
+
+  const question = page.getByLabel('Ihre Frage')
+  const draft = page.getByTestId('draft')
+  const log = page.getByRole('log', { name: 'Verlauf der Unterhaltung' })
+
+  await question.fill('Wie bereite ich Kundeninterviews vor?')
+  await page.getByRole('button', { name: 'Senden' }).click()
+  // The question is stored and shown at once, the answer grows below it.
+  await expect(log.getByText('Wie bereite ich Kundeninterviews vor?')).toBeVisible()
+  await expect(question).toHaveValue('')
+  await expect(draft.getByText('In der Wissensdatenbank finde ich', { exact: false })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Antwort abbrechen' })).toBeVisible()
+  await expect(draft).toBeHidden({ timeout: 20_000 })
+  await expect(
+    log.getByText('In der Wissensdatenbank finde ich dazu Folgendes', { exact: false }),
+  ).toBeVisible()
+  await expect(log.getByRole('link', { name: /interview/i }).first()).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Antwort abbrechen' })).toBeHidden()
+  await expectNoAxeViolations(page, 'assistant with a streamed answer')
+
+  await question.fill('Welche Finanzierungsformen gibt es für uns?')
+  await page.getByRole('button', { name: 'Senden' }).click()
+  await expect(draft.getByText('In der Wissensdatenbank finde ich', { exact: false })).toBeVisible()
+  await page.getByRole('button', { name: 'Antwort abbrechen' }).click()
+  await expect(log.getByText('Antwort abgebrochen.')).toBeVisible()
+  await expect(draft).toBeHidden()
+
+  // The server kept the partial answer as well.
+  await open(page, '/assistent')
+  await page
+    .getByRole('complementary', { name: 'Bisherige Unterhaltungen' })
+    .getByRole('button', { name: /^Wie bereite ich Kundeninterviews vor\?/ })
+    .click()
+  await expect(log.getByText('Antwort abgebrochen.')).toBeVisible()
+  await expect(log.getByText('Welche Finanzierungsformen gibt es für uns?')).toBeVisible()
 })

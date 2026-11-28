@@ -62,6 +62,7 @@ export function createProvider(env: Env, id: ProviderId): AiProvider {
         info,
         baseUrl: env.AI_LOCAL_BASE_URL!,
         apiKey: env.AI_LOCAL_API_KEY,
+        streamUsage: true,
       })
     case 'mistral':
       return createOpenAiCompatibleProvider({
@@ -72,6 +73,6 @@ export function createProvider(env: Env, id: ProviderId): AiProvider {
     case 'anthropic':
       return createAnthropicProvider({ apiKey: env.ANTHROPIC_API_KEY!, model: env.ANTHROPIC_MODEL })
     default:
-      return createMockProvider()
+      return createMockProvider({ delayMs: env.AI_MOCK_STREAM_DELAY_MS })
   }
 }

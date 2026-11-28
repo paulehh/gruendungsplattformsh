@@ -1,5 +1,5 @@
 import Anthropic from '@anthropic-ai/sdk'
-import type { AiProvider, AiRequest, AiResponse } from './types'
+import type { AiProvider, AiRequest, AiResponse, AiStreamOptions } from './types'
 import { AiProviderError } from './types'
 
 /**
@@ -13,54 +13,107 @@ const SERVER_SIDE_FALLBACK = new Set([
   'claude-opus-5',
   'claude-sonnet-5-5',
 ])
+const FALLBACK_BETA = 'server-side-fallback-2026-07-01'
 
-/** Claude API adapter on the official SDK. */
-export function createAnthropicProvider(options: { apiKey: string; model: string }): AiProvider {
-  const client = new Anthropic({ apiKey: options.apiKey })
+interface FinalMessage {
+  model: string
+  stop_reason: string | null
+  content: Array<{ type: string; text?: string }>
+  usage: { input_tokens: number; output_tokens: number }
+}
+
+/**
+ * Check the stop reason before reading content: a refusal of the whole chain
+ * (fallback included) has no usable answer – partial streamed text is
+ * discarded as well.
+ */
+function toResponse(message: FinalMessage): AiResponse {
+  const refused = message.stop_reason === 'refusal'
+  let text = ''
+  for (const block of message.content) {
+    if (block.type === 'text' && block.text) text += block.text
+  }
+  return {
+    text: refused ? '' : text,
+    model: message.model,
+    inputTokens: message.usage.input_tokens,
+    outputTokens: message.usage.output_tokens,
+    refused,
+  }
+}
+
+function classify(error: unknown, signal?: AbortSignal): never {
+  if (error instanceof Anthropic.APIUserAbortError || signal?.aborted) {
+    throw new AiProviderError('ai_cancelled', 'aborted')
+  }
+  if (
+    error instanceof Anthropic.AuthenticationError ||
+    error instanceof Anthropic.PermissionDeniedError
+  ) {
+    throw new AiProviderError('ai_misconfigured', `HTTP ${error.status}`)
+  }
+  if (error instanceof Anthropic.RateLimitError)
+    throw new AiProviderError('ai_rate_limited', 'HTTP 429')
+  if (error instanceof Anthropic.APIConnectionError)
+    throw new AiProviderError('ai_unavailable', 'connection failed')
+  if (error instanceof Anthropic.APIError)
+    throw new AiProviderError('ai_unavailable', `HTTP ${error.status}`)
+  throw error
+}
+
+/** Claude API adapter on the official SDK. `fetch` is a test seam. */
+export function createAnthropicProvider(options: {
+  apiKey: string
+  model: string
+  fetch?: typeof fetch
+}): AiProvider {
+  const client = new Anthropic({ apiKey: options.apiKey, fetch: options.fetch })
+  const withFallback = SERVER_SIDE_FALLBACK.has(options.model)
+  const paramsOf = (request: AiRequest) => ({
+    model: options.model,
+    max_tokens: request.maxTokens ?? 16000,
+    system: request.system,
+    messages: request.messages,
+  })
+
   return {
     info: { id: 'anthropic', model: options.model, external: true, configured: true },
+
     async generate(request: AiRequest): Promise<AiResponse> {
-      const params = {
-        model: options.model,
-        max_tokens: request.maxTokens ?? 16000,
-        system: request.system,
-        messages: request.messages,
-      }
       try {
-        const response = SERVER_SIDE_FALLBACK.has(options.model)
+        const response = withFallback
           ? await client.beta.messages.create({
-              ...params,
-              betas: ['server-side-fallback-2026-07-01'],
+              ...paramsOf(request),
+              betas: [FALLBACK_BETA],
               fallbacks: 'default',
             })
-          : await client.messages.create(params)
-        // Check the stop reason before reading content: a refusal has no usable answer.
-        const refused = response.stop_reason === 'refusal'
-        let text = ''
-        for (const block of response.content) {
-          if (block.type === 'text') text += block.text
-        }
-        return {
-          text: refused ? '' : text,
-          model: response.model,
-          inputTokens: response.usage.input_tokens,
-          outputTokens: response.usage.output_tokens,
-          refused,
-        }
+          : await client.messages.create(paramsOf(request))
+        return toResponse(response)
       } catch (error) {
-        if (
-          error instanceof Anthropic.AuthenticationError ||
-          error instanceof Anthropic.PermissionDeniedError
-        ) {
-          throw new AiProviderError('ai_misconfigured', `HTTP ${error.status}`)
+        classify(error)
+      }
+    },
+
+    /**
+     * Streams the text. With a server-side fallback a decline mid-stream keeps
+     * the partial text and the fallback model continues on the same stream;
+     * only a refusal of the whole chain ends without an answer.
+     */
+    async stream(request: AiRequest, { onText, signal }: AiStreamOptions): Promise<AiResponse> {
+      try {
+        if (withFallback) {
+          const stream = client.beta.messages.stream(
+            { ...paramsOf(request), betas: [FALLBACK_BETA], fallbacks: 'default' },
+            { signal },
+          )
+          stream.on('text', (delta) => onText(delta))
+          return toResponse(await stream.finalMessage())
         }
-        if (error instanceof Anthropic.RateLimitError)
-          throw new AiProviderError('ai_rate_limited', 'HTTP 429')
-        if (error instanceof Anthropic.APIConnectionError)
-          throw new AiProviderError('ai_unavailable', 'connection failed')
-        if (error instanceof Anthropic.APIError)
-          throw new AiProviderError('ai_unavailable', `HTTP ${error.status}`)
-        throw error
+        const stream = client.messages.stream(paramsOf(request), { signal })
+        stream.on('text', (delta) => onText(delta))
+        return toResponse(await stream.finalMessage())
+      } catch (error) {
+        classify(error, signal)
       }
     },
   }

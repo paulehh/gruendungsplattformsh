@@ -12,10 +12,13 @@ import type {
   TeamConsent,
 } from '../../shared/data-policy'
 import { classesOf, filterContext, resolveMatrix } from '../../shared/data-policy'
+import type { aiAuditStatus } from '../db/schema'
 import { aiAuditLog, aiDataPolicy, aiSettings, aiTeamConsent } from '../db/schema'
 import { createProvider, resolveProviderId } from '../providers'
-import type { AiMessage, AiProvider, MockHint } from '../providers/types'
+import type { AiMessage, AiProvider, AiRequest, AiResponse, MockHint } from '../providers/types'
 import { AiProviderError } from '../providers/types'
+
+type AiAuditStatus = (typeof aiAuditStatus.enumValues)[number]
 
 export interface PromptRef {
   id: string
@@ -35,6 +38,13 @@ export interface AiRunInput {
   escalated?: boolean
   /** Test seam: use this provider instead of the organization's. */
   provider?: AiProvider
+  /**
+   * Streams the answer: called with each piece of text as it is written.
+   * Providers without streaming deliver the whole text as one piece.
+   */
+  onText?: (delta: string) => void
+  /** Aborts the model call: `runAi` then throws `ai_cancelled` (audit status `cancelled`). */
+  signal?: AbortSignal
 }
 
 export interface AiRunResult {
@@ -97,7 +107,7 @@ export async function runAi(
 
   const startedAt = Date.now()
   const audit = (
-    status: 'ok' | 'error' | 'refused',
+    status: AiAuditStatus,
     model: string,
     tokens: { input: number | null; output: number | null },
   ) =>
@@ -122,13 +132,15 @@ export async function runAi(
       }),
     )
 
+  const request: AiRequest = {
+    system: input.prompt.text,
+    messages,
+    maxTokens: input.maxTokens,
+    hint,
+  }
   try {
-    const response = await provider.generate({
-      system: input.prompt.text,
-      messages,
-      maxTokens: input.maxTokens,
-      hint,
-    })
+    if (input.signal?.aborted) throw new AiProviderError('ai_cancelled', 'aborted')
+    const response = await call(provider, request, input.onText, input.signal)
     await audit(response.refused ? 'refused' : 'ok', response.model, {
       input: response.inputTokens,
       output: response.outputTokens,
@@ -142,10 +154,36 @@ export async function runAi(
       blockedClasses,
     }
   } catch (error) {
-    await audit('error', provider.info.model, { input: null, output: null })
+    const cancelled = error instanceof AiProviderError && error.code === 'ai_cancelled'
+    await audit(cancelled ? 'cancelled' : 'error', provider.info.model, {
+      input: null,
+      output: null,
+    })
     if (error instanceof AiProviderError) {
-      throw new DomainError(error.code, error.code === 'ai_rate_limited' ? 429 : 502)
+      throw new DomainError(error.code, ERROR_STATUS[error.code])
     }
     throw error
   }
+}
+
+/** HTTP status per provider failure; 499 = the client went away (nginx convention). */
+const ERROR_STATUS: Record<AiProviderError['code'], number> = {
+  ai_unavailable: 502,
+  ai_misconfigured: 502,
+  ai_rate_limited: 429,
+  ai_cancelled: 499,
+}
+
+async function call(
+  provider: AiProvider,
+  request: AiRequest,
+  onText: ((delta: string) => void) | undefined,
+  signal: AbortSignal | undefined,
+): Promise<AiResponse> {
+  if (!onText) return provider.generate(request)
+  if (provider.stream) return provider.stream(request, { onText, signal })
+  const response = await provider.generate(request)
+  if (signal?.aborted) throw new AiProviderError('ai_cancelled', 'aborted')
+  if (!response.refused && response.text) onText(response.text)
+  return response
 }

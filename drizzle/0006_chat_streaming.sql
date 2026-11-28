@@ -1,0 +1,1 @@
+ALTER TYPE "public"."ai_audit_status" ADD VALUE 'cancelled';

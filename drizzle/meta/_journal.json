@@ -43,6 +43,13 @@
       "when": 1795897365175,
       "tag": "0005_semantic_search",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1795898480147,
+      "tag": "0006_chat_streaming",
+      "breakpoints": true
     }
   ]
 }

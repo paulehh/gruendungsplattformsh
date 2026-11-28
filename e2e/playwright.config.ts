@@ -61,6 +61,8 @@ export default defineConfig({
       // The tests sign in many times from one address.
       AUTH_RATE_LIMIT_MAX: '1000',
       AI_DEFAULT_PROVIDER: 'mock',
+      // Slow enough to see the answer being written and to stop it.
+      AI_MOCK_STREAM_DELAY_MS: '40',
       STORAGE_FS_PATH: '.data/storage-e2e',
     },
   },

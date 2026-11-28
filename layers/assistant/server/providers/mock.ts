@@ -1,4 +1,5 @@
-import type { AiProvider, AiRequest, AiResponse } from './types'
+import type { AiProvider, AiRequest, AiResponse, AiStreamOptions } from './types'
+import { AiProviderError } from './types'
 
 const MODEL = 'mock-1'
 
@@ -13,24 +14,51 @@ function firstSentences(text: string, count: number): string {
 /**
  * Deterministic stand-in for a language model: answers from the structured
  * context only. Runs in-process, so no data leaves the application.
+ * `delayMs` is the pause between streamed words (0 in tests).
  */
-export function createMockProvider(): AiProvider {
+export function createMockProvider(options: { delayMs?: number } = {}): AiProvider {
+  const delayMs = options.delayMs ?? 0
+  const respond = (request: AiRequest): AiResponse => {
+    const text = answer(request)
+    const inputLength =
+      request.system.length +
+      request.messages.reduce((sum, message) => sum + message.content.length, 0)
+    return {
+      text,
+      model: MODEL,
+      inputTokens: Math.ceil(inputLength / 4),
+      outputTokens: Math.ceil(text.length / 4),
+      refused: false,
+    }
+  }
   return {
     info: { id: 'mock', model: MODEL, external: false, configured: true },
     async generate(request: AiRequest): Promise<AiResponse> {
-      const text = answer(request)
-      const inputLength =
-        request.system.length +
-        request.messages.reduce((sum, message) => sum + message.content.length, 0)
-      return {
-        text,
-        model: MODEL,
-        inputTokens: Math.ceil(inputLength / 4),
-        outputTokens: Math.ceil(text.length / 4),
-        refused: false,
+      return respond(request)
+    },
+    async stream(request: AiRequest, { onText, signal }: AiStreamOptions): Promise<AiResponse> {
+      const response = respond(request)
+      for (const piece of response.text.match(/\S+\s*|\s+/g) ?? []) {
+        if (signal?.aborted) throw new AiProviderError('ai_cancelled', 'aborted')
+        onText(piece)
+        if (delayMs > 0) await pause(delayMs, signal)
       }
+      if (signal?.aborted) throw new AiProviderError('ai_cancelled', 'aborted')
+      return response
     },
   }
+}
+
+function pause(ms: number, signal?: AbortSignal): Promise<void> {
+  return new Promise((resolve) => {
+    const timer = setTimeout(done, ms)
+    signal?.addEventListener('abort', done, { once: true })
+    function done() {
+      clearTimeout(timer)
+      signal?.removeEventListener('abort', done)
+      resolve()
+    }
+  })
 }
 
 function answer(request: AiRequest): string {

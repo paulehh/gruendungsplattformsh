@@ -30,6 +30,8 @@ export interface ChatMessageDto {
   escalation: { reason: EscalationReason; requestCreated: boolean } | null
   /** Data classes that were available but not used because of policy or missing opt-in. */
   blockedClasses: DataClass[]
+  /** `cancelled`: stopped by the user (partial text); `refused`: the model declined. */
+  status: 'complete' | 'cancelled' | 'refused'
   createdAt: string
 }
 
@@ -107,6 +109,6 @@ export interface AiAuditEntryDto {
   inputTokens: number | null
   outputTokens: number | null
   durationMs: number
-  status: 'ok' | 'error' | 'refused'
+  status: 'ok' | 'error' | 'refused' | 'cancelled'
   escalated: boolean
 }

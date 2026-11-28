@@ -23,6 +23,7 @@ jeden KI-Aufruf der Plattform.
 | Embedding-Tor, Indexierung der Wissensdatenbank                   | `server/services/embeddings.ts`, Job in `server/plugins/knowledge-index.ts`   |
 | Registry der Kontextquellen                                       | `server/services/context-sources.ts` (Module melden sich per Nitro-Plugin an) |
 | Chat (Abruf, Kontext, Eskalation)                                 | `server/services/chat.ts`                                                     |
+| Chat als Stream (Server-Sent Events, Abbruch)                     | `server/api/assistant/chat/stream.post.ts`, Parser `shared/sse.ts`            |
 | Einstellungen, Opt-in, Audit-Liste                                | `server/services/settings.ts`                                                 |
 | Prompts (versioniert)                                             | `server/prompts/`                                                             |
 | Seiten                                                            | `/assistent`, `/admin/ki`                                                     |
@@ -39,8 +40,20 @@ gefundenen Quellen zusammenfasst.
 oder Mistral (`MISTRAL_EMBEDDING_MODEL`, Standard `mistral-embed`); Voreinstellung
 `AI_DEFAULT_EMBEDDING_PROVIDER` (`mock`, `local`, `mistral`, `none`). Claude bietet keine Embeddings an.
 
-Geprüft gegen echte Dienste: der lokale Embedding-Adapter mit `bge-m3` über Ollama (Session 4). Die
-Adapter für Mistral und Claude sind weiterhin nur mit Test-Providern geprüft.
+Geprüft gegen echte Dienste: der lokale Embedding-Adapter mit `bge-m3` und das Streaming des
+OpenAI-kompatiblen Adapters mit `ministral-3:8b`, beide über Ollama (Session 4). Die Adapter für Mistral
+und Claude sind weiterhin nur mit Test-Providern geprüft (Claude über den `fetch`-Haken des SDK).
+
+## Streaming
+
+Die Oberfläche fragt `POST /api/assistant/chat/stream` und bekommt Server-Sent Events: `start`
+(Unterhaltung und gespeicherte Frage), `delta` (Textstück), `done` (gespeicherte Antwort) oder `error`
+(`{ code }`). Alle Provider streamen; Claude mit serverseitigem Fallback (ein Wechsel mitten im Stream
+behält den bisherigen Text, eine Ablehnung der ganzen Kette verwirft ihn). „Antwort abbrechen“ oder ein
+geschlossener Tab beendet den Modellaufruf: Die Teilantwort wird als `cancelled` gespeichert, der
+Audit-Eintrag erhält den Status „abgebrochen“. Der wachsende Text steht außerhalb der Live-Region;
+Screenreader hören die fertige Antwort einmal. `AI_MOCK_STREAM_DELAY_MS` verlangsamt das Demo-Modell,
+damit das Streaming sichtbar ist. `POST /api/assistant/chat` antwortet weiterhin in einem Stück.
 
 ## Neue Kontextquelle anmelden
 
@@ -55,4 +68,4 @@ registerAiContextSource({
 Ein neuer Bereich braucht einen Eintrag in `CONSENT_AREAS` und Texte unter `assistant.consent.area`.
 Bereiche heute: `readiness`, `tasks`, `ip` (Schutzrechte, Datenklasse `ip_confidential`, seit Session 3).
 
-Offene Punkte: Epic H in `BACKLOG.md` (Streaming, Embeddings, Digest, News, Pseudonymisierung), Frage O3.
+Offene Punkte: Epic H in `BACKLOG.md` (Digest, News, Pseudonymisierung).
