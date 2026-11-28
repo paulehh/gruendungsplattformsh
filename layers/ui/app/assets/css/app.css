@@ -169,8 +169,15 @@ body {
   display: flex;
   align-items: stretch;
 }
+/* The navigation stays below the sticky header instead of scrolling under it
+   (links half hidden behind the header are too small targets, WCAG 2.5.8). */
 .gp-nav {
   flex: none;
+  position: sticky;
+  top: var(--gp-header-height);
+  align-self: flex-start;
+  height: calc(100vh - var(--gp-header-height));
+  overflow-y: auto;
   width: var(--gp-nav-width);
   padding: var(--kern-metric-space-default);
   background: var(--kern-color-layout-background-default);
@@ -309,6 +316,7 @@ body {
     inset: var(--gp-header-height) 0 0 0;
     z-index: 15;
     width: 100%;
+    height: auto;
     overflow-y: auto;
   }
   .gp-nav--open {
