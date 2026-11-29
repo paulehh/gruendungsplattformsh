@@ -10,6 +10,10 @@ export default defineModule({
   toggleable: false,
   defaultEnabled: true,
   permissions: {
+    'core.account.manage': {
+      rule: rules.everyone,
+      description: 'Eigenes Konto: Name, Passwort, Zwei-Faktor-Anmeldung, Organisation wechseln',
+    },
     'core.team.read': {
       rule: rules.advisorsAndOwnTeam,
       description: 'Gründungsteams ansehen (Gründer:innen: nur das eigene Team)',

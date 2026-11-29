@@ -14,6 +14,8 @@ const email = ref('')
 const password = ref('')
 const pending = ref(false)
 const failed = ref<'credentials' | 'rate_limited' | 'no_membership' | null>(null)
+/** Back from „Neues Passwort“: the new password works, every old session ended. */
+const passwordChanged = computed(() => route.query.passwort === 'neu')
 
 const { data: demo } = await useFetch<{
   enabled: boolean
@@ -55,6 +57,15 @@ function useDemoAccount(account: DemoAccount) {
     </div>
 
     <UiAlert
+      v-if="passwordChanged && !failed"
+      variant="success"
+      :title="$t('ui.login.passwordChanged.title')"
+      live="status"
+    >
+      <p class="kern-body">{{ $t('ui.login.passwordChanged.text') }}</p>
+    </UiAlert>
+
+    <UiAlert
       v-if="failed"
       variant="danger"
       :title="$t(`ui.login.errors.${failed}.title`)"
@@ -82,6 +93,9 @@ function useDemoAccount(account: DemoAccount) {
         $t('ui.login.submit')
       }}</UiButton>
     </form>
+    <p class="kern-body">
+      <NuxtLink to="/passwort-vergessen" class="kern-link">{{ $t('ui.login.forgot') }}</NuxtLink>
+    </p>
 
     <UiCard
       v-if="demo?.enabled"

@@ -43,7 +43,22 @@ export const taskListQuerySchema = z.object({
 
 export const roleSchema = z.enum(ROLES)
 
-export const passwordSchema = z.string().min(10).max(128)
+/** Password rules – the same for invitations, reset, change and Better Auth itself. */
+export const MIN_PASSWORD_LENGTH = 10
+export const MAX_PASSWORD_LENGTH = 128
+
+export const passwordSchema = z.string().min(MIN_PASSWORD_LENGTH).max(MAX_PASSWORD_LENGTH)
+
+/** Own account (`/konto`): the display name is the only field a person edits there. */
+export const accountUpdateSchema = z.object({ name: z.string().trim().min(1).max(120) })
+export type AccountUpdateInput = z.output<typeof accountUpdateSchema>
+
+export interface AccountDto {
+  name: string
+  email: string
+  /** `false` for accounts that only sign in through single sign-on. */
+  hasPassword: boolean
+}
 
 export interface TaskDto {
   id: string

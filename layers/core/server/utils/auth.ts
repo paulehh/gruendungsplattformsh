@@ -1,9 +1,9 @@
 import { betterAuth } from 'better-auth'
 import { drizzleAdapter } from 'better-auth/adapters/drizzle'
 import { account, session, user, verification } from '../db/schema'
+import { MAX_PASSWORD_LENGTH, MIN_PASSWORD_LENGTH } from '../../shared/schemas'
 import { useEnv } from '../env'
-
-export const MIN_PASSWORD_LENGTH = 10
+import { buildPasswordResetMail, PASSWORD_RESET_VALID_SECONDS } from '../services/auth-mail'
 
 function createAuth() {
   const env = useEnv()
@@ -13,6 +13,16 @@ function createAuth() {
     basePath: '/api/auth',
     secret: env.BETTER_AUTH_SECRET,
     trustedOrigins: [env.APP_URL],
+    // Name changes go through /api/account (validated, no image URL); e-mail
+    // addresses are managed by the organization; deleting a person happens
+    // through the admin (I9) so that the history is anonymized properly.
+    disabledPaths: [
+      '/update-user',
+      '/change-email',
+      '/delete-user',
+      '/delete-user/callback',
+      '/sign-up/email',
+    ],
     database: drizzleAdapter(useDb(), {
       provider: 'pg',
       schema: { user, session, account, verification },
@@ -22,12 +32,24 @@ function createAuth() {
       // Accounts are only created through invitations (see services/users.ts).
       disableSignUp: true,
       minPasswordLength: MIN_PASSWORD_LENGTH,
+      maxPasswordLength: MAX_PASSWORD_LENGTH,
+      resetPasswordTokenExpiresIn: PASSWORD_RESET_VALID_SECONDS,
+      // Whoever reset the password may have done so because the old one leaked.
+      revokeSessionsOnPasswordReset: true,
       sendResetPassword: async ({ user: recipient, url }) => {
-        await sendMail({
-          to: recipient.email,
-          subject: 'Passwort zurücksetzen – Gründungsplattform',
-          text: `Hallo ${recipient.name},\n\nüber diesen Link können Sie ein neues Passwort vergeben:\n${url}\n\nWenn Sie das nicht angefordert haben, können Sie diese E-Mail ignorieren.`,
-        })
+        // Not awaited: the answer must not take longer for existing addresses
+        // than for unknown ones (no account enumeration via timing).
+        sendMail(buildPasswordResetMail({ to: recipient.email, name: recipient.name, link: url }))
+          .then(() => logger.info('auth.password_reset_requested', { userId: recipient.id }))
+          .catch((error: unknown) =>
+            logger.error('auth.password_reset_mail_failed', {
+              userId: recipient.id,
+              error: error instanceof Error ? error.name : 'unknown',
+            }),
+          )
+      },
+      onPasswordReset: async ({ user: changed }) => {
+        logger.info('auth.password_reset', { userId: changed.id })
       },
     },
     session: {

@@ -60,6 +60,15 @@
         "all": "Alle Aufgaben anzeigen",
         "empty": "Aktuell gibt es keine offenen Aufgaben."
       }
+    },
+    "mail": {
+      "passwordReset": {
+        "subject": "Neues Passwort für die Gründungsplattform",
+        "greeting": "Guten Tag {name},",
+        "intro": "Sie haben ein neues Passwort für die Gründungsplattform angefordert. Über diesen Link vergeben Sie es:",
+        "validity": "Der Link ist eine Stunde gültig und kann nur einmal verwendet werden.",
+        "ignore": "Wenn Sie das nicht angefordert haben, können Sie diese E-Mail ignorieren – Ihr Passwort bleibt dann unverändert."
+      }
     }
   },
   "errors": {
@@ -74,7 +83,16 @@
     "module_disabled": "Dieses Modul ist für Ihre Organisation nicht aktiviert.",
     "csrf_rejected": "Die Anfrage wurde aus Sicherheitsgründen abgelehnt.",
     "no_membership": "Ihr Konto hat keinen aktiven Zugang zu einer Organisation.",
-    "team_not_archived": "Nur archivierte Teams lassen sich löschen. Bitte archivieren Sie das Team zuerst."
+    "team_not_archived": "Nur archivierte Teams lassen sich löschen. Bitte archivieren Sie das Team zuerst.",
+    "auth_unauthorized": "Ihre Sitzung ist abgelaufen. Bitte melden Sie sich erneut an.",
+    "auth_invalid_password": "Das Passwort stimmt nicht.",
+    "auth_invalid_email_or_password": "E-Mail-Adresse oder Passwort stimmen nicht.",
+    "auth_password_too_short": "Das Passwort muss mindestens 10 Zeichen lang sein.",
+    "auth_password_too_long": "Das Passwort darf höchstens 128 Zeichen lang sein.",
+    "auth_invalid_token": "Der Link ist ungültig oder abgelaufen. Bitte fordern Sie einen neuen an.",
+    "auth_credential_account_not_found": "Ihr Konto hat kein Passwort, weil Sie sich über Ihre Hochschule anmelden.",
+    "auth_session_expired": "Bitte melden Sie sich zur Sicherheit erneut an und versuchen Sie es dann noch einmal.",
+    "auth_session_not_fresh": "Bitte melden Sie sich zur Sicherheit erneut an und versuchen Sie es dann noch einmal."
   },
   "audit": {
     "actions": {

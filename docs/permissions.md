@@ -78,15 +78,16 @@ Modul `canvas`, je Organisation abschaltbar.
 
 Modul `core`, immer aktiv.
 
-| Aktion             | Bedeutung                                                                  | Admin              | Berater:in         | Gründer:in   |
-| ------------------ | -------------------------------------------------------------------------- | ------------------ | ------------------ | ------------ |
-| `core.team.read`   | Gründungsteams ansehen (Gründer:innen: nur das eigene Team)                | ganze Organisation | ganze Organisation | eigenes Team |
-| `core.team.manage` | Gründungsteams anlegen, bearbeiten, archivieren und Phasen zuordnen        | ganze Organisation | ganze Organisation | –            |
-| `core.team.delete` | Archivierte Gründungsteams mit allen Daten und Dateien endgültig löschen   | ganze Organisation | –                  | –            |
-| `core.task.read`   | Aufgaben ansehen (Gründer:innen: nur ans eigene Team adressierte)          | ganze Organisation | ganze Organisation | eigenes Team |
-| `core.task.create` | Aufgaben anlegen (Gründer:innen: nur für das eigene Team)                  | ganze Organisation | ganze Organisation | eigenes Team |
-| `core.task.update` | Aufgaben bearbeiten (Gründer:innen: Status melden, eigene Aufgaben ändern) | ganze Organisation | ganze Organisation | eigenes Team |
-| `core.task.delete` | Aufgaben löschen                                                           | ganze Organisation | ganze Organisation | –            |
+| Aktion                | Bedeutung                                                                   | Admin              | Berater:in         | Gründer:in         |
+| --------------------- | --------------------------------------------------------------------------- | ------------------ | ------------------ | ------------------ |
+| `core.account.manage` | Eigenes Konto: Name, Passwort, Zwei-Faktor-Anmeldung, Organisation wechseln | ganze Organisation | ganze Organisation | ganze Organisation |
+| `core.team.read`      | Gründungsteams ansehen (Gründer:innen: nur das eigene Team)                 | ganze Organisation | ganze Organisation | eigenes Team       |
+| `core.team.manage`    | Gründungsteams anlegen, bearbeiten, archivieren und Phasen zuordnen         | ganze Organisation | ganze Organisation | –                  |
+| `core.team.delete`    | Archivierte Gründungsteams mit allen Daten und Dateien endgültig löschen    | ganze Organisation | –                  | –                  |
+| `core.task.read`      | Aufgaben ansehen (Gründer:innen: nur ans eigene Team adressierte)           | ganze Organisation | ganze Organisation | eigenes Team       |
+| `core.task.create`    | Aufgaben anlegen (Gründer:innen: nur für das eigene Team)                   | ganze Organisation | ganze Organisation | eigenes Team       |
+| `core.task.update`    | Aufgaben bearbeiten (Gründer:innen: Status melden, eigene Aufgaben ändern)  | ganze Organisation | ganze Organisation | eigenes Team       |
+| `core.task.delete`    | Aufgaben löschen                                                            | ganze Organisation | ganze Organisation | –                  |
 
 ### CRM Beratungsteam
 

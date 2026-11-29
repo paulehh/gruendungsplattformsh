@@ -1,12 +1,23 @@
 interface ApiErrorShape {
   statusCode?: number
-  data?: { data?: { code?: string; issues?: Array<{ path: string; message: string }> } }
+  data?: {
+    /** Better Auth answers `{ code: 'INVALID_PASSWORD', message }`. */
+    code?: unknown
+    data?: { code?: string; issues?: Array<{ path: string; message: string }> }
+  }
 }
 
 /** Stable error code of a failed API call (`errors.<code>` in i18n). */
 export function apiErrorCode(error: unknown): string {
   const shape = error as ApiErrorShape | null
-  return shape?.data?.data?.code ?? (shape?.statusCode === 401 ? 'unauthenticated' : 'unknown')
+  const own = shape?.data?.data?.code
+  if (own) return own
+  if (shape?.statusCode === 429) return 'rate_limited'
+  // Better Auth (/api/auth/*): UPPER_SNAKE codes become `auth_<lower_snake>`.
+  const auth = shape?.data?.code
+  if (typeof auth === 'string' && /^[A-Z][A-Z0-9_]*$/.test(auth))
+    return `auth_${auth.toLowerCase()}`
+  return shape?.statusCode === 401 ? 'unauthenticated' : 'unknown'
 }
 
 /** Translates API errors into a German message for the user. */

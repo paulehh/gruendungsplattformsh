@@ -38,3 +38,47 @@ export async function expectNoAxeViolations(page: Page, context: string) {
   )
   expect(summary, `axe violations on ${context}`).toEqual([])
 }
+
+/** Mailpit (docker compose) catches every e-mail of the e2e server. */
+const MAILPIT = `http://localhost:${process.env.MAILPIT_UI_PORT ?? 8125}`
+
+interface MailpitSummary {
+  ID: string
+  Subject: string
+  To: Array<{ Address: string }>
+}
+
+/** Text of the newest e-mail to `address` with this subject – waits up to 10 s for it. */
+export async function latestMailTo(
+  address: string,
+  subject: string,
+  after: Date = new Date(0),
+): Promise<string> {
+  for (let attempt = 0; attempt < 40; attempt++) {
+    const response = await fetch(`${MAILPIT}/api/v1/messages?limit=50`)
+    const list = (await response.json()) as {
+      messages: Array<MailpitSummary & { Created: string }>
+    }
+    const found = list.messages.find(
+      (message) =>
+        message.Subject === subject &&
+        new Date(message.Created) >= after &&
+        message.To.some((to) => to.Address === address),
+    )
+    if (found) {
+      const full = (await (await fetch(`${MAILPIT}/api/v1/message/${found.ID}`)).json()) as {
+        Text: string
+      }
+      return full.Text
+    }
+    await new Promise((resolve) => setTimeout(resolve, 250))
+  }
+  throw new Error(`no e-mail "${subject}" to ${address}`)
+}
+
+/** First link in an e-mail text. */
+export function linkIn(text: string): string {
+  const link = /https?:\/\/\S+/.exec(text)?.[0]
+  if (!link) throw new Error('no link in the e-mail')
+  return link
+}

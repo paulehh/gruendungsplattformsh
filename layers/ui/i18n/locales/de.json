@@ -79,6 +79,11 @@
       "email": "E-Mail-Adresse",
       "password": "Passwort",
       "submit": "Anmelden",
+      "forgot": "Passwort vergessen?",
+      "passwordChanged": {
+        "title": "Neues Passwort gespeichert",
+        "text": "Bitte melden Sie sich mit Ihrem neuen Passwort an. Alle bisherigen Sitzungen wurden beendet."
+      },
       "errors": {
         "credentials": {
           "title": "Anmeldung fehlgeschlagen",
@@ -97,6 +102,71 @@
         "title": "Demo-Zugänge",
         "text": "Nur im Demo-Modus sichtbar. Ein Klick trägt die Zugangsdaten ein.",
         "use": "Übernehmen"
+      }
+    },
+    "account": {
+      "title": "Mein Konto",
+      "lead": "Ihre Angaben, Ihr Passwort und die Absicherung Ihrer Anmeldung.",
+      "link": "Mein Konto",
+      "profile": {
+        "title": "Ihre Angaben",
+        "lead": "So erscheinen Sie für andere in der Plattform.",
+        "name": "Name",
+        "email": "E-Mail-Adresse",
+        "emailHint": "Ihre Adresse ändert die Administration Ihrer Organisation.",
+        "save": "Name speichern",
+        "saved": "Ihr Name ist gespeichert.",
+        "errors": { "name": "Bitte geben Sie Ihren Namen ein." }
+      },
+      "password": {
+        "title": "Passwort",
+        "lead": "Ändern Sie Ihr Passwort, wenn Sie vermuten, dass jemand anderes es kennt.",
+        "current": "Aktuelles Passwort",
+        "submit": "Passwort ändern",
+        "changed": "Ihr Passwort ist geändert.",
+        "signOutOthers": "Auf allen anderen Geräten abmelden",
+        "signOutOthersHint": "Empfohlen. Diese Sitzung bleibt angemeldet.",
+        "none": {
+          "title": "Kein Passwort hinterlegt",
+          "text": "Sie melden sich über Ihre Hochschule an. Ihr Passwort verwaltet die Hochschule."
+        },
+        "errors": { "current": "Bitte geben Sie Ihr aktuelles Passwort ein." }
+      },
+      "sessions": {
+        "title": "Angemeldete Geräte",
+        "text": "Haben Sie sich auf einem fremden Gerät nicht abgemeldet? Beenden Sie alle Sitzungen außer dieser.",
+        "revoke": "Andere Geräte abmelden",
+        "revoked": "Alle anderen Sitzungen sind beendet."
+      }
+    },
+    "passwordForgot": {
+      "title": "Passwort vergessen",
+      "lead": "Geben Sie die E-Mail-Adresse Ihres Kontos ein. Sie erhalten einen Link, über den Sie ein neues Passwort vergeben.",
+      "submit": "Link anfordern",
+      "back": "Zurück zur Anmeldung",
+      "sent": {
+        "title": "E-Mail ist unterwegs",
+        "text": "Wenn zu {email} ein Konto besteht, haben wir einen Link geschickt. Er ist eine Stunde gültig. Bitte sehen Sie auch im Spam-Ordner nach."
+      },
+      "errors": {
+        "email": "Bitte geben Sie eine gültige E-Mail-Adresse ein."
+      }
+    },
+    "passwordReset": {
+      "title": "Neues Passwort vergeben",
+      "lead": "Wählen Sie ein neues Passwort. Danach melden Sie sich damit an; alle bisherigen Sitzungen werden beendet.",
+      "password": "Neues Passwort",
+      "passwordRepeat": "Neues Passwort wiederholen",
+      "hint": "Mindestens {n} Zeichen.",
+      "submit": "Passwort speichern",
+      "invalid": {
+        "title": "Der Link ist nicht mehr gültig",
+        "text": "Links zum Zurücksetzen gelten eine Stunde und nur einmal. Bitte fordern Sie einen neuen an.",
+        "again": "Neuen Link anfordern"
+      },
+      "errors": {
+        "tooShort": "Das Passwort muss mindestens {n} Zeichen lang sein.",
+        "mismatch": "Die beiden Passwörter stimmen nicht überein."
       }
     },
     "planned": {

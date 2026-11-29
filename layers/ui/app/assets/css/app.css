@@ -124,6 +124,7 @@ body {
   min-height: 2.75rem;
 }
 .gp-header__brand:focus-visible,
+.gp-header__account:focus-visible,
 .gp-nav__link:focus-visible,
 .ui-tabs__tab:focus-visible,
 .ui-toast__close:focus-visible {
@@ -153,6 +154,17 @@ body {
   display: flex;
   align-items: center;
   gap: var(--kern-metric-space-small);
+}
+.gp-header__account {
+  display: flex;
+  align-items: center;
+  gap: var(--kern-metric-space-small);
+  color: inherit;
+  text-decoration: none;
+  border-radius: var(--kern-metric-border-radius-default);
+}
+.gp-header__account:hover strong {
+  text-decoration: underline;
 }
 .gp-header__user-text {
   display: flex;
@@ -307,8 +319,14 @@ body {
   .gp-header__menu {
     display: inline-flex;
   }
+  /* Visually hidden, but still the name of the "Mein Konto" link. */
   .gp-header__user-text {
-    display: none;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
   .gp-nav {
     display: none;

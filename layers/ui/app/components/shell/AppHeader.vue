@@ -35,13 +35,16 @@ const logoUrl = computed(() =>
     </NuxtLink>
     <span class="gp-header__spacer" />
     <div v-if="session" class="gp-header__user">
-      <UiIcon name="account-circle" />
-      <span class="gp-header__user-text">
-        <span class="kern-body kern-body--small"
-          ><strong>{{ session.user.name }}</strong></span
-        >
-        <span class="kern-body kern-body--small ui-muted">{{ roleLabel(session.role) }}</span>
-      </span>
+      <NuxtLink to="/konto" class="gp-header__account">
+        <UiIcon name="account-circle" />
+        <span class="gp-header__user-text">
+          <span class="kern-body kern-body--small"
+            ><strong>{{ session.user.name }}</strong></span
+          >
+          <span class="kern-body kern-body--small ui-muted">{{ roleLabel(session.role) }}</span>
+        </span>
+        <span class="kern-sr-only">– {{ $t('ui.account.link') }}</span>
+      </NuxtLink>
       <UiButton variant="tertiary" size="small" icon="logout" @click="signOut()">
         {{ $t('ui.shell.signOut') }}
       </UiButton>
