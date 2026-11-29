@@ -93,6 +93,11 @@
     "auth_invalid_token": "Der Link ist ungültig oder abgelaufen. Bitte fordern Sie einen neuen an.",
     "auth_credential_account_not_found": "Ihr Konto hat kein Passwort, weil Sie sich über Ihre Hochschule anmelden.",
     "auth_session_expired": "Bitte melden Sie sich zur Sicherheit erneut an und versuchen Sie es dann noch einmal.",
+    "auth_invalid_code": "Der Code stimmt nicht. Bitte nehmen Sie den aktuellen Code aus der App.",
+    "auth_invalid_backup_code": "Dieser Backup-Code stimmt nicht oder wurde schon verwendet.",
+    "auth_account_temporarily_locked": "Zu viele falsche Codes. Bitte warten Sie einige Minuten und melden Sie sich dann erneut an.",
+    "auth_too_many_attempts_request_new_code": "Zu viele Versuche. Bitte melden Sie sich erneut an.",
+    "auth_totp_already_enabled": "Die Zwei-Faktor-Anmeldung ist bereits eingeschaltet.",
     "auth_session_not_fresh": "Bitte melden Sie sich zur Sicherheit erneut an und versuchen Sie es dann noch einmal."
   },
   "audit": {

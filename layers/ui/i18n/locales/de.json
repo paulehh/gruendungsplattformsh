@@ -149,6 +149,65 @@
         "revoked": "Alle anderen Sitzungen sind beendet."
       }
     },
+    "twoFactor": {
+      "signIn": {
+        "title": "Anmeldung bestätigen",
+        "lead": "Ihr Konto ist mit einer Zwei-Faktor-Anmeldung geschützt. Geben Sie den Code aus Ihrer Authenticator-App ein.",
+        "leadBackup": "Geben Sie einen Ihrer Backup-Codes ein. Jeder Code funktioniert nur einmal.",
+        "code": "Code aus der App",
+        "codeHint": "Sechs Ziffern; der Code wechselt alle 30 Sekunden.",
+        "backup": "Backup-Code",
+        "backupHint": "Zum Beispiel abcde-12345 – so, wie Sie ihn notiert haben.",
+        "trust": "Diesem Gerät 30 Tage vertrauen",
+        "trustHint": "Nur auf Ihrem eigenen Gerät. Danach fragt die Anmeldung hier nur noch nach dem Passwort.",
+        "submit": "Bestätigen",
+        "useBackup": "Stattdessen einen Backup-Code verwenden",
+        "useApp": "Stattdessen den Code aus der App verwenden",
+        "expired": {
+          "title": "Bitte melden Sie sich erneut an",
+          "text": "Für die Bestätigung bleiben zehn Minuten nach der Eingabe des Passworts. Diese Zeit ist abgelaufen."
+        },
+        "errors": {
+          "format": "Bitte geben Sie die sechs Ziffern aus der App ein.",
+          "backupRequired": "Bitte geben Sie einen Backup-Code ein."
+        }
+      },
+      "account": {
+        "title": "Zwei-Faktor-Anmeldung",
+        "lead": "Zusätzlich zum Passwort fragt die Anmeldung nach einem Code aus einer App auf Ihrem Smartphone.",
+        "on": "Eingeschaltet",
+        "off": "Ausgeschaltet",
+        "onText": "Ihre Anmeldung ist mit einer Authenticator-App geschützt.",
+        "offText": "Wer Ihr Passwort kennt, kann sich anmelden. Wir empfehlen die Zwei-Faktor-Anmeldung.",
+        "setUp": "Einrichten",
+        "newCodes": "Neue Backup-Codes erzeugen",
+        "disable": "Ausschalten",
+        "next": "Weiter",
+        "confirm": "Code bestätigen",
+        "enabled": "Die Zwei-Faktor-Anmeldung ist eingeschaltet.",
+        "disabled": "Die Zwei-Faktor-Anmeldung ist ausgeschaltet.",
+        "passwordFor": {
+          "enable": "Bitte bestätigen Sie zuerst Ihr Passwort.",
+          "disable": "Zum Ausschalten bestätigen Sie bitte Ihr Passwort.",
+          "codes": "Neue Codes ersetzen alle bisherigen. Bitte bestätigen Sie Ihr Passwort."
+        },
+        "scan1": "Öffnen Sie eine Authenticator-App, zum Beispiel FreeOTP, Aegis, Google oder Microsoft Authenticator.",
+        "scan2": "Scannen Sie den QR-Code oder geben Sie den Schlüssel von Hand ein.",
+        "scan3": "Geben Sie den Code ein, den die App anzeigt.",
+        "qrLabel": "QR-Code zum Einrichten der Authenticator-App. Den gleichen Schlüssel finden Sie daneben als Text.",
+        "manual": "Schlüssel zur Eingabe von Hand:",
+        "codesTitle": "Bewahren Sie Ihre Backup-Codes sicher auf",
+        "codesText": "Mit diesen Codes melden Sie sich an, wenn Sie Ihr Smartphone nicht zur Hand haben. Jeder Code funktioniert einmal. Sie werden nur jetzt angezeigt.",
+        "codesList": "Backup-Codes",
+        "codesFileTitle": "Backup-Codes für die Gründungsplattform – jeder Code funktioniert einmal.",
+        "download": "Als Textdatei speichern",
+        "done": "Fertig",
+        "sso": {
+          "title": "Ihre Hochschule regelt die Anmeldung",
+          "text": "Sie melden sich über Ihre Hochschule an. Eine Zwei-Faktor-Anmeldung richtet die Hochschule dort ein."
+        }
+      }
+    },
     "passwordForgot": {
       "title": "Passwort vergessen",
       "lead": "Geben Sie die E-Mail-Adresse Ihres Kontos ein. Sie erhalten einen Link, über den Sie ein neues Passwort vergeben.",

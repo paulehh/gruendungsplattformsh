@@ -160,7 +160,7 @@ describe('person references', () => {
         .filter((ref) => !ref.hasOrganization)
         .map((ref) => ref.table)
         .sort(),
-    ).toEqual(['account', 'session'])
+    ).toEqual(['account', 'session', 'two_factor'])
     expect(refs.find((ref) => ref.table === 'crm_note')).toMatchObject({
       column: 'author_id',
       onDelete: 'set_null',

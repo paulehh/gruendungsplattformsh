@@ -102,6 +102,11 @@ export default defineModule({
       purpose: 'Anmeldedaten (Passwort-Hash)',
       deletedWith: 'account',
     },
+    two_factor: {
+      purpose: 'Zwei-Faktor-Anmeldung: Schlüssel der App und Backup-Codes (verschlüsselt)',
+      deletedWith: 'account',
+      note: 'Abschalten der Zwei-Faktor-Anmeldung löscht den Eintrag sofort.',
+    },
     session: {
       purpose: 'Angemeldete Sitzungen',
       deletedWith: 'age',

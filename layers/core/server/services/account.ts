@@ -14,7 +14,7 @@ import type { RequestContext } from './context'
 export async function getAccount(db: Queryable, ctx: RequestContext): Promise<AccountDto> {
   ctx.authorize('core.account.manage')
   const [row] = await db
-    .select({ name: user.name, email: user.email })
+    .select({ name: user.name, email: user.email, twoFactorEnabled: user.twoFactorEnabled })
     .from(user)
     .where(eq(user.id, ctx.user.id))
   if (!row) throw new Error('account of the signed-in user is missing')
@@ -22,7 +22,12 @@ export async function getAccount(db: Queryable, ctx: RequestContext): Promise<Ac
     .select({ id: account.id })
     .from(account)
     .where(and(eq(account.userId, ctx.user.id), eq(account.providerId, 'credential')))
-  return { name: row.name, email: row.email, hasPassword: Boolean(credential) }
+  return {
+    name: row.name,
+    email: row.email,
+    hasPassword: Boolean(credential),
+    twoFactorEnabled: row.twoFactorEnabled,
+  }
 }
 
 /**

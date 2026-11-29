@@ -988,3 +988,37 @@ body {
   flex-basis: 100%;
   margin: 0;
 }
+
+/* ---------- Account: two-factor sign-in (I5) ---------- */
+.ui-qr {
+  width: 11rem;
+  height: 11rem;
+  flex-shrink: 0;
+  border: 1px solid var(--kern-color-layout-border);
+}
+.account-2fa__state {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--kern-metric-space-small);
+}
+.account-2fa__setup {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--kern-metric-space-large);
+}
+.account-2fa__key code,
+.account-2fa__codes code {
+  /* Codes are typed off the screen: same width per character, no l/1 confusion. */
+  font-family: monospace;
+  font-size: 1.0625rem;
+  letter-spacing: 0.05em;
+  overflow-wrap: anywhere;
+}
+.account-2fa__codes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
+  gap: var(--kern-metric-space-small);
+  max-width: 30rem;
+}

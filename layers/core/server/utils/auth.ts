@@ -1,6 +1,7 @@
 import { betterAuth } from 'better-auth'
 import { drizzleAdapter } from 'better-auth/adapters/drizzle'
-import { account, session, user, verification } from '../db/schema'
+import { twoFactor } from 'better-auth/plugins/two-factor'
+import { account, session, twoFactor as twoFactorTable, user, verification } from '../db/schema'
 import { MAX_PASSWORD_LENGTH, MIN_PASSWORD_LENGTH } from '../../shared/schemas'
 import { useEnv } from '../env'
 import { buildPasswordResetMail, PASSWORD_RESET_VALID_SECONDS } from '../services/auth-mail'
@@ -25,8 +26,17 @@ function createAuth() {
     ],
     database: drizzleAdapter(useDb(), {
       provider: 'pg',
-      schema: { user, session, account, verification },
+      schema: { user, session, account, verification, twoFactor: twoFactorTable },
     }),
+    plugins: [
+      // TOTP with an authenticator app plus ten backup codes (I5). Secret and
+      // codes are stored encrypted; after five wrong codes the sign-in locks.
+      twoFactor({
+        issuer: 'Gründungsplattform',
+        // The app key is always encrypted; the backup codes only on request.
+        backupCodeOptions: { amount: 10, length: 10, storeBackupCodes: 'encrypted' },
+      }),
+    ],
     emailAndPassword: {
       enabled: true,
       // Accounts are only created through invitations (see services/users.ts).
@@ -63,6 +73,8 @@ function createAuth() {
       customRules: {
         '/sign-in/email': { window: 60, max: env.AUTH_RATE_LIMIT_MAX },
         '/request-password-reset': { window: 60, max: 5 },
+        // Codes of the second factor (I5); wrong codes also lock the sign-in.
+        '/two-factor/*': { window: 60, max: env.AUTH_RATE_LIMIT_MAX },
       },
     },
     advanced: {

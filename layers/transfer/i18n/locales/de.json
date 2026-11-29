@@ -132,6 +132,7 @@
         "name": "Name",
         "email": "E-Mail-Adresse",
         "emailVerified": "E-Mail bestätigt",
+        "twoFactorEnabled": "Zwei-Faktor-Anmeldung eingeschaltet",
         "createdAt": "Angelegt am"
       },
       "logins": {

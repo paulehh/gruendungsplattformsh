@@ -58,6 +58,8 @@ export interface AccountDto {
   email: string
   /** `false` for accounts that only sign in through single sign-on. */
   hasPassword: boolean
+  /** Two-factor sign-in with an authenticator app is on (I5). */
+  twoFactorEnabled: boolean
 }
 
 export interface TaskDto {

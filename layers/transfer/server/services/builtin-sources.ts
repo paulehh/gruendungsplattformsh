@@ -113,6 +113,7 @@ async function subjectTables(
         { key: 'name', label: text.account.name },
         { key: 'email', label: text.account.email },
         { key: 'emailVerified', label: text.account.emailVerified, type: 'boolean' },
+        { key: 'twoFactorEnabled', label: text.account.twoFactorEnabled, type: 'boolean' },
         { key: 'createdAt', label: text.account.createdAt, type: 'datetime' },
       ],
       rows: person
@@ -121,6 +122,8 @@ async function subjectTables(
               name: person.name,
               email: person.email,
               emailVerified: person.emailVerified,
+              // Only whether it is on – never the secret or the backup codes (two_factor).
+              twoFactorEnabled: person.twoFactorEnabled,
               createdAt: iso(person.createdAt),
             },
           ]
@@ -305,6 +308,7 @@ export const coreExportSource: ExportSource = {
   subjectColumns: [
     'session.user_id',
     'account.user_id',
+    'two_factor.user_id',
     'membership.user_id',
     'invitation.invited_by',
     'team.lead_advisor_id',

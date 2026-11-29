@@ -10,8 +10,33 @@ export function useSession() {
     return session.value
   }
 
-  async function signIn(email: string, password: string) {
-    await $fetch('/api/auth/sign-in/email', { method: 'POST', body: { email, password } })
+  /**
+   * Signs in with e-mail and password. `'two_factor'`: the password was right,
+   * but the account asks for a code from the authenticator app first (I5) –
+   * continue on /anmeldung/zweiter-faktor. `null`: no active membership.
+   */
+  async function signIn(
+    email: string,
+    password: string,
+  ): Promise<SessionData | null | 'two_factor'> {
+    const result = await $fetch<{ twoFactorRedirect?: boolean }>('/api/auth/sign-in/email', {
+      method: 'POST',
+      body: { email, password },
+    })
+    if (result?.twoFactorRedirect) return 'two_factor'
+    return refresh()
+  }
+
+  /** Second step of the sign-in: a code from the app or one of the backup codes. */
+  async function verifySecondFactor(
+    code: string,
+    options: { backupCode: boolean; trustDevice: boolean },
+  ) {
+    const path = options.backupCode ? 'verify-backup-code' : 'verify-totp'
+    await $fetch(`/api/auth/two-factor/${path}`, {
+      method: 'POST',
+      body: { code, trustDevice: options.trustDevice },
+    })
     return refresh()
   }
 
@@ -30,5 +55,5 @@ export function useSession() {
     await reloadNuxtApp({ path: '/', force: true })
   }
 
-  return { session, refresh, signIn, signOut, switchOrganization }
+  return { session, refresh, signIn, verifySecondFactor, signOut, switchOrganization }
 }

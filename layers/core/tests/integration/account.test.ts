@@ -99,6 +99,7 @@ describe('own account (I4)', () => {
       name: 'Lena Hoffmann',
       email: 'team@nordstadt.example',
       hasPassword: true,
+      twoFactorEnabled: false,
     })
     expect((await updateAccount(app.db, ctx, { name: 'Lena H.' })).name).toBe('Lena H.')
   })

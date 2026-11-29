@@ -7,7 +7,7 @@ const { t } = useI18n()
 const { session } = useSession()
 useHead({ title: () => t('ui.account.title') })
 
-const { data: account } = await useFetch<AccountDto>('/api/account')
+const { data: account, refresh: refreshAccount } = await useFetch<AccountDto>('/api/account')
 </script>
 
 <template>
@@ -26,6 +26,11 @@ const { data: account } = await useFetch<AccountDto>('/api/account')
         <AccountOrganizationList />
       </UiCard>
       <AccountPasswordCard :has-password="account.hasPassword" />
+      <AccountTwoFactorCard
+        :enabled="account.twoFactorEnabled"
+        :has-password="account.hasPassword"
+        @changed="refreshAccount()"
+      />
     </template>
   </div>
 </template>

@@ -28,6 +28,13 @@ async function submit() {
   failed.value = null
   try {
     const session = await signIn(email.value, password.value)
+    if (session === 'two_factor') {
+      await navigateTo({
+        path: '/anmeldung/zweiter-faktor',
+        query: { redirect: route.query.redirect },
+      })
+      return
+    }
     if (!session) {
       failed.value = 'no_membership'
       return
