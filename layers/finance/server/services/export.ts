@@ -1,6 +1,10 @@
 import type { z } from 'zod'
 import { conflict } from '../../../core/shared/errors'
-import { fill } from '../../../core/shared/text'
+import { createCsv, CSV_MIME, csvAmount, csvText } from '../../../core/server/services/csv'
+import type { DownloadFile } from '../../../core/server/services/download'
+import type { Cell, Sheet } from '../../../core/server/services/xlsx'
+import { createXlsx, XLSX_MIME } from '../../../core/server/services/xlsx'
+import { fileSlug as slug, fill } from '../../../core/shared/text'
 import messages from '../../i18n/locales/de.json'
 import { describeLine } from '../../shared/describe'
 import { financeFormat } from '../../shared/format'
@@ -15,8 +19,6 @@ import {
 import { calculatePrice } from '../../shared/pricing'
 import { projectionInput } from '../../shared/projection'
 import type { exportQuerySchema, FinanceTeamDto } from '../../shared/schemas'
-import type { Cell, Sheet } from './xlsx'
-import { createXlsx, XLSX_MIME } from './xlsx'
 
 /**
  * Export of a team's finances (G4): a workbook with an overview, one sheet
@@ -49,24 +51,9 @@ function describeTranslate(key: string, params: Record<string, string | number> 
 }
 
 /** File name part from a team name: lowercase ASCII, umlauts spelled out. */
-export function fileSlug(name: string): string {
-  const slug = name
-    .toLowerCase()
-    .replace(/ä/g, 'ae')
-    .replace(/ö/g, 'oe')
-    .replace(/ü/g, 'ue')
-    .replace(/ß/g, 'ss')
-    .normalize('NFKD')
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-+|-+$/g, '')
-  return slug.slice(0, 60) || 'team'
-}
+export const fileSlug = (name: string) => slug(name, 'team')
 
-export interface ExportFile {
-  body: Buffer
-  mime: string
-  fileName: string
-}
+export type ExportFile = DownloadFile
 
 interface ExportContext {
   data: FinanceTeamDto
@@ -327,22 +314,6 @@ export function buildWorkbook(data: FinanceTeamDto, exportedOn: string): ExportF
 
 // --- CSV ------------------------------------------------------------------------
 
-/**
- * A CSV cell for German spreadsheet programs. Text that starts like a
- * formula gets a leading apostrophe (CSV injection), quotes are doubled.
- */
-export function csvText(value: string): string {
-  const safe = /^[=+\-@\t\r]/.test(value) ? `'${value}` : value
-  return /[;"\r\n]/.test(safe) ? `"${safe.replace(/"/g, '""')}"` : safe
-}
-
-/** Cents as a German decimal without thousands separator: -123456 → "-1234,56". */
-export function csvAmount(cents: number): string {
-  const sign = cents < 0 ? '-' : ''
-  const abs = Math.abs(cents)
-  return `${sign}${Math.floor(abs / 100)},${String(abs % 100).padStart(2, '0')}`
-}
-
 /** One scenario as CSV: semicolons, decimal comma, UTF-8 with BOM, CRLF (opens in Excel). */
 export function buildCsv(
   data: FinanceTeamDto,
@@ -352,19 +323,17 @@ export function buildCsv(
   const ctx = context(data, exportedOn)
   const { header, rows } = monthlyRows(ctx.scenarios[scenario])
   const lines = [
-    header.map(csvText).join(';'),
-    ...rows.map((row) =>
-      [
-        csvText(row.label),
-        csvText(row.kind),
-        ...row.values.map(csvAmount),
-        row.total === null ? '' : csvAmount(row.total),
-      ].join(';'),
-    ),
+    header.map(csvText),
+    ...rows.map((row) => [
+      csvText(row.label),
+      csvText(row.kind),
+      ...row.values.map(csvAmount),
+      row.total === null ? '' : csvAmount(row.total),
+    ]),
   ]
   return {
-    body: Buffer.from(`\ufeff${lines.join('\r\n')}\r\n`, 'utf8'),
-    mime: 'text/csv; charset=utf-8',
+    body: createCsv(lines),
+    mime: CSV_MIME,
     fileName: `${texts.filePrefix}-${fileSlug(data.team.name)}-${fileSlug(scenarioName(scenario))}-${exportedOn}.csv`,
   }
 }

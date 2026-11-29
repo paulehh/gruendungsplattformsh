@@ -14,14 +14,6 @@ export default defineContextHandler(
     const teamId = uuidParam(event, 'teamId')
     const query = parseQuery(event, exportQuerySchema)
     const data = await withTenant(ctx.scope, (db) => getTeamFinance(db, ctx, teamId))
-    const file = exportFile(data, query, todayKey())
-    setResponseHeaders(event, {
-      'Content-Type': file.mime,
-      'Content-Length': String(file.body.length),
-      'Content-Disposition': `attachment; filename="${file.fileName}"`,
-      'Cache-Control': 'private, no-store',
-      'X-Content-Type-Options': 'nosniff',
-    })
-    return file.body
+    return sendDownload(event, exportFile(data, query, todayKey()))
   },
 )

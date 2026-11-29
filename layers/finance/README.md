@@ -61,8 +61,9 @@ erDiagram
 - `shared/projection.ts`, `shared/describe.ts`, `shared/format.ts` – Eingabe der Projektion aus dem
   DTO, Beschreibung einer Position („1.500,00 € monatlich, ab Feb. 2027“), Formate (de-DE).
 - `server/services/prices.ts`, `plan.ts` – Fachlogik mit Rechteprüfung über `requireTeamAccess`.
-- `server/services/zip.ts`, `xlsx.ts`, `export.ts` – Export ohne Bibliothek; Text nur als
-  Inline-String, CSV mit Schutz vor Formel-Injektion.
+- `server/services/export.ts` – Export mit dem ZIP-, XLSX- und CSV-Schreiber des Kerns (seit
+  Session 7 in `layers/core/server/services/`); Text nur als Inline-String, CSV mit Schutz vor
+  Formel-Injektion.
 - API unter `/api/finance/teams/:teamId` (`GET`, `plan` `PUT`, `lines` `POST`, `prices` `POST`,
   `export` `GET ?format=xlsx|csv&scenario=base|cautious|optimistic`) sowie `/api/finance/lines/:id`
   (`PATCH`, `DELETE`, `move` `POST`) und `/api/finance/prices/:id` (`PATCH`, `DELETE`).

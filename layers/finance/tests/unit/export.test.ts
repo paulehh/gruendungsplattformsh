@@ -1,36 +1,7 @@
-import { crc32, inflateRawSync } from 'node:zlib'
 import { describe, expect, it } from 'vitest'
-import { buildCsv, buildWorkbook, csvAmount, csvText, fileSlug } from '../../server/services/export'
-import { columnName, createXlsx, escapeXml, sheetName } from '../../server/services/xlsx'
-import { createZip } from '../../server/services/zip'
+import { readZip } from '../../../../tests/helpers/zip'
+import { buildCsv, buildWorkbook, fileSlug } from '../../server/services/export'
 import type { FinanceTeamDto } from '../../shared/schemas'
-
-/** Reads a ZIP file back via its central directory and checks every CRC. */
-function readZip(buffer: Buffer): Map<string, string> {
-  const files = new Map<string, string>()
-  const end = buffer.length - 22
-  expect(buffer.readUInt32LE(end)).toBe(0x06054b50)
-  const count = buffer.readUInt16LE(end + 10)
-  let pointer = buffer.readUInt32LE(end + 16)
-  for (let index = 0; index < count; index++) {
-    expect(buffer.readUInt32LE(pointer)).toBe(0x02014b50)
-    const crc = buffer.readUInt32LE(pointer + 16)
-    const compressedSize = buffer.readUInt32LE(pointer + 20)
-    const size = buffer.readUInt32LE(pointer + 24)
-    const nameLength = buffer.readUInt16LE(pointer + 28)
-    const offset = buffer.readUInt32LE(pointer + 42)
-    const name = buffer.toString('utf8', pointer + 46, pointer + 46 + nameLength)
-    expect(buffer.readUInt32LE(offset)).toBe(0x04034b50)
-    const localNameLength = buffer.readUInt16LE(offset + 26)
-    const start = offset + 30 + localNameLength + buffer.readUInt16LE(offset + 28)
-    const data = inflateRawSync(buffer.subarray(start, start + compressedSize))
-    expect(data.length).toBe(size)
-    expect(crc32(data)).toBe(crc)
-    files.set(name, data.toString('utf8'))
-    pointer += 46 + nameLength
-  }
-  return files
-}
 
 const PRICE_ID = '00000000-0000-4000-8000-0000000000a1'
 
@@ -111,69 +82,11 @@ function fixture(): FinanceTeamDto {
   }
 }
 
-describe('zip', () => {
-  it('writes entries that read back with matching checksums', () => {
-    const zip = createZip([
-      { name: 'a.txt', data: 'Hallo Welt' },
-      { name: 'ordner/ü.xml', data: Buffer.from('<x>ä</x>', 'utf8') },
-    ])
-    const files = readZip(zip)
-    expect([...files.keys()]).toEqual(['a.txt', 'ordner/ü.xml'])
-    expect(files.get('ordner/ü.xml')).toBe('<x>ä</x>')
-  })
-
-  it('is deterministic', () => {
-    const entries = [{ name: 'a.txt', data: 'gleich' }]
-    expect(createZip(entries).equals(createZip(entries))).toBe(true)
-  })
-})
-
-describe('xlsx', () => {
-  it('names columns and sheets', () => {
-    expect(columnName(0)).toBe('A')
-    expect(columnName(25)).toBe('Z')
-    expect(columnName(26)).toBe('AA')
-    expect(columnName(61)).toBe('BJ')
-    expect(sheetName('Plan [2027]: a/b?')).toBe('Plan  2027   a b ')
-    expect(sheetName('x'.repeat(40))).toHaveLength(31)
-    expect(sheetName('')).toBe('Tabelle')
-  })
-
-  it('escapes XML and drops forbidden control characters', () => {
-    expect(escapeXml('a < b & "c" > d')).toBe('a &lt; b &amp; &quot;c&quot; &gt; d')
-    expect(escapeXml('a\u0000b\u0007c\td\ne')).toBe('abc\td\ne')
-  })
-
-  it('writes text as inline strings and never as formulas', () => {
-    const files = readZip(
-      createXlsx([{ name: 'Test', rows: [['=1+1', 42, { value: 1.5, style: 'money' }, null]] }]),
-    )
-    const sheet = files.get('xl/worksheets/sheet1.xml')!
-    expect(sheet).toContain('<c r="A1" t="inlineStr"><is><t xml:space="preserve">=1+1</t></is></c>')
-    expect(sheet).toContain('<c r="B1"><v>42</v></c>')
-    expect(sheet).toContain('<c r="C1" s="2"><v>1.5</v></c>')
-    expect(sheet).not.toContain('<f>')
-    expect(sheet).not.toContain('D1')
-  })
-})
-
 describe('export', () => {
   it('spells team names as file name parts', () => {
     expect(fileSlug('Café Übermut GmbH')).toBe('cafe-uebermut-gmbh')
     expect(fileSlug('  Straße & Söhne!  ')).toBe('strasse-soehne')
     expect(fileSlug('???')).toBe('team')
-  })
-
-  it('writes CSV cells for German spreadsheets', () => {
-    expect(csvAmount(-123_456)).toBe('-1234,56')
-    expect(csvAmount(5)).toBe('0,05')
-    expect(csvAmount(0)).toBe('0,00')
-    expect(csvText('Miete')).toBe('Miete')
-    expect(csvText('a;b')).toBe('"a;b"')
-    expect(csvText('=SUMME(A1)')).toBe("'=SUMME(A1)")
-    expect(csvText('-5')).toBe("'-5")
-    expect(csvText('@x')).toBe("'@x")
-    expect(csvText('=HYPERLINK("x")')).toBe('"\'=HYPERLINK(""x"")"')
   })
 
   it('builds a workbook with overview, scenarios, years, lines and prices', () => {
