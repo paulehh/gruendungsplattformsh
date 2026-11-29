@@ -1,0 +1,70 @@
+# Deployment with Dokploy (docs/betrieb.md, section "Dokploy").
+# Dokploy's Traefik provides domain and HTTPS: in the Dokploy UI add a domain
+# for the service `app`, container port 3000, HTTPS on. Environment variables
+# from the UI land in .env next to this file (template: .env.production.example).
+#
+# Data lives in named volumes only – Dokploy re-clones the repository on every
+# deployment, and only named volumes can be backed up with "Volume Backups".
+# Nothing publishes a port: the app is reachable only through Traefik, which is
+# why it trusts X-Forwarded-For (TRUST_PROXY=true).
+services:
+  postgres:
+    image: pgvector/pgvector:pg17
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-gruendungsplattform}
+      POSTGRES_USER: ${POSTGRES_OWNER:-gp_owner}
+      POSTGRES_PASSWORD: ${POSTGRES_OWNER_PASSWORD:?set POSTGRES_OWNER_PASSWORD}
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      # Nightly dumps (Dokploy "Schedules", see docs/betrieb.md).
+      - db-dumps:/dumps
+    networks:
+      - default
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB']
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  app:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    env_file: .env
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      TRUST_PROXY: 'true'
+      DEMO_MODE: 'false'
+      DATABASE_URL: postgres://gp_app:${POSTGRES_APP_PASSWORD:?set POSTGRES_APP_PASSWORD}@postgres:5432/${POSTGRES_DB:-gruendungsplattform}
+      DATABASE_ADMIN_URL: postgres://${POSTGRES_OWNER:-gp_owner}:${POSTGRES_OWNER_PASSWORD}@postgres:5432/${POSTGRES_DB:-gruendungsplattform}
+    volumes:
+      - app-files:/app/.data/storage
+    expose:
+      - '3000'
+    # Dokploy adds its own network when a domain is configured; listing the
+    # default network keeps the connection to postgres.
+    networks:
+      - default
+    healthcheck:
+      test:
+        [
+          'CMD',
+          'node',
+          '-e',
+          "fetch('http://localhost:3000/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))",
+        ]
+      interval: 15s
+      timeout: 5s
+      retries: 8
+      start_period: 60s
+
+volumes:
+  postgres-data:
+  app-files:
+  db-dumps:

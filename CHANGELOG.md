@@ -10,6 +10,8 @@ Versionierung nach [SemVer](https://semver.org/lang/de/).
 - **Produktionsbetrieb:** `docker-compose.prod.yml` mit Caddy als Reverse Proxy (HTTPS per Let's
   Encrypt), PostgreSQL ohne äußeren Port, Dateien auf dem Host für die Sicherung; Vorlage
   `.env.production.example`; Installationsanleitung in `docs/betrieb.md`.
+- **Dokploy:** `docker-compose.dokploy.yml` (Traefik von Dokploy statt Caddy, Daten nur in benannten
+  Volumes, nächtliche Dumps per Dokploy-Schedule), Anleitung in `docs/betrieb.md`.
 - `TRUST_PROXY`: Hinter dem Proxy zählt für Rate-Limits und Sitzungen die von Caddy gesetzte
   Adresse; ohne Proxy nur die Verbindung – gefälschte `X-Forwarded-For`-Kopfzeilen helfen nicht
   mehr gegen die Sperre nach Fehlversuchen (lokal im Produktionsaufbau geprüft).

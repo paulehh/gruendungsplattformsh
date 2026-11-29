@@ -27,6 +27,42 @@ Voraussetzungen: Der DNS-Eintrag von `APP_DOMAIN` zeigt auf den Server, Ports 80
 - **Befehle im Container** (dort gibt es kein pnpm):
   `docker compose exec app node_modules/.bin/tsx --tsconfig tsconfig.tools.json scripts/<skript>.ts …`
 
+## Installation mit Dokploy
+
+Für Server mit [Dokploy](https://dokploy.com) gibt es `docker-compose.dokploy.yml`. Domain und HTTPS
+übernimmt Dokploys Traefik, Caddy entfällt.
+
+1. **Projekt → Create Service → Compose**, Quelle: dieses Git-Repository, Branch `main`,
+   **Compose Path** `./docker-compose.dokploy.yml`.
+2. **Environment:** Inhalt von `.env.production.example` einfügen und ausfüllen – **ohne**
+   `COMPOSE_FILE`, `APP_DOMAIN`, `HTTP_PORT`, `HTTPS_PORT` (die braucht nur die Caddy-Variante).
+   `APP_URL` ist `https://<domain>`. Secrets mit `openssl rand -base64 32` erzeugen.
+3. **Domains:** Domain für den Service `app`, Container-Port **3000**, HTTPS an (Let's Encrypt).
+   Der DNS-Eintrag der Domain zeigt auf den Server.
+4. **Deploy.** Beim Start laufen die Migrationen (Logs des Service `app`).
+5. **Erste Betreiber:in:** im Dokploy-Terminal des Containers `app`:
+   `node_modules/.bin/tsx --tsconfig tsconfig.tools.json scripts/platform-operator.ts add <email> --create "<Name>"`
+   – danach wie unten unter „Plattformbetrieb und erste Organisation“.
+
+Die Anwendung veröffentlicht keinen Port und ist nur über Traefik erreichbar; deshalb vertraut sie
+`X-Forwarded-For` (`TRUST_PROXY=true`). **Keinen Port für `app` freigeben.**
+
+**Daten** liegen nur in benannten Volumes (`postgres-data`, `app-files`, `db-dumps`) – Dokploy
+klont das Repository bei jedem Deploy neu. Achtung: Beim Löschen des Service mit „Volumes löschen“
+sind alle Daten weg.
+
+**Sicherung mit Dokploy** (statt `scripts/backup.sh`; die Übersicht `/admin/backup` bleibt dann
+leer):
+
+- **Schedules → Compose Job** im Service `postgres`, täglich z. B. `0 3 * * *`:
+  `sh -c 'pg_dump -U "$POSTGRES_USER" "$POSTGRES_DB" | gzip > /dumps/db-$(date +%u).sql.gz'`
+  (sieben rotierende Tages-Dumps).
+- **Volume Backups** der Volumes `db-dumps` und `app-files` auf ein S3-Ziel eines deutschen
+  Anbieters, täglich nach dem Dump. Das Volume `postgres-data` nicht direkt sichern – eine Kopie der
+  laufenden Datenbank ist nicht konsistent; dafür gibt es die Dumps.
+- **Wiederherstellung einmal üben:** Dump in eine leere Datenbank einspielen
+  (`gunzip -c db-N.sql.gz | psql -U gp_owner gruendungsplattform`).
+
 ## Plattformbetrieb und erste Organisation
 
 Organisationen legen Betreiber:innen der Plattform unter `/plattform` an (ADR 0024). Wer die

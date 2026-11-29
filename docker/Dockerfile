@@ -14,6 +14,8 @@ ENV NODE_ENV=production
 # The built server is self-contained; the sources are kept only for the
 # migration and seed scripts (tsx) that run against the same schema files.
 COPY --from=build /app /app
+# Uploaded files. A named volume mounted here takes over this ownership.
+RUN mkdir -p /app/.data/storage && chown -R node:node /app/.data
 USER node
 EXPOSE 3000
 # Apply migrations, then start. Seed demo data explicitly with `pnpm db:seed`.
