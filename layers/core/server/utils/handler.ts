@@ -108,7 +108,9 @@ export function definePublicHandler<T>(
 ) {
   return defineEventHandler<EventHandlerRequest, Promise<T>>(async (event) => {
     try {
-      assertRateLimit(`${options.rateKey}:${getRequestIP(event) ?? 'unknown'}`, options.limit)
+      // X-Forwarded-For holds the checked client address (middleware/01.client-ip.ts).
+      const ip = getRequestIP(event, { xForwardedFor: true }) ?? 'unknown'
+      assertRateLimit(`${options.rateKey}:${ip}`, options.limit)
       return await handler(event)
     } catch (error) {
       throw toHttpError(error)

@@ -1,9 +1,38 @@
-# Betrieb: Plattformbetrieb, Sicherung und Wiederherstellung
+# Betrieb: Installation, Plattformbetrieb, Sicherung und Wiederherstellung
+
+## Installation auf einem Server
+
+Ein Linux-Server bei einem deutschen Hoster oder in der Hochschule, mit Docker (Compose v2) und git;
+Node.js ist auf dem Server nicht nötig. Davor steht **Caddy** als Reverse Proxy: Er holt und
+erneuert das HTTPS-Zertifikat (Let's Encrypt) selbst und reicht die Anfragen an die Anwendung
+weiter. Von außen erreichbar sind nur die Ports 80 und 443; Anwendung und Datenbank liegen im
+internen Docker-Netz (`docker-compose.prod.yml`).
+
+```bash
+git clone <repository> /srv/gruendungsplattform && cd /srv/gruendungsplattform
+cp .env.production.example .env          # alle CHANGE-ME ausfüllen (openssl rand -base64 32)
+chmod 600 .env
+install -d -o 1000 -g 1000 .data/storage   # Dateien der Anwendung (Benutzer node im Container)
+docker compose up -d --build              # COMPOSE_FILE in .env wählt die Produktionsdatei
+docker compose logs -f app                # Migrationen laufen beim Start
+```
+
+Voraussetzungen: Der DNS-Eintrag von `APP_DOMAIN` zeigt auf den Server, Ports 80/443 sind offen.
+`APP_URL` ist `https://<APP_DOMAIN>`. **Nie `db:seed` ausführen** – das lädt Demo-Daten.
+
+- **Client-Adressen:** Caddy ersetzt `X-Forwarded-For` durch die echte Adresse; nur deshalb setzt
+  die Produktionsdatei `TRUST_PROXY=true`. Die Anwendung darf keinen eigenen Port nach außen
+  bekommen – sonst ließen sich Rate-Limits mit gefälschten Kopfzeilen umgehen.
+- **Update:** `git pull && docker compose up -d --build` (Migrationen laufen beim Start).
+- **Befehle im Container** (dort gibt es kein pnpm):
+  `docker compose exec app node_modules/.bin/tsx --tsconfig tsconfig.tools.json scripts/<skript>.ts …`
 
 ## Plattformbetrieb und erste Organisation
 
 Organisationen legen Betreiber:innen der Plattform unter `/plattform` an (ADR 0024). Wer die
-Plattform betreibt, entscheidet nur der Server:
+Plattform betreibt, entscheidet nur der Server. Lokal mit `pnpm`, auf dem Server im Container
+(`docker compose exec app node_modules/.bin/tsx --tsconfig tsconfig.tools.json
+scripts/platform-operator.ts add …`):
 
 ```bash
 pnpm platform:operator add betrieb@hochschule.de --create "Vorname Nachname"   # neues Konto

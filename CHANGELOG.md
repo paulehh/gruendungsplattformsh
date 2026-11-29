@@ -3,6 +3,17 @@
 Alle nennenswerten Änderungen an diesem Projekt. Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/),
 Versionierung nach [SemVer](https://semver.org/lang/de/).
 
+## [Unreleased]
+
+### Hinzugefügt
+
+- **Produktionsbetrieb:** `docker-compose.prod.yml` mit Caddy als Reverse Proxy (HTTPS per Let's
+  Encrypt), PostgreSQL ohne äußeren Port, Dateien auf dem Host für die Sicherung; Vorlage
+  `.env.production.example`; Installationsanleitung in `docs/betrieb.md`.
+- `TRUST_PROXY`: Hinter dem Proxy zählt für Rate-Limits und Sitzungen die von Caddy gesetzte
+  Adresse; ohne Proxy nur die Verbindung – gefälschte `X-Forwarded-For`-Kopfzeilen helfen nicht
+  mehr gegen die Sperre nach Fehlversuchen (lokal im Produktionsaufbau geprüft).
+
 ## [0.8.0] – 2026-11-29 – Session 8: Userverwaltung
 
 ### Hinzugefügt

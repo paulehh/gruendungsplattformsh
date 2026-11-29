@@ -1,0 +1,17 @@
+# Reverse proxy in front of the app (docker-compose.prod.yml, docs/betrieb.md).
+# Caddy fetches and renews the HTTPS certificate for APP_DOMAIN itself
+# (Let's Encrypt; only the server talks to it, never the browser).
+{$APP_DOMAIN} {
+	encode zstd gzip
+	# Uploads are limited in the app; this is the hard cap in front of it.
+	request_body {
+		max_size 25MB
+	}
+	# Caddy replaces any X-Forwarded-For sent by the client with the real
+	# address – the app trusts only this header (TRUST_PROXY=true).
+	reverse_proxy app:3000
+	log {
+		output stdout
+		format console
+	}
+}

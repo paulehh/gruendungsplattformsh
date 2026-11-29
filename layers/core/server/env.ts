@@ -59,6 +59,16 @@ const schema = z.object({
     .default('false')
     .transform((value) => value === 'true'),
 
+  /**
+   * The app runs behind a reverse proxy (Caddy, docs/betrieb.md) that sets
+   * X-Forwarded-For. Only then is the header trusted for rate limits and
+   * sessions – and the app must not be reachable around the proxy.
+   */
+  TRUST_PROXY: z
+    .enum(['true', 'false'])
+    .default('false')
+    .transform((value) => value === 'true'),
+
   /** Runs background workers and schedules in this instance (pg-boss). */
   JOBS_ENABLED: z
     .enum(['true', 'false'])
