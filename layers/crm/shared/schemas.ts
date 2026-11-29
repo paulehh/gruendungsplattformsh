@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { listExportFormatSchema } from '../../transfer/shared/schemas'
 import type { TeamStatus } from '../../core/shared/schemas'
 import { TEAM_STATUSES } from '../../core/shared/schemas'
 
@@ -51,6 +52,12 @@ export const teamListQuerySchema = z.object({
   status: z.preprocess(blankToUndefined, z.enum(TEAM_STATUSES).optional()),
 })
 export type TeamListQuery = z.output<typeof teamListQuerySchema>
+
+/** All teams matching search and filters of the table, as a file (J1). */
+export const teamExportQuerySchema = teamListQuerySchema
+  .omit({ page: true, pageSize: true })
+  .extend({ format: listExportFormatSchema })
+export type TeamExportQuery = z.output<typeof teamExportQuerySchema>
 
 export const teamCreateSchema = z.object({
   name: z.string().trim().min(1).max(120),
@@ -193,6 +200,11 @@ export const appointmentListQuerySchema = z.object({
 })
 export type AppointmentListQuery = z.output<typeof appointmentListQuerySchema>
 
+export const appointmentExportQuerySchema = appointmentListQuerySchema
+  .omit({ limit: true })
+  .extend({ format: listExportFormatSchema })
+export type AppointmentExportQuery = z.output<typeof appointmentExportQuerySchema>
+
 export interface AppointmentDto {
   id: string
   teamId: string | null
@@ -226,6 +238,11 @@ export const consultationListQuerySchema = z.object({
   pending: z.preprocess(blankToUndefined, z.enum(['true', 'false']).optional()),
   teamId: optionalUuid,
 })
+
+export const consultationExportQuerySchema = consultationListQuerySchema.extend({
+  format: listExportFormatSchema,
+})
+export type ConsultationExportQuery = z.output<typeof consultationExportQuerySchema>
 
 export interface ConsultationDto {
   id: string

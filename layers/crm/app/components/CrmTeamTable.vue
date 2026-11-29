@@ -9,6 +9,7 @@ import {
 } from '@tanstack/vue-table'
 import { TEAM_STATUSES } from '#layers/core/shared/schemas'
 import type { CrmMetaDto, CrmTeamListDto, CrmTeamRow } from '#layers/crm/shared/schemas'
+import { LIST_EXPORT_LIMIT } from '#layers/transfer/shared/schemas'
 
 /**
  * Team table. Sorting, filtering and pagination happen on the server; TanStack
@@ -71,6 +72,16 @@ watch(
   () => props.reloadKey,
   () => refresh(),
 )
+
+// The export takes every team matching search and filters, not only this page.
+const exportOpen = ref(false)
+const exportHref = computed(() => {
+  const params = new URLSearchParams()
+  for (const [key, value] of Object.entries(query.value)) {
+    if (key !== 'page' && key !== 'pageSize' && value !== undefined) params.set(key, String(value))
+  }
+  return `/api/crm/teams/export?${params}`
+})
 
 const hasFilters = computed(() => Boolean(appliedSearch.value || phaseId.value || status.value))
 function resetFilters() {
@@ -168,6 +179,14 @@ const phaseOptions = computed(() =>
       />
       <UiButton v-if="hasFilters" variant="tertiary" icon="close" @click="resetFilters">
         {{ t('crm.teams.table.resetFilters') }}
+      </UiButton>
+      <UiButton
+        class="crm-filters__action"
+        variant="secondary"
+        icon="download"
+        @click="exportOpen = true"
+      >
+        {{ t('crm.listExport.button') }}
       </UiButton>
     </div>
 
@@ -285,5 +304,14 @@ const phaseOptions = computed(() =>
       </div>
       <UiPagination v-model:page="page" :page-size="PAGE_SIZE" :total="data.total" />
     </template>
+
+    <UiExportDialog
+      v-model:open="exportOpen"
+      :title="t('crm.listExport.teams.dialogTitle')"
+      :hint="t('crm.listExport.teams.hint')"
+      :href="exportHref"
+      :count="data.total"
+      :limit="LIST_EXPORT_LIMIT"
+    />
   </div>
 </template>

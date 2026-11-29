@@ -34,6 +34,19 @@ const filterOptions = computed(() => [
   { value: 'all', label: t('crm.consultations.filters.all') },
 ])
 
+// Export of the requests with the current filter (J1).
+const exportOpen = ref(false)
+const exportHref = computed(() => {
+  const params = new URLSearchParams()
+  for (const [key, value] of Object.entries(query.value)) {
+    if (value !== undefined) params.set(key, value)
+  }
+  return `/api/crm/consultations/export?${params}`
+})
+const filterLabel = computed(
+  () => filterOptions.value.find((option) => option.value === filter.value)?.label ?? '',
+)
+
 async function setStatus(request: ConsultationDto, status: unknown) {
   try {
     await $fetch(`/api/crm/consultations/${request.id}`, {
@@ -49,7 +62,13 @@ async function setStatus(request: ConsultationDto, status: unknown) {
 </script>
 
 <template>
-  <UiPageHeader :title="t('crm.consultations.title')" :lead="t('crm.consultations.lead')" />
+  <UiPageHeader :title="t('crm.consultations.title')" :lead="t('crm.consultations.lead')">
+    <template #actions>
+      <UiButton variant="secondary" icon="download" @click="exportOpen = true">
+        {{ t('crm.listExport.button') }}
+      </UiButton>
+    </template>
+  </UiPageHeader>
 
   <UiSelect
     v-model="filter"
@@ -113,4 +132,12 @@ async function setStatus(request: ConsultationDto, status: unknown) {
   >
     <p>{{ t('crm.consultations.empty.text') }}</p>
   </UiEmptyState>
+
+  <UiExportDialog
+    v-model:open="exportOpen"
+    :title="t('crm.listExport.consultations.dialogTitle')"
+    :hint="t('crm.listExport.consultations.hint', { filter: filterLabel })"
+    :href="exportHref"
+    :count="requests.length"
+  />
 </template>

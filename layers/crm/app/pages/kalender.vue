@@ -5,6 +5,7 @@ import {
   groupByDay,
   isMonthKey,
   monthGrid,
+  monthRange,
 } from '#layers/crm/shared/calendar'
 import type { AppointmentDto, CalendarEntryDto } from '#layers/crm/shared/schemas'
 
@@ -79,6 +80,12 @@ const { data: teams } = await useFetch('/api/teams', {
   immediate: canManage.value,
 })
 
+// Export of the appointments of the month shown (J1).
+const exportOpen = ref(false)
+const exportHref = computed(
+  () => `/api/crm/appointments/export?${new URLSearchParams(monthRange(month.value))}`,
+)
+
 const dialogOpen = ref(false)
 const selected = ref<AppointmentDto | null>(null)
 function openDialog(appointment: AppointmentDto | null) {
@@ -92,8 +99,13 @@ function openDialog(appointment: AppointmentDto | null) {
     :title="t('crm.calendar.title')"
     :lead="isAdvisoryTeam ? t('crm.calendar.leadAdvisory') : t('crm.calendar.leadFounder')"
   >
-    <template v-if="canManage" #actions>
-      <UiButton icon="add" @click="openDialog(null)">{{ t('crm.appointments.create') }}</UiButton>
+    <template #actions>
+      <UiButton variant="secondary" icon="download" @click="exportOpen = true">
+        {{ t('crm.listExport.button') }}
+      </UiButton>
+      <UiButton v-if="canManage" icon="add" @click="openDialog(null)">{{
+        t('crm.appointments.create')
+      }}</UiButton>
     </template>
   </UiPageHeader>
 
@@ -241,6 +253,14 @@ function openDialog(appointment: AppointmentDto | null) {
   </section>
 
   <CrmCalendarFeed v-if="canAccess('crm.calendar.subscribe')" />
+
+  <UiExportDialog
+    v-model:open="exportOpen"
+    :title="t('crm.listExport.appointments.dialogTitle')"
+    :hint="t('crm.listExport.appointments.hint', { month: monthLabel })"
+    :href="exportHref"
+    :count="inMonth.length"
+  />
 
   <CrmAppointmentDialog
     v-model:open="dialogOpen"

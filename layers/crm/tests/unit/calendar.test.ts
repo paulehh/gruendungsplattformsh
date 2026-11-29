@@ -7,6 +7,7 @@ import {
   groupByDay,
   isMonthKey,
   monthGrid,
+  monthRange,
   toZonedInput,
   zonedDayKey,
 } from '../../shared/calendar'
@@ -40,6 +41,12 @@ describe('month grid', () => {
 
   it('reports the first and last day shown', () => {
     expect(gridRange('2026-11')).toEqual({ from: '2026-10-26', to: '2026-12-06' })
+  })
+
+  it('reports the days of the month itself', () => {
+    expect(monthRange('2026-11')).toEqual({ from: '2026-11-01', to: '2026-11-30' })
+    expect(monthRange('2026-12')).toEqual({ from: '2026-12-01', to: '2026-12-31' })
+    expect(monthRange('2028-02')).toEqual({ from: '2028-02-01', to: '2028-02-29' })
   })
 })
 

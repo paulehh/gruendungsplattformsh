@@ -19,6 +19,7 @@ import type {
   CrmBoardTeam,
   CrmMetaDto,
   CrmTeamListDto,
+  CrmTeamRow,
   TeamListQuery,
   TeamSortField,
   teamCreateSchema,
@@ -52,24 +53,28 @@ function likePattern(term: string): string {
   return `%${term.replace(/[\\%_]/g, (char) => `\\${char}`)}%`
 }
 
-export async function listTeamsForTable(
-  db: Tx,
-  ctx: RequestContext,
-  query: TeamListQuery,
-): Promise<CrmTeamListDto> {
-  ctx.authorize('crm.board.read')
+export type TeamTableFilter = Pick<TeamListQuery, 'q' | 'phaseId' | 'status' | 'sort' | 'order'>
 
-  const where = and(
-    query.q
-      ? or(ilike(team.name, likePattern(query.q)), ilike(team.tagline, likePattern(query.q)))
+function teamTableWhere(filter: TeamTableFilter) {
+  return and(
+    filter.q
+      ? or(ilike(team.name, likePattern(filter.q)), ilike(team.tagline, likePattern(filter.q)))
       : undefined,
-    query.phaseId ? eq(team.phaseId, query.phaseId) : undefined,
-    query.status ? eq(team.status, query.status) : undefined,
+    filter.phaseId ? eq(team.phaseId, filter.phaseId) : undefined,
+    filter.status ? eq(team.status, filter.status) : undefined,
   )
-  const direction = sql.raw(query.order === 'desc' ? 'desc' : 'asc')
+}
 
-  // One query per round trip: a transaction has a single connection, so the
-  // statements run one after the other anyway.
+/**
+ * Rows of the team table with search, filters and sorting – one page for the
+ * table, all rows (up to `limit`) for the list export. Checks no rights.
+ */
+export async function selectTeamTableRows(
+  db: Tx,
+  filter: TeamTableFilter,
+  page: { limit: number; offset: number },
+): Promise<CrmTeamRow[]> {
+  const direction = sql.raw(filter.order === 'desc' ? 'desc' : 'asc')
   const rows = await db
     .select({
       id: team.id,
@@ -88,20 +93,31 @@ export async function listTeamsForTable(
     .leftJoin(teamPhase, eq(teamPhase.id, team.phaseId))
     .leftJoin(university, eq(university.id, team.universityId))
     .leftJoin(user, eq(user.id, team.leadAdvisorId))
-    .where(where)
+    .where(teamTableWhere(filter))
     .orderBy(
-      sql`${SORT_EXPRESSIONS[query.sort]} ${direction} nulls last`,
+      sql`${SORT_EXPRESSIONS[filter.sort]} ${direction} nulls last`,
       asc(team.name),
       asc(team.id),
     )
-    .limit(query.pageSize)
-    .offset((query.page - 1) * query.pageSize)
-  const totals = await db.select({ total: count() }).from(team).where(where)
+    .limit(page.limit)
+    .offset(page.offset)
+  return rows.map((row) => ({ ...row, createdAt: row.createdAt.toISOString() }))
+}
 
-  return {
-    items: rows.map((row) => ({ ...row, createdAt: row.createdAt.toISOString() })),
-    total: totals[0]?.total ?? 0,
-  }
+export async function listTeamsForTable(
+  db: Tx,
+  ctx: RequestContext,
+  query: TeamListQuery,
+): Promise<CrmTeamListDto> {
+  ctx.authorize('crm.board.read')
+  // One query per round trip: a transaction has a single connection, so the
+  // statements run one after the other anyway.
+  const items = await selectTeamTableRows(db, query, {
+    limit: query.pageSize,
+    offset: (query.page - 1) * query.pageSize,
+  })
+  const totals = await db.select({ total: count() }).from(team).where(teamTableWhere(query))
+  return { items, total: totals[0]?.total ?? 0 }
 }
 
 export async function getBoard(db: Tx, ctx: RequestContext): Promise<CrmBoardDto> {

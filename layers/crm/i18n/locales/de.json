@@ -384,6 +384,33 @@
         "title": "Wochenüberblick abbestellt",
         "createdAt": "Abbestellt am"
       }
+    },
+    "listExport": {
+      "button": "Exportieren",
+      "teams": {
+        "dialogTitle": "Teams exportieren",
+        "hint": "Die Datei enthält alle Teams, die zu Suche und Filtern passen – nicht nur die angezeigte Seite – in der gewählten Sortierung.",
+        "title": "Gründungsteams",
+        "name": "Team",
+        "tagline": "Kurzbeschreibung",
+        "phase": "Phase",
+        "university": "Hochschule",
+        "leadAdvisor": "Betreuung",
+        "status": "Status",
+        "memberCount": "Mitglieder",
+        "openTaskCount": "Offene Aufgaben",
+        "createdAt": "Angelegt am"
+      },
+      "appointments": {
+        "dialogTitle": "Termine exportieren",
+        "hint": "Die Datei enthält die Termine und Fristen im {month}, die Sie sehen dürfen. Einträge anderer Module (z. B. Schutzrechtsfristen) sind nicht enthalten.",
+        "title": "Termine"
+      },
+      "consultations": {
+        "dialogTitle": "Gesprächsanfragen exportieren",
+        "hint": "Die Datei enthält alle Anfragen des gewählten Filters „{filter}“.",
+        "title": "Gesprächsanfragen"
+      }
     }
   },
   "errors": {

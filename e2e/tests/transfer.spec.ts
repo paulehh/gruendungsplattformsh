@@ -1,10 +1,11 @@
+import { readFile } from 'node:fs/promises'
 import { expect, test } from '@playwright/test'
 import { expectNoAxeViolations, hydrated, signIn } from './helpers'
 
 /**
- * Data export (J4) and subject access (J3) in the browser: a founder
- * downloads the package of her team, the admin creates the access for a
- * person, the advisory team cannot.
+ * Data export (J4), subject access (J3) and list exports (J1) in the
+ * browser: a founder downloads the package of their team, the admin creates
+ * the access for a person, the advisory team cannot – and exports CRM lists.
  */
 const ADMIN = 'admin@nordstadt.example'
 const ADVISOR = 'beratung@nordstadt.example'
@@ -114,4 +115,43 @@ test('the advisory team has no subject access', async ({ page }) => {
     /^attachment; filename="datenpaket-meditrack-/,
   )
   expect(file.headers()['x-content-type-options']).toBe('nosniff')
+})
+
+test('the advisory team exports the CRM lists with the filters of the page', async ({ page }) => {
+  await signIn(page, ADVISOR)
+  await page.goto('/teams')
+  await hydrated(page)
+  await page.getByLabel('Suche').fill('solar')
+  await expect(page.getByRole('rowheader', { name: /MediTrack/ })).toHaveCount(0)
+
+  await page.getByRole('button', { name: 'Exportieren' }).click()
+  const dialog = page.getByRole('dialog', { name: 'Teams exportieren' })
+  await expect(dialog.getByText('Einträge: 1')).toBeVisible()
+  await expectNoAxeViolations(page, 'team list export')
+  await dialog.getByLabel('Format').selectOption({ label: 'JSON (maschinenlesbar)' })
+  const [download] = await Promise.all([
+    page.waitForEvent('download'),
+    dialog.getByRole('link', { name: 'Herunterladen' }).click(),
+  ])
+  expect(download.suggestedFilename()).toMatch(/^gruendungsteams-\d{4}-\d{2}-\d{2}\.json$/)
+  const json = JSON.parse(await readFile((await download.path())!, 'utf8'))
+  expect(json.rows.map((row: { name: string }) => row.name)).toEqual(['SolarSense'])
+  await expect(page.getByText('Die Datei wird heruntergeladen.')).toBeVisible()
+  await expect(dialog).toBeHidden()
+
+  // The requests page exports what its filter shows, as CSV.
+  await page.goto('/anfragen')
+  await hydrated(page)
+  await page.getByRole('button', { name: 'Exportieren' }).click()
+  const requests = page.getByRole('dialog', { name: 'Gesprächsanfragen exportieren' })
+  await requests.getByLabel('Format').selectOption({ label: 'CSV (Semikolon, UTF-8)' })
+  const [csv] = await Promise.all([
+    page.waitForEvent('download'),
+    requests.getByRole('link', { name: 'Herunterladen' }).click(),
+  ])
+  expect(csv.suggestedFilename()).toMatch(/^gespraechsanfragen-.*\.csv$/)
+  const text = await readFile((await csv.path())!, 'utf8')
+  expect(text.split('\r\n')[0]).toBe(
+    '\ufeffGründungsteam;Angefragt von;Thema;Anliegen;Herkunft;Status;Angefragt am;Abgeschlossen am',
+  )
 })

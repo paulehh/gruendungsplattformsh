@@ -14,6 +14,9 @@
   align-items: end;
   gap: var(--kern-metric-space-default);
 }
+.crm-filters__action {
+  justify-self: start;
+}
 .crm-filter-single {
   max-width: 20rem;
 }

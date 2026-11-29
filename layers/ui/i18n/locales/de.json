@@ -131,6 +131,20 @@
     },
     "chart": {
       "keyboardHint": "Mit den Pfeiltasten links und rechts zeigen Sie die Werte einzelner Zeitpunkte an."
+    },
+    "export": {
+      "format": "Format",
+      "formats": {
+        "xlsx": "Excel-Arbeitsmappe (XLSX)",
+        "csv": "CSV (Semikolon, UTF-8)",
+        "json": "JSON (maschinenlesbar)"
+      },
+      "count": "Einträge: {count}",
+      "tooLargeTitle": "Zu viele Einträge für eine Datei",
+      "tooLarge": "Die Liste hat mehr als {limit} Einträge. Bitte schränken Sie die Filter ein, um sie zu exportieren.",
+      "empty": "Die Liste ist leer. Die Datei enthält nur die Spaltenüberschriften.",
+      "download": "Herunterladen",
+      "started": "Die Datei wird heruntergeladen."
     }
   }
 }

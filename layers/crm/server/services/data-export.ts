@@ -3,7 +3,7 @@ import { asc, eq, inArray } from 'drizzle-orm'
 import { alias } from 'drizzle-orm/pg-core'
 import type { Tx } from '../../../core/server/db/client'
 import { team, user } from '../../../core/server/db/schema'
-import { assertSubjectAccess, labelOf } from '../../../transfer/server/services/sources'
+import { assertSubjectAccess } from '../../../transfer/server/services/sources'
 import messages from '../../i18n/locales/de.json'
 import {
   crmAppointment,
@@ -14,6 +14,7 @@ import {
   crmNote,
 } from '../db/schema'
 import { listAppointments } from './appointments'
+import { consultationReasonLabel } from './consultation-reasons'
 import { listConsultations } from './consultations'
 import { listNotes } from './notes'
 
@@ -25,11 +26,10 @@ const text = messages.crm.export
 const kinds = messages.crm.appointments.kind
 const statuses = messages.crm.consultations.status
 const sources = messages.crm.consultations.source
-const reasons = messages.crm.consultations.reasons
 
 const iso = (value: Date | null) => value?.toISOString() ?? null
 
-function appointmentTable(
+export function appointmentTable(
   id: string,
   title: string,
   rows: Array<{
@@ -71,7 +71,8 @@ function appointmentTable(
   }
 }
 
-function consultationTable(
+export function consultationTable(
+  title: string,
   rows: Array<{
     teamName: string
     requestedByName: string | null
@@ -86,7 +87,7 @@ function consultationTable(
   const t = text.consultations
   return {
     id: 'crm.consultations',
-    title: t.title,
+    title,
     columns: [
       { key: 'team', label: t.team },
       { key: 'requestedBy', label: t.requestedBy },
@@ -100,7 +101,7 @@ function consultationTable(
     rows: rows.map((row) => ({
       team: row.teamName,
       requestedBy: row.requestedByName,
-      reason: labelOf(reasons, row.reason),
+      reason: consultationReasonLabel(row.reason),
       summary: row.summary,
       source: sources[row.source],
       status: statuses[row.status],
@@ -199,6 +200,7 @@ async function subjectTables(db: Tx, userId: string, teamIds: string[]): Promise
       true,
     ),
     consultationTable(
+      text.consultations.title,
       consultations.map(({ request, teamName, requestedByName }) => ({
         ...request,
         teamName,
@@ -264,7 +266,9 @@ export const crmExportSource: ExportSource = {
       )
     }
     if (ctx.can('crm.consultation.read', { teamId })) {
-      tables.push(consultationTable(await listConsultations(db, ctx, { teamId })))
+      tables.push(
+        consultationTable(text.consultations.title, await listConsultations(db, ctx, { teamId })),
+      )
     }
     if (ctx.can('crm.note.read', { teamId })) {
       const notes = await listNotes(db, ctx, teamId)

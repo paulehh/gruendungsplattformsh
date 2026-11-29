@@ -246,7 +246,8 @@
     }
   },
   "errors": {
-    "subject_not_found": "Die Person wurde in Ihrer Organisation nicht gefunden."
+    "subject_not_found": "Die Person wurde in Ihrer Organisation nicht gefunden.",
+    "export_too_large": "Die Liste hat zu viele Einträge für eine Datei. Bitte schränken Sie die Filter ein."
   },
   "audit": {
     "actions": {
@@ -256,6 +257,9 @@
         },
         "team_export": {
           "created": "Datenpaket eines Teams heruntergeladen"
+        },
+        "list": {
+          "exported": "Liste exportiert"
         }
       }
     }

@@ -3,7 +3,7 @@
  * in the core (`layers/core/shared/time.ts`) and are re-exported here.
  * Pure functions.
  */
-import { zonedDayKey } from '../../core/shared/time'
+import { addDays, zonedDayKey } from '../../core/shared/time'
 
 export {
   addDays,
@@ -66,6 +66,11 @@ export function monthGrid(monthKey: string): CalendarDay[][] {
 export function gridRange(monthKey: string): { from: string; to: string } {
   const weeks = monthGrid(monthKey)
   return { from: weeks[0]![0]!.key, to: weeks.at(-1)![6]!.key }
+}
+
+/** First and last (inclusive) day of the month itself, e.g. for an export. */
+export function monthRange(monthKey: string): { from: string; to: string } {
+  return { from: `${monthKey}-01`, to: addDays(`${addMonths(monthKey, 1)}-01`, -1) }
 }
 
 /** Groups items by the calendar day of their start. */

@@ -98,7 +98,8 @@ export function jsonValue(value: ExportValue | undefined, column: ExportColumn):
 
 const COLUMN_WIDTH = { money: 14, date: 12, datetime: 17, boolean: 8, number: 10 } as const
 
-function tableSheet(table: ExportTable, name: string): Sheet {
+/** One sheet for a table: bold header row, frozen, typed cells. */
+export function tableSheet(table: ExportTable, name: string): Sheet {
   return {
     name,
     freeze: { rows: 1, columns: 0 },
