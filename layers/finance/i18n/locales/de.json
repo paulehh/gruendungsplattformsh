@@ -357,6 +357,36 @@
         "percent": "Bitte geben Sie einen Prozentsatz zwischen 0 und 300 an.",
         "delay": "Bitte geben Sie eine ganze Zahl von 0 bis 24 an."
       }
+    },
+    "export": {
+      "button": "Exportieren",
+      "xlsx": "Als Excel-Datei (XLSX)",
+      "csv": "Als CSV-Datei (ein Szenario)",
+      "label": "Finanzplanung exportieren",
+      "hint": "Die Excel-Datei enthält alle drei Szenarien, die Jahresübersicht, die Positionen mit ihrer Berechnung und die Preise. Die CSV-Datei enthält die Monatswerte eines Szenarios.",
+      "scenario": "Szenario für die CSV-Datei",
+      "download": "Herunterladen",
+      "filePrefix": "finanzplanung",
+      "title": "Finanzplanung {team}",
+      "exportedOn": "Exportiert am",
+      "start": "Beginn",
+      "horizon": "Zeitraum",
+      "horizonMonths": "{months} Monate",
+      "opening": "Anfangsbestand",
+      "note": "Vereinfachte Planung: Nettobeträge ohne Umsatzsteuer, Ertragsteuern und Abschreibungen; Zahlungen fallen in den geplanten Monat.",
+      "figure": "Kennzahl",
+      "minBalanceMonth": "Monat des tiefsten Kontostands",
+      "vatRate": "Umsatzsteuersatz",
+      "fixedCosts": "Fixkosten je Monat",
+      "breakEvenUnits": "Gewinnschwelle (Einheiten je Monat)",
+      "costItems": "Variable Kosten je Einheit",
+      "sheets": {
+        "overview": "Übersicht",
+        "years": "Jahre",
+        "lines": "Positionen",
+        "prices": "Preise"
+      },
+      "format": "Format"
     }
   },
   "errors": {
@@ -370,6 +400,7 @@
     "finance_line_invalid": "Die Angaben zur Position passen nicht zusammen. Bitte prüfen Sie Art, Berechnung und Kalkulation.",
     "finance_line_limit": "Eine Planung kann höchstens 100 Positionen haben.",
     "finance_month_outside_plan": "Der Monat liegt außerhalb des Planungszeitraums.",
-    "finance_plan_missing": "Bitte legen Sie zuerst Beginn und Zeitraum der Planung fest."
+    "finance_plan_missing": "Bitte legen Sie zuerst Beginn und Zeitraum der Planung fest.",
+    "finance_plan_missing_export": "Es gibt noch keine Finanzplanung zum Exportieren."
   }
 }

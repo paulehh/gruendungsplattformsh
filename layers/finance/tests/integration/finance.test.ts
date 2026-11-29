@@ -17,10 +17,12 @@ import {
   savePlan,
   updateLine,
 } from '../../server/services/plan'
+import { exportFile } from '../../server/services/export'
 import { createPriceModel, deletePriceModel, updatePriceModel } from '../../server/services/prices'
 import { projectPlan } from '../../shared/plan'
 import { calculatePrice } from '../../shared/pricing'
 import {
+  exportQuerySchema,
   lineCreateSchema,
   lineUpdateSchema,
   planUpdateSchema,
@@ -430,5 +432,37 @@ describe('plan and lines (G2)', () => {
         ),
       ),
     ).rejects.toThrow('finance_plan_missing')
+  })
+})
+
+describe('export (G4)', () => {
+  it('exports the stored plan for the advisory team as XLSX and CSV', async () => {
+    const data = await as(advisor, (tx) => getTeamFinance(tx, advisor, solarsense))
+    const workbook = exportFile(data, exportQuerySchema.parse({}), '2027-03-15')
+    expect(workbook.fileName).toBe('finanzplanung-solarsense-2027-03-15.xlsx')
+    expect(workbook.body.subarray(0, 4).toString('hex')).toBe('504b0304')
+    const csv = exportFile(
+      data,
+      exportQuerySchema.parse({ format: 'csv', scenario: 'optimistic' }),
+      '2027-03-15',
+    )
+    expect(csv.fileName).toBe('finanzplanung-solarsense-optimistisch-2027-03-15.csv')
+    const rows = csv.body.toString('utf8').split('\r\n')
+    // Header, 11 lines, a sum per kind, result, cash flow, balance and the final line break.
+    expect(rows).toHaveLength(1 + 11 + 4 + 3 + 1)
+    expect(rows[1]).toMatch(/^Verkauf Sensor-Sets;Umsatz;/)
+  })
+
+  it('has nothing to export without a plan (409)', async () => {
+    await owner.db.delete(financePlan).where(eq(financePlan.teamId, meditrack))
+    const data = await as(otherFounder, (tx) => getTeamFinance(tx, otherFounder, meditrack))
+    expect(() => exportFile(data, exportQuerySchema.parse({}), '2027-03-15')).toThrow(
+      'finance_plan_missing_export',
+    )
+  })
+
+  it('rejects unknown formats and scenarios', () => {
+    expect(exportQuerySchema.safeParse({ format: 'pdf' }).success).toBe(false)
+    expect(exportQuerySchema.safeParse({ scenario: 'worst' }).success).toBe(false)
   })
 })

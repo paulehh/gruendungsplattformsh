@@ -22,6 +22,7 @@ useHead({ title: () => `${t('finance.title')} – ${data.value?.team.name ?? ''}
 
 const canManage = computed(() => can('finance.plan.manage', { teamId: teamId.value }))
 const { scenarios } = useFinanceProjection(data)
+const exportOpen = ref(false)
 
 const VIEWS = ['planung', 'szenarien', 'preise'] as const
 type View = (typeof VIEWS)[number]
@@ -52,7 +53,13 @@ const tabs = computed(() => VIEWS.map((id: View) => ({ id, label: t(`finance.vie
       "
       :back-to="isAdvisoryTeam ? `/teams/${teamId}?tab=finance` : undefined"
       :back-label="isAdvisoryTeam ? t('finance.team.back') : undefined"
-    />
+    >
+      <template v-if="data.plan" #actions>
+        <UiButton variant="secondary" icon="download" @click="exportOpen = true">
+          {{ t('finance.export.button') }}
+        </UiButton>
+      </template>
+    </UiPageHeader>
 
     <UiTabs v-model="view" :tabs="tabs" :label="t('finance.views.label')">
       <FinancePlanView
@@ -78,5 +85,6 @@ const tabs = computed(() => VIEWS.map((id: View) => ({ id, label: t(`finance.vie
         @changed="refresh()"
       />
     </UiTabs>
+    <FinanceExportDialog v-model:open="exportOpen" :team-id="teamId" />
   </template>
 </template>
