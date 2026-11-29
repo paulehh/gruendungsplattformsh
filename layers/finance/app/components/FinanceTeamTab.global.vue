@@ -9,6 +9,7 @@ const { t } = useI18n()
 const fmt = useFinanceFormat()
 const { data } = await useFetch<FinanceTeamDto>(() => `/api/finance/teams/${props.teamId}`)
 
+const { scenarios } = useFinanceProjection(data)
 const prices = computed(() =>
   (data.value?.priceModels ?? []).map((model) => ({ model, calculation: calculatePrice(model) })),
 )
@@ -31,6 +32,26 @@ const prices = computed(() =>
     >
       <p>{{ t('finance.tab.empty.text') }}</p>
     </UiEmptyState>
+
+    <section v-if="data.plan && scenarios" class="ui-stack" aria-labelledby="finance-tab-plan">
+      <h3 id="finance-tab-plan" class="kern-title kern-title--small">
+        {{ t('finance.tab.plan') }}
+      </h3>
+      <p class="kern-body kern-body--small ui-muted">
+        {{
+          t(
+            'finance.tab.planMeta',
+            {
+              start: fmt.monthLong(data.plan.startMonth),
+              months: data.plan.months,
+              count: data.lines.length,
+            },
+            data.lines.length,
+          )
+        }}
+      </p>
+      <FinanceKpis :projection="scenarios.base" :hint="false" />
+    </section>
 
     <section v-if="prices.length" class="ui-stack" aria-labelledby="finance-tab-prices">
       <h3 id="finance-tab-prices" class="kern-title kern-title--small">

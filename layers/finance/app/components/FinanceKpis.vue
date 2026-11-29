@@ -2,7 +2,14 @@
 import type { PlanProjection } from '#layers/finance/shared/plan'
 
 /** Key figures of one scenario of the plan, with a warning when cash runs out. */
-const props = defineProps<{ projection: PlanProjection }>()
+const props = withDefaults(
+  defineProps<{
+    projection: PlanProjection
+    /** Advice for the founding team below the funding gap warning. */
+    hint?: boolean
+  }>(),
+  { hint: true },
+)
 
 const { t } = useI18n()
 const fmt = useFinanceFormat()
@@ -50,7 +57,9 @@ const monthOf = (index: number | null) =>
         })
       "
     >
-      <p>{{ t('finance.kpis.fundingGapHint') }}</p>
+      <template v-if="hint" #default>
+        <p>{{ t('finance.kpis.fundingGapHint') }}</p>
+      </template>
     </UiAlert>
     <p v-else class="kern-body kern-body--small ui-muted">{{ t('finance.kpis.noGap') }}</p>
   </div>

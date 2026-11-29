@@ -128,7 +128,9 @@
       "empty": {
         "title": "Noch keine Finanzplanung",
         "text": "Das Team hat noch keine Preise kalkuliert und keine Finanzplanung begonnen."
-      }
+      },
+      "plan": "Finanzplanung (Basis-Szenario)",
+      "planMeta": "Ab {start} über {months} Monate, noch ohne Positionen. | Ab {start} über {months} Monate, eine Position. | Ab {start} über {months} Monate, {count} Positionen."
     },
     "kinds": {
       "revenue": "Umsatz",
