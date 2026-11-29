@@ -1,5 +1,5 @@
 import type { ExportSource, ExportTable } from '../../../transfer/server/services/sources'
-import { asc, eq } from 'drizzle-orm'
+import { asc, count, eq } from 'drizzle-orm'
 import { alias } from 'drizzle-orm/pg-core'
 import type { Tx } from '../../../core/server/db/client'
 import { team, user } from '../../../core/server/db/schema'
@@ -10,9 +10,10 @@ import { aiAuditLog, aiConversation, aiMessage, aiTeamConsent } from '../db/sche
 
 /**
  * What the assistant contributes to the subject access and the team package
- * (ADR 0021): the person's private conversations, the audit log of their AI
- * requests (no contents) and consent changes; for a team its consent.
- * Conversations are private and never part of a team package.
+ * (ADR 0021): the person's conversations – without contents, because they are
+ * private even towards admins, who create the access; the person reads them in
+ * the assistant –, the audit log of their AI requests (no contents) and
+ * consent changes; for a team its consent. Never conversations in a team package.
  */
 const a = messages.assistant
 const text = a.export
@@ -23,17 +24,19 @@ const areaName = (code: string) =>
 
 async function subjectTables(db: Tx, userId: string): Promise<ExportTable[]> {
   const conversations = await db
-    .select({ message: aiMessage, title: aiConversation.title, teamName: team.name })
-    .from(aiMessage)
-    .innerJoin(aiConversation, eq(aiConversation.id, aiMessage.conversationId))
+    .select({
+      id: aiConversation.id,
+      teamName: team.name,
+      createdAt: aiConversation.createdAt,
+      updatedAt: aiConversation.updatedAt,
+      messages: count(aiMessage.id),
+    })
+    .from(aiConversation)
+    .leftJoin(aiMessage, eq(aiMessage.conversationId, aiConversation.id))
     .leftJoin(team, eq(team.id, aiConversation.teamId))
     .where(eq(aiConversation.userId, userId))
-    .orderBy(
-      asc(aiConversation.createdAt),
-      asc(aiConversation.id),
-      asc(aiMessage.createdAt),
-      asc(aiMessage.id),
-    )
+    .groupBy(aiConversation.id, team.name)
+    .orderBy(asc(aiConversation.createdAt), asc(aiConversation.id))
   const requests = await db
     .select()
     .from(aiAuditLog)
@@ -46,26 +49,26 @@ async function subjectTables(db: Tx, userId: string): Promise<ExportTable[]> {
     .where(eq(aiTeamConsent.updatedBy, userId))
     .orderBy(asc(team.name), asc(aiTeamConsent.area), asc(aiTeamConsent.id))
 
-  const m = text.messages
+  const m = text.conversations
   const r = text.requests
   const c = text.consents
   return [
     {
-      id: 'assistant.messages',
+      id: 'assistant.conversations',
       title: m.title,
       columns: [
-        { key: 'conversation', label: m.conversation },
         { key: 'team', label: m.team },
-        { key: 'role', label: m.role },
-        { key: 'content', label: m.content },
-        { key: 'createdAt', label: m.createdAt, type: 'datetime' },
+        { key: 'startedAt', label: m.startedAt, type: 'datetime' },
+        { key: 'lastActivity', label: m.lastActivity, type: 'datetime' },
+        { key: 'messages', label: m.messages, type: 'number' },
+        { key: 'contents', label: m.contents },
       ],
-      rows: conversations.map(({ message, title, teamName }) => ({
-        conversation: title,
-        team: teamName,
-        role: m.roles[message.role],
-        content: message.content,
-        createdAt: message.createdAt.toISOString(),
+      rows: conversations.map((row) => ({
+        team: row.teamName,
+        startedAt: row.createdAt.toISOString(),
+        lastActivity: row.updatedAt.toISOString(),
+        messages: row.messages,
+        contents: m.contentsValue,
       })),
     },
     {

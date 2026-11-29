@@ -223,17 +223,14 @@
       "consentWaived": "ohne Team-Freigabe"
     },
     "export": {
-      "messages": {
-        "title": "Unterhaltungen mit dem KI-Assistenten",
-        "conversation": "Unterhaltung",
-        "team": "Bezug zum Team",
-        "role": "Von",
-        "content": "Inhalt",
-        "createdAt": "Zeitpunkt",
-        "roles": {
-          "user": "Sie",
-          "assistant": "Assistent"
-        }
+      "conversations": {
+        "title": "Gespräche mit dem KI-Assistenten",
+        "team": "Gründungsteam",
+        "startedAt": "Begonnen am",
+        "lastActivity": "Letzte Nachricht am",
+        "messages": "Nachrichten",
+        "contents": "Inhalte",
+        "contentsValue": "Privat: nur für Sie im KI-Assistenten einsehbar"
       },
       "requests": {
         "title": "KI-Anfragen (Protokoll ohne Inhalte)",

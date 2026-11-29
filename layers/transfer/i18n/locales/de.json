@@ -115,7 +115,8 @@
           "4": "Speicherdauer: Wie lange welche Daten gespeichert bleiben, regelt das Löschkonzept der Plattform; Einzelheiten nennt die Datenschutzerklärung Ihrer Organisation.",
           "5": "Herkunft: Die Daten stammen von Ihnen selbst, von Ihrem Gründungsteam und vom Beratungsteam.",
           "6": "Ihre Rechte: Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18), Datenübertragbarkeit (Art. 20), Widerspruch (Art. 21) und Beschwerde bei einer Aufsichtsbehörde (Art. 77 DSGVO).",
-          "7": "Automatisierte Entscheidungen im Sinne von Art. 22 DSGVO finden nicht statt."
+          "7": "Automatisierte Entscheidungen im Sinne von Art. 22 DSGVO finden nicht statt.",
+          "8": "Ihre Gespräche mit dem KI-Assistenten sind privat – auch gegenüber den Admins, die diese Auskunft erstellen. Die Auskunft nennt daher nur Anzahl und Zeitpunkte; die Inhalte sehen Sie selbst im KI-Assistenten."
         },
         "review": "Bei Fragen zu dieser Auskunft wenden Sie sich an Ihre Organisation.",
         "notIncludedTitle": "Nicht enthalten",

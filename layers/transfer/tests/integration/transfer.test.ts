@@ -4,6 +4,7 @@ import { modules } from '#gp/modules'
 import { connectAsApp, connectAsOwner } from '../../../../tests/helpers/db'
 import { readZip } from '../../../../tests/helpers/zip'
 import { adminExportSource } from '../../../admin/server/services/data-export'
+import { aiConversation, aiMessage } from '../../../assistant/server/db/schema'
 import { assistantExportSource } from '../../../assistant/server/services/data-export'
 import { canvasExportSource } from '../../../canvas/server/services/data-export'
 import type { Tx } from '../../../core/server/db/client'
@@ -199,6 +200,33 @@ describe('subject access', () => {
       )
     expect(entry?.actorId).toBe(nord.users.admin!.id)
     expect(entry?.organizationId).toBe(nord.orgId)
+  })
+
+  it('keeps the contents of the person’s AI conversations private', async () => {
+    const lena = nord.users.team!.id
+    const [conversation] = await owner.db
+      .insert(aiConversation)
+      .values({ organizationId: nord.orgId, userId: lena, title: 'Geheimer Titel' })
+      .returning()
+    try {
+      await owner.db.insert(aiMessage).values({
+        organizationId: nord.orgId,
+        conversationId: conversation!.id,
+        role: 'user',
+        content: 'Geheimer Inhalt',
+      })
+      const file = await as(admin, (db) => createSubjectAccess(db, admin, lena))
+      const files = readZip(file.body)
+      const json = files.get('daten.json')!
+      expect(json).not.toContain('Geheimer')
+      const table = JSON.parse(json).tables.find(
+        (entry: { id: string }) => entry.id === 'assistant.conversations',
+      )
+      expect(table.rows.some((row: { messages: number }) => row.messages === 1)).toBe(true)
+      expect(files.get('LIESMICH.txt')).toContain('Gespräche mit dem KI-Assistenten sind privat')
+    } finally {
+      await owner.db.delete(aiConversation).where(eq(aiConversation.id, conversation!.id))
+    }
   })
 
   it('names the logged subject access in the next access of that person', async () => {
