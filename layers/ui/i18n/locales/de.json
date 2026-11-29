@@ -1,8 +1,12 @@
 {
   "ui": {
     "loading": "Wird geladen …",
-    "form": { "optional": "optional" },
-    "dialog": { "close": "Schließen" },
+    "form": {
+      "optional": "optional"
+    },
+    "dialog": {
+      "close": "Schließen"
+    },
     "actions": {
       "save": "Speichern",
       "cancel": "Abbrechen",
@@ -124,6 +128,9 @@
         "title": "Etwas ist schiefgelaufen",
         "text": "Die Seite konnte nicht geladen werden. Bitte versuchen Sie es erneut."
       }
+    },
+    "chart": {
+      "keyboardHint": "Mit den Pfeiltasten links und rechts zeigen Sie die Werte einzelner Zeitpunkte an."
     }
   }
 }

@@ -306,6 +306,57 @@
         "priceModel": "Bitte wählen Sie eine Kalkulation.",
         "units": "Bitte geben Sie eine ganze Zahl ab 0 an."
       }
+    },
+    "scenarios": {
+      "intro": "Wie robust ist Ihr Plan? Die beiden Szenarien verändern die Basisplanung: weniger oder mehr Umsatz, höhere oder niedrigere Kosten und ein späterer Markteintritt. Investitionen und Finanzierung bleiben gleich.",
+      "names": {
+        "base": "Basis",
+        "cautious": "Vorsichtig",
+        "optimistic": "Optimistisch"
+      },
+      "name": "Szenario",
+      "params": "Annahmen der Szenarien",
+      "paramsCaption": "Annahmen der Szenarien im Verhältnis zur Basisplanung",
+      "edit": "Szenarien anpassen",
+      "editTitle": "Szenarien anpassen",
+      "editIntro": "Geben Sie an, wie sich das vorsichtige und das optimistische Szenario von der Basisplanung unterscheiden.",
+      "saved": "Die Szenarien sind gespeichert.",
+      "months": "keine Verzögerung | 1 Monat | {n} Monate",
+      "chartTitle": "Kontostand am Monatsende im Vergleich",
+      "chartHint": "Fahren Sie mit der Maus über das Diagramm oder nutzen Sie die Pfeiltasten, um die Werte eines Monats zu sehen.",
+      "chartRange": "Kontostand am Monatsende von {from} bis {to}.",
+      "chartSummary": "{name}: tiefster Stand {min} im {month}, am Ende {end}.",
+      "legend": "Legende",
+      "showTable": "Als Tabelle anzeigen",
+      "tableCaption": "Kontostand am Monatsende je Szenario",
+      "month": "Monat",
+      "compare": "Kennzahlen im Vergleich",
+      "compareCaption": "Kennzahlen der drei Szenarien von {team}",
+      "figure": "Kennzahl",
+      "revenueYear": "Umsatz Jahr {n}",
+      "resultYear": "Ergebnis Jahr {n}",
+      "minBalance": "Tiefster Kontostand",
+      "fundingGap": "Finanzierungslücke",
+      "noGap": "keine",
+      "empty": {
+        "title": "Noch keine Planung zum Vergleichen",
+        "text": "Sobald es eine Finanzplanung gibt, vergleichen Sie hier die Basis mit einem vorsichtigen und einem optimistischen Szenario."
+      },
+      "fields": {
+        "revenue": "Umsatz und Absatz in Prozent der Basis",
+        "revenueHint": "Zum Beispiel 80 für 20 % weniger. Mengenabhängige Kosten ändern sich im selben Verhältnis.",
+        "revenueShort": "Umsatz und Absatz",
+        "cost": "Kosten in Prozent der Basis",
+        "costHint": "Zum Beispiel 110 für 10 % höhere Kosten.",
+        "costShort": "Kosten",
+        "delay": "Verzögerung des Markteintritts in Monaten",
+        "delayHint": "Um wie viele Monate sich alle Umsätze verschieben (0 bis 24).",
+        "delayShort": "Verzögerung"
+      },
+      "errors": {
+        "percent": "Bitte geben Sie einen Prozentsatz zwischen 0 und 300 an.",
+        "delay": "Bitte geben Sie eine ganze Zahl von 0 bis 24 an."
+      }
     }
   },
   "errors": {

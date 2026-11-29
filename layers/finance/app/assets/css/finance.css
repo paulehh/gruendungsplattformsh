@@ -159,3 +159,20 @@
   min-width: 12rem;
   white-space: normal;
 }
+.fin-table-view > summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2rem;
+  cursor: pointer;
+  color: var(--kern-color-action-default);
+  border-radius: var(--kern-metric-border-radius-small);
+}
+.fin-table-view > summary:focus-visible {
+  outline: none;
+  box-shadow: var(--gp-focus-ring);
+}
+.fin-table-view .ui-table-wrap {
+  margin-top: var(--kern-metric-space-small);
+  max-height: 32rem;
+  overflow-y: auto;
+}

@@ -23,7 +23,7 @@ useHead({ title: () => `${t('finance.title')} – ${data.value?.team.name ?? ''}
 const canManage = computed(() => can('finance.plan.manage', { teamId: teamId.value }))
 const { scenarios } = useFinanceProjection(data)
 
-const VIEWS = ['planung', 'preise'] as const
+const VIEWS = ['planung', 'szenarien', 'preise'] as const
 type View = (typeof VIEWS)[number]
 
 // The chosen view lives in the URL so it survives reloads and can be shared.
@@ -59,6 +59,13 @@ const tabs = computed(() => VIEWS.map((id: View) => ({ id, label: t(`finance.vie
         v-if="view === 'planung'"
         :data="data"
         :projection="scenarios?.base ?? null"
+        :can-manage="canManage"
+        @changed="refresh()"
+      />
+      <FinanceScenarios
+        v-else-if="view === 'szenarien'"
+        :data="data"
+        :scenarios="scenarios"
         :can-manage="canManage"
         @changed="refresh()"
       />

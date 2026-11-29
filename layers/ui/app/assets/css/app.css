@@ -740,13 +740,15 @@ body {
 }
 
 /* ---------- Charts ----------
- * Series colors are a fixed, validated pair (colorblind-safe, ≥ 3:1 on white;
- * checked with the dataviz palette validator). They are deliberately NOT the
+ * Series colors are a fixed, validated set of three (colorblind-safe for all
+ * pairs, ≥ 3:1 on white; checked with the dataviz palette validator). The
+ * order is fixed: a chart with two series uses 1 and 2. They are deliberately NOT the
  * organization's brand color: identity must stay readable for every theme.
  * Series also differ by line style and marker shape, never by color alone. */
 :root {
   --gp-series-1: #2a78d6;
   --gp-series-2: #eb6834;
+  --gp-series-3: #17a070;
   --gp-chart-grid: var(--kern-color-neutral-150, #dcdde2);
   --gp-chart-grid-strong: var(--kern-color-neutral-250, #b9bbc4);
   --gp-chart-surface: var(--kern-color-layout-background-default);
@@ -784,6 +786,9 @@ body {
 .ui-chart__series--2 {
   --series: var(--gp-series-2);
 }
+.ui-chart__series--3 {
+  --series: var(--gp-series-3);
+}
 .ui-chart__area {
   fill: var(--series);
   fill-opacity: 0.1;
@@ -794,6 +799,11 @@ body {
 .ui-chart__series--2 .ui-chart__area,
 .ui-chart__series--2 .ui-chart__line {
   stroke-dasharray: 6 4;
+}
+.ui-chart__series--3 .ui-chart__area,
+.ui-chart__series--3 .ui-chart__line {
+  stroke-dasharray: 1 4;
+  stroke-width: 3;
 }
 .ui-chart__line {
   fill: none;
@@ -810,6 +820,23 @@ body {
 .ui-chart__hit {
   fill: transparent;
   stroke: none;
+}
+.ui-chart__crosshair {
+  stroke: var(--gp-chart-grid-strong);
+  stroke-width: 1;
+  pointer-events: none;
+}
+.ui-chart__end-label {
+  fill: var(--kern-color-layout-text-default);
+  font-size: 13px;
+  font-weight: 500;
+}
+.ui-line-chart {
+  border-radius: var(--kern-metric-border-radius-default);
+}
+.ui-line-chart:focus-visible {
+  outline: none;
+  box-shadow: var(--gp-focus-ring);
 }
 .ui-chart__tooltip {
   pointer-events: none;
