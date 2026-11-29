@@ -3,6 +3,38 @@
 Alle nennenswerten Änderungen an diesem Projekt. Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/),
 Versionierung nach [SemVer](https://semver.org/lang/de/).
 
+## [0.6.0] – 2026-11-29 – Session 6: Preismodell und Finanzplanung
+
+### Hinzugefügt
+
+- **Preise kalkulieren** (`/finanzen/:teamId?ansicht=preise`, Layer `finance`, G1): variable Kosten
+  je Einheit, Aufschlag, Marge oder fester Preis, Umsatzsteuer (0, 7, 19 %), Fixkosten und Annahmen;
+  das Ergebnis rechnet beim Tippen mit (Netto- und Bruttopreis, Deckungsbeitrag, Marge, Aufschlag,
+  Gewinnschwelle in Einheiten) und warnt, wenn der Preis die Kosten nicht deckt.
+- **Finanzplanung** (G2): Zeitraum von 36, 48 oder 60 Monaten ab einem Startmonat, Anfangsbestand,
+  Positionen für Umsatz, Kosten, Investitionen und Finanzierung – als gleichbleibender Betrag
+  (monatlich, vierteljährlich, jährlich, mit Steigerung), einmalige Zahlung, Menge × Preis aus einer
+  Kalkulation oder einzeln eingegebene Monatswerte, mit Vorschau der Jahressummen. Kennzahlen
+  (Umsatz, Ergebnis, Gewinnschwelle, Kapitalbedarf, tiefster Kontostand, Kontostand am Ende), Warnung
+  bei Finanzierungslücke, Jahresübersicht und Monatswerte als Tabellen.
+- **Szenarien** (G3): vorsichtig und optimistisch als Abweichung von der Basis (Umsatz in %, Kosten
+  in %, Verzögerung des Markteintritts), Liniendiagramm des Kontostands mit Legende, Fadenkreuz,
+  Pfeiltasten-Bedienung und Tabellenansicht, Kennzahlen im Vergleich.
+- **Export** (G4): Excel-Datei mit Übersicht, Monatswerten je Szenario, Jahressummen, Positionen mit
+  ihrer Berechnung und Preisen; CSV-Datei eines Szenarios für deutsche Tabellenprogramme. Ohne neue
+  Abhängigkeit, ohne Formeln, mit Schutz vor Formel-Injektion.
+- **Reiter „Finanzen“ auf der Teamseite:** Kennzahlen des Basis-Szenarios und kalkulierte Preise für
+  das Beratungsteam (nur lesend).
+- UI-Layer: **`UiLineChart`** (SVG-Liniendiagramm für bis zu drei Reihen, ADR 0020) und die dritte
+  Diagrammfarbe `--gp-series-3`.
+- Demo-Daten: SolarSense mit zwei Kalkulationen und vollständiger Planung über 36 Monate, eine
+  Kalkulation für HafenLogik (Südhafen).
+
+### Geändert
+
+- Das Modul `finance` ist aktiv (bisher Platzhalter); der Datenmodell-Entwurf wurde durch Regeln statt
+  gespeicherter Monatswerte ersetzt (ADR 0020).
+
 ## [0.5.0] – 2026-11-29 – Session 5: News, Mini-CRM der Teams, Betreuungsphasen
 
 ### Hinzugefügt

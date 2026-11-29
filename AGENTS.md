@@ -36,7 +36,7 @@ Jedes Fachmodul ist ein eigener Nuxt-Layer, damit neue Module ohne Eingriff in d
 - **Modul-Registry:** `layers/<modul>/module.ts` (Navigation, Rechte, Team-Tabs, Dashboard-Widgets,
   Feature-Flag) wird automatisch zu `#gp/modules` gebündelt.
 - **Layer heute:** `core`, `ui`, `readiness`, `crm`, `knowledge`, `assistant`, `admin`, `canvas`, `ip`,
-  `news`, `leads` (aktiv) sowie `finance`, `backup`, `transfer` (Platzhalter mit `schema.draft.ts`).
+  `news`, `leads`, `finance` (aktiv) sowie `backup`, `transfer` (Platzhalter mit `schema.draft.ts`).
 - **Echtzeit:** Yjs über einen eigenen WebSocket je Modul (`defineWebSocketHandler`, ADR 0007); Vorbild
   ist `layers/canvas` (Räume in `server/services/rooms.ts`).
 - **KI:** Alle Modellaufrufe laufen über `runAi` (`layers/assistant/server/services/ai.ts`), alle

@@ -24,3 +24,4 @@ Neue ADRs fortlaufend nummerieren; überholte Entscheidungen nicht löschen, son
 | [0017](0017-pseudonymisierung-vor-externen-ki-aufrufen.md) | Pseudonymisierung vor externen KI-Aufrufen                     | angenommen                          |
 | [0018](0018-team-opt-in-nur-fuer-externe-modelle.md)       | Team-Opt-in bindet das Beratungsteam nur bei externen Modellen | angenommen                          |
 | [0019](0019-abruf-fremder-quellen-durch-den-server.md)     | Abruf fremder Quellen durch den Server (News)                  | angenommen                          |
+| [0020](0020-finanzplanung-geld-szenarien-export.md)        | Finanzplanung: Geldbeträge, Szenarien, Diagramm und Export     | angenommen                          |

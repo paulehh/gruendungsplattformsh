@@ -96,6 +96,15 @@ Modul `crm`, immer aktiv.
 | `crm.digest.read`         | Wochenüberblick (Fortschritt, Stillstand, offene Anfragen) ansehen und per E-Mail erhalten                  | ganze Organisation | ganze Organisation | –            |
 | `crm.consultation.manage` | Gesprächsanfragen bearbeiten (terminieren, erledigen, verwerfen)                                            | ganze Organisation | ganze Organisation | –            |
 
+### Preismodell und Finanzplanung
+
+Modul `finance`, je Organisation abschaltbar.
+
+| Aktion                | Bedeutung                                                          | Admin              | Berater:in         | Gründer:in   |
+| --------------------- | ------------------------------------------------------------------ | ------------------ | ------------------ | ------------ |
+| `finance.plan.read`   | Preismodelle und Finanzplanung eines Teams ansehen und exportieren | ganze Organisation | ganze Organisation | eigenes Team |
+| `finance.plan.manage` | Preismodelle und Finanzplanung des eigenen Teams bearbeiten        | –                  | –                  | eigenes Team |
+
 ### Schutzrechte
 
 Modul `ip`, je Organisation abschaltbar.
@@ -159,15 +168,6 @@ Modul `backup`, je Organisation abschaltbar.
 | ------------------- | ---------------------------------------------------- | ------------------ | ---------- | ---------- |
 | `backup.run.read`   | Sicherungen und deren Status ansehen                 | ganze Organisation | –          | –          |
 | `backup.run.manage` | Sicherung anstoßen und Organisations-Export erzeugen | ganze Organisation | –          | –          |
-
-### Preismodell und Finanzplanung – in Vorbereitung (Session 6)
-
-Modul `finance`, je Organisation abschaltbar.
-
-| Aktion                | Bedeutung                                                   | Admin              | Berater:in         | Gründer:in   |
-| --------------------- | ----------------------------------------------------------- | ------------------ | ------------------ | ------------ |
-| `finance.plan.read`   | Preismodelle und Finanzplanung eines Teams ansehen          | ganze Organisation | ganze Organisation | eigenes Team |
-| `finance.plan.manage` | Preismodelle und Finanzplanung des eigenen Teams bearbeiten | –                  | –                  | eigenes Team |
 
 ### Import/Export – in Vorbereitung (Session 7)
 
