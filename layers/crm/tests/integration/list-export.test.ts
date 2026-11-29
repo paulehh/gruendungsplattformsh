@@ -10,7 +10,9 @@ import { buildContext } from '../../../core/server/services/context'
 import type { DownloadFile } from '../../../core/server/services/download'
 import { ForbiddenError } from '../../../core/shared/policy'
 import { LIST_EXPORTED_ACTION } from '../../../transfer/server/services/list-export'
+import assistantMessages from '../../../assistant/i18n/locales/de.json'
 import { listAppointments } from '../../server/services/appointments'
+import { registerConsultationReasons } from '../../server/services/consultation-reasons'
 import { listConsultations } from '../../server/services/consultations'
 import {
   exportAppointmentList,
@@ -70,6 +72,8 @@ let founder: RequestContext // Lena, SolarSense
 let suedAdvisor: RequestContext
 
 beforeAll(async () => {
+  // As the assistant's Nitro plugin does at runtime.
+  registerConsultationReasons(assistantMessages.crm.consultations.reasons)
   nord = await loadFixture('nordstadt')
   sued = await loadFixture('suedhafen')
   advisor = await contextFor(nord, 'beratung')
@@ -174,7 +178,10 @@ describe('consultation requests', () => {
     const rows = json(
       await as(advisor, (db) => exportConsultationList(db, advisor, { format: 'json' })),
     ).rows
-    expect(rows.length).toBeGreaterThan(0)
-    expect(rows.every((row) => !/^[a-z_]+$/.test(String(row.reason)))).toBe(true)
+    // Seeded: MediTrack asks about legal questions.
+    expect(rows).toContainEqual(
+      expect.objectContaining({ team: 'MediTrack', reason: 'Recht und Steuern' }),
+    )
+    expect(rows.some((row) => row.reason === 'legal')).toBe(false)
   })
 })
