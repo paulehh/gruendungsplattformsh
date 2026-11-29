@@ -20,19 +20,21 @@ Der Layer bringt **keine eigenen Tabellen** mit. Er arbeitet auf den Kern-Tabell
 
 ## API
 
-| Methode und Pfad                       | Recht                     |
-| -------------------------------------- | ------------------------- |
-| `GET /api/admin/members`               | `admin.member.read`       |
-| `PATCH /api/admin/members/:id`         | `admin.member.manage`     |
-| `GET/POST /api/admin/invitations`      | `admin.invitation.manage` |
-| `DELETE /api/admin/invitations/:id`    | `admin.invitation.manage` |
-| `GET/PUT /api/admin/branding`          | `admin.branding.manage`   |
-| `POST/DELETE /api/admin/branding/logo` | `admin.branding.manage`   |
-| `GET/PUT /api/admin/phases`            | `admin.phase.manage`      |
-| `GET /api/admin/modules`, `PUT …/:id`  | `admin.module.manage`     |
-| `GET /api/admin/audit?page=`           | `admin.audit.read`        |
-| `GET /api/invitations/:token`          | öffentlich, Rate-Limit    |
-| `POST /api/invitations/:token/accept`  | öffentlich, Rate-Limit    |
+| Methode und Pfad                         | Recht                     |
+| ---------------------------------------- | ------------------------- |
+| `GET /api/admin/members`                 | `admin.member.read`       |
+| `PATCH /api/admin/members/:id`           | `admin.member.manage`     |
+| `GET/POST /api/admin/invitations`        | `admin.invitation.manage` |
+| `DELETE /api/admin/members/:id` (I9)     | `admin.member.manage`     |
+| `DELETE /api/admin/invitations/:id`      | `admin.invitation.manage` |
+| `POST /api/admin/invitations/:id/resend` | `admin.invitation.manage` |
+| `GET/PUT /api/admin/branding`            | `admin.branding.manage`   |
+| `POST/DELETE /api/admin/branding/logo`   | `admin.branding.manage`   |
+| `GET/PUT /api/admin/phases`              | `admin.phase.manage`      |
+| `GET /api/admin/modules`, `PUT …/:id`    | `admin.module.manage`     |
+| `GET /api/admin/audit?page=`             | `admin.audit.read`        |
+| `GET /api/invitations/:token`            | öffentlich, Rate-Limit    |
+| `POST /api/invitations/:token/accept`    | öffentlich, Rate-Limit    |
 
 ## Abläufe und Regeln
 
@@ -89,21 +91,16 @@ Die Modulliste kommt aus der Registry `#gp/modules`.
 
 ## Offene Punkte
 
-- **Passwort-Reset-Oberfläche** („Passwort vergessen“ / neues Passwort setzen) – Better Auth und der
-  Mailversand sind im Kern vorbereitet, Seiten fehlen.
-- **2FA** (TOTP) und **SSO** über SAML/OIDC (Shibboleth, DFN-AAI).
-- **Organisationswechsel** für Personen, die mehreren Organisationen angehören (derzeit gilt die
-  älteste Mitgliedschaft bzw. das Cookie `gp_org`; eine Oberfläche dafür fehlt).
+- **SSO** über OIDC/SAML (Shibboleth, DFN-AAI) – I6, Session 9; **Zwei-Faktor-Pflicht** je
+  Organisation (I10). Passwort-Reset, 2FA und Organisationswechsel liegen seit Session 8 im Kern
+  bzw. unter „Mein Konto“ (`ui`).
 - **Eigene Domain** je Organisation und Branding der Anmeldeseite vor dem Login.
 - **Dark-Mode-Branding** (Kontrastprüfung für helles und dunkles Theme).
-- Mitglieder ganz entfernen und Personen löschen (DSGVO-Löschkonzept), Teamzuordnung bestehender
-  Mitglieder ändern, Einladung erneut senden.
-- E-Mail-Texte als Vorlagen mit i18n (derzeit `invitation-mail.ts`, nur Deutsch, nur Text).
+- Teamzuordnung bestehender Mitglieder ändern. (Entfernen und erneut Einladen: I9, ADR 0023;
+  die Einladungsmail liest ihre Texte aus der `de.json`.)
 - Rate-Limit der öffentlichen Endpunkte hinter einem Reverse Proxy: vertrauenswürdige
   `X-Forwarded-For`-Konfiguration fehlt, aktuell zählt die Adresse der direkten Verbindung.
 - Upload-Größe wird über `Content-Length` und nach dem Einlesen geprüft; ein hartes Body-Limit am
   Proxy wird für den Betrieb empfohlen.
-- Sitzungen einer deaktivierten Person bleiben technisch bestehen, haben aber keinen Zugriff mehr
-  (403 `no_membership`); aktives Beenden der Sitzungen wäre sauberer.
 - Die Dialoge, der Datei-Upload und die Farbvorschau sind per API und serverseitigem Rendering
   geprüft, aber noch nicht durch einen Browser-Test (Playwright) abgedeckt.

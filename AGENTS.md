@@ -36,7 +36,8 @@ Jedes Fachmodul ist ein eigener Nuxt-Layer, damit neue Module ohne Eingriff in d
 - **Modul-Registry:** `layers/<modul>/module.ts` (Navigation, Rechte, Team-Tabs, Dashboard-Widgets,
   Feature-Flag) wird automatisch zu `#gp/modules` gebündelt.
 - **Layer heute:** `core`, `ui`, `readiness`, `crm`, `knowledge`, `assistant`, `admin`, `canvas`, `ip`,
-  `news`, `leads`, `finance`, `transfer` (Datenexport, Datenauskunft), `backup` (Stand der Sicherungen).
+  `news`, `leads`, `finance`, `transfer` (Datenexport, Datenauskunft), `backup` (Stand der Sicherungen),
+  `platform` (Plattformbetrieb/Super-Admin unter `/plattform`, ADR 0024).
 - **Echtzeit:** Yjs über einen eigenen WebSocket je Modul (`defineWebSocketHandler`, ADR 0007); Vorbild
   ist `layers/canvas` (Räume in `server/services/rooms.ts`).
 - **KI:** Alle Modellaufrufe laufen über `runAi` (`layers/assistant/server/services/ai.ts`), alle
@@ -51,7 +52,8 @@ Jedes Fachmodul ist ein eigener Nuxt-Layer, damit neue Module ohne Eingriff in d
 - **Erweiterungspunkte (ADR 0013):** Das anzeigende Modul besitzt die Registry, das Modul mit den Daten
   meldet sich an – `registerCalendarSource` und `registerDigestSource` (crm),
   `registerDimensionHintSource` (readiness), `registerAiContextSource` (assistant),
-  `registerKnowledgeEmbedder` (knowledge). Quellen stehen in `server/services/`, ein Nitro-Plugin
+  `registerKnowledgeEmbedder` (knowledge), `registerOrganizationSetup` (Kern: Startdaten einer neuen
+  Organisation, z. B. das Readiness-Standardmodell). Quellen stehen in `server/services/`, ein Nitro-Plugin
   registriert sie; jede Quelle prüft die Rechte selbst. Vorbild: `layers/ip/server/services/integrations.ts`.
   Quellen für Layer _unter_ dem Assistenten (Kern, CRM) meldet der Assistent selbst an
   (`builtin-sources.ts`); ein neuer Freigabebereich braucht einen Eintrag in `CONSENT_AREAS`.
@@ -65,6 +67,17 @@ Jedes Fachmodul ist ein eigener Nuxt-Layer, damit neue Module ohne Eingriff in d
   (`team`, `account`, `parent`, `organization` oder `age` mit `days` und `after`); `age`-Regeln setzt
   der Job `core.retention.purge` um. Danach `pnpm docs:retention`. Dateien eines Teams meldet ein
   Modul über `registerTeamFileSource` (Kern), damit das Löschen eines Teams sie mitnimmt.
+- **Personen und Konten (ADR 0023, 0024):** Was beim Entfernen einer Person passiert, bestimmt die
+  Regel des Fremdschlüssels auf `user` – `cascade` (gehört der Person) oder `set null` (Autorschaft
+  bleibt ohne Namen); andere Regeln sind nicht erlaubt. Tabellen mit Personenbezug brauchen
+  `organization_id`, außer den globalen in `IDENTITY_TABLES` (`person-removal.ts`). Das eigene Konto
+  ändern Endpunkte unter `/api/account` (nicht die abgeschalteten von Better Auth); Fehlercodes von
+  Better Auth übersetzt der Client als `errors.auth_<code>`. Organisationen aller eigenen
+  Mitgliedschaften liefert `app_user_organizations()`.
+- **Plattformbetrieb (ADR 0024):** Betreiber:innen stehen in `platform_operator`, vergeben nur per
+  `pnpm platform:operator`; Handler über `definePlatformHandler` (Anmeldung, Rolle, 2FA). Sie sind
+  keine Mitglieder und sehen keine Inhalte: Jede Aktion läuft in `withTenant` genau der betroffenen
+  Organisation und protokolliert dort und in `platform_audit_log`.
 - **Hintergrundjobs (ADR 0012):** `registerJob({ name, cron?, handler, policy? })` aus
   `core/server/services/jobs.ts` in einem Nitro-Plugin. Jobs tragen nur IDs und öffnen ihre eigene
   Transaktion mit `withTenant`; über alle Organisationen nur via `app_organization_ids()`. Handelt ein
@@ -107,7 +120,7 @@ Abhängigkeiten zwischen Layern (nur in diese Richtung): `core` ← `ui` ← Fac
 `readiness`, `assistant` ← `ip` (nur die Registry des Erweiterungspunkts und ihre Typen) und `crm`,
 `assistant` ← `news` (Kalenderquelle, `runAi`); `crm` ← `assistant` gilt auch für
 `registerConsultationReasons`. `transfer` ← alle Fachmodule (nur `registerExportSource`, Typen und
-`exportList`). Zugriff auf
+`exportList`). `admin` ← `platform` (`insertInvitation`, `deliverInvitation`). Zugriff auf
 ein anderes Modul nur über dessen `server/services/*` oder `shared/*`, nie direkt auf dessen Tabellen.
 
 ## 5. Neues Modul anlegen (Schritt für Schritt)
@@ -127,7 +140,9 @@ permissions, nav, teamTabs?, dashboard? })`. Rechte heißen `<id>.<entität>.<ve
 6. Tests: `tests/unit/` für Logik, `tests/integration/` für Rechte und Mandantentrennung, dazu
    mindestens ein Browser-Test in `e2e/tests/` für jede neue Oberfläche (auf `html[data-hydrated]`
    warten, Elemente über Rolle und Beschriftung ansprechen, `expectNoAxeViolations` aufrufen;
-   `getByText` ohne `exact: true` findet auch Teilstrings in anderer Schreibung).
+   `getByText` ohne `exact: true` findet auch Teilstrings in anderer Schreibung). E-Mails liest ein
+   Test über Mailpit (`latestMailTo`, `linkIn`), Codes der Zwei-Faktor-Anmeldung erzeugt `totp()`
+   (beides in `e2e/tests/helpers.ts`).
    Integrationstests teilen eine Seed-Datenbank (einmal je Lauf zurückgesetzt, Reihenfolge der Dateien
    wechselt): Was ein Test anlegt oder ändert, stellt er in `afterAll` wieder her; Zustände, von denen
    er abhängt (z. B. das Opt-in eines Teams), setzt er in `beforeAll` selbst.
@@ -247,6 +262,7 @@ Attribute oder SVG-Attribute.
 | Rechte-Matrix neu erzeugen                    | `pnpm docs:permissions`                |
 | Löschkonzept neu erzeugen                     | `pnpm docs:retention`                  |
 | Backup / Restore (`docs/betrieb.md`)          | `pnpm backup` / `pnpm restore <datei>` |
+| Plattformbetrieb vergeben (`docs/betrieb.md`) | `pnpm platform:operator add <email>`   |
 
 Node 24 LTS verwenden (`nvm use`). Ports und Zugangsdaten stehen in `.env` (Vorlage `.env.example`).
 `pnpm test:e2e` baut die Anwendung, legt eine eigene Datenbank (`…_e2e`) an und startet den

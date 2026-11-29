@@ -16,14 +16,15 @@ Lebendes Dokument: am Ende jeder Session Status aktualisieren, Neues ergänzen.
 | 5       | ✅ **News zu Förderprogrammen**, **Mini-CRM der Teams**, Betreuungsphasen           | H9, C1–C3, B8, O4           |
 | 6       | ✅ **Preismodell und Finanzplanung**                                                | G1–G4                       |
 | 7       | ✅ **Datenexport, DSGVO-Auskunft, Löschkonzept, Sicherungen** (Import offen)        | J1, J3, J4, K2, K3, M3, T14 |
-| 8       | **Userverwaltung:** Passwort-Reset, 2FA, SSO, Org-Wechsel, Super-Admin              | I4–I9                       |
-| 9       | **Härtung und Betrieb:** BITV-Prüfung, Dunkelmodus, Monitoring, Skalierung          | M1, M2, M4–M7, L4           |
+| 8       | ✅ **Userverwaltung:** Passwort-Reset, 2FA, Org-Wechsel, Super-Admin (SSO offen)    | I4, I5, I7–I9, T9           |
+| 9       | **SSO** (OIDC, Hochschul-IdP über Broker) und **Härtung:** BITV-Prüfung, Monitoring | I6, I10, M1, M2, M4–M7, L4  |
 
 Weiterhin offen: O1 (Modell-Lizenz) – vor dem produktiven Einsatz klären –, O14 (Umfang der
 Pseudonymisierung) und neu O15 (fachliche Prüfung der Finanzplanung). Entschieden: O3 (ADR 0015),
 O4 (ADR 0018) und O13 (bleibt wie gebaut). Aus Session 5 verschoben: B5 (Personen und Hochschulen)
 und B7 (gespeicherte Tabellenansichten); aus Session 6 neu: G5–G8. Aus Session 7 offen: J2 (Import),
-der Organisations-Export (zweiter Teil von K3) und O9 (Fristen des Löschkonzepts bestätigen).
+der Organisations-Export (zweiter Teil von K3) und O9 (Fristen des Löschkonzepts bestätigen). Aus
+Session 8 verschoben: I6 (SSO); neu I10 (2FA-Pflicht je Organisation) und I11 (Organisation sperren).
 
 ---
 
@@ -148,17 +149,19 @@ der Organisations-Export (zweiter Teil von K3) und O9 (Fristen des Löschkonzept
 
 ## I · Userverwaltung
 
-| ID  | Story                                                                       | Akzeptanzkriterien                                                  | Prio | Status | Größe |
-| --- | --------------------------------------------------------------------------- | ------------------------------------------------------------------- | ---- | ------ | ----- |
-| I1  | Als Admin lade ich Personen ein.                                            | E-Mail mit Link; Rolle und optional Team; einmalig gültig, 7 Tage   | Now  | ✅     | M     |
-| I2  | Als Admin ändere ich Rollen und deaktiviere Zugänge.                        | Schutz des letzten Admins und vor Selbständerung; Protokoll         | Now  | ✅     | S     |
-| I3  | Als Nutzer:in melde ich mich mit E-Mail und Passwort an.                    | Rate-Limit; Sitzungen                                               | Now  | ✅     | S     |
-| I4  | Als Nutzer:in setze ich mein Passwort zurück.                               | Serverseitig vorbereitet (Mailversand); Seiten fehlen               | Next | 🔶     | S     |
-| I5  | Als Nutzer:in sichere ich mein Konto mit 2FA.                               | TOTP über Better Auth                                               | Next | ⬜     | M     |
-| I6  | Als Hochschule melde ich mich per SSO an.                                   | OIDC und SAML; Shibboleth/DFN-AAI prüfen                            | Next | ⬜     | L     |
-| I7  | Als Nutzer:in mehrerer Organisationen wechsle ich die Organisation.         | Auswahl in der Kopfzeile (Datenmodell erlaubt es bereits)           | Next | ⬜     | S     |
-| I8  | Als Betreiber verwalte ich Organisationen als Super-Admin.                  | Eigene Rolle über allen Organisationen; jeder Zugriff protokolliert | Next | ⬜     | L     |
-| I9  | Als Admin entferne ich Mitglieder vollständig und sende Einladungen erneut. | Löschen mit Anonymisierung der Historie                             | Next | ⬜     | S     |
+| ID  | Story                                                                       | Akzeptanzkriterien                                                             | Prio  | Status | Größe |
+| --- | --------------------------------------------------------------------------- | ------------------------------------------------------------------------------ | ----- | ------ | ----- |
+| I1  | Als Admin lade ich Personen ein.                                            | E-Mail mit Link; Rolle und optional Team; einmalig gültig, 7 Tage              | Now   | ✅     | M     |
+| I2  | Als Admin ändere ich Rollen und deaktiviere Zugänge.                        | Schutz des letzten Admins und vor Selbständerung; Protokoll                    | Now   | ✅     | S     |
+| I3  | Als Nutzer:in melde ich mich mit E-Mail und Passwort an.                    | Rate-Limit; Sitzungen                                                          | Now   | ✅     | S     |
+| I4  | Als Nutzer:in setze ich mein Passwort zurück.                               | Link per E-Mail, 1 h gültig; alle Sitzungen enden; „Mein Konto“                | Next  | ✅     | S     |
+| I5  | Als Nutzer:in sichere ich mein Konto mit 2FA.                               | TOTP über Better Auth; Backup-Codes; Gerät 30 Tage vertrauen                   | Next  | ✅     | M     |
+| I6  | Als Hochschule melde ich mich per SSO an.                                   | OIDC und SAML; Shibboleth/DFN-AAI prüfen (nach Session 9 verschoben)           | Now   | ⬜     | L     |
+| I7  | Als Nutzer:in mehrerer Organisationen wechsle ich die Organisation.         | Auswahl in der Kopfzeile und unter „Mein Konto“                                | Next  | ✅     | S     |
+| I8  | Als Betreiber verwalte ich Organisationen als Super-Admin.                  | Eigene Rolle über allen Organisationen; jeder Zugriff protokolliert (ADR 0024) | Next  | ✅     | L     |
+| I9  | Als Admin entferne ich Mitglieder vollständig und sende Einladungen erneut. | Löschen mit Anonymisierung der Historie (ADR 0023)                             | Next  | ✅     | S     |
+| I10 | Als Admin verlange ich die Zwei-Faktor-Anmeldung für Admins und Beratung.   | Einstellung je Organisation; Hinweis und Sperre bis zur Einrichtung            | Next  | ⬜     | S     |
+| I11 | Als Betreiber sperre ich eine Organisation vorübergehend.                   | Anmeldung in die Organisation gesperrt, Daten bleiben                          | Later | ⬜     | S     |
 
 ## J · Import/Export (Layer `transfer`)
 
@@ -230,7 +233,7 @@ Organisation ohne Anmeldung noch nicht bestimmbar ist (hängt an L3).
 | T6  | **Fremdschlüssel prüfen nicht den Mandanten**                               | Zusammengesetzte Fremdschlüssel `(organization_id, id)` einführen; bis dahin gilt die Regel „IDs erst unter RLS laden“.                                                                                                                                               | Next        |
 | T7  | **`membership` ist für die eigene Person organisationsübergreifend lesbar** | Notwendig für die Kontextauflösung. Jede Abfrage auf `membership` braucht einen expliziten Organisationsfilter.                                                                                                                                                       | Now (Regel) |
 | T8  | **Kleine Kern-Erweiterungen aus den Modulen** – erledigt                    | Session 3: `recordAudit` und `definePublicHandler` liegen im Kern, `UiInput` kann `readonly`, `UiCheckbox` hat `srSuffix`. Session 5: Icons `arrow-upward`/`arrow-downward`, `UiKanban` im UI-Layer.                                                                  | ✅ Next     |
-| T9  | **E-Mail-Texte im Servercode** – teilweise erledigt                         | Session 4: `fill()` liegt im Kern (`layers/core/shared/text.ts`); Erinnerungsmail, iCal und Wochenüberblick lesen ihre Texte aus der `de.json` ihres Layers. Offen: Einladung und Passwort-Reset als deutsche Strings im Code.                                        | 🔶 Later    |
+| T9  | **E-Mail-Texte im Servercode** – erledigt in Session 8                      | Session 4: `fill()` liegt im Kern (`layers/core/shared/text.ts`); Erinnerungsmail, iCal und Wochenüberblick lesen ihre Texte aus der `de.json` ihres Layers. Session 8: Einladung und Passwort-Reset ebenso – erledigt.                                               | ✅          |
 | T10 | **Modell-Maske ist groß**                                                   | 162 Eingabefelder auf einer Seite; in Schritte je Dimension aufteilen.                                                                                                                                                                                                | Later       |
 | T11 | **S3-Treiber nicht zur Laufzeit geprüft**                                   | Standard ist das Dateisystem. SeaweedFS läuft in Compose, der S3-Pfad wurde nicht durchgetestet.                                                                                                                                                                      | Next        |
 | T12 | **TypeScript 6 statt 7, Node 24 statt 26**                                  | Anheben, sobald `typescript-eslint` TS 7 unterstützt bzw. Node 26 LTS ist (ADR 0001).                                                                                                                                                                                 | Later       |

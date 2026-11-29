@@ -3,6 +3,43 @@
 Alle nennenswerten Änderungen an diesem Projekt. Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/),
 Versionierung nach [SemVer](https://semver.org/lang/de/).
 
+## [0.8.0] – 2026-11-29 – Session 8: Userverwaltung
+
+### Hinzugefügt
+
+- **Passwort vergessen** (I4): Link per E-Mail (eine Stunde gültig, Text aus der `de.json`), neues
+  Passwort unter `/passwort-neu`; danach enden alle Sitzungen. Gleiche Antwort für bekannte und
+  unbekannte Adressen.
+- **Mein Konto** (`/konto`, I4): Namen ändern, Passwort ändern (optional andere Geräte abmelden),
+  Organisationen der Person, Zwei-Faktor-Anmeldung. Registrierung, E-Mail-Wechsel und Selbstlöschung
+  über Better Auth sind abgeschaltet.
+- **Zwei-Faktor-Anmeldung** (I5): Authenticator-App (TOTP) mit QR-Code und Schlüssel zum Abtippen,
+  zehn Backup-Codes (verschlüsselt gespeichert, als Textdatei speicherbar), „Diesem Gerät 30 Tage
+  vertrauen“, Sperre nach falschen Codes. Anmeldeschritt unter `/anmeldung/zweiter-faktor`.
+- **Organisation wechseln** (I7): Auswahl in der Kopfzeile und unter „Mein Konto“ für Personen in
+  mehreren Organisationen (Demo: Jana Krüger, `jana@verbund.example`).
+- **Personen entfernen und Einladungen erneut senden** (I9, ADR 0023): Admins entfernen eine Person
+  nach Eingabe des Namens; ihre Daten in der Organisation werden nach den Fremdschlüssel-Regeln
+  gelöscht oder anonymisiert, das Konto verschwindet, wenn keine Organisation bleibt. Einladungen
+  lassen sich mit neuem Link erneut senden.
+- **Plattformbetrieb** (`/plattform`, Layer `platform`, I8, ADR 0024): Betreiber:innen legen
+  Organisationen mit Einladung der ersten Administrator:in an, benennen sie um, laden Admins ein und
+  löschen Organisationen mit allen Daten und Dateien. Sie sehen nur Anzahlen, keine Inhalte; Zwei-
+  Faktor-Anmeldung ist Pflicht; vergeben wird die Rolle nur auf dem Server
+  (`pnpm platform:operator`). Plattformprotokoll plus Einträge im Protokoll jeder Organisation.
+  Demo: `betrieb@plattform.example`.
+- Erweiterungspunkt `registerOrganizationSetup` (Kern) für die Startdaten neuer Organisationen.
+
+### Geändert
+
+- Einladungs- und Passwort-Mails lesen ihre Texte aus der `de.json` (T9 erledigt).
+- Fehlercodes von Better Auth werden im Client als `errors.auth_<code>` übersetzt.
+- Das Konto-Symbol in der Kopfzeile ist ein Link auf „Mein Konto“.
+
+### Verschoben
+
+- SSO (I6) nach Session 9.
+
 ## [0.7.0] – 2026-11-29 – Session 7: Datenexport, Datenauskunft, Löschkonzept, Sicherungen
 
 ### Hinzugefügt
