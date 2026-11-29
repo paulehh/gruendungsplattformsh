@@ -5,14 +5,143 @@
       "description": "Preise kalkulieren und die Finanzen über drei bis fünf Jahre planen – mit Szenarien und Export."
     },
     "nav": "Finanzen",
-    "title": "Preismodell und Finanzplanung",
-    "description": "Preise kalkulieren und die Finanzen über drei bis fünf Jahre planen – mit Szenarien und Export.",
-    "features": {
-      "1": "Preismodellrechner: Kosten, Marge, Preis je Einheit",
-      "2": "Umsatz-, Kosten- und Liquiditätsplanung über 36 bis 60 Monate",
-      "3": "Szenarien (Basis, vorsichtig, optimistisch) im Vergleich",
-      "4": "Diagramme mit Tabellenansicht, Export als XLSX und CSV",
-      "5": "Einsicht für das Beratungsteam"
+    "teamTab": "Finanzen",
+    "title": "Preise und Finanzplanung",
+    "overview": {
+      "lead": "Kalkulieren Sie Ihre Preise und planen Sie Umsatz, Kosten und Liquidität Ihres Vorhabens.",
+      "leadAdvisory": "Die Finanzplanung eines Teams sehen Sie auch auf seiner Teamseite im Reiter „Finanzen“.",
+      "teams": "Ihre Teams",
+      "allTeams": "Alle Teams",
+      "empty": {
+        "title": "Noch kein Team",
+        "text": "Sobald Sie zu einem Gründungsteam gehören, planen Sie hier dessen Preise und Finanzen."
+      }
+    },
+    "team": {
+      "lead": "Kalkulieren Sie die Preise von {team} und planen Sie Umsatz, Kosten und Liquidität für drei bis fünf Jahre.",
+      "leadReadOnly": "Preise und Finanzplanung von {team}. Bearbeiten kann nur das Team selbst.",
+      "back": "Zurück zur Teamseite"
+    },
+    "views": {
+      "label": "Bereiche der Finanzplanung",
+      "planung": "Planung",
+      "szenarien": "Szenarien",
+      "preise": "Preise"
+    },
+    "errors": {
+      "amount": "Bitte geben Sie einen Betrag in Euro an, z. B. 1.250,50.",
+      "amountPositive": "Bitte geben Sie einen Betrag in Euro ab 0 an, z. B. 1.250,50.",
+      "percent": "Bitte geben Sie einen Prozentsatz an, z. B. 35 oder 12,5."
+    },
+    "prices": {
+      "intro": "Was kostet eine Einheit, und zu welchem Preis verkaufen Sie sie? Halten Sie Ihre Annahmen fest, damit die Kalkulation nachvollziehbar bleibt.",
+      "create": "Preis kalkulieren",
+      "createTitle": "Preis kalkulieren",
+      "editTitle": "Kalkulation bearbeiten",
+      "created": "Die Kalkulation „{name}“ ist angelegt.",
+      "saved": "Die Kalkulation „{name}“ ist gespeichert.",
+      "deleted": "Die Kalkulation „{name}“ ist gelöscht.",
+      "deleteConfirm": "Die Kalkulation „{name}“ wirklich löschen?",
+      "editLabel": "Bearbeiten: Kalkulation {name}",
+      "deleteLabel": "Löschen: Kalkulation {name}",
+      "perUnit": "je {unit}",
+      "result": "Ergebnis",
+      "costsCaption": "Variable Kosten je Einheit: {name}",
+      "costPerUnit": "Betrag je Einheit",
+      "fixedCosts": "Fixkosten je Monat für die Gewinnschwelle: {amount}",
+      "assumptions": "Annahmen",
+      "noAssumptions": "Noch keine Annahmen festgehalten.",
+      "usedBy": "nicht in der Planung verwendet | In einer Position der Planung verwendet. | In {count} Positionen der Planung verwendet.",
+      "addCost": "Kostenposition hinzufügen",
+      "removeCost": "Kostenposition {n} entfernen",
+      "empty": {
+        "title": "Noch keine Kalkulation",
+        "text": "Kalkulieren Sie den Preis eines Produkts oder einer Leistung: variable Kosten je Einheit, Aufschlag oder Marge, Umsatzsteuer und die Menge, ab der sich Ihre Fixkosten tragen.",
+        "readOnly": "Das Team hat noch keinen Preis kalkuliert."
+      },
+      "methods": {
+        "markup": "Aufschlag auf die Kosten",
+        "margin": "Marge vom Nettopreis",
+        "price": "Preis selbst festlegen"
+      },
+      "methodHints": {
+        "markup": "Nettopreis = Kosten je Einheit plus Aufschlag. 40 % Aufschlag auf 50 € ergeben 70 €.",
+        "margin": "Der Anteil am Nettopreis, der nach den variablen Kosten bleibt. 30 % Marge bei 50 € Kosten ergeben 71,43 €.",
+        "price": "Zum Beispiel ein Marktpreis. Sie sehen, welche Marge und welcher Aufschlag sich daraus ergeben."
+      },
+      "methodSummary": {
+        "markup": "Aufschlag von {rate} auf die Kosten",
+        "margin": "Marge von {rate} vom Nettopreis",
+        "price": "Preis selbst festgelegt"
+      },
+      "vat": {
+        "0": "0 % (steuerfrei oder Kleinunternehmerregelung)",
+        "700": "7 % (ermäßigter Satz)",
+        "1900": "19 % (Regelsatz)"
+      },
+      "fields": {
+        "name": "Produkt oder Leistung",
+        "nameHint": "Zum Beispiel „Sensor-Set für Balkonkraftwerke“.",
+        "unit": "Einheit",
+        "unitHint": "Was eine Einheit ist, z. B. „Set“ oder „Lizenz pro Monat“.",
+        "costs": "Variable Kosten je Einheit",
+        "costsHint": "Kosten, die mit jeder verkauften Einheit anfallen, z. B. Material, Fertigung, Versand, Zahlungsgebühren. Beträge netto in Euro.",
+        "costGroup": "Kostenposition {n}",
+        "costLabel": "Bezeichnung",
+        "costAmount": "Betrag in Euro",
+        "method": "Wie entsteht der Preis?",
+        "markup": "Aufschlag in Prozent",
+        "margin": "Marge in Prozent",
+        "price": "Nettopreis je Einheit in Euro",
+        "vat": "Umsatzsteuer",
+        "vatHint": "Für den Bruttopreis, den Privatkund:innen zahlen. Die Finanzplanung rechnet netto.",
+        "fixedCosts": "Fixkosten je Monat in Euro",
+        "fixedCostsHint": "Miete, Gehälter, Software … – für die Menge, ab der sich das Produkt trägt.",
+        "assumptions": "Annahmen",
+        "assumptionsHint": "Eine Annahme je Zeile, z. B. Preise der Wettbewerber oder Angebote von Lieferanten (höchstens {max})."
+      },
+      "figures": {
+        "unitCost": "Kosten je Einheit",
+        "netPrice": "Nettopreis",
+        "vat": "Umsatzsteuer ({rate})",
+        "grossPrice": "Bruttopreis",
+        "contribution": "Deckungsbeitrag je Einheit",
+        "margin": "Marge vom Nettopreis",
+        "markup": "Aufschlag auf die Kosten",
+        "breakEven": "Gewinnschwelle",
+        "breakEvenUnits": "keine Einheit im Monat | 1 Einheit im Monat | {units} Einheiten im Monat",
+        "breakEvenNever": "nicht erreichbar – der Preis deckt die Kosten nicht",
+        "breakEvenNoFixed": "Fixkosten nicht angegeben",
+        "belowCost": "Der Preis deckt die variablen Kosten nicht: Jede verkaufte Einheit macht Verlust."
+      },
+      "errors": {
+        "name": "Bitte geben Sie an, was Sie kalkulieren.",
+        "costLabel": "Bitte benennen Sie die Kostenposition.",
+        "marginTooHigh": "Eine Marge muss unter 100 % liegen."
+      }
+    },
+    "tab": {
+      "lead": "Preise und Finanzplanung des Teams auf einen Blick.",
+      "open": "Finanzplanung öffnen",
+      "prices": "Kalkulierte Preise",
+      "pricesCaption": "Kalkulierte Preise von {team}",
+      "empty": {
+        "title": "Noch keine Finanzplanung",
+        "text": "Das Team hat noch keine Preise kalkuliert und keine Finanzplanung begonnen."
+      }
     }
+  },
+  "errors": {
+    "finance_price_model_not_found": "Die Kalkulation wurde nicht gefunden.",
+    "finance_price_model_limit": "Ein Team kann höchstens 30 Kalkulationen anlegen.",
+    "finance_price_model_in_use": "Die Kalkulation wird in der Finanzplanung verwendet. Ändern oder löschen Sie zuerst die Positionen, die sie nutzen.",
+    "finance_price_model_invalid": "Diese Kalkulation gehört nicht zum Team. Bitte laden Sie die Seite neu.",
+    "finance_margin_too_high": "Eine Marge muss unter 100 % liegen.",
+    "finance_price_required": "Bitte geben Sie einen Nettopreis an.",
+    "finance_line_not_found": "Die Position wurde nicht gefunden.",
+    "finance_line_invalid": "Die Angaben zur Position passen nicht zusammen. Bitte prüfen Sie Art, Berechnung und Kalkulation.",
+    "finance_line_limit": "Eine Planung kann höchstens 100 Positionen haben.",
+    "finance_month_outside_plan": "Der Monat liegt außerhalb des Planungszeitraums.",
+    "finance_plan_missing": "Bitte legen Sie zuerst Beginn und Zeitraum der Planung fest."
   }
 }

@@ -1,0 +1,151 @@
+/* Preismodell und Finanzplanung. Design tokens only, no inline styles. */
+.fin-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr));
+  gap: var(--kern-metric-space-large);
+  align-items: start;
+}
+
+.fin-figures {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 11rem), 1fr));
+  gap: var(--kern-metric-space-small) var(--kern-metric-space-default);
+  margin: 0;
+}
+.fin-figures > div {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kern-metric-space-2x-small);
+}
+.fin-figures dt {
+  color: var(--kern-color-layout-text-muted);
+  font-size: var(--kern-typography-font-size-small-static);
+}
+.fin-figures dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+.fin-figures__main dd {
+  font-weight: var(--kern-typography-font-weight-body-strong);
+}
+
+.fin-cost-row {
+  display: grid;
+  grid-template-columns: minmax(10rem, 2fr) minmax(7rem, 1fr) auto;
+  align-items: end;
+  gap: var(--kern-metric-space-default);
+  margin: 0;
+  padding: var(--kern-metric-space-default);
+  border: 1px solid var(--kern-color-layout-border);
+  border-radius: var(--kern-metric-border-radius-default);
+  background: var(--kern-color-layout-background-default);
+}
+@media (max-width: 40rem) {
+  .fin-cost-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.fin-result {
+  padding: var(--kern-metric-space-default);
+  border: 1px solid var(--kern-color-layout-border);
+  border-radius: var(--kern-metric-border-radius-default);
+  background: var(--kern-color-layout-background-hued);
+}
+
+.fin-assumptions {
+  margin: 0;
+  padding-left: var(--kern-metric-space-large);
+}
+.fin-assumptions li {
+  overflow-wrap: anywhere;
+}
+
+/* Wide monthly tables scroll inside their frame; the frame is focusable. */
+.fin-scroll {
+  overflow-x: auto;
+}
+.fin-scroll:focus-visible {
+  outline: none;
+  box-shadow: var(--gp-focus-ring);
+}
+.fin-table td,
+.fin-table th {
+  white-space: nowrap;
+}
+.fin-table .fin-table__sum {
+  font-weight: var(--kern-typography-font-weight-body-strong);
+}
+.fin-table__group th {
+  background: var(--kern-color-layout-background-hued);
+}
+.fin-negative {
+  /* Never colour alone: negative values keep their minus sign. */
+  color: var(--kern-color-feedback-danger);
+}
+
+.fin-kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr));
+  gap: var(--kern-metric-space-default);
+  margin: 0;
+}
+.fin-kpis > div {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kern-metric-space-x-small);
+  padding: var(--kern-metric-space-default);
+  border: 1px solid var(--kern-color-layout-border);
+  border-radius: var(--kern-metric-border-radius-default);
+  background: var(--kern-color-layout-background-default);
+}
+.fin-kpis dt {
+  color: var(--kern-color-layout-text-muted);
+  font-size: var(--kern-typography-font-size-small-static);
+}
+.fin-kpis dd {
+  margin: 0;
+  font-size: var(--kern-typography-font-size-large-static);
+  font-weight: var(--kern-typography-font-weight-body-strong);
+  font-variant-numeric: tabular-nums;
+}
+
+.fin-lines {
+  display: grid;
+  gap: var(--kern-metric-space-large);
+}
+.fin-line-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--kern-metric-space-x-small);
+}
+.fin-month-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 9rem), 1fr));
+  gap: var(--kern-metric-space-small) var(--kern-metric-space-default);
+}
+
+.fin-chart {
+  margin: 0;
+}
+.fin-chart figcaption {
+  margin-bottom: var(--kern-metric-space-small);
+}
+.fin-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--kern-metric-space-small) var(--kern-metric-space-large);
+  margin: 0 0 var(--kern-metric-space-small);
+  padding: 0;
+  list-style: none;
+}
+.fin-legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--kern-metric-space-x-small);
+}
+.fin-legend svg {
+  width: 2.5rem;
+  height: 1rem;
+  overflow: visible;
+}
