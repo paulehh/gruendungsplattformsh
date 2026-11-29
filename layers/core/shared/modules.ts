@@ -51,6 +51,11 @@ export interface ModuleDefinition<P extends PermissionMap = PermissionMap> {
   plannedSession?: number
   /** Whether an organization admin may switch the module off. */
   toggleable: boolean
+  /**
+   * Serves the platform operation, not the organizations (I8): no entry in
+   * the module list of an organization, no rights in the role matrix.
+   */
+  platform?: boolean
   defaultEnabled: boolean
   /** Ids of modules this one needs (documentation + sanity check). */
   dependsOn?: readonly string[]

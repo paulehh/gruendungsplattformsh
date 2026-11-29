@@ -8,15 +8,15 @@ import { buildInvitationMail } from '../services/invitation-mail'
  * exists and the admin passes the link on manually.
  */
 export async function deliverInvitation(
-  ctx: AppContext,
+  sender: { organizationName: string; inviterName: string },
   created: CreatedInvitation,
 ): Promise<boolean> {
   try {
     await sendMail(
       buildInvitationMail({
         to: created.invitation.email,
-        organizationName: ctx.organization.name,
-        inviterName: ctx.user.name,
+        organizationName: sender.organizationName,
+        inviterName: sender.inviterName,
         role: created.invitation.role,
         teamName: created.invitation.teamName,
         link: created.link,

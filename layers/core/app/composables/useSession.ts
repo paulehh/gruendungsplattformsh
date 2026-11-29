@@ -11,20 +11,35 @@ export function useSession() {
   }
 
   /**
+   * After a successful sign-in: the session of the organization, or
+   * `'platform'` for platform operators without any membership (I8).
+   */
+  async function afterSignIn(): Promise<SessionData | null | 'platform'> {
+    try {
+      return await refresh()
+    } catch (error) {
+      const data = (error as { data?: { data?: { code?: string; platform?: boolean } } }).data
+      if (data?.data?.code === 'no_membership' && data.data.platform) return 'platform'
+      throw error
+    }
+  }
+
+  /**
    * Signs in with e-mail and password. `'two_factor'`: the password was right,
    * but the account asks for a code from the authenticator app first (I5) –
-   * continue on /anmeldung/zweiter-faktor. `null`: no active membership.
+   * continue on /anmeldung/zweiter-faktor. `'platform'`: continue on
+   * /plattform (I8). `null`: no active membership.
    */
   async function signIn(
     email: string,
     password: string,
-  ): Promise<SessionData | null | 'two_factor'> {
+  ): Promise<SessionData | null | 'two_factor' | 'platform'> {
     const result = await $fetch<{ twoFactorRedirect?: boolean }>('/api/auth/sign-in/email', {
       method: 'POST',
       body: { email, password },
     })
     if (result?.twoFactorRedirect) return 'two_factor'
-    return refresh()
+    return afterSignIn()
   }
 
   /** Second step of the sign-in: a code from the app or one of the backup codes. */
@@ -37,7 +52,7 @@ export function useSession() {
       method: 'POST',
       body: { code, trustDevice: options.trustDevice },
     })
-    return refresh()
+    return afterSignIn()
   }
 
   async function signOut() {

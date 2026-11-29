@@ -24,15 +24,18 @@ export async function listModuleStates(
     .where(eq(organizationModule.organizationId, ctx.organization.id))
   const enabled = new Set(resolveEnabledModules(modules, flags))
 
-  return modules.map((mod) => ({
-    id: mod.id,
-    nameKey: mod.nameKey,
-    descriptionKey: mod.descriptionKey,
-    status: mod.status,
-    plannedSession: mod.plannedSession ?? null,
-    toggleable: mod.toggleable,
-    enabled: enabled.has(mod.id),
-  }))
+  // Platform operation (I8) is no module of an organization.
+  return modules
+    .filter((mod) => !mod.platform)
+    .map((mod) => ({
+      id: mod.id,
+      nameKey: mod.nameKey,
+      descriptionKey: mod.descriptionKey,
+      status: mod.status,
+      plannedSession: mod.plannedSession ?? null,
+      toggleable: mod.toggleable,
+      enabled: enabled.has(mod.id),
+    }))
 }
 
 export async function setModuleEnabled(

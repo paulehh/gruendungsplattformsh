@@ -21,3 +21,14 @@ export async function getFile(organizationId: string, key: string): Promise<Buff
 export async function deleteFile(organizationId: string, key: string): Promise<void> {
   await useStorage('files').removeItem(fileKey(organizationId, key))
 }
+
+/**
+ * Deletes every file of an organization (I8): all keys carry its id as
+ * prefix. Returns the number of deleted files.
+ */
+export async function deleteOrganizationFiles(organizationId: string): Promise<number> {
+  const storage = useStorage('files')
+  const keys = await storage.getKeys(`${organizationId}:`)
+  for (const key of keys) await storage.removeItem(key)
+  return keys.length
+}

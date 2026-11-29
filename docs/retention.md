@@ -24,16 +24,17 @@ Daten über die Datenauskunft (J3, `/admin/datenauskunft`).
 
 ## Automatische Löschung
 
-| Tabelle               | Zweck                                                                                  | Frist                        |
-| --------------------- | -------------------------------------------------------------------------------------- | ---------------------------- |
-| `session`             | Angemeldete Sitzungen                                                                  | 1 Monat nach Ablauf          |
-| `verification`        | Tokens für Bestätigung und Passwort-Rücksetzung                                        | 1 Monat nach Ablauf          |
-| `invitation`          | Einladungen in die Organisation                                                        | 3 Monate nach Ablauf         |
-| `audit_log`           | Protokoll sicherheitsrelevanter Aktionen (nur Verweise, keine Inhalte)                 | 3 Jahre nach Anlage          |
-| `ai_conversation`     | Gespräche mit dem KI-Assistenten                                                       | 1 Jahr nach letzter Änderung |
-| `ai_audit_log`        | Nachweis jeder Anfrage an ein KI-Modell (Zweck, Datenklassen, Anbieter; keine Inhalte) | 2 Jahre nach Anlage          |
-| `backup_run`          | Verlauf der Sicherungen (Zeitpunkt, Status, Größe; keine Inhalte)                      | 1 Jahr nach started_at       |
-| `crm_digest_delivery` | Schutz vor doppeltem Versand des Wochenüberblicks                                      | 1 Jahr nach Anlage           |
+| Tabelle               | Zweck                                                                                            | Frist                        |
+| --------------------- | ------------------------------------------------------------------------------------------------ | ---------------------------- |
+| `session`             | Angemeldete Sitzungen                                                                            | 1 Monat nach Ablauf          |
+| `verification`        | Tokens für Bestätigung und Passwort-Rücksetzung                                                  | 1 Monat nach Ablauf          |
+| `invitation`          | Einladungen in die Organisation                                                                  | 3 Monate nach Ablauf         |
+| `audit_log`           | Protokoll sicherheitsrelevanter Aktionen (nur Verweise, keine Inhalte)                           | 3 Jahre nach Anlage          |
+| `ai_conversation`     | Gespräche mit dem KI-Assistenten                                                                 | 1 Jahr nach letzter Änderung |
+| `ai_audit_log`        | Nachweis jeder Anfrage an ein KI-Modell (Zweck, Datenklassen, Anbieter; keine Inhalte)           | 2 Jahre nach Anlage          |
+| `backup_run`          | Verlauf der Sicherungen (Zeitpunkt, Status, Größe; keine Inhalte)                                | 1 Jahr nach started_at       |
+| `crm_digest_delivery` | Schutz vor doppeltem Versand des Wochenüberblicks                                                | 1 Jahr nach Anlage           |
+| `platform_audit_log`  | Protokoll des Plattformbetriebs: Organisationen angelegt, umbenannt, gelöscht, Admins eingeladen | 3 Jahre nach Anlage          |
 
 ## Basis (Teams, Aufgaben)
 
@@ -45,6 +46,7 @@ Daten über die Datenauskunft (J3, `/admin/datenauskunft`).
 | `user`                  | Konto einer Person: Name und E-Mail-Adresse                               | mit dem Konto der Person             | Admins entfernen Personen (I9): Gehört die Person danach keiner Organisation mehr an, wird das Konto gelöscht.      |
 | `account`               | Anmeldedaten (Passwort-Hash)                                              | mit dem Konto der Person             |                                                                                                                     |
 | `two_factor`            | Zwei-Faktor-Anmeldung: Schlüssel der App und Backup-Codes (verschlüsselt) | mit dem Konto der Person             | Abschalten der Zwei-Faktor-Anmeldung löscht den Eintrag sofort.                                                     |
+| `platform_operator`     | Wer die Plattform betreibt und Organisationen verwaltet (Super-Admin)     | mit dem Konto der Person             | Vergeben und entzogen nur auf dem Server (`pnpm platform:operator`).                                                |
 | `session`               | Angemeldete Sitzungen                                                     | **automatisch 1 Monat nach Ablauf**  | Abmelden beendet die Sitzung sofort.                                                                                |
 | `verification`          | Tokens für Bestätigung und Passwort-Rücksetzung                           | **automatisch 1 Monat nach Ablauf**  |                                                                                                                     |
 | `membership`            | Rolle und Status einer Person in der Organisation                         | mit dem Konto der Person             | Admins deaktivieren Mitgliedschaften oder entfernen die Person ganz (I9).                                           |
@@ -133,6 +135,12 @@ Daten über die Datenauskunft (J3, `/admin/datenauskunft`).
 | `news_source` | Nachrichtenquellen (Feeds)                   | mit der Organisation  | Einzeln löschbar.                                                       |
 | `news_item`   | Abgerufene und kuratierte Meldungen          | mit der Organisation  | Einzeln löschbar; eine automatische Löschung alter Meldungen ist offen. |
 | `news_share`  | Meldungen, die mit einem Team geteilt wurden | mit dem Gründungsteam | Mit der Meldung; einzeln löschbar.                                      |
+
+## Plattformbetrieb (Super-Admin)
+
+| Tabelle              | Zweck                                                                                            | Gelöscht                            | Hinweis                                                                           |
+| -------------------- | ------------------------------------------------------------------------------------------------ | ----------------------------------- | --------------------------------------------------------------------------------- |
+| `platform_audit_log` | Protokoll des Plattformbetriebs: Organisationen angelegt, umbenannt, gelöscht, Admins eingeladen | **automatisch 3 Jahre nach Anlage** | Bleibt nach dem Löschen einer Organisation erhalten (nur Kennungen und Anzahlen). |
 
 ## Reifegrad (Readiness-Modell)
 

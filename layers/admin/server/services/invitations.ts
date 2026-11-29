@@ -30,7 +30,7 @@ import { recordAudit } from '../../../core/server/services/audit'
 
 type InvitationRow = typeof invitation.$inferSelect
 
-function toDto(
+export function toInvitationDto(
   row: InvitationRow,
   extra: { teamName: string | null; invitedByName: string | null },
   now: Date,
@@ -62,7 +62,7 @@ export async function listInvitations(
     .where(eq(invitation.organizationId, ctx.organization.id))
     .orderBy(desc(invitation.createdAt))
     .limit(200)
-  return rows.map((row) => toDto(row.invitation, row, now))
+  return rows.map((row) => toInvitationDto(row.invitation, row, now))
 }
 
 export interface CreatedInvitation {
@@ -70,6 +70,68 @@ export interface CreatedInvitation {
   /** The secret token – only ever leaves the server inside the link. */
   token: string
   link: string
+}
+
+/**
+ * Stores a new invitation – the step shared by admins (`createInvitation`) and
+ * platform operators inviting the first admin of an organization (I8). The
+ * caller checks the rights, validates the team and writes the protocol.
+ */
+export async function insertInvitation(
+  db: Tx,
+  input: {
+    organizationId: string
+    email: string
+    role: InvitationCreateInput['role']
+    teamId: string | null
+    invitedBy: string
+    appUrl: string
+    now: Date
+  },
+): Promise<{ row: InvitationRow; token: string; link: string }> {
+  const email = normalizeEmail(input.email)
+  const existingUser = await findUserByEmail(db, email)
+  if (existingUser) {
+    const [member] = await db
+      .select({ id: membership.id })
+      .from(membership)
+      .where(
+        and(
+          eq(membership.organizationId, input.organizationId),
+          eq(membership.userId, existingUser.id),
+          eq(membership.status, 'active'),
+        ),
+      )
+    if (member) throw conflict('already_member')
+  }
+
+  // Inviting again replaces earlier open invitations: only the newest link works.
+  await db
+    .update(invitation)
+    .set({ revokedAt: input.now })
+    .where(
+      and(
+        eq(invitation.organizationId, input.organizationId),
+        eq(invitation.email, email),
+        isNull(invitation.acceptedAt),
+        isNull(invitation.revokedAt),
+      ),
+    )
+
+  const { token, hash } = createToken()
+  const [row] = await db
+    .insert(invitation)
+    .values({
+      organizationId: input.organizationId,
+      email,
+      role: input.role,
+      teamId: input.teamId,
+      tokenHash: hash,
+      expiresAt: invitationExpiry(input.now),
+      invitedBy: input.invitedBy,
+    })
+    .returning()
+  return { row: row!, token, link: `${input.appUrl.replace(/\/$/, '')}/einladung/${token}` }
 }
 
 /**
@@ -85,7 +147,6 @@ export async function createInvitation(
   ctx.authorize('admin.invitation.manage')
   const organizationId = ctx.organization.id
   const now = options.now ?? new Date()
-  const email = normalizeEmail(input.email)
 
   let teamName: string | null = null
   if (input.teamId) {
@@ -96,61 +157,29 @@ export async function createInvitation(
     teamName = found.name
   }
 
-  const existingUser = await findUserByEmail(db, email)
-  if (existingUser) {
-    const [member] = await db
-      .select({ id: membership.id })
-      .from(membership)
-      .where(
-        and(
-          eq(membership.organizationId, organizationId),
-          eq(membership.userId, existingUser.id),
-          eq(membership.status, 'active'),
-        ),
-      )
-    if (member) throw conflict('already_member')
-  }
-
-  // Inviting again replaces earlier open invitations: only the newest link works.
-  await db
-    .update(invitation)
-    .set({ revokedAt: now })
-    .where(
-      and(
-        eq(invitation.organizationId, organizationId),
-        eq(invitation.email, email),
-        isNull(invitation.acceptedAt),
-        isNull(invitation.revokedAt),
-      ),
-    )
-
-  const { token, hash } = createToken()
-  const [row] = await db
-    .insert(invitation)
-    .values({
-      organizationId,
-      email,
-      role: input.role,
-      teamId: input.teamId,
-      tokenHash: hash,
-      expiresAt: invitationExpiry(now),
-      invitedBy: ctx.user.id,
-    })
-    .returning()
+  const { row, token, link } = await insertInvitation(db, {
+    organizationId,
+    email: input.email,
+    role: input.role,
+    teamId: input.teamId ?? null,
+    invitedBy: ctx.user.id,
+    appUrl: options.appUrl,
+    now,
+  })
 
   await recordAudit(db, {
     organizationId,
     actorId: ctx.user.id,
     action: 'admin.invitation.created',
     entityType: 'invitation',
-    entityId: row!.id,
+    entityId: row.id,
     meta: { role: input.role, teamId: input.teamId },
   })
 
   return {
-    invitation: toDto(row!, { teamName, invitedByName: ctx.user.name }, now),
+    invitation: toInvitationDto(row, { teamName, invitedByName: ctx.user.name }, now),
     token,
-    link: `${options.appUrl.replace(/\/$/, '')}/einladung/${token}`,
+    link,
   }
 }
 
@@ -198,7 +227,7 @@ export async function resendInvitation(
     meta: { previousState: state },
   })
   return {
-    invitation: toDto(updated!, { teamName, invitedByName: ctx.user.name }, now),
+    invitation: toInvitationDto(updated!, { teamName, invitedByName: ctx.user.name }, now),
     token,
     link: `${options.appUrl.replace(/\/$/, '')}/einladung/${token}`,
   }

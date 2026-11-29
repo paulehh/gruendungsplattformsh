@@ -35,6 +35,10 @@ async function submit() {
       })
       return
     }
+    if (session === 'platform') {
+      await navigateTo('/plattform')
+      return
+    }
     if (!session) {
       failed.value = 'no_membership'
       return

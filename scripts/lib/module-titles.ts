@@ -13,4 +13,5 @@ export const MODULE_TITLE: Record<string, string> = {
   news: 'News und Förderprogramme',
   backup: 'Sicherungen',
   transfer: 'Datenexport und Auskunft',
+  platform: 'Plattformbetrieb (Super-Admin)',
 }

@@ -152,7 +152,7 @@ afterAll(async () => {
 })
 
 describe('person references', () => {
-  it('every table that names a person belongs to an organization – except identity tables', async () => {
+  it('every table that names a person belongs to an organization – except global tables', async () => {
     const refs = await personReferences(app.db)
     expect(refs.length).toBeGreaterThan(30)
     expect(
@@ -160,7 +160,7 @@ describe('person references', () => {
         .filter((ref) => !ref.hasOrganization)
         .map((ref) => ref.table)
         .sort(),
-    ).toEqual(['account', 'session', 'two_factor'])
+    ).toEqual(['account', 'platform_audit_log', 'platform_operator', 'session', 'two_factor'])
     expect(refs.find((ref) => ref.table === 'crm_note')).toMatchObject({
       column: 'author_id',
       onDelete: 'set_null',

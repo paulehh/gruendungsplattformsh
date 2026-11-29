@@ -155,6 +155,10 @@ Modul `news`, je Organisation abschaltbar.
 | `news.source.manage` | Quellen anlegen, ändern, löschen und den Abruf starten                                                          | ganze Organisation | ganze Organisation | –            |
 | `news.share.read`    | Förderhinweise ansehen, die das Beratungsteam an ein Team weitergeleitet hat                                    | ganze Organisation | ganze Organisation | eigenes Team |
 
+### Plattformbetrieb (Super-Admin)
+
+Modul `platform`, kein Modul einer Organisation: Rollen in Organisationen haben hier keine Rechte. Zugang nur für Plattformbetreiber:innen (vergeben auf dem Server mit `pnpm platform:operator`) mit eingeschalteter Zwei-Faktor-Anmeldung (ADR 0024).
+
 ### Reifegrad (Readiness-Modell)
 
 Modul `readiness`, je Organisation abschaltbar.

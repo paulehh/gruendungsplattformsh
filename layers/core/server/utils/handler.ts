@@ -26,7 +26,8 @@ interface TenantInput extends ContextInput {
   db: Tx
 }
 
-function toHttpError(error: unknown): unknown {
+/** Translates domain and validation errors to HTTP errors (also for other handler wrappers). */
+export function toHttpError(error: unknown): unknown {
   if (error instanceof ForbiddenError) {
     return createError({
       statusCode: 403,

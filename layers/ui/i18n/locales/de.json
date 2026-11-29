@@ -53,7 +53,8 @@
       "skip": "Zum Inhalt springen",
       "mainNav": "Hauptnavigation",
       "menu": "Menü",
-      "signOut": "Abmelden"
+      "signOut": "Abmelden",
+      "platformOperation": "Plattformbetrieb"
     },
     "nav": {
       "sections": {
@@ -116,7 +117,9 @@
         "emailHint": "Ihre Adresse ändert die Administration Ihrer Organisation.",
         "save": "Name speichern",
         "saved": "Ihr Name ist gespeichert.",
-        "errors": { "name": "Bitte geben Sie Ihren Namen ein." }
+        "errors": {
+          "name": "Bitte geben Sie Ihren Namen ein."
+        }
       },
       "password": {
         "title": "Passwort",
@@ -130,7 +133,9 @@
           "title": "Kein Passwort hinterlegt",
           "text": "Sie melden sich über Ihre Hochschule an. Ihr Passwort verwaltet die Hochschule."
         },
-        "errors": { "current": "Bitte geben Sie Ihr aktuelles Passwort ein." }
+        "errors": {
+          "current": "Bitte geben Sie Ihr aktuelles Passwort ein."
+        }
       },
       "organizations": {
         "title": "Organisationen",

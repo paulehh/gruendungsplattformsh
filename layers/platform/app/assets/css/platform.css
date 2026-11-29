@@ -1,0 +1,24 @@
+/* Platform operation (I8) */
+.platform-shell .gp-main {
+  width: 100%;
+}
+.platform-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kern-metric-space-default);
+}
+.platform-section > h2 {
+  margin: 0;
+}
+.platform-table__actions {
+  justify-content: flex-end;
+}
+.platform-link {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--kern-metric-space-small);
+}
+.platform-link .kern-form-input {
+  flex: 1 1 18rem;
+}

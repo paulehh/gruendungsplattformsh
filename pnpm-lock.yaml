@@ -170,6 +170,8 @@ importers:
 
   layers/news: {}
 
+  layers/platform: {}
+
   layers/readiness: {}
 
   layers/transfer: {}

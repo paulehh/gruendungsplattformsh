@@ -1,6 +1,7 @@
 import { and, eq, sql } from 'drizzle-orm'
 import type { Queryable, Tx } from '../db/client'
 import { membership, session, user } from '../db/schema'
+import { isPlatformOperator } from './platform-operators'
 
 /**
  * Removing a person from an organization (I9, ADR 0023).
@@ -14,8 +15,17 @@ import { membership, session, user } from '../db/schema'
  * Explicit imports only.
  */
 
-/** Global identity tables (no organization): only touched when the account is deleted. */
-const IDENTITY_TABLES = new Set(['account', 'session', 'two_factor'])
+/**
+ * Global tables (no organization): identity and platform operation (I8). Only
+ * touched when the account is deleted.
+ */
+const IDENTITY_TABLES = new Set([
+  'account',
+  'session',
+  'two_factor',
+  'platform_operator',
+  'platform_audit_log',
+])
 
 export interface PersonReference {
   table: string
@@ -129,8 +139,9 @@ async function asPerson<T>(
 /**
  * Deletes the account (name, e-mail, password, sessions) when the person no
  * longer belongs to any organization – not even with a deactivated
- * membership. The user row is locked, so an invitation accepted at the same
- * moment waits and then fails instead of losing its membership.
+ * membership. Platform operators keep their account (I8). The user row is
+ * locked, so an invitation accepted at the same moment waits and then fails
+ * instead of losing its membership.
  */
 export async function deleteAccountIfUnused(
   tx: Tx,
@@ -143,7 +154,7 @@ export async function deleteAccountIfUnused(
       .from(user)
       .where(eq(user.id, userId))
       .for('update')
-    if (!locked) return false
+    if (!locked || (await isPlatformOperator(tx, userId))) return false
     const [remaining] = await tx
       .select({ id: membership.id })
       .from(membership)
@@ -157,7 +168,8 @@ export async function deleteAccountIfUnused(
 
 /**
  * Ends all sessions of a person without any active membership (after a
- * deactivation). People who still work in another organization stay signed in.
+ * deactivation). People who still work in another organization – or operate
+ * the platform (I8) – stay signed in.
  */
 export async function endSessionsWithoutMembership(
   tx: Tx,
@@ -170,7 +182,7 @@ export async function endSessionsWithoutMembership(
       .from(membership)
       .where(and(eq(membership.userId, userId), eq(membership.status, 'active')))
       .limit(1)
-    if (active) return 0
+    if (active || (await isPlatformOperator(tx, userId))) return 0
     const ended = await tx.delete(session).where(eq(session.userId, userId))
     return ended.rowCount ?? 0
   })

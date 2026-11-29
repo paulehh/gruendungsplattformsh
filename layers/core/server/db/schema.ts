@@ -112,6 +112,29 @@ export const twoFactor = pgTable(
   (t) => [uniqueIndex('two_factor_user_unique').on(t.userId)],
 )
 
+/**
+ * Operators of the platform (I8, ADR 0024): they create, rename and delete
+ * organizations. Granted only on the server (`pnpm platform:operator`) as
+ * database owner – the runtime role reads its own row and can never write one.
+ */
+export const platformOperator = pgTable(
+  'platform_operator',
+  {
+    userId: uuid('user_id')
+      .primaryKey()
+      .references(() => user.id, { onDelete: 'cascade' }),
+    createdAt: createdAt(),
+  },
+  (t) => [
+    pgPolicy('platform_operator_self', {
+      as: 'permissive',
+      for: 'select',
+      to: 'public',
+      using: sql`${t.userId} = ${currentUserId}`,
+    }),
+  ],
+)
+
 // ---------------------------------------------------------------------------
 // Tenancy
 // ---------------------------------------------------------------------------

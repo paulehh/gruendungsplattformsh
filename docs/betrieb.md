@@ -1,4 +1,23 @@
-# Betrieb: Sicherung und Wiederherstellung
+# Betrieb: Plattformbetrieb, Sicherung und Wiederherstellung
+
+## Plattformbetrieb und erste Organisation
+
+Organisationen legen Betreiber:innen der Plattform unter `/plattform` an (ADR 0024). Wer die
+Plattform betreibt, entscheidet nur der Server:
+
+```bash
+pnpm platform:operator add betrieb@hochschule.de --create "Vorname Nachname"   # neues Konto
+pnpm platform:operator add person@hochschule.de                               # vorhandenes Konto
+pnpm platform:operator list
+pnpm platform:operator remove person@hochschule.de
+```
+
+Mit `--create` entsteht ein Konto mit zufälligem Passwort: Die Person setzt über „Passwort vergessen“
+ein eigenes, meldet sich an, richtet die Zwei-Faktor-Anmeldung ein (Pflicht) und legt unter
+`/plattform` die erste Organisation an. Deren erste Administrator:in erhält eine Einladung per E-Mail.
+Jede Aktion steht im Plattformprotokoll und im Protokoll der Organisation.
+
+## Sicherung
 
 Sicherungen sind Aufgabe des Betriebs, nicht der Anwendung (ADR 0022): `pg_dump` braucht eine
 Datenbankrolle, die die Mandantentrennung umgeht – die Anwendung bekommt eine solche Rolle nie.

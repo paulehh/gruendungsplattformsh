@@ -16,6 +16,8 @@ export interface SessionData {
   /** Every organization with an active membership – more than one offers switching (I7). */
   organizations: OrganizationChoice[]
   enabledModules: string[]
+  /** Operates the platform (I8): the header links to /plattform. */
+  platformOperator: boolean
   branding: {
     primaryColor: string | null
     hasLogo: boolean

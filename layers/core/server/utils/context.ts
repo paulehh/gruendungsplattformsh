@@ -1,8 +1,10 @@
 import type { AppAction } from '#gp/modules'
 import { modules } from '#gp/modules'
 import type { H3Event } from 'h3'
+import { withUser } from '../db/client'
 import type { RequestContext } from '../services/context'
 import { buildContext } from '../services/context'
+import { isPlatformOperator } from '../services/platform-operators'
 
 export type AppContext = RequestContext<AppAction>
 
@@ -44,10 +46,15 @@ export async function resolveContext(event: H3Event): Promise<AppContext | null>
 
   const result = await resolveContextFromHeaders(event.headers)
   if (result === 'no_membership') {
+    // Platform operators need no membership: the sign-in continues on /plattform (I8).
+    const session = await useAuth().api.getSession({ headers: event.headers })
+    const platform = session
+      ? await withUser(useDb(), session.user.id, (tx) => isPlatformOperator(tx, session.user.id))
+      : false
     throw createError({
       statusCode: 403,
       statusMessage: 'Forbidden',
-      data: { code: 'no_membership' },
+      data: { code: 'no_membership', platform },
     })
   }
   event.context.gp = result

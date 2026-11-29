@@ -47,6 +47,10 @@ async function submit() {
       backupCode: backupCode.value,
       trustDevice: trustDevice.value,
     })
+    if (session === 'platform') {
+      await navigateTo('/plattform')
+      return
+    }
     if (!session) {
       failed.value = t('ui.login.errors.no_membership.text')
       return

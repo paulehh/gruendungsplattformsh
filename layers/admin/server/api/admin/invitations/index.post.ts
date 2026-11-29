@@ -15,7 +15,10 @@ export default defineContextHandler(
     const created = await withTenant(ctx.scope, (db) =>
       createInvitation(db, ctx, input, { appUrl: useEnv().APP_URL }),
     )
-    const mailSent = await deliverInvitation(ctx, created)
+    const mailSent = await deliverInvitation(
+      { organizationName: ctx.organization.name, inviterName: ctx.user.name },
+      created,
+    )
     setResponseStatus(event, 201)
     return { invitation: created.invitation, link: created.link, mailSent }
   },

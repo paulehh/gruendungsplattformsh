@@ -14,6 +14,7 @@ export function safeRedirect(target: unknown): string {
  */
 export default defineNuxtRouteMiddleware((to) => {
   const { session } = useSession()
+  if (to.meta.platform) return
 
   if (!session.value) {
     if (to.meta.public) return

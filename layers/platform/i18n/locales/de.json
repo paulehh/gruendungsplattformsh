@@ -1,0 +1,130 @@
+{
+  "platform": {
+    "module": {
+      "name": "Plattformbetrieb",
+      "description": "Organisationen anlegen, umbenennen und löschen – für die Betreiber:innen der Plattform."
+    },
+    "title": "Plattformbetrieb",
+    "backToOrganization": "Zur Organisation",
+    "twoFactor": {
+      "title": "Bitte richten Sie zuerst die Zwei-Faktor-Anmeldung ein",
+      "text": "Wer Organisationen anlegt und löscht, meldet sich mit Passwort und einem Code aus einer Authenticator-App an. Danach sehen Sie hier die Organisationen."
+    },
+    "organizations": {
+      "title": "Organisationen",
+      "lead": "Jede Organisation ist ein eigener Mandant mit strikt getrennten Daten. Sie sehen hier nur Anzahlen – keine Inhalte und keine Personen.",
+      "heading": "Alle Organisationen",
+      "create": "Organisation anlegen",
+      "caption": "Organisationen der Plattform mit Anzahl der Personen, Teams und Admins",
+      "name": "Organisation",
+      "slug": "Kennung: {slug}",
+      "createdAt": "Angelegt am",
+      "members": "Personen",
+      "teams": "Teams",
+      "admins": "Admins",
+      "actions": "Aktionen",
+      "noAdmin": "Kein Admin",
+      "invitationOpen": "Einladung offen",
+      "rename": "Umbenennen",
+      "inviteAdmin": "Admin einladen",
+      "delete": "Löschen",
+      "empty": {
+        "title": "Noch keine Organisation",
+        "text": "Legen Sie die erste Organisation an. Ihre erste Administrator:in erhält eine Einladung per E-Mail und richtet alles Weitere ein."
+      }
+    },
+    "createDialog": {
+      "title": "Organisation anlegen",
+      "intro": "Die Organisation startet mit dem Standard-Readiness-Modell und üblichen Betreuungsphasen. Die erste Administrator:in passt alles Weitere an.",
+      "name": "Name der Organisation",
+      "nameHint": "Zum Beispiel „Gründungszentrum der Hochschule Musterstadt“.",
+      "slug": "Kennung",
+      "slugHint": "Kleinbuchstaben, Ziffern und Bindestriche. Lässt sich später nicht ändern.",
+      "adminEmail": "E-Mail-Adresse der ersten Administrator:in",
+      "adminEmailHint": "Die Person erhält eine Einladung, die sieben Tage gilt.",
+      "submit": "Anlegen",
+      "created": "Die Organisation „{name}“ ist angelegt.",
+      "errors": {
+        "name": "Bitte geben Sie einen Namen mit mindestens zwei Zeichen ein.",
+        "slug": "Bitte nur Kleinbuchstaben, Ziffern und einzelne Bindestriche verwenden (mindestens zwei Zeichen).",
+        "email": "Bitte geben Sie eine gültige E-Mail-Adresse ein."
+      }
+    },
+    "renameDialog": {
+      "title": "„{name}“ umbenennen",
+      "name": "Neuer Name",
+      "submit": "Speichern",
+      "renamed": "Die Organisation heißt jetzt „{name}“."
+    },
+    "inviteDialog": {
+      "title": "Admin für „{name}“ einladen",
+      "intro": "Zum Beispiel, wenn die letzte Administrator:in gegangen ist. Sie selbst werden dadurch nicht Mitglied und sehen keine Daten der Organisation.",
+      "email": "E-Mail-Adresse",
+      "submit": "Einladen"
+    },
+    "invitation": {
+      "title": "Einladung erstellt",
+      "mailSent": "Die Einladung wurde per E-Mail an {email} gesendet.",
+      "mailNotSent": "Die E-Mail konnte nicht versendet werden oder der Versand ist nicht eingerichtet. Bitte geben Sie den Link direkt an {email} weiter.",
+      "linkLabel": "Einladungslink",
+      "linkHint": "Der Link wird nur jetzt angezeigt und ist sieben Tage gültig.",
+      "copy": "Link kopieren",
+      "copied": "Link in die Zwischenablage kopiert.",
+      "copyFailed": "Kopieren nicht möglich. Bitte markieren und kopieren Sie den Link manuell."
+    },
+    "deleteDialog": {
+      "title": "„{name}“ löschen",
+      "intro": "Das lässt sich nicht rückgängig machen.",
+      "data": "Alle Daten der Organisation werden gelöscht: Teams, Bewertungen, Notizen, Dateien und Protokoll.",
+      "accounts": "Konten von Personen, die keiner anderen Organisation angehören, werden ebenfalls gelöscht.",
+      "backup": "In den Sicherungen bleiben die Daten bis zu deren Ablauf erhalten.",
+      "confirm": "Name der Organisation zur Bestätigung",
+      "confirmHint": "Geben Sie „{name}“ ein.",
+      "mismatch": "Der Name stimmt nicht überein.",
+      "submit": "Endgültig löschen",
+      "deleted": "Die Organisation „{name}“ ist gelöscht.",
+      "deletedAccounts": "Die Organisation „{name}“ ist gelöscht, dazu {count} Konten ohne andere Organisation."
+    },
+    "audit": {
+      "title": "Protokoll",
+      "lead": "Die letzten 50 Aktionen im Plattformbetrieb. Jede Organisation sieht die Einträge, die sie betreffen, auch in ihrem eigenen Protokoll.",
+      "caption": "Protokoll des Plattformbetriebs, neueste Einträge zuerst",
+      "when": "Zeitpunkt",
+      "action": "Aktion",
+      "organization": "Organisation",
+      "actor": "Person",
+      "deletedOrganization": "gelöschte Organisation",
+      "server": "Server (Kommandozeile)",
+      "empty": "Noch keine Einträge."
+    },
+    "export": {
+      "title": "Plattformbetrieb – Aktionen in dieser Organisation",
+      "action": "Aktion",
+      "createdAt": "Zeitpunkt"
+    }
+  },
+  "audit": {
+    "actions": {
+      "platform": {
+        "organization": {
+          "created": "Organisation angelegt (Plattformbetrieb)",
+          "renamed": "Organisation umbenannt (Plattformbetrieb)",
+          "deleted": "Organisation gelöscht (Plattformbetrieb)"
+        },
+        "admin": {
+          "invited": "Admin eingeladen (Plattformbetrieb)"
+        },
+        "operator": {
+          "granted": "Plattformbetrieb vergeben",
+          "revoked": "Plattformbetrieb entzogen"
+        }
+      }
+    }
+  },
+  "errors": {
+    "organization_slug_taken": "Diese Kennung ist schon vergeben. Bitte wählen Sie eine andere.",
+    "organization_name_mismatch": "Der Name stimmt nicht überein.",
+    "platform_two_factor_required": "Für den Plattformbetrieb ist die Zwei-Faktor-Anmeldung nötig.",
+    "platform_organization_not_found": "Die Organisation wurde nicht gefunden. Vielleicht wurde sie gerade gelöscht."
+  }
+}

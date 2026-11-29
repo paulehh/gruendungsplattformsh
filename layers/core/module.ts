@@ -107,6 +107,11 @@ export default defineModule({
       deletedWith: 'account',
       note: 'Abschalten der Zwei-Faktor-Anmeldung löscht den Eintrag sofort.',
     },
+    platform_operator: {
+      purpose: 'Wer die Plattform betreibt und Organisationen verwaltet (Super-Admin)',
+      deletedWith: 'account',
+      note: 'Vergeben und entzogen nur auf dem Server (`pnpm platform:operator`).',
+    },
     session: {
       purpose: 'Angemeldete Sitzungen',
       deletedWith: 'age',

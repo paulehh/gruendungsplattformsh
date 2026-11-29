@@ -33,6 +33,7 @@
     "demo:setup": "pnpm services:up && pnpm db:migrate && pnpm db:seed",
     "docs:permissions": "tsx --tsconfig tsconfig.tools.json scripts/generate-permissions-doc.ts && prettier --write docs/permissions.md",
     "docs:retention": "tsx --tsconfig tsconfig.tools.json scripts/generate-retention-doc.ts && prettier --write docs/retention.md",
+    "platform:operator": "tsx --tsconfig tsconfig.tools.json scripts/platform-operator.ts",
     "backup": "bash scripts/backup.sh",
     "restore": "bash scripts/restore.sh"
   },

@@ -81,6 +81,12 @@ for (const mod of ordered) {
   const planned =
     mod.status === 'planned' ? ` – in Vorbereitung (Session ${mod.plannedSession})` : ''
   lines.push('', `### ${MODULE_TITLE[mod.id] ?? mod.id}${planned}`, '')
+  if (mod.platform) {
+    lines.push(
+      `Modul \`${mod.id}\`, kein Modul einer Organisation: Rollen in Organisationen haben hier keine Rechte. Zugang nur für Plattformbetreiber:innen (vergeben auf dem Server mit \`pnpm platform:operator\`) mit eingeschalteter Zwei-Faktor-Anmeldung (ADR 0024).`,
+    )
+    continue
+  }
   lines.push(
     `Modul \`${mod.id}\`${mod.toggleable ? ', je Organisation abschaltbar' : ', immer aktiv'}.`,
     '',

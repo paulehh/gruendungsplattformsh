@@ -35,6 +35,15 @@ const logoUrl = computed(() =>
     </NuxtLink>
     <span class="gp-header__spacer" />
     <div v-if="session" class="gp-header__user">
+      <UiButton
+        v-if="session.platformOperator"
+        variant="tertiary"
+        size="small"
+        icon="admin-panel-settings"
+        to="/plattform"
+      >
+        {{ $t('ui.shell.platformOperation') }}
+      </UiButton>
       <ShellOrgSwitcher />
       <NuxtLink to="/konto" class="gp-header__account">
         <UiIcon name="account-circle" />
