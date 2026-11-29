@@ -1,7 +1,6 @@
 import { useEnv } from '../../../../../core/server/env'
 import type { InvitationCreatedDto } from '../../../../shared/schemas'
 import { invitationCreateSchema } from '../../../../shared/schemas'
-import { buildInvitationMail } from '../../../services/invitation-mail'
 import { createInvitation } from '../../../services/invitations'
 
 /**
@@ -13,28 +12,10 @@ export default defineContextHandler(
   { module: 'admin', access: 'admin.invitation.manage' },
   async ({ event, ctx }): Promise<InvitationCreatedDto> => {
     const input = await parseBody(event, invitationCreateSchema)
-    const env = useEnv()
     const created = await withTenant(ctx.scope, (db) =>
-      createInvitation(db, ctx, input, { appUrl: env.APP_URL }),
+      createInvitation(db, ctx, input, { appUrl: useEnv().APP_URL }),
     )
-
-    let mailSent = false
-    try {
-      await sendMail(
-        buildInvitationMail({
-          to: created.invitation.email,
-          organizationName: ctx.organization.name,
-          inviterName: ctx.user.name,
-          role: created.invitation.role,
-          teamName: created.invitation.teamName,
-          link: created.link,
-        }),
-      )
-      mailSent = Boolean(env.SMTP_HOST)
-    } catch {
-      logger.warn('admin.invitation.mail_failed', { invitationId: created.invitation.id })
-    }
-
+    const mailSent = await deliverInvitation(ctx, created)
     setResponseStatus(event, 201)
     return { invitation: created.invitation, link: created.link, mailSent }
   },

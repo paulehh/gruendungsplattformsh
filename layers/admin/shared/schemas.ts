@@ -157,3 +157,11 @@ export interface AdminPhaseDto {
   position: number
   teamCount: number
 }
+
+/** Result of removing a person from the organization (I9). */
+export interface MemberRemovalDto {
+  deleted: number
+  anonymized: number
+  /** The person belonged to no other organization: the account is gone, too. */
+  accountDeleted: boolean
+}

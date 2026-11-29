@@ -154,6 +154,56 @@ export async function createInvitation(
   }
 }
 
+/**
+ * Sends an open or expired invitation again (I9): a new link, valid for
+ * another seven days; the old link stops working. Revoked and accepted
+ * invitations cannot be resent. Sending the e-mail is the caller's job.
+ */
+export async function resendInvitation(
+  db: Tx,
+  ctx: RequestContext,
+  invitationId: string,
+  options: { appUrl: string; now?: Date },
+): Promise<CreatedInvitation> {
+  ctx.authorize('admin.invitation.manage')
+  const now = options.now ?? new Date()
+  const [row] = await db
+    .select()
+    .from(invitation)
+    .where(and(eq(invitation.id, invitationId), eq(invitation.organizationId, ctx.organization.id)))
+    .for('update')
+  if (!row) throw notFound('invitation_not_found')
+  const state = invitationState(row, now)
+  if (state === 'accepted') throw conflict('invitation_already_accepted')
+  if (state === 'revoked') throw conflict('invitation_revoked')
+
+  let teamName: string | null = null
+  if (row.teamId) {
+    const [found] = await db.select({ name: team.name }).from(team).where(eq(team.id, row.teamId))
+    teamName = found?.name ?? null
+  }
+
+  const { token, hash } = createToken()
+  const [updated] = await db
+    .update(invitation)
+    .set({ tokenHash: hash, expiresAt: invitationExpiry(now), invitedBy: ctx.user.id })
+    .where(eq(invitation.id, row.id))
+    .returning()
+  await recordAudit(db, {
+    organizationId: ctx.organization.id,
+    actorId: ctx.user.id,
+    action: 'admin.invitation.resent',
+    entityType: 'invitation',
+    entityId: row.id,
+    meta: { previousState: state },
+  })
+  return {
+    invitation: toDto(updated!, { teamName, invitedByName: ctx.user.name }, now),
+    token,
+    link: `${options.appUrl.replace(/\/$/, '')}/einladung/${token}`,
+  }
+}
+
 export async function revokeInvitation(
   db: Tx,
   ctx: RequestContext,

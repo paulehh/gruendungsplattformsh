@@ -1,10 +1,15 @@
-import { and, asc, eq, inArray } from 'drizzle-orm'
+import { and, asc, eq, inArray, isNull } from 'drizzle-orm'
 import type { Tx } from '../../../core/server/db/client'
-import { membership, team, teamMember, user } from '../../../core/server/db/schema'
-import type { RequestContext } from '../../../core/server/services/context'
-import { conflict, notFound } from '../../../core/shared/errors'
-import type { MemberDto, MemberUpdateInput } from '../../shared/schemas'
+import { invitation, membership, team, teamMember, user } from '../../../core/server/db/schema'
 import { recordAudit } from '../../../core/server/services/audit'
+import type { RequestContext } from '../../../core/server/services/context'
+import {
+  deleteAccountIfUnused,
+  endSessionsWithoutMembership,
+  removePersonFromOrganization,
+} from '../../../core/server/services/person-removal'
+import { conflict, notFound } from '../../../core/shared/errors'
+import type { MemberDto, MemberRemovalDto, MemberUpdateInput } from '../../shared/schemas'
 
 /**
  * Members of the caller's organization. The organization filter is explicit
@@ -98,20 +103,7 @@ export async function updateMember(
     target.role === 'admin' &&
     target.status === 'active' &&
     (nextRole !== 'admin' || nextStatus !== 'active')
-  if (losesAdmin) {
-    const admins = await db
-      .select({ id: membership.id })
-      .from(membership)
-      .where(
-        and(
-          eq(membership.organizationId, organizationId),
-          eq(membership.role, 'admin'),
-          eq(membership.status, 'active'),
-        ),
-      )
-      .for('update')
-    if (admins.filter((admin) => admin.id !== target.id).length === 0) throw conflict('last_admin')
-  }
+  if (losesAdmin) await assertAnotherAdmin(db, organizationId, target.id)
 
   await db
     .update(membership)
@@ -137,6 +129,93 @@ export async function updateMember(
       action: nextStatus === 'active' ? 'admin.member.reactivated' : 'admin.member.deactivated',
       meta: { userId: target.userId },
     })
+    // Without any active membership the sessions are useless – end them.
+    if (nextStatus === 'deactivated') {
+      await endSessionsWithoutMembership(db, target.userId, ctx.user.id)
+    }
   }
   return { id: target.id, role: nextRole, status: nextStatus }
+}
+
+/**
+ * Locks the admin rows and fails with `last_admin` when no other active
+ * admin would remain. Two admins cannot demote or remove each other at the
+ * same moment.
+ */
+async function assertAnotherAdmin(db: Tx, organizationId: string, membershipId: string) {
+  const admins = await db
+    .select({ id: membership.id })
+    .from(membership)
+    .where(
+      and(
+        eq(membership.organizationId, organizationId),
+        eq(membership.role, 'admin'),
+        eq(membership.status, 'active'),
+      ),
+    )
+    .for('update')
+  if (admins.filter((admin) => admin.id !== membershipId).length === 0) {
+    throw conflict('last_admin')
+  }
+}
+
+/**
+ * Removes a person from the organization completely (I9, ADR 0023): their
+ * own rows go, everything they wrote stays without their name, open
+ * invitations to their address are revoked. If they belong to no other
+ * organization, the account itself is deleted.
+ */
+export async function removeMember(
+  db: Tx,
+  ctx: RequestContext,
+  membershipId: string,
+  now: Date = new Date(),
+): Promise<MemberRemovalDto> {
+  ctx.authorize('admin.member.manage')
+  const organizationId = ctx.organization.id
+
+  const [target] = await db
+    .select({
+      id: membership.id,
+      userId: membership.userId,
+      role: membership.role,
+      status: membership.status,
+      email: user.email,
+    })
+    .from(membership)
+    .innerJoin(user, eq(user.id, membership.userId))
+    .where(and(eq(membership.id, membershipId), eq(membership.organizationId, organizationId)))
+    .for('update', { of: membership })
+  if (!target) throw notFound('member_not_found')
+  if (target.userId === ctx.user.id) throw conflict('self_change')
+  if (target.role === 'admin' && target.status === 'active') {
+    await assertAnotherAdmin(db, organizationId, target.id)
+  }
+
+  // An old link must not bring the person back.
+  await db
+    .update(invitation)
+    .set({ revokedAt: now })
+    .where(
+      and(
+        eq(invitation.organizationId, organizationId),
+        eq(invitation.email, target.email),
+        isNull(invitation.acceptedAt),
+        isNull(invitation.revokedAt),
+      ),
+    )
+
+  const removed = await removePersonFromOrganization(db, organizationId, target.userId)
+  const accountDeleted = await deleteAccountIfUnused(db, target.userId, ctx.user.id)
+
+  await recordAudit(db, {
+    organizationId,
+    actorId: ctx.user.id,
+    action: 'admin.member.removed',
+    entityType: 'membership',
+    entityId: target.id,
+    // Ids and counts only: the name is gone on purpose.
+    meta: { userId: target.userId, ...removed, accountDeleted },
+  })
+  return { ...removed, accountDeleted }
 }

@@ -11,8 +11,11 @@ hinzukommt. Fristen mit „automatisch“ setzt der tägliche Job `core.retentio
 
 - **Gründungsteam:** Admins löschen archivierte Teams auf der Teamseite – mit allen Daten aller
   Module und den Dateien im Objektspeicher. Das Protokoll vermerkt die Löschung.
-- **Konto:** Das vollständige Entfernen einer Person (mit Anonymisierung der Historie) ist noch
-  offen (I9). Bis dahin deaktivieren Admins die Mitgliedschaft.
+- **Konto:** Admins entfernen eine Person auf „Nutzer:innen“ (I9, ADR 0023). In dieser
+  Organisation werden ihre eigenen Einträge gelöscht (Mitgliedschaft, Teamzuordnung,
+  Einstellungen, KI-Gespräche); was sie geschrieben hat, bleibt ohne ihren Namen. Gehört sie
+  danach keiner Organisation mehr an, wird ihr Konto gelöscht. Welche Spalten das betrifft,
+  ergibt sich aus den Fremdschlüsseln auf `user` (Kaskade = löschen, sonst anonymisieren).
 - **Organisation:** Löschen einer ganzen Organisation erfolgt durch den Betrieb (I8).
 
 Die Fristen sind ein **Vorschlag** (O9) und vor dem Einsatz mit der oder dem
@@ -34,23 +37,23 @@ Daten über die Datenauskunft (J3, `/admin/datenauskunft`).
 
 ## Basis (Teams, Aufgaben)
 
-| Tabelle                 | Zweck                                                                  | Gelöscht                             | Hinweis                                                                                                                   |
-| ----------------------- | ---------------------------------------------------------------------- | ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------- |
-| `organization`          | Organisation (Mandant): Name und Kennung                               | mit der Organisation                 | Löschen der ganzen Organisation durch den Betrieb (Super-Admin, I8, offen); alle Tabellen hängen per Kaskade daran.       |
-| `organization_branding` | Logo, Primärfarbe, Impressum und Datenschutzerklärung                  | mit der Organisation                 | Admins ersetzen oder entfernen das Logo.                                                                                  |
-| `organization_module`   | Ein- und ausgeschaltete Module                                         | mit der Organisation                 |                                                                                                                           |
-| `user`                  | Konto einer Person: Name und E-Mail-Adresse                            | mit dem Konto der Person             | Vollständiges Entfernen einer Person mit Anonymisierung ist offen (I9); bis dahin deaktivieren Admins die Mitgliedschaft. |
-| `account`               | Anmeldedaten (Passwort-Hash)                                           | mit dem Konto der Person             |                                                                                                                           |
-| `session`               | Angemeldete Sitzungen                                                  | **automatisch 1 Monat nach Ablauf**  | Abmelden beendet die Sitzung sofort.                                                                                      |
-| `verification`          | Tokens für Bestätigung und Passwort-Rücksetzung                        | **automatisch 1 Monat nach Ablauf**  |                                                                                                                           |
-| `membership`            | Rolle und Status einer Person in der Organisation                      | mit dem Konto der Person             | Admins deaktivieren Mitgliedschaften.                                                                                     |
-| `invitation`            | Einladungen in die Organisation                                        | **automatisch 3 Monate nach Ablauf** | Admins widerrufen offene Einladungen.                                                                                     |
-| `audit_log`             | Protokoll sicherheitsrelevanter Aktionen (nur Verweise, keine Inhalte) | **automatisch 3 Jahre nach Anlage**  |                                                                                                                           |
-| `team`                  | Gründungsteam mit Stammdaten                                           | mit dem Gründungsteam                | Admins löschen archivierte Teams mit allen Daten und Dateien.                                                             |
-| `team_member`           | Zugehörigkeit einer Person zu einem Team                               | mit dem Gründungsteam                | Auch mit dem Konto.                                                                                                       |
-| `team_phase`            | Betreuungsphasen der Organisation                                      | mit der Organisation                 |                                                                                                                           |
-| `university`            | Hochschulen der Organisation                                           | mit der Organisation                 |                                                                                                                           |
-| `task`                  | Aufgaben eines Teams                                                   | mit dem Gründungsteam                | Einzeln löschbar.                                                                                                         |
+| Tabelle                 | Zweck                                                                  | Gelöscht                             | Hinweis                                                                                                             |
+| ----------------------- | ---------------------------------------------------------------------- | ------------------------------------ | ------------------------------------------------------------------------------------------------------------------- |
+| `organization`          | Organisation (Mandant): Name und Kennung                               | mit der Organisation                 | Löschen der ganzen Organisation durch den Betrieb (Super-Admin, I8, offen); alle Tabellen hängen per Kaskade daran. |
+| `organization_branding` | Logo, Primärfarbe, Impressum und Datenschutzerklärung                  | mit der Organisation                 | Admins ersetzen oder entfernen das Logo.                                                                            |
+| `organization_module`   | Ein- und ausgeschaltete Module                                         | mit der Organisation                 |                                                                                                                     |
+| `user`                  | Konto einer Person: Name und E-Mail-Adresse                            | mit dem Konto der Person             | Admins entfernen Personen (I9): Gehört die Person danach keiner Organisation mehr an, wird das Konto gelöscht.      |
+| `account`               | Anmeldedaten (Passwort-Hash)                                           | mit dem Konto der Person             |                                                                                                                     |
+| `session`               | Angemeldete Sitzungen                                                  | **automatisch 1 Monat nach Ablauf**  | Abmelden beendet die Sitzung sofort.                                                                                |
+| `verification`          | Tokens für Bestätigung und Passwort-Rücksetzung                        | **automatisch 1 Monat nach Ablauf**  |                                                                                                                     |
+| `membership`            | Rolle und Status einer Person in der Organisation                      | mit dem Konto der Person             | Admins deaktivieren Mitgliedschaften oder entfernen die Person ganz (I9).                                           |
+| `invitation`            | Einladungen in die Organisation                                        | **automatisch 3 Monate nach Ablauf** | Admins widerrufen offene Einladungen.                                                                               |
+| `audit_log`             | Protokoll sicherheitsrelevanter Aktionen (nur Verweise, keine Inhalte) | **automatisch 3 Jahre nach Anlage**  |                                                                                                                     |
+| `team`                  | Gründungsteam mit Stammdaten                                           | mit dem Gründungsteam                | Admins löschen archivierte Teams mit allen Daten und Dateien.                                                       |
+| `team_member`           | Zugehörigkeit einer Person zu einem Team                               | mit dem Gründungsteam                | Auch mit dem Konto.                                                                                                 |
+| `team_phase`            | Betreuungsphasen der Organisation                                      | mit der Organisation                 |                                                                                                                     |
+| `university`            | Hochschulen der Organisation                                           | mit der Organisation                 |                                                                                                                     |
+| `task`                  | Aufgaben eines Teams                                                   | mit dem Gründungsteam                | Einzeln löschbar.                                                                                                   |
 
 ## KI-Assistent
 

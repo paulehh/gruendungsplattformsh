@@ -1,16 +1,12 @@
+import coreMessages from '../../../core/i18n/locales/de.json'
+import { fill } from '../../../core/shared/text'
 import type { Role } from '../../../core/shared/policy'
+import messages from '../../i18n/locales/de.json'
 import { INVITATION_VALID_DAYS } from '../../shared/invitations'
 
-const ROLE_LABELS: Record<Role, string> = {
-  admin: 'Administrator:in',
-  advisor: 'Gründungsberater:in',
-  founder: 'Gründer:in',
-}
+const texts = messages.admin.mail.invitation
 
-/**
- * Plain-text invitation e-mail. Kept in one place so the wording can move to
- * proper mail templates later (see README → offene Punkte).
- */
+/** Plain-text invitation e-mail; the texts live in the layer's de.json (T9). */
 export function buildInvitationMail(input: {
   to: string
   organizationName: string
@@ -19,21 +15,24 @@ export function buildInvitationMail(input: {
   teamName: string | null
   link: string
 }): { to: string; subject: string; text: string } {
+  const role = coreMessages.core.roles[input.role]
   const lines = [
-    'Guten Tag,',
+    texts.greeting,
     '',
-    `${input.inviterName} lädt Sie ein, die Gründungsplattform von „${input.organizationName}“ zu nutzen.`,
-    `Ihre Rolle: ${ROLE_LABELS[input.role]}${input.teamName ? ` im Team „${input.teamName}“` : ''}`,
+    fill(texts.intro, { inviter: input.inviterName, organization: input.organizationName }),
+    input.teamName
+      ? fill(texts.roleInTeam, { role, team: input.teamName })
+      : fill(texts.role, { role }),
     '',
-    'Über diesen Link richten Sie Ihren Zugang ein:',
+    texts.link,
     input.link,
     '',
-    `Der Link ist ${INVITATION_VALID_DAYS} Tage gültig und kann nur einmal verwendet werden.`,
-    'Wenn Sie diese Einladung nicht erwartet haben, können Sie diese E-Mail ignorieren.',
+    fill(texts.validity, { days: INVITATION_VALID_DAYS }),
+    texts.ignore,
   ]
   return {
     to: input.to,
-    subject: `Einladung zur Gründungsplattform – ${input.organizationName}`,
+    subject: fill(texts.subject, { organization: input.organizationName }),
     text: lines.join('\n'),
   }
 }

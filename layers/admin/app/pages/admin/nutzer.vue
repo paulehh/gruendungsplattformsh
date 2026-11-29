@@ -81,6 +81,14 @@ async function toggleStatus(member: MemberDto) {
   )
 }
 
+const removing = ref<MemberDto | null>(null)
+const removeOpen = ref(false)
+
+function startRemoval(member: MemberDto) {
+  removing.value = member
+  removeOpen.value = true
+}
+
 // --- invitations ------------------------------------------------------------
 const dialogOpen = ref(false)
 const saving = ref(false)
@@ -150,6 +158,26 @@ async function revoke(invitation: InvitationDto) {
     if (created.value?.invitation.id === invitation.id) created.value = null
   } catch (error) {
     toast.error(apiError(error))
+  }
+  await refreshInvitations()
+}
+
+const resending = ref<string | null>(null)
+
+async function resend(invitation: InvitationDto) {
+  resending.value = invitation.id
+  try {
+    const result = await $fetch<InvitationCreatedDto>(
+      `/api/admin/invitations/${invitation.id}/resend`,
+      { method: 'POST' },
+    )
+    created.value = result
+    if (result.mailSent) toast.success(t('admin.invitations.resent', { email: invitation.email }))
+    else toast.error(t('admin.invitations.resentNoMail', { email: invitation.email }))
+  } catch (error) {
+    toast.error(apiError(error))
+  } finally {
+    resending.value = null
   }
   await refreshInvitations()
 }
@@ -271,21 +299,32 @@ const stateVariant = {
             </td>
             <td class="kern-table__cell ui-nowrap">{{ format.date(member.joinedAt) }}</td>
             <td class="kern-table__cell kern-table__cell--action">
-              <UiButton
-                v-if="!member.isSelf"
-                variant="secondary"
-                size="small"
-                :icon="member.status === 'active' ? 'block' : 'refresh'"
-                :disabled="busyMember === member.id"
-                @click="toggleStatus(member)"
-              >
-                {{
-                  member.status === 'active'
-                    ? t('admin.members.deactivate')
-                    : t('admin.members.reactivate')
-                }}
-                <span class="kern-sr-only">: {{ member.name }}</span>
-              </UiButton>
+              <div v-if="!member.isSelf" class="ui-row admin-table__actions">
+                <UiButton
+                  variant="secondary"
+                  size="small"
+                  :icon="member.status === 'active' ? 'block' : 'refresh'"
+                  :disabled="busyMember === member.id"
+                  :aria-label="`${member.status === 'active' ? t('admin.members.deactivate') : t('admin.members.reactivate')}: ${member.name}`"
+                  @click="toggleStatus(member)"
+                >
+                  {{
+                    member.status === 'active'
+                      ? t('admin.members.deactivate')
+                      : t('admin.members.reactivate')
+                  }}
+                </UiButton>
+                <UiButton
+                  variant="secondary"
+                  size="small"
+                  icon="delete"
+                  :disabled="busyMember === member.id"
+                  :aria-label="`${t('admin.members.remove')}: ${member.name}`"
+                  @click="startRemoval(member)"
+                >
+                  {{ t('admin.members.remove') }}
+                </UiButton>
+              </div>
             </td>
           </tr>
         </tbody>
@@ -350,10 +389,27 @@ const stateVariant = {
             <td class="kern-table__cell ui-nowrap">{{ format.dateTime(item.expiresAt) }}</td>
             <td class="kern-table__cell">{{ item.invitedByName ?? '–' }}</td>
             <td class="kern-table__cell kern-table__cell--action">
-              <UiButton variant="secondary" size="small" icon="close" @click="revoke(item)">
-                {{ t('admin.invitations.revoke') }}
-                <span class="kern-sr-only">: {{ item.email }}</span>
-              </UiButton>
+              <div class="ui-row admin-table__actions">
+                <UiButton
+                  variant="secondary"
+                  size="small"
+                  icon="send"
+                  :loading="resending === item.id"
+                  :aria-label="`${t('admin.invitations.resend')}: ${item.email}`"
+                  @click="resend(item)"
+                >
+                  {{ t('admin.invitations.resend') }}
+                </UiButton>
+                <UiButton
+                  variant="secondary"
+                  size="small"
+                  icon="close"
+                  :aria-label="`${t('admin.invitations.revoke')}: ${item.email}`"
+                  @click="revoke(item)"
+                >
+                  {{ t('admin.invitations.revoke') }}
+                </UiButton>
+              </div>
             </td>
           </tr>
         </tbody>
@@ -388,6 +444,9 @@ const stateVariant = {
                 <th scope="col" class="kern-table__header">
                   {{ t('admin.invitations.columns.invitedBy') }}
                 </th>
+                <th scope="col" class="kern-table__header kern-table__header--action">
+                  {{ t('admin.invitations.columns.actions') }}
+                </th>
               </tr>
             </thead>
             <tbody class="kern-table__body">
@@ -400,6 +459,19 @@ const stateVariant = {
                   </UiBadge>
                 </td>
                 <td class="kern-table__cell">{{ item.invitedByName ?? '–' }}</td>
+                <td class="kern-table__cell kern-table__cell--action">
+                  <UiButton
+                    v-if="item.state === 'expired'"
+                    variant="secondary"
+                    size="small"
+                    icon="send"
+                    :loading="resending === item.id"
+                    :aria-label="`${t('admin.invitations.resend')}: ${item.email}`"
+                    @click="resend(item)"
+                  >
+                    {{ t('admin.invitations.resend') }}
+                  </UiButton>
+                </td>
               </tr>
             </tbody>
           </table>
@@ -407,6 +479,13 @@ const stateVariant = {
       </div>
     </details>
   </section>
+
+  <AdminMemberRemoveDialog
+    v-if="removing"
+    v-model:open="removeOpen"
+    :member="removing"
+    @removed="refreshMembers()"
+  />
 
   <UiDialog v-model:open="dialogOpen" :title="t('admin.invitations.dialog.title')">
     <UiAlert v-if="formError" variant="danger" :title="formError" live="alert" />

@@ -96,7 +96,7 @@ export default defineModule({
     user: {
       purpose: 'Konto einer Person: Name und E-Mail-Adresse',
       deletedWith: 'account',
-      note: 'Vollständiges Entfernen einer Person mit Anonymisierung ist offen (I9); bis dahin deaktivieren Admins die Mitgliedschaft.',
+      note: 'Admins entfernen Personen (I9): Gehört die Person danach keiner Organisation mehr an, wird das Konto gelöscht.',
     },
     account: {
       purpose: 'Anmeldedaten (Passwort-Hash)',
@@ -120,7 +120,7 @@ export default defineModule({
     membership: {
       purpose: 'Rolle und Status einer Person in der Organisation',
       deletedWith: 'account',
-      note: 'Admins deaktivieren Mitgliedschaften.',
+      note: 'Admins deaktivieren Mitgliedschaften oder entfernen die Person ganz (I9).',
     },
     invitation: {
       purpose: 'Einladungen in die Organisation',

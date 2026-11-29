@@ -1,5 +1,17 @@
 {
   "admin": {
+    "mail": {
+      "invitation": {
+        "subject": "Einladung zur Gründungsplattform – {organization}",
+        "greeting": "Guten Tag,",
+        "intro": "{inviter} lädt Sie ein, die Gründungsplattform von „{organization}“ zu nutzen.",
+        "role": "Ihre Rolle: {role}",
+        "roleInTeam": "Ihre Rolle: {role} im Team „{team}“",
+        "link": "Über diesen Link richten Sie Ihren Zugang ein:",
+        "validity": "Der Link ist {days} Tage gültig und kann nur einmal verwendet werden.",
+        "ignore": "Wenn Sie diese Einladung nicht erwartet haben, können Sie diese E-Mail ignorieren."
+      }
+    },
     "module": {
       "name": "Administration",
       "description": "Nutzer:innen, Erscheinungsbild, Module und Protokoll der Organisation"
@@ -41,7 +53,23 @@
       "selfHint": "Ihre eigene Rolle und Ihren eigenen Zugang können Sie nicht selbst ändern – so bleibt immer mindestens eine Administrator:in handlungsfähig.",
       "roleChanged": "Rolle geändert.",
       "deactivated": "Zugang deaktiviert.",
-      "reactivated": "Zugang reaktiviert."
+      "reactivated": "Zugang reaktiviert.",
+      "remove": "Entfernen",
+      "removed": "{name} wurde aus der Organisation entfernt.",
+      "removedAccount": "{name} wurde entfernt; das Konto ist gelöscht.",
+      "removeDialog": {
+        "title": "{name} entfernen",
+        "intro": "Die Person verliert den Zugang zu dieser Organisation. Das lässt sich nicht rückgängig machen.",
+        "deleted": "Gelöscht werden die Mitgliedschaft, Teamzuordnungen, persönliche Einstellungen (Kalender-Abo, Wochenüberblick) und Gespräche mit dem KI-Assistenten in dieser Organisation.",
+        "kept": "Was die Person geschrieben hat (Notizen, Bewertungen, Aufgaben, Kommentare …), bleibt erhalten – ohne ihren Namen.",
+        "account": "Gehört die Person keiner anderen Organisation an, wird auch ihr Konto mit Name, E-Mail-Adresse und Passwort gelöscht.",
+        "access": "Braucht die Person eine Auskunft über ihre Daten? Erstellen Sie sie vorher – danach ist das nicht mehr möglich.",
+        "accessLink": "Zur Datenauskunft",
+        "confirm": "Zur Bestätigung den Namen eingeben",
+        "confirmHint": "Geben Sie „{name}“ ein.",
+        "mismatch": "Der Name stimmt nicht überein.",
+        "submit": "Endgültig entfernen"
+      }
     },
     "invitations": {
       "heading": "Offene Einladungen",
@@ -63,6 +91,9 @@
         "revoked": "Widerrufen"
       },
       "revoke": "Widerrufen",
+      "resend": "Erneut senden",
+      "resent": "Neuer Link an {email} gesendet; der alte Link gilt nicht mehr.",
+      "resentNoMail": "Neuer Link erstellt. Die E-Mail konnte nicht versendet werden – bitte geben Sie den Link direkt an {email} weiter.",
       "revokeFor": "Einladung für {email} widerrufen",
       "confirmRevoke": "Einladung für {email} wirklich widerrufen? Der Link funktioniert danach nicht mehr.",
       "revoked": "Einladung widerrufen.",
@@ -223,10 +254,12 @@
         "member": {
           "role_changed": "Rolle geändert",
           "deactivated": "Zugang deaktiviert",
-          "reactivated": "Zugang reaktiviert"
+          "reactivated": "Zugang reaktiviert",
+          "removed": "Person entfernt"
         },
         "invitation": {
           "created": "Einladung erstellt",
+          "resent": "Einladung erneut gesendet",
           "revoked": "Einladung widerrufen",
           "accepted": "Einladung angenommen"
         },
@@ -252,7 +285,8 @@
     "already_member": "Diese Person ist bereits Mitglied Ihrer Organisation.",
     "team_only_for_founders": "Ein Gründungsteam kann nur Gründer:innen zugeordnet werden.",
     "invitation_not_found": "Die Einladung wurde nicht gefunden.",
-    "invitation_already_accepted": "Die Einladung wurde bereits angenommen und kann nicht mehr widerrufen werden.",
+    "invitation_already_accepted": "Die Einladung wurde bereits angenommen.",
+    "invitation_revoked": "Die Einladung wurde widerrufen. Laden Sie die Person bitte neu ein.",
     "invitation_invalid": "Diese Einladung ist nicht mehr gültig.",
     "name_required": "Bitte geben Sie Ihren Namen an.",
     "password_too_short": "Das Passwort muss mindestens 10 Zeichen lang sein.",
