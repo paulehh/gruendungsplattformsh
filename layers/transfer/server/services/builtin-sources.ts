@@ -301,7 +301,7 @@ export const coreExportSource: ExportSource = {
   id: 'core',
   moduleId: 'core',
   // The subject access and team package entries are written by this module.
-  auditLabels: messages.audit.actions,
+  auditLabels: { ...coreMessages.audit.actions, ...messages.audit.actions },
   subjectColumns: [
     'session.user_id',
     'account.user_id',

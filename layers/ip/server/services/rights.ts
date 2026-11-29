@@ -260,6 +260,19 @@ export async function deleteRight(db: Tx, ctx: RequestContext, rightId: string):
   return files.map((file) => file.fileKey)
 }
 
+/**
+ * Storage keys of all documents of a team, for deleting the team (core
+ * `registerTeamFileSource`). Checks no rights: the core has checked them.
+ */
+export async function teamFileKeys(db: Tx, teamId: string): Promise<string[]> {
+  const files = await db
+    .select({ fileKey: ipDocument.fileKey })
+    .from(ipDocument)
+    .innerJoin(ipRight, eq(ipRight.id, ipDocument.rightId))
+    .where(eq(ipRight.teamId, teamId))
+  return files.map((file) => file.fileKey)
+}
+
 /** Compact status of a team's rights (readiness hint, AI context). */
 export async function teamStatusSummary(
   db: Tx,

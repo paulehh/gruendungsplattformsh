@@ -69,4 +69,37 @@ export default defineModule({
       permission: 'assistant.briefing.use',
     },
   ],
+  retention: {
+    ai_settings: {
+      purpose: 'KI-Einstellungen der Organisation',
+      deletedWith: 'organization',
+    },
+    ai_data_policy: {
+      purpose: 'Datenklassen-Matrix für KI-Anfragen',
+      deletedWith: 'organization',
+    },
+    ai_team_consent: {
+      purpose: 'Freigaben eines Teams für den KI-Assistenten',
+      deletedWith: 'team',
+    },
+    ai_conversation: {
+      purpose: 'Gespräche mit dem KI-Assistenten',
+      deletedWith: 'age',
+      days: 365,
+      after: 'updated_at',
+      note: 'Auch mit dem Konto; die Nachrichten verschwinden mit dem Gespräch.',
+    },
+    ai_message: {
+      purpose: 'Nachrichten eines Gesprächs mit dem KI-Assistenten',
+      deletedWith: 'parent',
+      note: 'Mit dem Gespräch.',
+    },
+    ai_audit_log: {
+      purpose:
+        'Nachweis jeder Anfrage an ein KI-Modell (Zweck, Datenklassen, Anbieter; keine Inhalte)',
+      deletedWith: 'age',
+      days: 730,
+      after: 'created_at',
+    },
+  },
 })

@@ -42,4 +42,20 @@ export default defineModule({
       permission: 'leads.contact.read',
     },
   ],
+  retention: {
+    leads_stage: {
+      purpose: 'Phasen der Kontaktpflege eines Teams',
+      deletedWith: 'team',
+    },
+    leads_contact: {
+      purpose: 'Kontakte eines Teams (Name, E-Mail, Telefon)',
+      deletedWith: 'team',
+      note: 'Einzeln löschbar; Hinweis auf veraltete Kontakte ist offen (C5).',
+    },
+    leads_activity: {
+      purpose: 'Aktivitäten zu einem Kontakt',
+      deletedWith: 'parent',
+      note: 'Mit dem Kontakt; einzeln löschbar.',
+    },
+  },
 })

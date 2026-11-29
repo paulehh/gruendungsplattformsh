@@ -18,6 +18,10 @@ export default defineModule({
       rule: rules.advisorsOnly,
       description: 'Gründungsteams anlegen, bearbeiten, archivieren und Phasen zuordnen',
     },
+    'core.team.delete': {
+      rule: rules.adminOnly,
+      description: 'Archivierte Gründungsteams mit allen Daten und Dateien endgültig löschen',
+    },
     'core.task.read': {
       rule: rules.advisorsAndOwnTeam,
       description: 'Aufgaben ansehen (Gründer:innen: nur ans eigene Team adressierte)',
@@ -70,4 +74,85 @@ export default defineModule({
       permission: 'core.task.read',
     },
   ],
+  retention: {
+    organization: {
+      purpose: 'Organisation (Mandant): Name und Kennung',
+      deletedWith: 'organization',
+      note: 'Löschen der ganzen Organisation durch den Betrieb (Super-Admin, I8, offen); alle Tabellen hängen per Kaskade daran.',
+    },
+    organization_branding: {
+      purpose: 'Logo, Primärfarbe, Impressum und Datenschutzerklärung',
+      deletedWith: 'organization',
+      note: 'Admins ersetzen oder entfernen das Logo.',
+    },
+    organization_module: {
+      purpose: 'Ein- und ausgeschaltete Module',
+      deletedWith: 'organization',
+    },
+    user: {
+      purpose: 'Konto einer Person: Name und E-Mail-Adresse',
+      deletedWith: 'account',
+      note: 'Vollständiges Entfernen einer Person mit Anonymisierung ist offen (I9); bis dahin deaktivieren Admins die Mitgliedschaft.',
+    },
+    account: {
+      purpose: 'Anmeldedaten (Passwort-Hash)',
+      deletedWith: 'account',
+    },
+    session: {
+      purpose: 'Angemeldete Sitzungen',
+      deletedWith: 'age',
+      days: 30,
+      after: 'expires_at',
+      global: true,
+      note: 'Abmelden beendet die Sitzung sofort.',
+    },
+    verification: {
+      purpose: 'Tokens für Bestätigung und Passwort-Rücksetzung',
+      deletedWith: 'age',
+      days: 30,
+      after: 'expires_at',
+      global: true,
+    },
+    membership: {
+      purpose: 'Rolle und Status einer Person in der Organisation',
+      deletedWith: 'account',
+      note: 'Admins deaktivieren Mitgliedschaften.',
+    },
+    invitation: {
+      purpose: 'Einladungen in die Organisation',
+      deletedWith: 'age',
+      days: 90,
+      after: 'expires_at',
+      note: 'Admins widerrufen offene Einladungen.',
+    },
+    audit_log: {
+      purpose: 'Protokoll sicherheitsrelevanter Aktionen (nur Verweise, keine Inhalte)',
+      deletedWith: 'age',
+      days: 1095,
+      after: 'created_at',
+    },
+    team: {
+      purpose: 'Gründungsteam mit Stammdaten',
+      deletedWith: 'team',
+      note: 'Admins löschen archivierte Teams mit allen Daten und Dateien.',
+    },
+    team_member: {
+      purpose: 'Zugehörigkeit einer Person zu einem Team',
+      deletedWith: 'team',
+      note: 'Auch mit dem Konto.',
+    },
+    team_phase: {
+      purpose: 'Betreuungsphasen der Organisation',
+      deletedWith: 'organization',
+    },
+    university: {
+      purpose: 'Hochschulen der Organisation',
+      deletedWith: 'organization',
+    },
+    task: {
+      purpose: 'Aufgaben eines Teams',
+      deletedWith: 'team',
+      note: 'Einzeln löschbar.',
+    },
+  },
 })

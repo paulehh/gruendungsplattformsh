@@ -133,4 +133,35 @@ export default defineModule({
       permission: 'crm.consultation.create',
     },
   ],
+  retention: {
+    crm_note: {
+      purpose: 'Interne Notizen des Beratungsteams zu einem Team',
+      deletedWith: 'team',
+      note: 'Einzeln löschbar.',
+    },
+    crm_appointment: {
+      purpose: 'Termine und Fristen',
+      deletedWith: 'team',
+      note: 'Einzeln löschbar; Termine ohne Team bleiben, bis das Beratungsteam sie löscht.',
+    },
+    crm_consultation_request: {
+      purpose: 'Gesprächsanfragen eines Teams',
+      deletedWith: 'team',
+    },
+    crm_calendar_feed: {
+      purpose: 'Persönlicher Kalender-Link (nur Hash des Tokens)',
+      deletedWith: 'account',
+      note: 'Nutzer:innen beenden den Link selbst.',
+    },
+    crm_digest_delivery: {
+      purpose: 'Schutz vor doppeltem Versand des Wochenüberblicks',
+      deletedWith: 'age',
+      days: 365,
+      after: 'created_at',
+    },
+    crm_digest_opt_out: {
+      purpose: 'Abbestellung des Wochenüberblicks',
+      deletedWith: 'account',
+    },
+  },
 })

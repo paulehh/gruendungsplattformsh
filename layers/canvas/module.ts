@@ -54,4 +54,20 @@ export default defineModule({
       permission: 'canvas.board.read',
     },
   ],
+  retention: {
+    canvas_board: {
+      purpose: 'Business Model Canvas eines Teams',
+      deletedWith: 'team',
+    },
+    canvas_version: {
+      purpose: 'Gespeicherte Versionen eines Canvas',
+      deletedWith: 'parent',
+      note: 'Mit dem Canvas.',
+    },
+    canvas_comment: {
+      purpose: 'Kommentare zu einem Canvas',
+      deletedWith: 'parent',
+      note: 'Mit dem Canvas; einzeln löschbar.',
+    },
+  },
 })

@@ -73,6 +73,16 @@
     "rate_limited": "Zu viele Anfragen. Bitte warten Sie einen Moment.",
     "module_disabled": "Dieses Modul ist für Ihre Organisation nicht aktiviert.",
     "csrf_rejected": "Die Anfrage wurde aus Sicherheitsgründen abgelehnt.",
-    "no_membership": "Ihr Konto hat keinen aktiven Zugang zu einer Organisation."
+    "no_membership": "Ihr Konto hat keinen aktiven Zugang zu einer Organisation.",
+    "team_not_archived": "Nur archivierte Teams lassen sich löschen. Bitte archivieren Sie das Team zuerst."
+  },
+  "audit": {
+    "actions": {
+      "core": {
+        "team": {
+          "deleted": "Gründungsteam gelöscht"
+        }
+      }
+    }
   }
 }

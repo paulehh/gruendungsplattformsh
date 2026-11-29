@@ -63,4 +63,21 @@ export default defineModule({
       permission: 'news.share.read',
     },
   ],
+  retention: {
+    news_source: {
+      purpose: 'Nachrichtenquellen (Feeds)',
+      deletedWith: 'organization',
+      note: 'Einzeln löschbar.',
+    },
+    news_item: {
+      purpose: 'Abgerufene und kuratierte Meldungen',
+      deletedWith: 'organization',
+      note: 'Einzeln löschbar; eine automatische Löschung alter Meldungen ist offen.',
+    },
+    news_share: {
+      purpose: 'Meldungen, die mit einem Team geteilt wurden',
+      deletedWith: 'team',
+      note: 'Mit der Meldung; einzeln löschbar.',
+    },
+  },
 })

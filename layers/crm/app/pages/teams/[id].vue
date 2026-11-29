@@ -40,6 +40,11 @@ const activeComponent = computed(
 )
 
 const editOpen = ref(false)
+// Admins delete archived teams for good (M3).
+const deleteOpen = ref(false)
+const canDelete = computed(
+  () => team.value?.status === 'archived' && can('core.team.delete', { teamId: team.value.id }),
+)
 </script>
 
 <template>
@@ -54,6 +59,14 @@ const editOpen = ref(false)
         <UiButton variant="secondary" icon="edit" @click="editOpen = true">{{
           t('crm.team.edit')
         }}</UiButton>
+        <UiButton
+          v-if="canDelete"
+          variant="secondary"
+          icon="delete-forever"
+          @click="deleteOpen = true"
+        >
+          {{ t('crm.teamDelete.button') }}
+        </UiButton>
       </template>
     </UiPageHeader>
     <div class="ui-row">
@@ -72,5 +85,11 @@ const editOpen = ref(false)
     </UiTabs>
 
     <CrmTeamDialog v-model:open="editOpen" :meta="meta" :team="team" @saved="refresh()" />
+    <CrmTeamDeleteDialog
+      v-if="canDelete"
+      v-model:open="deleteOpen"
+      :team="team"
+      @deleted="router.push('/teams')"
+    />
   </template>
 </template>

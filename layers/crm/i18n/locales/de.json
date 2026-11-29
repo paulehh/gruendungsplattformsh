@@ -411,6 +411,17 @@
         "hint": "Die Datei enthält alle Anfragen des gewählten Filters „{filter}“.",
         "title": "Gesprächsanfragen"
       }
+    },
+    "teamDelete": {
+      "button": "Team löschen",
+      "title": "Team endgültig löschen",
+      "warning": "Das lässt sich nicht rückgängig machen",
+      "text": "Damit löschen Sie {team} mit allen Daten aller Module – Aufgaben, Bewertungen, Canvas, Schutzrechte mit Dokumenten, Finanzplanung, Kontakte, Notizen, Termine und Anfragen.",
+      "export": "Wenn Sie die Daten noch brauchen, laden Sie vorher unter „Datenexport“ das Datenpaket des Teams herunter.",
+      "confirmLabel": "Zur Bestätigung den Namen des Teams eingeben",
+      "mismatch": "Der Name stimmt nicht mit „{team}“ überein.",
+      "confirm": "Endgültig löschen",
+      "deleted": "{team} wurde mit allen Daten gelöscht."
     }
   },
   "errors": {

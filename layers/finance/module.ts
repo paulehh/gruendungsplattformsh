@@ -43,4 +43,20 @@ export default defineModule({
       permission: 'finance.plan.read',
     },
   ],
+  retention: {
+    finance_price_model: {
+      purpose: 'Preiskalkulationen eines Teams',
+      deletedWith: 'team',
+      note: 'Einzeln löschbar.',
+    },
+    finance_plan: {
+      purpose: 'Finanzplanung eines Teams',
+      deletedWith: 'team',
+    },
+    finance_line: {
+      purpose: 'Positionen der Finanzplanung',
+      deletedWith: 'team',
+      note: 'Einzeln löschbar.',
+    },
+  },
 })

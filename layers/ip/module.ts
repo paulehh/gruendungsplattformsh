@@ -53,4 +53,26 @@ export default defineModule({
       permission: 'ip.right.read',
     },
   ],
+  retention: {
+    ip_right: {
+      purpose: 'Schutzrechte eines Teams',
+      deletedWith: 'team',
+      note: 'Einzeln löschbar, mit Fristen und Dokumenten.',
+    },
+    ip_deadline: {
+      purpose: 'Fristen eines Schutzrechts',
+      deletedWith: 'parent',
+      note: 'Mit dem Schutzrecht; einzeln löschbar.',
+    },
+    ip_deadline_reminder: {
+      purpose: 'Schutz vor doppelten Fristerinnerungen',
+      deletedWith: 'parent',
+      note: 'Mit der Frist.',
+    },
+    ip_document: {
+      purpose: 'Dokumente zu einem Schutzrecht (Datei im Objektspeicher)',
+      deletedWith: 'parent',
+      note: 'Mit dem Schutzrecht; einzeln löschbar. Die Datei wird nach dem Löschen aus dem Speicher entfernt.',
+    },
+  },
 })

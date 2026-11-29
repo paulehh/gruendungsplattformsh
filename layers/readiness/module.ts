@@ -91,4 +91,37 @@ export default defineModule({
       permission: 'readiness.status.read',
     },
   ],
+  retention: {
+    readiness_model: {
+      purpose: 'Readiness-Modell der Organisation',
+      deletedWith: 'organization',
+    },
+    readiness_dimension: {
+      purpose: 'Dimensionen des Modells',
+      deletedWith: 'parent',
+      note: 'Mit dem Modell.',
+    },
+    readiness_level: {
+      purpose: 'Stufen einer Dimension',
+      deletedWith: 'parent',
+      note: 'Mit der Dimension.',
+    },
+    readiness_round: {
+      purpose: 'Bewertungsrunden eines Teams',
+      deletedWith: 'team',
+    },
+    readiness_assessment: {
+      purpose: 'Selbst- und Fremdbewertungen einer Runde',
+      deletedWith: 'team',
+    },
+    readiness_rating: {
+      purpose: 'Einstufungen je Dimension',
+      deletedWith: 'parent',
+      note: 'Mit der Bewertung.',
+    },
+    readiness_suggestion: {
+      purpose: 'Maßnahmen fürs nächste Level',
+      deletedWith: 'team',
+    },
+  },
 })

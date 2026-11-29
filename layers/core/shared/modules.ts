@@ -1,4 +1,5 @@
 import type { PermissionDef, PermissionMap } from './policy'
+import type { RetentionMap } from './retention'
 
 /** Sidebar groups, rendered in this order. */
 export const NAV_SECTIONS = ['work', 'knowledge', 'admin', 'planned'] as const
@@ -58,6 +59,8 @@ export interface ModuleDefinition<P extends PermissionMap = PermissionMap> {
   nav?: readonly NavItem[]
   teamTabs?: readonly TeamTab[]
   dashboard?: readonly DashboardWidget[]
+  /** Retention and deletion of every table of the module (M3, `docs/retention.md`). */
+  retention?: RetentionMap
 }
 
 /**

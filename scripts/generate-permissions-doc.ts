@@ -3,6 +3,7 @@ import { modules } from '#gp/modules'
 import { CONSENT_AREAS, DATA_CLASSES, defaultMatrix } from '../layers/assistant/shared/data-policy'
 import type { Role, Scope } from '../layers/core/shared/policy'
 import { ROLES } from '../layers/core/shared/policy'
+import { MODULE_TITLE } from './lib/module-titles'
 
 /**
  * Generates docs/permissions.md from the module definitions, so the document
@@ -19,21 +20,6 @@ const SCOPE_LABEL: Record<Scope, string> = {
   team: 'eigenes Team',
   self: 'nur eigene',
   none: '–',
-}
-const MODULE_TITLE: Record<string, string> = {
-  core: 'Basis (Teams, Aufgaben)',
-  admin: 'Administration',
-  readiness: 'Reifegrad (Readiness-Modell)',
-  crm: 'CRM Beratungsteam',
-  knowledge: 'Wissensdatenbank',
-  assistant: 'KI-Assistent',
-  ip: 'Schutzrechte',
-  canvas: 'Business Model Canvas',
-  leads: 'Kontakte (Mini-CRM der Teams)',
-  finance: 'Preismodell und Finanzplanung',
-  news: 'News und Förderprogramme',
-  backup: 'Backup',
-  transfer: 'Datenexport und Auskunft',
 }
 const DATA_CLASS_LABEL: Record<string, string> = {
   knowledge: 'Wissensdatenbank',

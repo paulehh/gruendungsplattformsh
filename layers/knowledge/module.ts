@@ -38,4 +38,26 @@ export default defineModule({
       permission: 'knowledge.article.read',
     },
   ],
+  retention: {
+    knowledge_category: {
+      purpose: 'Kategorien der Wissensdatenbank',
+      deletedWith: 'organization',
+      note: 'Einzeln löschbar.',
+    },
+    knowledge_article: {
+      purpose: 'Artikel der Wissensdatenbank',
+      deletedWith: 'organization',
+      note: 'Einzeln löschbar.',
+    },
+    knowledge_article_link: {
+      purpose: 'Verweise eines Artikels',
+      deletedWith: 'parent',
+      note: 'Mit dem Artikel.',
+    },
+    knowledge_chunk: {
+      purpose: 'Suchindex (Textabschnitte und Embeddings) eines Artikels',
+      deletedWith: 'parent',
+      note: 'Mit dem Artikel; wird bei jeder Änderung neu erzeugt.',
+    },
+  },
 })
