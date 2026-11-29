@@ -149,3 +149,13 @@
   height: 1rem;
   overflow: visible;
 }
+.fin-block {
+  display: block;
+}
+.fin-filter {
+  max-width: 28rem;
+}
+.fin-table .fin-wrap {
+  min-width: 12rem;
+  white-space: normal;
+}

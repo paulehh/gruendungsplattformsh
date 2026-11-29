@@ -21,8 +21,9 @@ if (error.value || !data.value) {
 useHead({ title: () => `${t('finance.title')} – ${data.value?.team.name ?? ''}` })
 
 const canManage = computed(() => can('finance.plan.manage', { teamId: teamId.value }))
+const { scenarios } = useFinanceProjection(data)
 
-const VIEWS = ['preise'] as const
+const VIEWS = ['planung', 'preise'] as const
 type View = (typeof VIEWS)[number]
 
 // The chosen view lives in the URL so it survives reloads and can be shared.
@@ -54,8 +55,15 @@ const tabs = computed(() => VIEWS.map((id: View) => ({ id, label: t(`finance.vie
     />
 
     <UiTabs v-model="view" :tabs="tabs" :label="t('finance.views.label')">
+      <FinancePlanView
+        v-if="view === 'planung'"
+        :data="data"
+        :projection="scenarios?.base ?? null"
+        :can-manage="canManage"
+        @changed="refresh()"
+      />
       <FinancePriceModels
-        v-if="view === 'preise'"
+        v-else-if="view === 'preise'"
         :team-id="teamId"
         :team-name="data.team.name"
         :models="data.priceModels"

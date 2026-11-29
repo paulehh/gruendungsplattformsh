@@ -129,6 +129,183 @@
         "title": "Noch keine Finanzplanung",
         "text": "Das Team hat noch keine Preise kalkuliert und keine Finanzplanung begonnen."
       }
+    },
+    "kinds": {
+      "revenue": "Umsatz",
+      "cost": "Kosten",
+      "investment": "Investition",
+      "funding": "Finanzierung"
+    },
+    "kindsPlural": {
+      "revenue": "Umsätze",
+      "cost": "Kosten",
+      "investment": "Investitionen",
+      "funding": "Finanzierung"
+    },
+    "totals": {
+      "revenue": "Umsatz",
+      "cost": "Kosten",
+      "result": "Ergebnis",
+      "investment": "Investitionen",
+      "funding": "Finanzierung",
+      "cashflow": "Zu- und Abfluss",
+      "endBalance": "Kontostand am Jahresende",
+      "balance": "Kontostand am Monatsende"
+    },
+    "kpis": {
+      "title": "Kennzahlen",
+      "revenue": "Umsatz im Planungszeitraum",
+      "result": "Ergebnis im Planungszeitraum",
+      "breakEven": "Gewinnschwelle ab",
+      "breakEvenNone": "nicht im Planungszeitraum",
+      "capitalNeed": "Kapitalbedarf vor Finanzierung",
+      "minBalance": "Tiefster Kontostand ({month})",
+      "endBalance": "Kontostand am Ende",
+      "fundingGap": "Finanzierungslücke: Im {month} fehlen {amount}.",
+      "fundingGapHint": "Der Kontostand wird negativ. Planen Sie zusätzliche Finanzierung ein, verschieben Sie Ausgaben oder senken Sie die Kosten – und sprechen Sie mit Ihrer Beratung.",
+      "noGap": "Mit Anfangsbestand und geplanter Finanzierung bleibt der Kontostand in jedem Monat positiv."
+    },
+    "plan": {
+      "start": "Planung beginnen",
+      "created": "Die Finanzplanung ist angelegt.",
+      "settings": "Zeitraum und Anfangsbestand",
+      "settingsTitle": "Zeitraum und Anfangsbestand",
+      "settingsSaved": "Zeitraum und Anfangsbestand sind gespeichert.",
+      "summaryLine": "Planung ab {start} über {years} Jahre, Anfangsbestand {opening}.",
+      "updated": "Zuletzt geändert von {name} am {date}.",
+      "horizonYears": "{years} Jahre",
+      "yearN": "Jahr {n}",
+      "years": "Jahresübersicht",
+      "yearsCaption": "Jahresübersicht der Finanzplanung von {team}",
+      "months": "Monatswerte",
+      "monthYear": "Planjahr",
+      "monthCaption": "Monatswerte von {team}, {year}",
+      "position": "Position",
+      "yearTotal": "Summe",
+      "groupSum": "Summe {group}",
+      "summary": "Ergebnis und Liquidität",
+      "noTotal": "keine Summe",
+      "simplified": "Die Planung rechnet mit Nettobeträgen ohne Umsatzsteuer, Ertragsteuern und Abschreibungen; Zahlungen fallen in den geplanten Monat. Für Bank oder Förderantrag prüfen Sie die Zahlen mit Ihrer Beratung.",
+      "empty": {
+        "title": "Noch keine Finanzplanung",
+        "text": "Legen Sie fest, ab wann und für wie viele Jahre Sie planen und mit welchem Geld Sie starten. Danach erfassen Sie Umsätze, Kosten, Investitionen und Finanzierung.",
+        "readOnly": "Das Team hat noch keine Finanzplanung begonnen."
+      },
+      "fields": {
+        "start": "Beginn der Planung",
+        "startHint": "Der erste Monat, für den Sie planen – z. B. der Monat der Gründung.",
+        "month": "Monat",
+        "year": "Jahr",
+        "horizon": "Planungszeitraum",
+        "horizonHint": "Positionen nach dem Ende eines verkürzten Zeitraums bleiben gespeichert, zählen aber nicht mit.",
+        "opening": "Anfangsbestand in Euro",
+        "openingHint": "Geld, das zu Beginn auf dem Konto ist, z. B. Ersparnisse oder Einlagen der Gründer:innen."
+      },
+      "simplifiedTitle": "Vereinfachte Planung"
+    },
+    "lines": {
+      "title": "Positionen",
+      "intro": "Jede Position beschreibt, wie sich ihre Monatswerte ergeben: ein gleichbleibender Betrag, eine einmalige Zahlung, Menge mal Preis aus einer Kalkulation oder einzeln eingegebene Monatswerte.",
+      "caption": "{kind} von {team} mit Summen je Planjahr",
+      "calculation": "Berechnung",
+      "actions": "Aktionen",
+      "createTitle": "Position hinzufügen",
+      "editTitle": "Position bearbeiten",
+      "created": "Die Position „{label}“ ist hinzugefügt.",
+      "saved": "Die Position „{label}“ ist gespeichert.",
+      "deleted": "Die Position „{label}“ ist gelöscht.",
+      "deleteConfirm": "Die Position „{label}“ wirklich löschen?",
+      "editLabel": "Bearbeiten: Position {label}",
+      "moveUp": "Nach oben: {label}",
+      "moveDown": "Nach unten: {label}",
+      "movedUp": "„{label}“ steht jetzt weiter oben.",
+      "movedDown": "„{label}“ steht jetzt weiter unten.",
+      "preview": "Summen je Planjahr",
+      "previewIncomplete": "Die Vorschau erscheint, sobald alle Angaben lesbar sind.",
+      "add": {
+        "revenue": "Umsatz hinzufügen",
+        "cost": "Kosten hinzufügen",
+        "investment": "Investition hinzufügen",
+        "funding": "Finanzierung hinzufügen"
+      },
+      "none": {
+        "revenue": "Noch keine Umsätze geplant – z. B. Verkäufe eines kalkulierten Produkts.",
+        "cost": "Noch keine Kosten geplant – z. B. Personal, Miete, Marketing, Material.",
+        "investment": "Noch keine Investitionen geplant – z. B. Geräte, Werkzeuge, Software-Entwicklung.",
+        "funding": "Noch keine Finanzierung geplant – z. B. Eigenkapital, Förderung, Darlehen."
+      },
+      "types": {
+        "recurring": "Gleichbleibender Betrag",
+        "once": "Einmalige Zahlung",
+        "units": "Menge × Preis aus einer Kalkulation",
+        "manual": "Monatswerte einzeln eingeben"
+      },
+      "intervals": {
+        "1": "monatlich",
+        "3": "vierteljährlich",
+        "12": "jährlich"
+      },
+      "growthPer": {
+        "month": "pro Monat",
+        "year": "pro Jahr"
+      },
+      "labelHints": {
+        "revenue": "Zum Beispiel „Verkauf Sensor-Sets“ oder „Beratungsaufträge“.",
+        "cost": "Zum Beispiel „Personal“, „Miete“ oder „Marketing“.",
+        "investment": "Zum Beispiel „Messtechnik“ oder „Werkzeug für die Gehäuse“.",
+        "funding": "Zum Beispiel „Gründungsstipendium“, „Darlehen“ oder „Business Angel“."
+      },
+      "fields": {
+        "kind": "Art",
+        "kindFixed": "Art: {kind}",
+        "label": "Bezeichnung",
+        "type": "Wie ergeben sich die Beträge?",
+        "typeHintNoModels": "Für „Menge × Preis“ kalkulieren Sie zuerst einen Preis im Bereich „Preise“.",
+        "amount": "Betrag in Euro",
+        "amountRecurring": "Betrag je Zahlung in Euro",
+        "amountFundingHint": "Tilgungen eines Darlehens geben Sie als negativen Betrag ein, z. B. -500.",
+        "interval": "Rhythmus",
+        "month": "Monat",
+        "priceModel": "Kalkulation",
+        "priceModelRevenue": "Umsatz = Menge × Nettopreis der Kalkulation.",
+        "priceModelCost": "Kosten = Menge × variable Kosten je Einheit der Kalkulation.",
+        "units": "Menge im Monat ({unit})",
+        "from": "Ab",
+        "to": "Bis",
+        "toEnd": "bis zum Ende der Planung",
+        "growth": "Steigerung in Prozent",
+        "growthHint": "Zum Beispiel 5 für 5 % mehr je Zeitraum, -10 für einen Rückgang.",
+        "growthPer": "Zeitraum der Steigerung",
+        "manual": "Monatswerte in Euro",
+        "manualHint": "Leere Felder zählen als 0. Wählen Sie das Planjahr, das Sie bearbeiten möchten.",
+        "manualYear": "Planjahr",
+        "note": "Notiz",
+        "noteHint": "Zum Beispiel Quelle oder Annahme hinter der Zahl."
+      },
+      "describe": {
+        "recurring": {
+          "1": "{amount} monatlich",
+          "3": "{amount} vierteljährlich",
+          "12": "{amount} jährlich"
+        },
+        "once": "einmalig {amount} im {month}",
+        "manual": "Monatswerte einzeln eingegeben",
+        "units": "{units} × {model} im Monat",
+        "unitFallback": "Einheiten",
+        "from": "ab {from}",
+        "fromTo": "{from} bis {to}",
+        "growth": {
+          "month": "{rate} pro Monat",
+          "year": "{rate} pro Jahr"
+        }
+      },
+      "errors": {
+        "label": "Bitte benennen Sie die Position.",
+        "growth": "Bitte geben Sie eine Steigerung zwischen -50 und 100 Prozent an.",
+        "to": "Das Ende liegt vor dem Beginn.",
+        "priceModel": "Bitte wählen Sie eine Kalkulation.",
+        "units": "Bitte geben Sie eine ganze Zahl ab 0 an."
+      }
     }
   },
   "errors": {
