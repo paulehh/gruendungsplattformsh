@@ -21,5 +21,14 @@ export function useSession() {
     await navigateTo('/login')
   }
 
-  return { session, refresh, signIn, signOut }
+  /**
+   * Switches to another organization of the person (I7). Reloads the whole
+   * app: data, permissions and branding all belong to the organization.
+   */
+  async function switchOrganization(organizationId: string) {
+    await $fetch('/api/account/organization', { method: 'PUT', body: { organizationId } })
+    await reloadNuxtApp({ path: '/', force: true })
+  }
+
+  return { session, refresh, signIn, signOut, switchOrganization }
 }

@@ -1,6 +1,6 @@
 import { DEMO_ACCOUNTS, DEMO_PASSWORD } from '../../shared/demo'
 import type { Role } from '../../shared/policy'
-import { createUserWithPassword } from '../services/users'
+import { createUserWithPassword, findUserByEmail } from '../services/users'
 import type { Database } from './client'
 import {
   membership,
@@ -126,7 +126,7 @@ const ORGS: OrgSeed[] = [
         description: 'Pfandbasierte Versandtaschen mit Rücknahme über Paketshops in der Region.',
         university: 'west',
         phase: 3,
-        members: [],
+        members: [{ user: 'jana', position: 'Gründerin' }],
       },
       {
         key: 'linguabridge',
@@ -157,7 +157,10 @@ const ORGS: OrgSeed[] = [
     privacyPolicy: `## Datenschutzerklärung\n\nDer Startup Service Südhafen verarbeitet Daten nur zur Betreuung der Gründungsvorhaben.${LEGAL_NOTE}`,
     phases: ['Orientierung', 'Validierung', 'Umsetzung', 'Wachstum'],
     universities: [{ key: 'home', name: 'Universität Südhafen', city: 'Südhafen', isHome: true }],
-    extraUsers: [],
+    // Jana Krüger is also a founder in Nordstadt (organization switch, I7).
+    extraUsers: [
+      { key: 'jana', email: 'jana@verbund.example', name: 'Jana Krüger', role: 'founder' },
+    ],
     teams: [
       {
         key: 'hafenlogik',
@@ -177,7 +180,7 @@ const ORGS: OrgSeed[] = [
           'Prognosen auf Basis von Wetter, Wochentag und Veranstaltungen senken Retouren.',
         university: 'home',
         phase: 0,
-        members: [],
+        members: [{ user: 'jana', position: 'Mitgründerin' }],
       },
     ],
   },
@@ -217,7 +220,10 @@ export async function seedCore(db: Database): Promise<SeedRefs> {
       ...seed.extraUsers,
     ]
     for (const account of accounts) {
-      const created = await createUserWithPassword(db, { ...account, password: DEMO_PASSWORD })
+      // A person may belong to both organizations (organization switch, I7).
+      const created =
+        (await findUserByEmail(db, account.email)) ??
+        (await createUserWithPassword(db, { ...account, password: DEMO_PASSWORD }))
       users[account.key] = created.id
       await db.insert(membership).values({ organizationId, userId: created.id, role: account.role })
     }

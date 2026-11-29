@@ -96,3 +96,56 @@ test('the own name is changed on "Mein Konto"', async ({ page }) => {
   await page.getByRole('button', { name: 'Name speichern' }).click()
   await expect(page.getByRole('link', { name: /^Felix Winter Gründer:in/ })).toBeVisible()
 })
+
+/** Jana Krüger is a founder in Nordstadt (GreenLoop) and in Südhafen (ByteBäckerei). */
+const TWO_ORGANIZATIONS = 'jana@verbund.example'
+
+test('a person in two organizations switches between them (I7)', async ({ page }) => {
+  await signIn(page, TWO_ORGANIZATIONS)
+  const header = page.getByRole('banner')
+  await expect(header.getByRole('link', { name: /^Gründungszentrum Nordstadt/ })).toBeVisible()
+
+  await header.getByRole('button', { name: 'Organisation wechseln' }).click()
+  const dialog = page.getByRole('dialog', { name: 'Organisation wechseln' })
+  await expect(dialog.getByText('Aktuell')).toBeVisible()
+  await expectNoAxeViolations(page, 'organization switch dialog')
+  await dialog.getByRole('button', { name: 'Wechseln: Startup Service Südhafen' }).click()
+
+  await page.waitForURL((url) => url.pathname === '/')
+  await hydrated(page)
+  await expect(header.getByRole('link', { name: /^Startup Service Südhafen/ })).toBeVisible()
+  // Data of the other organization: the own team there.
+  expect(
+    ((await (await page.request.get('/api/me')).json()) as { teams: Array<{ name: string }> })
+      .teams,
+  ).toEqual([expect.objectContaining({ name: 'ByteBäckerei' })])
+
+  // Back on "Mein Konto".
+  await page.goto('/konto')
+  await hydrated(page)
+  await expect(page.getByRole('heading', { level: 2, name: 'Organisationen' })).toBeVisible()
+  await page
+    .getByRole('main')
+    .getByRole('button', { name: 'Wechseln: Gründungszentrum Nordstadt' })
+    .click()
+  await page.waitForURL((url) => url.pathname === '/')
+  await hydrated(page)
+  await expect(header.getByRole('link', { name: /^Gründungszentrum Nordstadt/ })).toBeVisible()
+})
+
+test('nobody switches into an organization they do not belong to', async ({ page }) => {
+  await signIn(page, 'team@nordstadt.example')
+  await expect(
+    page.getByRole('banner').getByRole('button', { name: 'Organisation wechseln' }),
+  ).toHaveCount(0)
+  const me = (await (await page.request.get('/api/me')).json()) as {
+    organization: { id: string }
+    organizations: unknown[]
+  }
+  expect(me.organizations).toHaveLength(1)
+  // Any other organization id is refused – existence is not revealed.
+  const foreign = await page.request.put('/api/account/organization', {
+    data: { organizationId: '00000000-0000-4000-8000-000000000000' },
+  })
+  expect(foreign.status()).toBe(404)
+})

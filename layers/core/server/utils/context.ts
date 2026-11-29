@@ -6,7 +6,8 @@ import { buildContext } from '../services/context'
 
 export type AppContext = RequestContext<AppAction>
 
-const ORG_COOKIE = 'gp_org'
+/** Preferred organization of a person with several memberships (I7); checked on every request. */
+export const ORG_COOKIE = 'gp_org'
 
 function readCookie(headers: Headers, name: string): string | undefined {
   for (const part of (headers.get('cookie') ?? '').split(';')) {

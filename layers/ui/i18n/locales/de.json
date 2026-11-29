@@ -132,6 +132,16 @@
         },
         "errors": { "current": "Bitte geben Sie Ihr aktuelles Passwort ein." }
       },
+      "organizations": {
+        "title": "Organisationen",
+        "lead": "Sie gehören mehreren Organisationen an. Daten, Rechte und Erscheinungsbild gelten je Organisation.",
+        "leadSingle": "Ihre Organisation und Ihre Rolle darin.",
+        "current": "Aktuell",
+        "switch": "Wechseln",
+        "headerSwitch": "Organisation wechseln",
+        "dialogTitle": "Organisation wechseln",
+        "dialogText": "Wählen Sie, in welcher Organisation Sie arbeiten möchten. Die Seite lädt danach neu."
+      },
       "sessions": {
         "title": "Angemeldete Geräte",
         "text": "Haben Sie sich auf einem fremden Gerät nicht abgemeldet? Beenden Sie alle Sitzungen außer dieser.",

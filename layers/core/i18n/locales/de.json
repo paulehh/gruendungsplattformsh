@@ -84,6 +84,7 @@
     "csrf_rejected": "Die Anfrage wurde aus Sicherheitsgründen abgelehnt.",
     "no_membership": "Ihr Konto hat keinen aktiven Zugang zu einer Organisation.",
     "team_not_archived": "Nur archivierte Teams lassen sich löschen. Bitte archivieren Sie das Team zuerst.",
+    "organization_not_found": "Sie gehören dieser Organisation nicht (mehr) an.",
     "auth_unauthorized": "Ihre Sitzung ist abgelaufen. Bitte melden Sie sich erneut an.",
     "auth_invalid_password": "Das Passwort stimmt nicht.",
     "auth_invalid_email_or_password": "E-Mail-Adresse oder Passwort stimmen nicht.",

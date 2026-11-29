@@ -1,6 +1,9 @@
-import { and, eq } from 'drizzle-orm'
+import { and, eq, sql } from 'drizzle-orm'
+import type { Role } from '../../shared/policy'
 import type { AccountDto, AccountUpdateInput } from '../../shared/schemas'
-import type { Queryable } from '../db/client'
+import type { OrganizationChoice } from '../../shared/session'
+import type { Database, Queryable, Tx } from '../db/client'
+import { withUser } from '../db/client'
 import { account, user } from '../db/schema'
 import type { RequestContext } from './context'
 
@@ -34,4 +37,27 @@ export async function updateAccount(
   ctx.authorize('core.account.manage')
   await db.update(user).set({ name: input.name }).where(eq(user.id, ctx.user.id))
   return getAccount(db, ctx)
+}
+
+/**
+ * Organizations in which the person of the current transaction (`app.user_id`)
+ * has an active membership. Row level security hides the names of other
+ * organizations, so this reads them through `app_user_organizations()`
+ * (0014_user_organizations.sql), which only ever answers for that person.
+ */
+export async function listOwnOrganizations(tx: Tx): Promise<OrganizationChoice[]> {
+  const result = await tx.execute<{ id: string; name: string; role: Role }>(
+    sql`select id, name, role from app_user_organizations()`,
+  )
+  return result.rows.map((row) => ({ id: row.id, name: row.name, role: row.role }))
+}
+
+/** Checks that a person may switch to an organization (active membership). */
+export async function canSwitchTo(
+  db: Database,
+  userId: string,
+  organizationId: string,
+): Promise<boolean> {
+  const organizations = await withUser(db, userId, listOwnOrganizations)
+  return organizations.some((organization) => organization.id === organizationId)
 }

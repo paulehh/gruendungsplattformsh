@@ -35,6 +35,7 @@ const logoUrl = computed(() =>
     </NuxtLink>
     <span class="gp-header__spacer" />
     <div v-if="session" class="gp-header__user">
+      <ShellOrgSwitcher />
       <NuxtLink to="/konto" class="gp-header__account">
         <UiIcon name="account-circle" />
         <span class="gp-header__user-text">

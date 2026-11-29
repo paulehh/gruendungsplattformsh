@@ -57,6 +57,8 @@ export async function migrateDatabase(options: {
     )
     // Organization ids for background jobs that run for every tenant (see 0002_jobs.sql).
     await client.query(`grant execute on function app_organization_ids() to ${role}`)
+    // Organizations of the signed-in person, for switching (see 0014_user_organizations.sql).
+    await client.query(`grant execute on function app_user_organizations() to ${role}`)
 
     // Background jobs: pg-boss owns its schema; the runtime role only reads and writes.
     await installJobSchema(options.adminUrl)

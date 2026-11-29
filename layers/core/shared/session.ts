@@ -1,11 +1,20 @@
 import type { Role } from './policy'
 
+/** An organization the signed-in person can switch to. */
+export interface OrganizationChoice {
+  id: string
+  name: string
+  role: Role
+}
+
 /** What the client knows about the signed-in user (GET /api/me). */
 export interface SessionData {
   user: { id: string; name: string; email: string }
   organization: { id: string; slug: string; name: string }
   role: Role
   teams: Array<{ id: string; name: string }>
+  /** Every organization with an active membership – more than one offers switching (I7). */
+  organizations: OrganizationChoice[]
   enabledModules: string[]
   branding: {
     primaryColor: string | null

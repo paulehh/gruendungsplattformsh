@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { apiErrorCode } from '../../app/composables/useApiError'
+import { apiErrorCode } from '../../shared/api-error'
 import { buildPasswordResetMail } from '../../server/services/auth-mail'
 import { accountUpdateSchema, passwordSchema } from '../../shared/schemas'
 

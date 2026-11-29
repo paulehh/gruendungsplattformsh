@@ -42,6 +42,13 @@ export const DEMO_ACCOUNTS: DemoAccount[] = [
     note: 'Team MediTrack',
   },
   {
+    email: 'jana@verbund.example',
+    name: 'Jana Krüger',
+    role: 'founder',
+    organization: 'Gründungszentrum Nordstadt',
+    note: 'Team GreenLoop, auch in Südhafen',
+  },
+  {
     email: 'admin@suedhafen.example',
     name: 'Henrik Voss',
     role: 'admin',

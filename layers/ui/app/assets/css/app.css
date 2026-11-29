@@ -319,7 +319,8 @@ body {
   .gp-header__menu {
     display: inline-flex;
   }
-  /* Visually hidden, but still the name of the "Mein Konto" link. */
+  /* Visually hidden, but still the name of the "Mein Konto" link and the switch button. */
+  .gp-header__switch .kern-label,
   .gp-header__user-text {
     position: absolute;
     width: 1px;

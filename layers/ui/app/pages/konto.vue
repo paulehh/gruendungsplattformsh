@@ -4,6 +4,7 @@ import type { AccountDto } from '#layers/core/shared/schemas'
 definePageMeta({ access: 'core.account.manage' })
 
 const { t } = useI18n()
+const { session } = useSession()
 useHead({ title: () => t('ui.account.title') })
 
 const { data: account } = await useFetch<AccountDto>('/api/account')
@@ -14,6 +15,16 @@ const { data: account } = await useFetch<AccountDto>('/api/account')
     <UiPageHeader :title="$t('ui.account.title')" :lead="$t('ui.account.lead')" />
     <template v-if="account">
       <AccountProfileCard :account="account" @saved="account = $event" />
+      <UiCard
+        :title="$t('ui.account.organizations.title')"
+        :subline="
+          (session?.organizations.length ?? 0) > 1
+            ? $t('ui.account.organizations.lead')
+            : $t('ui.account.organizations.leadSingle')
+        "
+      >
+        <AccountOrganizationList />
+      </UiCard>
       <AccountPasswordCard :has-password="account.hasPassword" />
     </template>
   </div>

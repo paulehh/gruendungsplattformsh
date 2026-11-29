@@ -77,6 +77,11 @@ import radar from '@material-symbols/svg-400/outlined/radar.svg?raw'
 import trendingUp from '@material-symbols/svg-400/outlined/trending_up.svg?raw'
 import remove from '@material-symbols/svg-400/outlined/remove.svg?raw'
 import hourglassEmpty from '@material-symbols/svg-400/outlined/hourglass_empty.svg?raw'
+import swapHoriz from '@material-symbols/svg-400/outlined/swap_horiz.svg?raw'
+import corporateFare from '@material-symbols/svg-400/outlined/corporate_fare.svg?raw'
+import key from '@material-symbols/svg-400/outlined/key.svg?raw'
+import verifiedUser from '@material-symbols/svg-400/outlined/verified_user.svg?raw'
+import adminPanelSettings from '@material-symbols/svg-400/outlined/admin_panel_settings.svg?raw'
 
 export const icons = {
   home: home,
@@ -154,6 +159,11 @@ export const icons = {
   'trending-up': trendingUp,
   remove: remove,
   'hourglass-empty': hourglassEmpty,
+  'swap-horiz': swapHoriz,
+  'corporate-fare': corporateFare,
+  key: key,
+  'verified-user': verifiedUser,
+  'admin-panel-settings': adminPanelSettings,
 } as const
 
 export type IconName = keyof typeof icons
