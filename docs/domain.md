@@ -71,6 +71,10 @@ Stand: Session 5. Bei jedem neuen Modul ergänzen.
 | **Szenario**                  | `finance_plan.scenarios`                   | Basis, vorsichtig, optimistisch. Vorsichtig und optimistisch ändern die Basis um Umsatz in %, Kosten in % und eine Verzögerung des Markteintritts.           |
 | **Kapitalbedarf**             | `projectPlan().kpis.capitalNeed`           | Tiefster Stand von Ergebnis minus Investitionen, aufsummiert seit Planbeginn – was ohne Anfangsbestand und Finanzierung fehlen würde.                        |
 | **Finanzierungslücke**        | `projectPlan().kpis.fundingGap`            | Betrag, um den der Kontostand mit Anfangsbestand und geplanter Finanzierung im schlechtesten Monat unter null fällt.                                         |
+| **Datenauskunft**             | `/admin/datenauskunft`                     | Alle Daten über eine Person aus allen Modulen als ZIP nach Art. 15 DSGVO; erstellen nur Admins, jede Auskunft steht im Protokoll.                            |
+| **Datenpaket**                | `/datenexport`                             | Alles über ein Gründungsteam, was die Person lesen darf, als ZIP (Excel, JSON, CSV, Dateien).                                                                |
+| **Löschregel**                | `retention` in `module.ts`                 | Zweck und Löschweg einer Tabelle: mit Team, Konto, übergeordnetem Eintrag, Organisation oder automatisch nach einer Frist.                                   |
+| **Sicherungslauf**            | `backup_run`                               | Eine nächtliche Sicherung von Datenbank und Dateien aller Organisationen mit Status, Größe und Verschlüsselung.                                              |
 
 ## Datenmodell (umgesetzt)
 
@@ -189,16 +193,18 @@ Hinweise:
   Basispunkten.
 - **Kalender-Abo:** `crm_calendar_feed` hat neben der Mandanten-Policy eine zweite, die ohne
   Mandantenkontext genau die Zeile mit dem gesuchten Token-Hash freigibt (ADR 0014).
+- **Löschkonzept:** Jede Tabelle hat in `module.ts` eine Löschregel (`docs/retention.md`, ADR 0022).
+  Alle Fachtabellen hängen per Kaskade am Team oder an der Organisation; Dateien nennt
+  `registerTeamFileSource`.
+- **Sicherungen:** `backup_run` ist plattformweit (keine Organisation, keine RLS) und wird vom
+  Sicherungsskript als Owner geschrieben, von der Anwendung nur gelesen.
+- **Exporte** speichern nichts: Datenauskunft, Datenpaket und Listen entstehen bei der Anfrage
+  (ADR 0021); nur der Download steht im Protokoll.
 
 ## Datenmodell (Entwürfe für geplante Module)
 
-Typgeprüfte Entwürfe ohne Migration liegen in `layers/<modul>/server/db/schema.draft.ts`, jeweils mit
-ER-Diagramm im README des Layers:
-
-| Modul      | Tabellen im Entwurf | Geplant für |
-| ---------- | ------------------- | ----------- |
-| `backup`   | `backup_run`        | Session 7   |
-| `transfer` | `transfer_job`      | Session 7   |
+Derzeit gibt es keine Entwürfe: `transfer` und `backup` sind seit Session 7 aktiv. Neue Entwürfe liegen
+typgeprüft ohne Migration in `layers/<modul>/server/db/schema.draft.ts`, mit ER-Diagramm im README.
 
 ## Fachliche Regeln, die leicht übersehen werden
 
@@ -254,3 +260,10 @@ ER-Diagramm im README des Layers:
     Kosten und den Start der Umsätze – Investitionen und Finanzierung bleiben gleich.
 25. Positionen nach dem Ende eines verkürzten Planungszeitraums bleiben gespeichert, zählen aber nicht
     mit. Der Export enthält keine Formeln; Text aus Eingaben wird nie zu einer Formel.
+26. Die Datenauskunft erstellen nur Admins; sie umfasst auch abgeschaltete Module. Interne Notizen zu
+    den Teams der Person sind enthalten und vor der Herausgabe zu prüfen; Gespräche mit dem
+    KI-Assistenten nur mit Anzahl und Zeitpunkten (Regel 7).
+27. Das Datenpaket eines Teams enthält nur, was die herunterladende Person lesen darf – für
+    Gründer:innen also nie die internen Notizen des Beratungsteams.
+28. Nur archivierte Teams lassen sich löschen, nur von Admins und nur nach Eingabe des Teamnamens; alle
+    Daten aller Module und die Dateien gehen mit.

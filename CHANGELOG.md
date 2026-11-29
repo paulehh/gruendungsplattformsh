@@ -3,6 +3,49 @@
 Alle nennenswerten Änderungen an diesem Projekt. Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/),
 Versionierung nach [SemVer](https://semver.org/lang/de/).
 
+## [0.7.0] – 2026-11-29 – Session 7: Datenexport, Datenauskunft, Löschkonzept, Sicherungen
+
+### Hinzugefügt
+
+- **Datenauskunft nach Art. 15 DSGVO** (`/admin/datenauskunft`, Layer `transfer`, J3): Admins wählen
+  eine Person der Organisation (auch deaktivierte), sehen vorab die enthaltenen Bereiche mit Anzahl
+  und laden ein ZIP mit Erläuterung (Angaben nach Art. 15 Abs. 1), Excel-Arbeitsmappe, JSON, einer
+  CSV je Bereich und der Datenschutzerklärung der Organisation. Enthalten sind die Daten aller
+  Module, auch abgeschalteter; ein Hinweis erinnert an die Prüfung auf Rechte Dritter.
+- **Datenpaket je Gründungsteam** (`/datenexport`, J4): Gründer:innen laden das Paket ihres Teams,
+  das Beratungsteam das jedes Teams – mit genau dem, was die Person lesen darf, dazu die
+  Finanzplanung als Excel-Datei.
+- **Listenexporte im CRM** (J1): Teamtabelle (alle Treffer von Suche und Filtern), Termine des
+  Kalendermonats und Gesprächsanfragen als XLSX, CSV oder JSON über einen gemeinsamen Dialog
+  (`UiExportDialog`).
+- **Löschkonzept** (M3): Zweck und Löschweg jeder Tabelle in `module.ts`, daraus generiert
+  `docs/retention.md` (`pnpm docs:retention`); täglicher Löschjob für Sitzungen, Tokens,
+  Einladungen, KI-Gespräche, KI-Protokoll, Protokoll, Versandschutz und Sicherungsläufe.
+- **Teams endgültig löschen** (M3, T14): Admins löschen archivierte Teams auf der Teamseite nach
+  Eingabe des Namens – mit allen Daten aller Module und den Dateien im Speicher.
+- **Sicherungen** (`/admin/backup`, Layer `backup`, K2/K3): `pnpm backup` verschlüsselt mit gpg,
+  löscht alte Sicherungen nach `BACKUP_KEEP_DAYS` und protokolliert jeden Lauf; Admins sehen Stand
+  und Verlauf mit Warnung bei veralteter oder fehlgeschlagener Sicherung. Betriebsanleitung mit
+  systemd-Timer und Wiederherstellung in `docs/betrieb.md`.
+- Erweiterungspunkte: `registerExportSource` (transfer), `registerTeamFileSource` (Kern),
+  `registerConsultationReasons` (CRM).
+- Protokoll: „Datenauskunft erstellt“, „Datenpaket eines Teams heruntergeladen“, „Liste exportiert“,
+  „Gründungsteam gelöscht“.
+- ADR 0021 (Datenexport und Datenauskunft) und ADR 0022 (Löschkonzept, Sicherungen außerhalb der
+  Anwendung).
+
+### Geändert
+
+- ZIP-, XLSX- und CSV-Schreiber liegen im Kern (bisher `finance`); XLSX kennt Datums- und
+  Zeitzellen. Downloads laufen einheitlich über `sendDownload`.
+- `transfer` und `backup` sind aktiv (bisher Platzhalter) und nicht abschaltbar; das Recht
+  `transfer.export.run` heißt jetzt `transfer.team_export.run`, `backup.run.manage` entfällt.
+- Exporte nennen die Gründe von Gesprächsanfragen des KI-Assistenten im Klartext.
+
+### Nicht umgesetzt
+
+- Import von CRM-Daten (J2) und Export der ganzen Organisation (zweiter Teil von K3).
+
 ## [0.6.0] – 2026-11-29 – Session 6: Preismodell und Finanzplanung
 
 ### Hinzugefügt

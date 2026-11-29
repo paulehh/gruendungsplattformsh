@@ -15,14 +15,15 @@ Lebendes Dokument: am Ende jeder Session Status aktualisieren, Neues ergänzen.
 | 4       | ✅ **KI-Ausbau:** semantische Suche, Streaming, Briefing, Digest, Pseudonymisierung | H6–H8, H10, D5, T5          |
 | 5       | ✅ **News zu Förderprogrammen**, **Mini-CRM der Teams**, Betreuungsphasen           | H9, C1–C3, B8, O4           |
 | 6       | ✅ **Preismodell und Finanzplanung**                                                | G1–G4                       |
-| 7       | **Import/Export, DSGVO-Auskunft, Backup-Oberfläche**                                | J1–J4, K1–K3, M3            |
+| 7       | ✅ **Datenexport, DSGVO-Auskunft, Löschkonzept, Sicherungen** (Import offen)        | J1, J3, J4, K2, K3, M3, T14 |
 | 8       | **Userverwaltung:** Passwort-Reset, 2FA, SSO, Org-Wechsel, Super-Admin              | I4–I9                       |
 | 9       | **Härtung und Betrieb:** BITV-Prüfung, Dunkelmodus, Monitoring, Skalierung          | M1, M2, M4–M7, L4           |
 
 Weiterhin offen: O1 (Modell-Lizenz) – vor dem produktiven Einsatz klären –, O14 (Umfang der
 Pseudonymisierung) und neu O15 (fachliche Prüfung der Finanzplanung). Entschieden: O3 (ADR 0015),
 O4 (ADR 0018) und O13 (bleibt wie gebaut). Aus Session 5 verschoben: B5 (Personen und Hochschulen)
-und B7 (gespeicherte Tabellenansichten); aus Session 6 neu: G5–G8.
+und B7 (gespeicherte Tabellenansichten); aus Session 6 neu: G5–G8. Aus Session 7 offen: J2 (Import),
+der Organisations-Export (zweiter Teil von K3) und O9 (Fristen des Löschkonzepts bestätigen).
 
 ---
 
@@ -159,22 +160,33 @@ und B7 (gespeicherte Tabellenansichten); aus Session 6 neu: G5–G8.
 | I8  | Als Betreiber verwalte ich Organisationen als Super-Admin.                  | Eigene Rolle über allen Organisationen; jeder Zugriff protokolliert | Next | ⬜     | L     |
 | I9  | Als Admin entferne ich Mitglieder vollständig und sende Einladungen erneut. | Löschen mit Anonymisierung der Historie                             | Next | ⬜     | S     |
 
-## J · Import/Export (Layer `transfer`, Entwurf vorhanden)
+## J · Import/Export (Layer `transfer`)
 
 | ID  | Story                                                                    | Akzeptanzkriterien                                | Prio | Status | Größe |
 | --- | ------------------------------------------------------------------------ | ------------------------------------------------- | ---- | ------ | ----- |
-| J1  | Als Berater:in exportiere ich CRM-Daten als CSV/XLSX/JSON.               | Je Liste; Hintergrundjob bei großen Mengen        | Next | ⬜     | M     |
+| J1  | Als Berater:in exportiere ich CRM-Daten als CSV/XLSX/JSON.               | Je Liste; Hintergrundjob bei großen Mengen        | Now  | ✅     | M     |
 | J2  | Als Admin importiere ich CRM-Daten.                                      | Vorschau, Fehlerbericht, Dublettenprüfung         | Next | ⬜     | M     |
-| J3  | Als Admin erzeuge ich die Datenauskunft für eine Person (DSGVO Art. 15). | Alle Daten der Person aus allen Modulen als Paket | Next | ⬜     | L     |
-| J4  | Als Team exportiere ich alle Daten unseres Vorhabens.                    | Ein Paket je Team                                 | Next | ⬜     | M     |
+| J3  | Als Admin erzeuge ich die Datenauskunft für eine Person (DSGVO Art. 15). | Alle Daten der Person aus allen Modulen als Paket | Now  | ✅     | L     |
+| J4  | Als Team exportiere ich alle Daten unseres Vorhabens.                    | Ein Paket je Team                                 | Now  | ✅     | M     |
 
-## K · Backup (Layer `backup`, Entwurf vorhanden)
+Zu J1: Teamtabelle, Termine des Kalendermonats und Gesprächsanfragen – je mit den Filtern der Seite.
+Statt eines Hintergrundjobs gilt eine Obergrenze von 10.000 Zeilen; eine solche Datei entsteht in unter
+100 ms (ADR 0021). Zu J3/J4: Registry `registerExportSource`, Vollständigkeitstest über alle Spalten
+mit Personenbezug, Paket als ZIP mit XLSX, JSON und CSV. J2 (Import) ist auf eine spätere Session
+verschoben; das Exportformat der bestehenden Plattform (O5) fehlt weiter.
+
+## K · Backup (Layer `backup`)
 
 | ID  | Story                                                                                   | Akzeptanzkriterien                                         | Prio | Status | Größe |
 | --- | --------------------------------------------------------------------------------------- | ---------------------------------------------------------- | ---- | ------ | ----- |
 | K1  | Als Betreiber sichere ich Datenbank und Dateien per Kommando und stelle sie wieder her. | `pnpm backup` / `pnpm restore`; Wiederherstellung getestet | Now  | ✅     | S     |
-| K2  | Als Betreiber laufen Sicherungen automatisch.                                           | Zeitplan als Hintergrundjob; Aufbewahrung; Verschlüsselung | Next | ⬜     | M     |
-| K3  | Als Admin sehe ich Sicherungen und exportiere meine Organisation.                       | Übersicht mit Status; Organisations-Export                 | Next | ⬜     | M     |
+| K2  | Als Betreiber laufen Sicherungen automatisch.                                           | Zeitplan als Hintergrundjob; Aufbewahrung; Verschlüsselung | Now  | ✅     | M     |
+| K3  | Als Admin sehe ich Sicherungen und exportiere meine Organisation.                       | Übersicht mit Status; Organisations-Export                 | Now  | 🔶     | M     |
+
+Zu K2: Der Zeitplan ist bewusst kein Job der Anwendung, sondern ein systemd-Timer bzw. cron-Job des
+Betriebs (ADR 0022, `docs/betrieb.md`) – `pg_dump` braucht eine Rolle, die RLS umgeht. Verschlüsselung
+mit gpg, Aufbewahrung `BACKUP_KEEP_DAYS`, jeder Lauf in `backup_run`. Zu K3: Übersicht mit Stand
+(aktuell, veraltet, fehlgeschlagen) und Verlauf ist fertig; der Export der ganzen Organisation fehlt.
 
 ## L · Erscheinungsbild
 
@@ -194,7 +206,7 @@ Organisation ohne Anmeldung noch nicht bestimmbar ist (hängt an L3).
 | --- | -------------------------------------------------------- | ----------------------------------------------------------------------- | ----- | ------ | ----- |
 | M1  | Externe BITV/WCAG-Prüfung mit Screenreader-Tests.        | Manuelle Prüfung der Kernabläufe (NVDA, VoiceOver); Befunde im Backlog  | Next  | ⬜     | M     |
 | M2  | Rate-Limits und Sitzungsdaten für mehrere App-Instanzen. | Zähler in PostgreSQL statt im Speicher                                  | Later | ⬜     | S     |
-| M3  | Löschkonzept und Aufbewahrungsfristen.                   | Je Tabelle Frist und Löschweg dokumentiert und umgesetzt                | Next  | ⬜     | M     |
+| M3  | Löschkonzept und Aufbewahrungsfristen.                   | Je Tabelle Frist und Löschweg dokumentiert und umgesetzt                | Now   | ✅     | M     |
 | M4  | Monitoring und Fehlerberichte ohne Drittanbieter.        | Metrik-Endpunkt; Log-Auswertung selbst gehostet                         | Later | ⬜     | M     |
 | M5  | CI-Pipeline.                                             | `pnpm check`, Integrations- und E2E-Tests bei jedem Push                | Next  | ⬜     | S     |
 | M6  | Team-Ebene zusätzlich in der Datenbank absichern.        | RLS-Policies je Team als dritte Verteidigungslinie                      | Later | ⬜     | L     |
@@ -223,10 +235,11 @@ Organisation ohne Anmeldung noch nicht bestimmbar ist (hängt an L3).
 | T11 | **S3-Treiber nicht zur Laufzeit geprüft**                                   | Standard ist das Dateisystem. SeaweedFS läuft in Compose, der S3-Pfad wurde nicht durchgetestet.                                                                                                                                                                      | Next        |
 | T12 | **TypeScript 6 statt 7, Node 24 statt 26**                                  | Anheben, sobald `typescript-eslint` TS 7 unterstützt bzw. Node 26 LTS ist (ADR 0001).                                                                                                                                                                                 | Later       |
 | T13 | **Layer-Abhängigkeiten nicht technisch erzwungen**                          | Die erlaubte Richtung steht in `AGENTS.md`; eine Lint-Regel fehlt.                                                                                                                                                                                                    | Later       |
-| T14 | **Dateien bei Kaskaden-Löschung**                                           | Löschen eines Schutzrechts entfernt seine Dateien nach dem Commit. Wird künftig ein Team oder eine Organisation gelöscht, bleiben die Dateien im Speicher liegen – beim Löschkonzept (M3) mitlösen.                                                                   | Next        |
+| T14 | **Dateien bei Kaskaden-Löschung** – erledigt in Session 7                   | Löschen eines Teams (M3) entfernt die Dateien aller Module nach dem Commit; Module nennen sie über `registerTeamFileSource` im Kern. Beim Löschen einer Organisation (I8) ebenso vorsehen.                                                                            | Next        |
 | T15 | **Claude und Mistral nicht gegen echte Dienste geprüft**                    | Lokal (Ollama) sind Chat, Streaming und Embeddings echt geprüft. Claude ist über den `fetch`-Haken des SDK getestet, Mistral nur mit Test-Providern; die Ähnlichkeitsschwelle für `mistral-embed` (0,72) ist geschätzt. Vor dem Einschalten mit Testschlüssel prüfen. | Next        |
 | T16 | **Integrationstests teilen eine Datenbank**                                 | Die Seed-Datenbank wird je Lauf einmal zurückgesetzt; Tests, die Seed-Daten ändern, müssen sie in `afterAll` wiederherstellen (Session 4: der Digest-Test brach so den CRM-Listentest je nach Reihenfolge). Transaktion je Datei prüfen.                              | Later       |
 | T17 | **News-Abruf ohne Proxy**                                                   | Hochschulnetze erlauben ausgehende Anfragen oft nur über einen Proxy; der abgesicherte Abrufer (ADR 0019) kann das noch nicht. Proxy per ENV, die Prüfung der Zieladresse bleibt beim Server.                                                                         | Next        |
+| T18 | **Lücken im Löschkonzept**                                                  | Abgerufene News-Meldungen und Termine ohne Team werden nicht automatisch gelöscht; Konten nur über I9. Die Regeltexte (`retention` in `module.ts`) landen im Browser-Bundle (rund 5 KB).                                                                              | Next        |
 
 ## Offene Fragen (brauchen eine Entscheidung von Menschen)
 
@@ -240,10 +253,11 @@ Organisation ohne Anmeldung noch nicht bestimmbar ist (hängt an L3).
 | O6  | **Objektspeicher in Produktion.**                                                                                                | MinIO-Images sind nicht mehr öffentlich abrufbar (ADR 0010). Lokal läuft SeaweedFS; für den Betrieb entscheiden (Hoster-S3, SeaweedFS, Garage).                                                                                                                                                  |
 | O7  | **Hosting und Betrieb:** on-premise oder deutscher Hoster, wer betreibt Backups und Updates?                                     | Bestimmt Session 9.                                                                                                                                                                                                                                                                              |
 | O8  | **Wer darf Bewertungsrunden starten und abschließen?**                                                                           | Aktuell startet jede Seite ihre Bewertung; die Runde schließt automatisch, wenn beide abgegeben sind.                                                                                                                                                                                            |
-| O9  | **Aufbewahrung:** Wie lange bleiben Bewertungen, Chats und Audit-Logs gespeichert?                                               | Grundlage für M3.                                                                                                                                                                                                                                                                                |
+| O9  | **Aufbewahrung:** Wie lange bleiben Bewertungen, Chats und Audit-Logs gespeichert?                                               | Session 7 hat Fristen **vorgeschlagen** und umgesetzt (`docs/retention.md`, ADR 0022): Protokoll 3 Jahre, KI-Protokoll 2 Jahre, KI-Gespräche 1 Jahr nach der letzten Nachricht, Teamdaten bis zur Löschung des Teams. Mit der oder dem Datenschutzbeauftragten bestätigen oder anpassen.         |
 | O10 | **Typische Schutzrechtsfristen fachlich prüfen lassen.**                                                                         | Die Vorschläge (Prioritätsjahr, PCT 30 Monate, Prüfungsantrag 7 Jahre, Verlängerung) sind als Orientierung gekennzeichnet. Vor dem Einsatz von Patentverwertung oder Kanzlei gegenlesen lassen.                                                                                                  |
 | O11 | **Kalender-Abo und Online-Kalender.**                                                                                            | Wer den Link bei Google oder Apple abonniert, gibt Termintitel und Teamnamen an diese Anbieter. Die Oberfläche weist darauf hin; ob das Abo dort erlaubt ist, entscheidet die Organisation (Datenschutzbeauftragte).                                                                             |
 | O12 | **Wer bekommt Fristerinnerungen?**                                                                                               | Aktuell alle aktiven Mitglieder des Teams und die zuständige Beratung, ohne Abmeldung (siehe E6).                                                                                                                                                                                                |
 | O13 | ✅ **Wer bekommt den Wochenüberblick?** – entschieden in Session 5: bleibt wie gebaut.                                           | Alle aktiven Admins und Berater:innen montags um 7 Uhr mit allen Teams, die sie sehen dürfen; abbestellbar. Eine Auswahl „nur meine Teams“ bleibt als H14 (Later) im Backlog.                                                                                                                    |
 | O14 | **Reicht die Pseudonymisierung für externe Modelle?**                                                                            | Ersetzt werden Namen der Mitglieder der Organisation, E-Mail-Adressen und Telefonnummern (ADR 0017). Namen ohne Konto, Firmen und Adressen gehen im Klartext hinaus, soweit die Datenklassen-Matrix sie durchlässt. Mit der Datenschutzbeauftragten klären, ob das genügt oder H13 nötig ist.    |
 | O15 | **Finanzplanung fachlich prüfen lassen.**                                                                                        | Kennzahlen (Kapitalbedarf, Finanzierungslücke, Gewinnschwelle), die vereinfachte Liquiditätsrechnung und die Vorgaben der Szenarien (80 %/110 %/3 Monate, 120 %/100 %) mit der Gründungsberatung oder einer Steuerberatung gegenlesen, bevor Teams die Zahlen für Bank oder Förderantrag nutzen. |
+| O16 | **Organisations-Export: Wofür genau?**                                                                                           | Datenpaket je Team, Listenexporte und Datenauskunft gibt es (Session 7). Ein Export der ganzen Organisation (K3) braucht ein Ziel: Umzug auf eine andere Plattform, Archiv beim Ende der Nutzung oder Prüfung? Davon hängen Format und Umfang ab.                                                |

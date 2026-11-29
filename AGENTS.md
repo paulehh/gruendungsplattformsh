@@ -36,7 +36,7 @@ Jedes Fachmodul ist ein eigener Nuxt-Layer, damit neue Module ohne Eingriff in d
 - **Modul-Registry:** `layers/<modul>/module.ts` (Navigation, Rechte, Team-Tabs, Dashboard-Widgets,
   Feature-Flag) wird automatisch zu `#gp/modules` gebündelt.
 - **Layer heute:** `core`, `ui`, `readiness`, `crm`, `knowledge`, `assistant`, `admin`, `canvas`, `ip`,
-  `news`, `leads`, `finance` (aktiv) sowie `backup`, `transfer` (Platzhalter mit `schema.draft.ts`).
+  `news`, `leads`, `finance`, `transfer` (Datenexport, Datenauskunft), `backup` (Stand der Sicherungen).
 - **Echtzeit:** Yjs über einen eigenen WebSocket je Modul (`defineWebSocketHandler`, ADR 0007); Vorbild
   ist `layers/canvas` (Räume in `server/services/rooms.ts`).
 - **KI:** Alle Modellaufrufe laufen über `runAi` (`layers/assistant/server/services/ai.ts`), alle
@@ -55,6 +55,16 @@ Jedes Fachmodul ist ein eigener Nuxt-Layer, damit neue Module ohne Eingriff in d
   registriert sie; jede Quelle prüft die Rechte selbst. Vorbild: `layers/ip/server/services/integrations.ts`.
   Quellen für Layer _unter_ dem Assistenten (Kern, CRM) meldet der Assistent selbst an
   (`builtin-sources.ts`); ein neuer Freigabebereich braucht einen Eintrag in `CONSENT_AREAS`.
+- **Datenexport (ADR 0021):** Jedes Modul mit Daten meldet über `registerExportSource` (transfer) eine
+  Quelle in `server/services/data-export.ts` an: `subject()` für die Datenauskunft (alles über die
+  Person, auch bei abgeschaltetem Modul, nie Passwörter oder Token-Hashes) und `team()` für das
+  Team-Paket (nur, was `ctx` lesen darf). **Jede neue Spalte mit Fremdschlüssel auf `user`** gehört in
+  `subjectColumns` einer Quelle – sonst schlägt `layers/transfer/tests/unit/coverage.test.ts` fehl.
+  Listen exportiert ein Modul mit `exportList` (transfer) und `UiExportDialog`.
+- **Löschkonzept (ADR 0022):** Jede Tabelle hat in `module.ts` unter `retention` Zweck und Löschweg
+  (`team`, `account`, `parent`, `organization` oder `age` mit `days` und `after`); `age`-Regeln setzt
+  der Job `core.retention.purge` um. Danach `pnpm docs:retention`. Dateien eines Teams meldet ein
+  Modul über `registerTeamFileSource` (Kern), damit das Löschen eines Teams sie mitnimmt.
 - **Hintergrundjobs (ADR 0012):** `registerJob({ name, cron?, handler, policy? })` aus
   `core/server/services/jobs.ts` in einem Nitro-Plugin. Jobs tragen nur IDs und öffnen ihre eigene
   Transaktion mit `withTenant`; über alle Organisationen nur via `app_organization_ids()`. Handelt ein
@@ -95,7 +105,9 @@ docs/                   adr/, sessions/, domain.md, permissions.md
 Abhängigkeiten zwischen Layern (nur in diese Richtung): `core` ← `ui` ← Fachmodule;
 `knowledge` ← `assistant` ← `readiness`; `crm` ← `assistant`; `crm` ← `readiness`; `crm`,
 `readiness`, `assistant` ← `ip` (nur die Registry des Erweiterungspunkts und ihre Typen) und `crm`,
-`assistant` ← `news` (Kalenderquelle, `runAi`). Zugriff auf
+`assistant` ← `news` (Kalenderquelle, `runAi`); `crm` ← `assistant` gilt auch für
+`registerConsultationReasons`. `transfer` ← alle Fachmodule (nur `registerExportSource`, Typen und
+`exportList`). Zugriff auf
 ein anderes Modul nur über dessen `server/services/*` oder `shared/*`, nie direkt auf dessen Tabellen.
 
 ## 5. Neues Modul anlegen (Schritt für Schritt)
@@ -119,7 +131,10 @@ permissions, nav, teamTabs?, dashboard? })`. Rechte heißen `<id>.<entität>.<ve
    Integrationstests teilen eine Seed-Datenbank (einmal je Lauf zurückgesetzt, Reihenfolge der Dateien
    wechselt): Was ein Test anlegt oder ändert, stellt er in `afterAll` wieder her; Zustände, von denen
    er abhängt (z. B. das Opt-in eines Teams), setzt er in `beforeAll` selbst.
-7. `pnpm docs:permissions` ausführen, `BACKLOG.md` und `docs/domain.md` ergänzen.
+7. `retention` je Tabelle in `module.ts` und eine Exportquelle (`server/services/data-export.ts`,
+   Plugin in `server/plugins/`) für Personen- und Teamdaten ergänzen.
+8. `pnpm docs:permissions` und `pnpm docs:retention` ausführen, `BACKLOG.md` und `docs/domain.md`
+   ergänzen.
 
 Der Kern (`layers/core`, `layers/ui`) wird dafür **nicht** angefasst.
 
@@ -230,7 +245,8 @@ Attribute oder SVG-Attribute.
 | Integrationstests (echtes Postgres)           | `pnpm test:integration`                |
 | E2E inkl. axe                                 | `pnpm test:e2e`                        |
 | Rechte-Matrix neu erzeugen                    | `pnpm docs:permissions`                |
-| Backup / Restore                              | `pnpm backup` / `pnpm restore <datei>` |
+| Löschkonzept neu erzeugen                     | `pnpm docs:retention`                  |
+| Backup / Restore (`docs/betrieb.md`)          | `pnpm backup` / `pnpm restore <datei>` |
 
 Node 24 LTS verwenden (`nvm use`). Ports und Zugangsdaten stehen in `.env` (Vorlage `.env.example`).
 `pnpm test:e2e` baut die Anwendung, legt eine eigene Datenbank (`…_e2e`) an und startet den
@@ -244,6 +260,8 @@ Dev-Server und im Produktions-Build mit; `JOBS_ENABLED=false` schaltet sie ab.
 - [ ] `pnpm check`, `pnpm test:integration` und `pnpm test:e2e` grün; neue Logik hat Unit-Tests, neue
       Rechte/Tabellen haben einen Integrationstest (Mandant + Rolle), neue Oberflächen einen Browser-Test.
 - [ ] Rechteprüfung serverseitig vorhanden; RLS-Policy für neue Tabellen; `docs/permissions.md` aktuell.
+- [ ] Neue Tabellen haben eine Löschregel (`docs/retention.md` aktuell), neue Personenbezüge eine
+      Exportquelle.
 - [ ] UI-Texte in `de.json`, Leerzustände vorhanden, Tastaturbedienung geprüft, axe ohne Verstöße.
 - [ ] Keine neuen externen Requests, keine Inline-Styles, keine Secrets im Code.
 - [ ] `BACKLOG.md`, `CHANGELOG.md`, Session-Protokoll und ggf. ADR/`docs/domain.md` aktualisiert.
