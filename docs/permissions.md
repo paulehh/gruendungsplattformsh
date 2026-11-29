@@ -54,6 +54,14 @@ Modul `assistant`, je Organisation abschaltbar.
 | `assistant.audit.read`      | KI-Audit-Log einsehen                                                                                  | ganze Organisation | –                  | –                  |
 | `assistant.briefing.use`    | KI-Briefing zu einem Team erstellen (Stand und Gesprächsvorbereitung; nur vom Team freigegebene Daten) | ganze Organisation | ganze Organisation | –                  |
 
+### Sicherungen
+
+Modul `backup`, immer aktiv.
+
+| Aktion            | Bedeutung                                               | Admin              | Berater:in | Gründer:in |
+| ----------------- | ------------------------------------------------------- | ------------------ | ---------- | ---------- |
+| `backup.run.read` | Stand und Verlauf der Sicherungen der Plattform ansehen | ganze Organisation | –          | –          |
+
 ### Business Model Canvas
 
 Modul `canvas`, je Organisation abschaltbar.
@@ -74,6 +82,7 @@ Modul `core`, immer aktiv.
 | ------------------ | -------------------------------------------------------------------------- | ------------------ | ------------------ | ------------ |
 | `core.team.read`   | Gründungsteams ansehen (Gründer:innen: nur das eigene Team)                | ganze Organisation | ganze Organisation | eigenes Team |
 | `core.team.manage` | Gründungsteams anlegen, bearbeiten, archivieren und Phasen zuordnen        | ganze Organisation | ganze Organisation | –            |
+| `core.team.delete` | Archivierte Gründungsteams mit allen Daten und Dateien endgültig löschen   | ganze Organisation | –                  | –            |
 | `core.task.read`   | Aufgaben ansehen (Gründer:innen: nur ans eigene Team adressierte)          | ganze Organisation | ganze Organisation | eigenes Team |
 | `core.task.create` | Aufgaben anlegen (Gründer:innen: nur für das eigene Team)                  | ganze Organisation | ganze Organisation | eigenes Team |
 | `core.task.update` | Aufgaben bearbeiten (Gründer:innen: Status melden, eigene Aufgaben ändern) | ganze Organisation | ganze Organisation | eigenes Team |
@@ -169,15 +178,6 @@ Modul `transfer`, immer aktiv.
 | `transfer.team_export.run`    | Datenpaket eines Gründungsteams herunterladen (Gründer:innen: nur das eigene Team; enthält nur, was die Person sehen darf) | ganze Organisation | ganze Organisation | eigenes Team |
 | `transfer.subject_access.run` | Datenauskunft nach Art. 15 DSGVO für eine Person der Organisation erzeugen (alle Module, wird protokolliert)               | ganze Organisation | –                  | –            |
 | `transfer.import.run`         | Daten importieren                                                                                                          | ganze Organisation | –                  | –            |
-
-### Backup – in Vorbereitung (Session 7)
-
-Modul `backup`, je Organisation abschaltbar.
-
-| Aktion              | Bedeutung                                            | Admin              | Berater:in | Gründer:in |
-| ------------------- | ---------------------------------------------------- | ------------------ | ---------- | ---------- |
-| `backup.run.read`   | Sicherungen und deren Status ansehen                 | ganze Organisation | –          | –          |
-| `backup.run.manage` | Sicherung anstoßen und Organisations-Export erzeugen | ganze Organisation | –          | –          |
 
 ## Ergänzende Sichtbarkeitsregeln
 

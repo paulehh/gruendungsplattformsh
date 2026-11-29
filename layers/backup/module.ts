@@ -1,33 +1,40 @@
 import { defineModule } from '../core/shared/modules'
 import { rules } from '../core/shared/policy'
 
-/** Backup und Wiederherstellung – planned for session 7; ships data model draft, navigation and empty state. */
+/**
+ * Backups (K2, K3): the platform backup runs outside the app (`pnpm backup` on
+ * a schedule, ADR 0022); admins see its state and the latest runs.
+ */
 export default defineModule({
   id: 'backup',
   nameKey: 'backup.module.name',
   descriptionKey: 'backup.module.description',
-  status: 'planned',
-  plannedSession: 7,
-  toggleable: true,
+  status: 'active',
+  toggleable: false,
   defaultEnabled: true,
   permissions: {
     'backup.run.read': {
       rule: rules.adminOnly,
-      description: 'Sicherungen und deren Status ansehen',
-    },
-    'backup.run.manage': {
-      rule: rules.adminOnly,
-      description: 'Sicherung anstoßen und Organisations-Export erzeugen',
+      description: 'Stand und Verlauf der Sicherungen der Plattform ansehen',
     },
   },
   nav: [
     {
       to: '/admin/backup',
       labelKey: 'backup.nav',
-      icon: 'cloud-sync',
-      section: 'planned',
-      order: 60,
+      icon: 'backup',
+      section: 'admin',
+      order: 70,
       permission: 'backup.run.read',
     },
   ],
+  retention: {
+    backup_run: {
+      purpose: 'Verlauf der Sicherungen (Zeitpunkt, Status, Größe; keine Inhalte)',
+      deletedWith: 'age',
+      days: 365,
+      after: 'started_at',
+      global: true,
+    },
+  },
 })

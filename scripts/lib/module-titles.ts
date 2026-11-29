@@ -11,6 +11,6 @@ export const MODULE_TITLE: Record<string, string> = {
   leads: 'Kontakte (Mini-CRM der Teams)',
   finance: 'Preismodell und Finanzplanung',
   news: 'News und Förderprogramme',
-  backup: 'Backup',
+  backup: 'Sicherungen',
   transfer: 'Datenexport und Auskunft',
 }

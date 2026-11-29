@@ -3,5 +3,5 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Backup und Wiederherstellung (planned, session 7)"
+  "description": "Sicherungen: Stand und Verlauf für Admins"
 }

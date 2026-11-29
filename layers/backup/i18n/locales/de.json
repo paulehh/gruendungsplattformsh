@@ -1,18 +1,58 @@
 {
   "backup": {
     "module": {
-      "name": "Backup",
-      "description": "Automatische Sicherungen von Datenbank und Dateien, dokumentierte Wiederherstellung und Export je Organisation."
+      "name": "Sicherungen",
+      "description": "Stand und Verlauf der täglichen Sicherung von Datenbank und Dateien."
     },
-    "nav": "Backup",
-    "title": "Backup und Wiederherstellung",
-    "description": "Automatische Sicherungen von Datenbank und Dateien, dokumentierte Wiederherstellung und Export je Organisation.",
-    "features": {
-      "1": "Zeitgesteuerte Sicherung von PostgreSQL und Dateispeicher als Hintergrundjob",
-      "2": "Übersicht der Sicherungen mit Status und Größe",
-      "3": "Getesteter Wiederherstellungsprozess mit Anleitung",
-      "4": "Export aller Daten einer Organisation",
-      "5": "Bereits vorhanden: Kommandozeilen-Skripte „pnpm backup“ und „pnpm restore“"
+    "nav": "Sicherungen",
+    "title": "Sicherungen",
+    "lead": "Die Plattform sichert Datenbank und Dateien aller Organisationen täglich. Hier sehen Sie, ob die letzte Sicherung gelungen ist.",
+    "state": {
+      "ok": {
+        "title": "Die Sicherung ist aktuell",
+        "text": "Letzte erfolgreiche Sicherung: {date}."
+      },
+      "stale": {
+        "title": "Die letzte Sicherung ist älter als einen Tag",
+        "text": "Letzte erfolgreiche Sicherung: {date}. Bitte wenden Sie sich an den Betrieb der Plattform."
+      },
+      "staleNever": "Es gibt noch keine erfolgreiche Sicherung. Bitte wenden Sie sich an den Betrieb der Plattform.",
+      "failed": {
+        "title": "Die letzte Sicherung ist fehlgeschlagen",
+        "text": "Bitte wenden Sie sich an den Betrieb der Plattform. Letzte erfolgreiche Sicherung: {date}.",
+        "never": "Bitte wenden Sie sich an den Betrieb der Plattform. Es gibt noch keine erfolgreiche Sicherung."
+      }
+    },
+    "empty": {
+      "title": "Noch keine Sicherung",
+      "text": "Sobald der Betrieb die tägliche Sicherung eingerichtet hat („pnpm backup“ als Zeitplan), erscheinen hier ihre Läufe. Bis dahin sind die Daten nicht gesichert."
+    },
+    "about": {
+      "title": "So wird gesichert",
+      "schedule": "Täglich, außerhalb der Plattform: Der Betrieb führt die Sicherung als Zeitplan auf dem Server aus. Eine Sicherung umfasst alle Organisationen der Plattform.",
+      "encryption": "Verschlüsselung: {value}",
+      "keep": "Aufbewahrung: {days} Tage, danach werden Sicherungen gelöscht.",
+      "restore": "Die Wiederherstellung übernimmt der Betrieb; sie stellt immer die ganze Plattform wieder her. Einzelne Daten Ihrer Organisation laden Sie über „Datenexport“ und „Datenauskunft“ herunter."
+    },
+    "encrypted": "ja (AES-256)",
+    "notEncrypted": "nein",
+    "runs": {
+      "title": "Letzte Läufe",
+      "caption": "Die letzten Sicherungen, neueste zuerst",
+      "startedAt": "Gestartet",
+      "status": "Status",
+      "duration": "Dauer",
+      "database": "Datenbank",
+      "files": "Dateien",
+      "encrypted": "Verschlüsselt",
+      "none": "–",
+      "minutes": "{count} min",
+      "seconds": "{count} s"
+    },
+    "status": {
+      "running": "Läuft",
+      "ok": "Erfolgreich",
+      "failed": "Fehlgeschlagen"
     }
   }
 }

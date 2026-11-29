@@ -1,42 +1,37 @@
-# Modul `backup` – Backup und Wiederherstellung
+# Modul `backup` – Sicherungen
 
-**Status:** in Vorbereitung, eingeplant für Session 7 (siehe `BACKLOG.md`).
+**Status:** aktiv seit Session 7 (K2, K3). Entscheidungen: ADR 0022. Betrieb: `docs/betrieb.md`.
 
-Automatische Sicherungen von Datenbank und Dateien, dokumentierte Wiederherstellung und Export je Organisation.
+Die Plattform wird täglich außerhalb der Anwendung gesichert (`pnpm backup` als Zeitplan des
+Betriebs, verschlüsselt mit gpg, Aufbewahrung `BACKUP_KEEP_DAYS`). Das Skript schreibt jeden Lauf in
+die Tabelle `backup_run`; Admins sehen unter **`/admin/backup`** den Stand und die letzten 30 Läufe.
 
-In Session 1 angelegt: Layer, Moduldefinition mit Rechten und Navigation, Seite mit Leerzustand
-(`/admin/backup`) und der Datenmodell-Entwurf in `server/db/schema.draft.ts`. Es gibt noch keine
-Tabellen, keine API und keine Fachlogik.
+## Rechte
 
-## Geplanter Umfang
+| Aktion            | Bedeutung                                               | Regel             |
+| ----------------- | ------------------------------------------------------- | ----------------- |
+| `backup.run.read` | Stand und Verlauf der Sicherungen der Plattform ansehen | `rules.adminOnly` |
 
-- Zeitgesteuerte Sicherung von PostgreSQL und Dateispeicher als Hintergrundjob
-- Übersicht der Sicherungen mit Status und Größe
-- Getesteter Wiederherstellungsprozess mit Anleitung
-- Export aller Daten einer Organisation
-- Bereits vorhanden: Kommandozeilen-Skripte „pnpm backup“ und „pnpm restore“
-
-## Rechte (bereits registriert)
-
-| Aktion              | Bedeutung                                            | Regel             |
-| ------------------- | ---------------------------------------------------- | ----------------- |
-| `backup.run.read`   | Sicherungen und deren Status ansehen                 | `rules.adminOnly` |
-| `backup.run.manage` | Sicherung anstoßen und Organisations-Export erzeugen | `rules.adminOnly` |
-
-## Datenmodell-Entwurf
+## Datenmodell
 
 ```mermaid
 erDiagram
-  ORGANIZATION ||--o{ BACKUP_RUN : protokolliert
-  BACKUP_RUN { enum kind enum status bigint size_bytes text location timestamptz started_at timestamptz finished_at }
+  BACKUP_RUN { text name enum status bigint database_bytes bigint files_bytes boolean encrypted int keep_days text error_code timestamptz started_at timestamptz finished_at }
 ```
 
-Der Entwurf ist typgeprüft, wird aber nicht migriert: drizzle-kit liest nur `schema.ts`.
-Zum Start der Umsetzung `schema.draft.ts` in `schema.ts` umbenennen, `pnpm db:generate` ausführen
-und in `module.ts` den Status auf `active` setzen.
+`backup_run` hat keine Organisation und keine Row-Level-Security: Eine Sicherung umfasst alle
+Organisationen, die Tabelle enthält keine personenbezogenen Daten und keine Speicherorte. Der Löschjob
+entfernt Einträge nach einem Jahr.
+
+## Zustand (`shared/backups.ts`)
+
+- **aktuell:** letzte erfolgreiche Sicherung jünger als 26 Stunden
+- **veraltet:** älter oder noch keine erfolgreiche Sicherung
+- **fehlgeschlagen:** der letzte abgeschlossene Lauf ist gescheitert; ein Lauf, der nach 6 Stunden
+  noch „läuft“, gilt als abgebrochen
 
 ## Offene Punkte
 
-- Trennung: Plattform-Backup (Betrieb) gegenüber Organisations-Export (Fachfunktion).
-- Verschlüsselung und Aufbewahrungsfristen der Sicherungen.
-- Regelmäßiger Restore-Test als CI-Job.
+- Export aller Daten einer Organisation (K3, zweiter Teil): bisher decken Datenpaket je Team (J4),
+  Listenexporte (J1) und Datenauskunft (J3) den Bedarf.
+- Regelmäßiger Restore-Test als CI-Job (mit M5).

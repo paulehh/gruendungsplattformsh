@@ -29,6 +29,7 @@ Daten über die Datenauskunft (J3, `/admin/datenauskunft`).
 | `audit_log`           | Protokoll sicherheitsrelevanter Aktionen (nur Verweise, keine Inhalte)                 | 3 Jahre nach Anlage          |
 | `ai_conversation`     | Gespräche mit dem KI-Assistenten                                                       | 1 Jahr nach letzter Änderung |
 | `ai_audit_log`        | Nachweis jeder Anfrage an ein KI-Modell (Zweck, Datenklassen, Anbieter; keine Inhalte) | 2 Jahre nach Anlage          |
+| `backup_run`          | Verlauf der Sicherungen (Zeitpunkt, Status, Größe; keine Inhalte)                      | 1 Jahr nach started_at       |
 | `crm_digest_delivery` | Schutz vor doppeltem Versand des Wochenüberblicks                                      | 1 Jahr nach Anlage           |
 
 ## Basis (Teams, Aufgaben)
@@ -61,6 +62,12 @@ Daten über die Datenauskunft (J3, `/admin/datenauskunft`).
 | `ai_conversation` | Gespräche mit dem KI-Assistenten                                                       | **automatisch 1 Jahr nach letzter Änderung** | Auch mit dem Konto; die Nachrichten verschwinden mit dem Gespräch. |
 | `ai_message`      | Nachrichten eines Gesprächs mit dem KI-Assistenten                                     | mit dem übergeordneten Eintrag               | Mit dem Gespräch.                                                  |
 | `ai_audit_log`    | Nachweis jeder Anfrage an ein KI-Modell (Zweck, Datenklassen, Anbieter; keine Inhalte) | **automatisch 2 Jahre nach Anlage**          |                                                                    |
+
+## Sicherungen
+
+| Tabelle      | Zweck                                                             | Gelöscht                                 | Hinweis |
+| ------------ | ----------------------------------------------------------------- | ---------------------------------------- | ------- |
+| `backup_run` | Verlauf der Sicherungen (Zeitpunkt, Status, Größe; keine Inhalte) | **automatisch 1 Jahr nach `started_at`** |         |
 
 ## Business Model Canvas
 

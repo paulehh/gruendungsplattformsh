@@ -1,0 +1,78 @@
+# Betrieb: Sicherung und Wiederherstellung
+
+Sicherungen sind Aufgabe des Betriebs, nicht der Anwendung (ADR 0022): `pg_dump` braucht eine
+Datenbankrolle, die die Mandantentrennung umgeht – die Anwendung bekommt eine solche Rolle nie.
+Die Anwendung zeigt Admins nur den Stand (`/admin/backup`), den das Skript in die Tabelle
+`backup_run` schreibt.
+
+## Sicherung einrichten
+
+`pnpm backup` (`scripts/backup.sh`) sichert die Datenbank und – beim Dateispeicher `fs` – die Dateien
+nach `backups/<zeitstempel>/`. Einstellungen in `.env` (Vorlage `.env.example`):
+
+| Variable                    | Bedeutung                                                      | Standard  |
+| --------------------------- | -------------------------------------------------------------- | --------- |
+| `BACKUP_DIR`                | Zielverzeichnis                                                | `backups` |
+| `BACKUP_KEEP_DAYS`          | Sicherungen, die älter sind, löscht das Skript nach jedem Lauf | `30`      |
+| `BACKUP_PASSPHRASE_FILE`    | Datei mit der Passphrase; verschlüsselt mit gpg (AES-256)      | leer      |
+| `BACKUP_REQUIRE_ENCRYPTION` | `true`: ohne Passphrase bricht das Skript ab                   | `false`   |
+
+In Produktion immer verschlüsseln (`BACKUP_REQUIRE_ENCRYPTION=true`) und die Passphrase getrennt von
+den Sicherungen aufbewahren (Passwortmanager, Ausdruck im Tresor). Ohne sie lässt sich keine Sicherung
+wiederherstellen. Das Sicherungsverzeichnis gehört auf ein anderes Laufwerk oder per `rsync`/`rclone`
+zusätzlich an einen zweiten Ort (deutscher Hoster).
+
+Bei S3 als Dateispeicher sichert das Skript nur die Datenbank; den Bucket sichern Sie mit den
+Werkzeugen des Speicheranbieters (Versionierung, Replikation).
+
+### Zeitplan mit systemd
+
+```ini
+# /etc/systemd/system/gp-backup.service
+[Unit]
+Description=Gründungsplattform: Sicherung
+
+[Service]
+Type=oneshot
+User=gp
+WorkingDirectory=/srv/gruendungsplattform
+ExecStart=/usr/bin/bash scripts/backup.sh
+```
+
+```ini
+# /etc/systemd/system/gp-backup.timer
+[Unit]
+Description=Gründungsplattform: tägliche Sicherung
+
+[Timer]
+OnCalendar=*-*-* 02:30:00
+Persistent=true
+
+[Install]
+WantedBy=timers.target
+```
+
+Aktivieren mit `systemctl enable --now gp-backup.timer`. Alternativ per cron:
+`30 2 * * * cd /srv/gruendungsplattform && bash scripts/backup.sh >> /var/log/gp-backup.log 2>&1`.
+
+Die Sicherung läuft vor dem Löschjob der Anwendung (3:30 Uhr, `docs/retention.md`). Admins sehen unter
+„Sicherungen“ eine Warnung, wenn die letzte erfolgreiche Sicherung älter als 26 Stunden ist oder der
+letzte Lauf fehlgeschlagen ist.
+
+## Wiederherstellen
+
+```bash
+# Probe in eine eigene Datenbank – regelmäßig, z. B. monatlich
+BACKUP_PASSPHRASE_FILE=/pfad/zur/passphrase RESTORE_DB=gp_restore_test pnpm restore backups/<zeitstempel>
+
+# Ernstfall: überschreibt die Datenbank (fragt nach) und die Dateien, setzt die Rechte neu
+BACKUP_PASSPHRASE_FILE=/pfad/zur/passphrase pnpm restore backups/<zeitstempel>
+```
+
+Vor dem Ernstfall die Anwendung stoppen. Eine Wiederherstellung betrifft immer die ganze Plattform mit
+allen Organisationen; einzelne Daten einer Organisation stellen Admins über „Datenexport“ und
+„Datenauskunft“ bereit.
+
+Nach einer Wiederherstellung gilt das Löschkonzept weiter: Daten, die seit der Sicherung gelöscht
+wurden, kommen zurück. Löscht der tägliche Job sie nicht wieder (Fristen), müssen sie erneut gelöscht
+werden – Löschungen von Teams stehen im Protokoll der Organisation.
