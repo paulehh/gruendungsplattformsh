@@ -1,0 +1,164 @@
+import type { ExportSource, ExportTable } from '../../../transfer/server/services/sources'
+import { asc, eq } from 'drizzle-orm'
+import { alias } from 'drizzle-orm/pg-core'
+import type { Tx } from '../../../core/server/db/client'
+import { team, user } from '../../../core/server/db/schema'
+import { assertSubjectAccess, labelOf } from '../../../transfer/server/services/sources'
+import messages from '../../i18n/locales/de.json'
+import { CONSENT_AREAS } from '../../shared/data-policy'
+import { aiAuditLog, aiConversation, aiMessage, aiTeamConsent } from '../db/schema'
+
+/**
+ * What the assistant contributes to the subject access and the team package
+ * (ADR 0021): the person's private conversations, the audit log of their AI
+ * requests (no contents) and consent changes; for a team its consent.
+ * Conversations are private and never part of a team package.
+ */
+const a = messages.assistant
+const text = a.export
+const dataClassName = (code: string) =>
+  labelOf(Object.fromEntries(Object.entries(a.dataClass).map(([key, v]) => [key, v.name])), code)
+const areaName = (code: string) =>
+  labelOf(Object.fromEntries(Object.entries(a.consent.area).map(([key, v]) => [key, v.name])), code)
+
+async function subjectTables(db: Tx, userId: string): Promise<ExportTable[]> {
+  const conversations = await db
+    .select({ message: aiMessage, title: aiConversation.title, teamName: team.name })
+    .from(aiMessage)
+    .innerJoin(aiConversation, eq(aiConversation.id, aiMessage.conversationId))
+    .leftJoin(team, eq(team.id, aiConversation.teamId))
+    .where(eq(aiConversation.userId, userId))
+    .orderBy(
+      asc(aiConversation.createdAt),
+      asc(aiConversation.id),
+      asc(aiMessage.createdAt),
+      asc(aiMessage.id),
+    )
+  const requests = await db
+    .select()
+    .from(aiAuditLog)
+    .where(eq(aiAuditLog.userId, userId))
+    .orderBy(asc(aiAuditLog.createdAt), asc(aiAuditLog.id))
+  const consents = await db
+    .select({ consent: aiTeamConsent, teamName: team.name })
+    .from(aiTeamConsent)
+    .innerJoin(team, eq(team.id, aiTeamConsent.teamId))
+    .where(eq(aiTeamConsent.updatedBy, userId))
+    .orderBy(asc(team.name), asc(aiTeamConsent.area), asc(aiTeamConsent.id))
+
+  const m = text.messages
+  const r = text.requests
+  const c = text.consents
+  return [
+    {
+      id: 'assistant.messages',
+      title: m.title,
+      columns: [
+        { key: 'conversation', label: m.conversation },
+        { key: 'team', label: m.team },
+        { key: 'role', label: m.role },
+        { key: 'content', label: m.content },
+        { key: 'createdAt', label: m.createdAt, type: 'datetime' },
+      ],
+      rows: conversations.map(({ message, title, teamName }) => ({
+        conversation: title,
+        team: teamName,
+        role: m.roles[message.role],
+        content: message.content,
+        createdAt: message.createdAt.toISOString(),
+      })),
+    },
+    {
+      id: 'assistant.requests',
+      title: r.title,
+      columns: [
+        { key: 'createdAt', label: r.createdAt, type: 'datetime' },
+        { key: 'purpose', label: r.purpose },
+        { key: 'provider', label: r.provider },
+        { key: 'external', label: r.external, type: 'boolean' },
+        { key: 'dataClasses', label: r.dataClasses },
+        { key: 'blocked', label: r.blocked },
+        { key: 'pseudonymized', label: r.pseudonymized, type: 'boolean' },
+        { key: 'consentWaived', label: r.consentWaived, type: 'boolean' },
+        { key: 'status', label: r.status },
+        { key: 'inputTokens', label: r.inputTokens, type: 'number' },
+        { key: 'outputTokens', label: r.outputTokens, type: 'number' },
+      ],
+      rows: requests.map((row) => ({
+        createdAt: row.createdAt.toISOString(),
+        purpose: labelOf(a.audit.purposes, row.purpose),
+        provider: `${labelOf(a.provider.name, row.providerId)} (${row.model})`,
+        external: row.external,
+        dataClasses: row.dataClasses.map(dataClassName).join(', '),
+        blocked: row.blockedDataClasses.map(dataClassName).join(', '),
+        pseudonymized: row.pseudonymized,
+        consentWaived: row.consentWaived,
+        status: a.audit.statuses[row.status],
+        inputTokens: row.inputTokens,
+        outputTokens: row.outputTokens,
+      })),
+    },
+    {
+      id: 'assistant.consents',
+      title: c.titleChanged,
+      columns: [
+        { key: 'team', label: c.team },
+        { key: 'area', label: c.area },
+        { key: 'allowed', label: c.allowed, type: 'boolean' },
+        { key: 'updatedAt', label: c.updatedAt, type: 'datetime' },
+      ],
+      rows: consents.map(({ consent, teamName }) => ({
+        team: teamName,
+        area: areaName(consent.area),
+        allowed: consent.allowed,
+        updatedAt: consent.updatedAt.toISOString(),
+      })),
+    },
+  ]
+}
+
+export const assistantExportSource: ExportSource = {
+  id: 'assistant',
+  moduleId: 'assistant',
+  auditLabels: messages.audit.actions,
+  subjectColumns: ['ai_conversation.user_id', 'ai_audit_log.user_id', 'ai_team_consent.updated_by'],
+  async subject(db, ctx, subject) {
+    assertSubjectAccess(ctx)
+    return { tables: await subjectTables(db, subject.userId) }
+  },
+  async team(db, ctx, teamId) {
+    if (!ctx.can('assistant.consent.read', { teamId })) return { tables: [] }
+    const editor = alias(user, 'editor')
+    const rows = await db
+      .select({ consent: aiTeamConsent, editorName: editor.name })
+      .from(aiTeamConsent)
+      .leftJoin(editor, eq(editor.id, aiTeamConsent.updatedBy))
+      .where(eq(aiTeamConsent.teamId, teamId))
+    const stored = new Map(rows.map((row) => [row.consent.area, row]))
+    const c = text.consents
+    return {
+      tables: [
+        {
+          id: 'assistant.consents',
+          title: c.title,
+          columns: [
+            { key: 'area', label: c.area },
+            { key: 'allowed', label: c.allowed, type: 'boolean' },
+            { key: 'updatedBy', label: c.updatedBy },
+            { key: 'updatedAt', label: c.updatedAt, type: 'datetime' },
+          ],
+          // Every area, also those the team never touched (= not allowed).
+          rows: CONSENT_AREAS.map((area) => {
+            const row = stored.get(area)
+            return {
+              area: areaName(area),
+              allowed: row?.consent.allowed ?? false,
+              updatedBy: row?.editorName ?? null,
+              updatedAt: row?.consent.updatedAt.toISOString() ?? null,
+            }
+          }),
+        },
+      ],
+    }
+  },
+}

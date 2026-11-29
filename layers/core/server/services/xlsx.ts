@@ -6,7 +6,8 @@ import { createZip } from './zip'
  * written as an inline string, never as a formula, so content from users
  * cannot become a formula in the spreadsheet.
  */
-export type CellStyle = 'text' | 'bold' | 'money' | 'moneyBold' | 'percent' | 'integer' | 'heading'
+export type CellStyle =
+  'text' | 'bold' | 'money' | 'moneyBold' | 'percent' | 'integer' | 'heading' | 'date' | 'datetime'
 export type Cell = string | number | null | { value: string | number; style: CellStyle }
 
 export interface Sheet {
@@ -27,6 +28,8 @@ const STYLE_INDEX: Record<CellStyle, number> = {
   percent: 4,
   integer: 5,
   heading: 6,
+  date: 7,
+  datetime: 8,
 }
 
 const NS_MAIN = 'http://schemas.openxmlformats.org/spreadsheetml/2006/main'
@@ -45,6 +48,19 @@ export function escapeXml(value: string): string {
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;')
+}
+
+const EXCEL_EPOCH = Date.UTC(1899, 11, 30)
+
+/**
+ * Spreadsheet serial number of a wall-clock date and time (`YYYY-MM-DD` or
+ * `YYYY-MM-DDTHH:mm`, no zone): days since 1899-12-30, time as fraction.
+ */
+export function serialDate(local: string): number {
+  const match = /^(\d{4})-(\d{2})-(\d{2})(?:T(\d{2}):(\d{2}))?/.exec(local)
+  if (!match) throw new Error(`Invalid date: ${local}`)
+  const [year, month, day, hour, minute] = match.slice(1).map((part) => Number(part ?? 0))
+  return (Date.UTC(year!, month! - 1, day!, hour!, minute!) - EXCEL_EPOCH) / 86_400_000
 }
 
 /** 0 → "A", 25 → "Z", 26 → "AA". */
@@ -110,12 +126,12 @@ function sheetXml(sheet: Sheet): string {
 }
 
 const STYLES = `${HEADER}<styleSheet xmlns="${NS_MAIN}">
-<numFmts count="1"><numFmt numFmtId="164" formatCode="#,##0.00\\ &quot;€&quot;"/></numFmts>
+<numFmts count="3"><numFmt numFmtId="164" formatCode="#,##0.00\\ &quot;€&quot;"/><numFmt numFmtId="165" formatCode="dd.mm.yyyy"/><numFmt numFmtId="166" formatCode="dd.mm.yyyy hh:mm"/></numFmts>
 <fonts count="3"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="14"/><name val="Calibri"/></font></fonts>
 <fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills>
 <borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders>
 <cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>
-<cellXfs count="7">
+<cellXfs count="9">
 <xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>
 <xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/>
 <xf numFmtId="164" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/>
@@ -123,6 +139,8 @@ const STYLES = `${HEADER}<styleSheet xmlns="${NS_MAIN}">
 <xf numFmtId="10" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/>
 <xf numFmtId="3" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/>
 <xf numFmtId="0" fontId="2" fillId="0" borderId="0" xfId="0" applyFont="1"/>
+<xf numFmtId="165" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/>
+<xf numFmtId="166" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/>
 </cellXfs>
 <cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles>
 </styleSheet>`

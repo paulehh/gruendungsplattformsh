@@ -221,6 +221,43 @@
       },
       "pseudonymized": "pseudonymisiert",
       "consentWaived": "ohne Team-Freigabe"
+    },
+    "export": {
+      "messages": {
+        "title": "Unterhaltungen mit dem KI-Assistenten",
+        "conversation": "Unterhaltung",
+        "team": "Bezug zum Team",
+        "role": "Von",
+        "content": "Inhalt",
+        "createdAt": "Zeitpunkt",
+        "roles": {
+          "user": "Sie",
+          "assistant": "Assistent"
+        }
+      },
+      "requests": {
+        "title": "KI-Anfragen (Protokoll ohne Inhalte)",
+        "createdAt": "Zeitpunkt",
+        "purpose": "Zweck",
+        "provider": "Modell",
+        "external": "Externer Dienst",
+        "dataClasses": "Datenklassen im Kontext",
+        "blocked": "Zurückgehaltene Datenklassen",
+        "pseudonymized": "Pseudonymisiert",
+        "consentWaived": "Ohne Freigabe des Teams (eigenes Modell)",
+        "status": "Ergebnis",
+        "inputTokens": "Token Eingabe",
+        "outputTokens": "Token Ausgabe"
+      },
+      "consents": {
+        "title": "Datenfreigabe für den KI-Assistenten",
+        "titleChanged": "Datenfreigaben für den KI-Assistenten (geändert)",
+        "team": "Gründungsteam",
+        "area": "Bereich",
+        "allowed": "Freigegeben",
+        "updatedBy": "Geändert von",
+        "updatedAt": "Geändert am"
+      }
     }
   },
   "crm": {

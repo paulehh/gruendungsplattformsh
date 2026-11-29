@@ -160,6 +160,16 @@ Modul `readiness`, je Organisation abschaltbar.
 | `readiness.suggestion.read`   | Vorschläge fürs nächste Level ansehen (Gründer:innen: nur freigegebene)                                                                           | ganze Organisation | ganze Organisation | eigenes Team       |
 | `readiness.suggestion.manage` | Vorschläge erzeugen, bearbeiten, freigeben, ablehnen und als Aufgaben zuweisen                                                                    | ganze Organisation | ganze Organisation | –                  |
 
+### Datenexport und Auskunft
+
+Modul `transfer`, immer aktiv.
+
+| Aktion                        | Bedeutung                                                                                                                  | Admin              | Berater:in         | Gründer:in   |
+| ----------------------------- | -------------------------------------------------------------------------------------------------------------------------- | ------------------ | ------------------ | ------------ |
+| `transfer.team_export.run`    | Datenpaket eines Gründungsteams herunterladen (Gründer:innen: nur das eigene Team; enthält nur, was die Person sehen darf) | ganze Organisation | ganze Organisation | eigenes Team |
+| `transfer.subject_access.run` | Datenauskunft nach Art. 15 DSGVO für eine Person der Organisation erzeugen (alle Module, wird protokolliert)               | ganze Organisation | –                  | –            |
+| `transfer.import.run`         | Daten importieren                                                                                                          | ganze Organisation | –                  | –            |
+
 ### Backup – in Vorbereitung (Session 7)
 
 Modul `backup`, je Organisation abschaltbar.
@@ -168,16 +178,6 @@ Modul `backup`, je Organisation abschaltbar.
 | ------------------- | ---------------------------------------------------- | ------------------ | ---------- | ---------- |
 | `backup.run.read`   | Sicherungen und deren Status ansehen                 | ganze Organisation | –          | –          |
 | `backup.run.manage` | Sicherung anstoßen und Organisations-Export erzeugen | ganze Organisation | –          | –          |
-
-### Import/Export – in Vorbereitung (Session 7)
-
-Modul `transfer`, je Organisation abschaltbar.
-
-| Aktion                        | Bedeutung                              | Admin              | Berater:in         | Gründer:in |
-| ----------------------------- | -------------------------------------- | ------------------ | ------------------ | ---------- |
-| `transfer.export.run`         | Daten der Organisation exportieren     | ganze Organisation | ganze Organisation | –          |
-| `transfer.import.run`         | Daten importieren                      | ganze Organisation | –                  | –          |
-| `transfer.subject_access.run` | Datenauskunft für eine Person erzeugen | ganze Organisation | –                  | –          |
 
 ## Ergänzende Sichtbarkeitsregeln
 

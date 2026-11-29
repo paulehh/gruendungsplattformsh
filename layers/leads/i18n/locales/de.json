@@ -182,6 +182,40 @@
       "upcoming": "Nächste Schritte (14 Tage)",
       "noUpcoming": "In den nächsten 14 Tagen steht kein nächster Schritt an.",
       "upcomingCaption": "Nächste Schritte der Kontakte von {team}"
+    },
+    "export": {
+      "stages": {
+        "title": "Phasen der Pipeline",
+        "name": "Phase",
+        "position": "Reihenfolge"
+      },
+      "contacts": {
+        "title": "Kontakte",
+        "titleCreated": "Kontakte (angelegt)",
+        "team": "Gründungsteam",
+        "name": "Name",
+        "company": "Unternehmen",
+        "role": "Funktion",
+        "email": "E-Mail-Adresse",
+        "phone": "Telefon",
+        "kind": "Art",
+        "stage": "Phase",
+        "notes": "Notizen",
+        "nextStep": "Nächster Schritt",
+        "nextStepOn": "Nächster Schritt am",
+        "createdBy": "Angelegt von",
+        "createdAt": "Angelegt am"
+      },
+      "activities": {
+        "title": "Aktivitäten zu Kontakten",
+        "titleCreated": "Aktivitäten zu Kontakten (erfasst)",
+        "team": "Gründungsteam",
+        "contact": "Kontakt",
+        "kind": "Art",
+        "body": "Inhalt",
+        "happenedOn": "Datum",
+        "createdBy": "Erfasst von"
+      }
     }
   },
   "errors": {

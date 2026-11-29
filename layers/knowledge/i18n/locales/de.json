@@ -245,6 +245,22 @@
         "level_without_dimension": "Stufe ohne Dimension angegeben",
         "duplicate_external_id": "Externe ID kommt in der Datei mehrfach vor"
       }
+    },
+    "export": {
+      "articles": {
+        "title": "Beiträge in der Wissensdatenbank (angelegt oder bearbeitet)",
+        "articleTitle": "Titel",
+        "type": "Art",
+        "status": "Status",
+        "relation": "Bezug",
+        "createdAt": "Angelegt am",
+        "updatedAt": "Zuletzt geändert am",
+        "relations": {
+          "creator": "angelegt",
+          "editor": "zuletzt bearbeitet",
+          "both": "angelegt und zuletzt bearbeitet"
+        }
+      }
     }
   },
   "errors": {

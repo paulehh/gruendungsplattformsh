@@ -14,6 +14,7 @@ const decimalFormat = new Intl.NumberFormat('de-DE', {
 })
 const currencyFormat = new Intl.NumberFormat('de-DE', { style: 'currency', currency: 'EUR' })
 const integerFormat = new Intl.NumberFormat('de-DE', { maximumFractionDigits: 1 })
+const countFormat = new Intl.NumberFormat('de-DE', { maximumFractionDigits: 0 })
 const timeFormat = new Intl.DateTimeFormat('de-DE', { timeStyle: 'short', timeZone: TIME_ZONE })
 
 export function useFormat() {
@@ -26,6 +27,8 @@ export function useFormat() {
     time: (value: string | Date) => timeFormat.format(new Date(value)),
     /** Number with one decimal place: 4.2 → "4,2". */
     decimal: (value: number) => decimalFormat.format(value),
+    /** Whole number with thousands separator: 1234 → "1.234". */
+    count: (value: number) => countFormat.format(value),
     /** Amount in euros: "1.250,00 €". Accepts decimal strings from the API. */
     currency: (value: number | string) => currencyFormat.format(Number(value)),
     /** File size: "820 KB", "4,2 MB". */

@@ -326,6 +326,64 @@
         "details": "Einzelheiten finden Sie in der Gründungsplattform:",
         "footer": "Sie erhalten diese E-Mail, weil Sie zum Beratungsteam gehören. Abbestellen können Sie sie auf der Seite „Wochenüberblick“."
       }
+    },
+    "export": {
+      "notesAuthored": {
+        "title": "Notizen des Beratungsteams (verfasst)",
+        "team": "Gründungsteam",
+        "body": "Notiz",
+        "createdAt": "Verfasst am"
+      },
+      "notesAbout": {
+        "title": "Notizen des Beratungsteams zu Ihren Teams",
+        "team": "Gründungsteam",
+        "author": "Verfasst von",
+        "body": "Notiz",
+        "createdAt": "Verfasst am"
+      },
+      "notes": {
+        "title": "Notizen des Beratungsteams (intern)",
+        "author": "Verfasst von",
+        "body": "Notiz",
+        "createdAt": "Verfasst am"
+      },
+      "appointments": {
+        "title": "Termine",
+        "titleAuthored": "Termine (angelegt)",
+        "team": "Gründungsteam",
+        "appointmentTitle": "Titel",
+        "kind": "Art",
+        "startsAt": "Beginn",
+        "endsAt": "Ende",
+        "location": "Ort",
+        "description": "Beschreibung",
+        "visibleToTeam": "Für das Team sichtbar"
+      },
+      "consultations": {
+        "title": "Gesprächsanfragen",
+        "team": "Gründungsteam",
+        "requestedBy": "Angefragt von",
+        "reason": "Thema",
+        "summary": "Anliegen",
+        "source": "Herkunft",
+        "status": "Status",
+        "createdAt": "Angefragt am",
+        "resolvedAt": "Abgeschlossen am"
+      },
+      "calendarFeed": {
+        "title": "Kalender-Abo",
+        "createdAt": "Erstellt am",
+        "lastUsedAt": "Zuletzt abgerufen am"
+      },
+      "digestDeliveries": {
+        "title": "Wochenüberblick per E-Mail (versandt)",
+        "week": "Woche ab",
+        "createdAt": "Versandt am"
+      },
+      "digestOptOut": {
+        "title": "Wochenüberblick abbestellt",
+        "createdAt": "Abbestellt am"
+      }
     }
   },
   "errors": {

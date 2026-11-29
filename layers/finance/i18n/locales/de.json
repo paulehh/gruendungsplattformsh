@@ -389,6 +389,32 @@
         "prices": "Preise"
       },
       "format": "Format"
+    },
+    "dataExport": {
+      "priceModels": {
+        "title": "Kalkulationen",
+        "titleCreated": "Kalkulationen (angelegt)",
+        "team": "Gründungsteam",
+        "name": "Produkt oder Leistung",
+        "unit": "Einheit",
+        "method": "Methode",
+        "netPrice": "Nettopreis je Einheit",
+        "assumptions": "Annahmen",
+        "createdAt": "Angelegt am",
+        "updatedAt": "Zuletzt geändert am"
+      },
+      "plan": {
+        "title": "Finanzplanung (zuletzt bearbeitet)",
+        "team": "Gründungsteam",
+        "updatedAt": "Zuletzt geändert am"
+      },
+      "lines": {
+        "title": "Positionen der Finanzplanung",
+        "kind": "Art",
+        "label": "Bezeichnung",
+        "description": "Berechnung",
+        "note": "Notiz"
+      }
     }
   },
   "errors": {

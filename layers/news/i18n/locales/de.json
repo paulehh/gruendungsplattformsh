@@ -203,6 +203,46 @@
       "entry": "Frist: {title}",
       "feedSummary": "Frist Förderprogramm: {title}",
       "feedSummaryTeam": "Frist Förderprogramm ({team}): {title}"
+    },
+    "export": {
+      "sources": {
+        "title": "News-Quellen (angelegt)",
+        "name": "Name",
+        "url": "Adresse",
+        "kind": "Art",
+        "createdAt": "Angelegt am"
+      },
+      "items": {
+        "title": "Meldungen (erfasst oder kuratiert)",
+        "itemTitle": "Titel",
+        "url": "Link",
+        "status": "Status",
+        "deadline": "Frist",
+        "relation": "Bezug",
+        "createdAt": "Erfasst am",
+        "statuses": {
+          "new": "neu",
+          "curated": "übernommen",
+          "dismissed": "verworfen"
+        },
+        "relations": {
+          "creator": "von Hand erfasst",
+          "curator": "kuratiert",
+          "both": "erfasst und kuratiert"
+        }
+      },
+      "shares": {
+        "title": "Förderhinweise",
+        "titleShared": "Förderhinweise (weitergeleitet)",
+        "team": "Gründungsteam",
+        "itemTitle": "Meldung",
+        "url": "Link",
+        "summary": "Zusammenfassung",
+        "deadline": "Frist",
+        "note": "Hinweis des Beratungsteams",
+        "sharedBy": "Weitergeleitet von",
+        "sharedAt": "Weitergeleitet am"
+      }
     }
   },
   "assistant": {

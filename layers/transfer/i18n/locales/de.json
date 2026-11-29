@@ -1,18 +1,263 @@
 {
   "transfer": {
     "module": {
-      "name": "Import/Export",
-      "description": "Daten als CSV, XLSX oder JSON ein- und ausführen – einschließlich der Datenauskunft nach DSGVO."
+      "name": "Datenexport und Auskunft",
+      "description": "Datenpakete der Gründungsteams und Datenauskunft nach Art. 15 DSGVO."
     },
-    "nav": "Import/Export",
-    "title": "Import und Export",
-    "description": "Daten als CSV, XLSX oder JSON ein- und ausführen – einschließlich der Datenauskunft nach DSGVO.",
-    "features": {
-      "1": "Export von Teams, Personen, Terminen und Aufgaben als CSV, XLSX oder JSON",
-      "2": "Import von CRM-Daten mit Vorschau und Fehlerbericht",
-      "3": "Export je Gründungsteam",
-      "4": "Datenauskunft: alle Daten einer Person als Paket (DSGVO Art. 15)",
-      "5": "Bereits vorhanden: Import in die Wissensdatenbank"
+    "nav": {
+      "export": "Datenexport",
+      "subjectAccess": "Datenauskunft"
+    },
+    "export": {
+      "title": "Datenexport",
+      "leadFounder": "Laden Sie alle Daten Ihres Gründungsvorhabens als ein Paket herunter – zum Archivieren, für Förderanträge oder zum Mitnehmen.",
+      "leadAdvisory": "Laden Sie das Datenpaket eines Gründungsteams herunter. Es enthält alles, was Sie zu diesem Team sehen dürfen.",
+      "team": "Gründungsteam",
+      "download": "Datenpaket herunterladen",
+      "downloadTeam": "Datenpaket herunterladen: {team}",
+      "started": "Das Datenpaket für {team} wird heruntergeladen.",
+      "contents": {
+        "title": "Was das Paket enthält",
+        "items": {
+          "1": "LIESMICH.txt mit einer Übersicht aller Bereiche",
+          "2": "daten.xlsx – alle Daten als Tabellen, ein Blatt je Bereich",
+          "3": "daten.json – dieselben Daten maschinenlesbar",
+          "4": "Ordner csv – jeder Bereich als CSV-Datei",
+          "5": "Ordner dateien – zum Beispiel die Finanzplanung als Arbeitsmappe"
+        },
+        "notIncluded": "Nicht enthalten sind Dokumente zu Schutzrechten (einzeln unter „Schutzrechte“ herunterladen) und persönliche Unterhaltungen mit dem KI-Assistenten."
+      },
+      "empty": {
+        "title": "Kein Gründungsteam",
+        "text": "Ein Datenpaket gibt es für Gründungsteams. Sobald Sie einem Team angehören oder ein Team betreuen, können Sie es hier herunterladen."
+      }
+    },
+    "subjectAccess": {
+      "title": "Datenauskunft",
+      "lead": "Erstellen Sie die Auskunft nach Art. 15 DSGVO für eine Person Ihrer Organisation: alle über sie gespeicherten Daten aus allen Modulen als ein Paket – auch aus ausgeschalteten Modulen.",
+      "person": "Person",
+      "choose": "Bitte wählen",
+      "deactivated": "{name} (deaktiviert)",
+      "preview": {
+        "title": "Enthaltene Daten für {name}",
+        "caption": "Bereiche der Auskunft mit Anzahl der Einträge",
+        "area": "Bereich",
+        "count": "Einträge",
+        "total": "Insgesamt {n} Einträge in {areas} Bereichen."
+      },
+      "review": {
+        "title": "Vor der Herausgabe prüfen",
+        "text": "Die Auskunft enthält auch interne Notizen des Beratungsteams zu den Teams der Person. Prüfen Sie vor der Herausgabe, ob Rechte und Freiheiten anderer Personen entgegenstehen (Art. 15 Abs. 4 DSGVO), und schwärzen Sie diese Stellen gegebenenfalls."
+      },
+      "download": "Auskunft herunterladen",
+      "started": "Die Auskunft für {name} wird heruntergeladen. Der Vorgang ist im Protokoll vermerkt.",
+      "empty": {
+        "title": "Noch keine Person ausgewählt",
+        "text": "Wählen Sie oben die Person, die um Auskunft gebeten hat. Danach sehen Sie, welche Daten das Paket enthält."
+      },
+      "outOfScope": "Personen ohne Konto – etwa Kontakte im Mini-CRM der Teams – erfasst diese Auskunft nicht. Für sie geben die Gründungsteams Auskunft."
+    },
+    "package": {
+      "yes": "ja",
+      "no": "nein",
+      "files": {
+        "readme": "LIESMICH.txt",
+        "workbook": "daten.xlsx",
+        "json": "daten.json",
+        "subjectPrefix": "datenauskunft",
+        "teamPrefix": "datenpaket",
+        "privacyPolicy": "datenschutzerklaerung.md"
+      },
+      "overview": {
+        "sheet": "Übersicht",
+        "subject": "Datenauskunft nach Art. 15 DSGVO",
+        "team": "Datenpaket eines Gründungsteams",
+        "about": "Betrifft",
+        "email": "E-Mail-Adresse",
+        "organization": "Organisation",
+        "createdAt": "Erstellt am",
+        "createdBy": "Erstellt von",
+        "table": "Bereich",
+        "count": "Einträge"
+      },
+      "readme": {
+        "subject": {
+          "title": "Datenauskunft nach Art. 15 DSGVO",
+          "meta": {
+            "1": "Person: {name} ({email})",
+            "2": "Organisation: {organization}",
+            "3": "Erstellt am: {date} von {creator}"
+          },
+          "text": "Dieses Paket enthält alle Daten, die auf der Gründungsplattform von {organization} über Sie gespeichert sind – aus allen Modulen, auch aus solchen, die gerade ausgeschaltet sind."
+        },
+        "team": {
+          "title": "Datenpaket: {name}",
+          "meta": {
+            "1": "Organisation: {organization}",
+            "2": "Erstellt am: {date} von {creator}"
+          },
+          "text": "Dieses Paket enthält die Daten des Gründungsteams {name}, die {creator} beim Herunterladen sehen durfte."
+        },
+        "filesTitle": "Dateien in diesem Paket",
+        "files": {
+          "1": "daten.xlsx: alle Daten als Tabellen, vorne eine Übersicht, dann ein Blatt je Bereich",
+          "2": "daten.json: dieselben Daten maschinenlesbar (Beträge in Euro, Zeitpunkte in UTC)",
+          "3": "csv: jeder Bereich mit Einträgen als CSV-Datei (Semikolon, Dezimalkomma)"
+        },
+        "attachments": "dateien: weitere Dateien, zum Beispiel die Finanzplanung als Arbeitsmappe",
+        "tablesTitle": "Enthaltene Bereiche (Anzahl der Einträge)",
+        "tableLine": "{title}: {n}",
+        "article15Title": "Angaben nach Art. 15 Abs. 1 DSGVO",
+        "article15": {
+          "1": "Zwecke: Beratung und Begleitung von Gründungsvorhaben, Verwaltung der Zugänge, Nachweis sicherheitsrelevanter Vorgänge.",
+          "2": "Kategorien von Daten: siehe „Enthaltene Bereiche“.",
+          "3": "Empfänger: Die Plattform betreibt Ihre Organisation selbst oder ein Hoster in Deutschland; Daten gehen nicht an weitere Stellen. An Anbieter von KI-Modellen gehen Daten nur, wenn Ihre Organisation ein externes Modell eingeschaltet hat; Namen und Kontaktdaten werden vorher ersetzt. Jede Anfrage an ein Modell steht im Bereich „KI-Anfragen“.",
+          "4": "Speicherdauer: Wie lange welche Daten gespeichert bleiben, regelt das Löschkonzept der Plattform; Einzelheiten nennt die Datenschutzerklärung Ihrer Organisation.",
+          "5": "Herkunft: Die Daten stammen von Ihnen selbst, von Ihrem Gründungsteam und vom Beratungsteam.",
+          "6": "Ihre Rechte: Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18), Datenübertragbarkeit (Art. 20), Widerspruch (Art. 21) und Beschwerde bei einer Aufsichtsbehörde (Art. 77 DSGVO).",
+          "7": "Automatisierte Entscheidungen im Sinne von Art. 22 DSGVO finden nicht statt."
+        },
+        "review": "Bei Fragen zu dieser Auskunft wenden Sie sich an Ihre Organisation.",
+        "notIncludedTitle": "Nicht enthalten",
+        "notIncluded": {
+          "1": "Dokumente zu Schutzrechten: einzeln unter „Schutzrechte“ herunterladen.",
+          "2": "Persönliche Unterhaltungen mit dem KI-Assistenten: Sie gehören der jeweiligen Person, nicht dem Team."
+        }
+      }
+    },
+    "sources": {
+      "account": {
+        "title": "Konto",
+        "name": "Name",
+        "email": "E-Mail-Adresse",
+        "emailVerified": "E-Mail bestätigt",
+        "createdAt": "Angelegt am"
+      },
+      "logins": {
+        "title": "Anmeldeverfahren",
+        "provider": "Verfahren",
+        "createdAt": "Eingerichtet am",
+        "providers": {
+          "credential": "E-Mail und Passwort"
+        }
+      },
+      "sessions": {
+        "title": "Angemeldete Geräte (Sitzungen)",
+        "createdAt": "Angemeldet am",
+        "expiresAt": "Gültig bis",
+        "ipAddress": "IP-Adresse",
+        "userAgent": "Browser"
+      },
+      "membership": {
+        "title": "Zugang zur Organisation",
+        "role": "Rolle",
+        "status": "Status",
+        "createdAt": "Seit",
+        "statuses": {
+          "active": "aktiv",
+          "deactivated": "deaktiviert"
+        }
+      },
+      "teams": {
+        "title": "Mitgliedschaft in Gründungsteams",
+        "team": "Gründungsteam",
+        "position": "Rolle im Team",
+        "since": "Mitglied seit"
+      },
+      "leadAdvisor": {
+        "title": "Zuständige Beratung für Teams",
+        "team": "Gründungsteam",
+        "status": "Status des Teams"
+      },
+      "tasks": {
+        "title": "Aufgaben (zugewiesen oder angelegt)",
+        "team": "Gründungsteam",
+        "taskTitle": "Titel",
+        "description": "Beschreibung",
+        "kind": "Art",
+        "status": "Status",
+        "dueDate": "Fällig am",
+        "relation": "Bezug",
+        "createdAt": "Angelegt am",
+        "relations": {
+          "assignee": "zugewiesen",
+          "creator": "angelegt",
+          "both": "angelegt und zugewiesen"
+        }
+      },
+      "invitations": {
+        "title": "Einladungen",
+        "relation": "Bezug",
+        "role": "Rolle",
+        "createdAt": "Erstellt am",
+        "expiresAt": "Gültig bis",
+        "status": "Status",
+        "relations": {
+          "received": "an diese Person",
+          "sent": "von dieser Person verschickt"
+        },
+        "statuses": {
+          "accepted": "angenommen",
+          "revoked": "widerrufen",
+          "expired": "abgelaufen",
+          "open": "offen"
+        }
+      },
+      "audit": {
+        "title": "Protokoll sicherheitsrelevanter Vorgänge",
+        "createdAt": "Zeitpunkt",
+        "action": "Vorgang",
+        "relation": "Bezug",
+        "relations": {
+          "actor": "von dieser Person ausgeführt",
+          "subject": "betrifft diese Person"
+        }
+      },
+      "team": {
+        "title": "Gründungsteam",
+        "name": "Name",
+        "tagline": "Kurzbeschreibung",
+        "description": "Beschreibung",
+        "university": "Hochschule",
+        "phase": "Betreuungsphase",
+        "status": "Status",
+        "foundedOn": "Gegründet am",
+        "leadAdvisor": "Zuständige Beratung",
+        "createdAt": "Angelegt am"
+      },
+      "members": {
+        "title": "Mitglieder des Teams",
+        "name": "Name",
+        "email": "E-Mail-Adresse",
+        "position": "Rolle im Team",
+        "since": "Mitglied seit"
+      },
+      "teamTasks": {
+        "title": "Aufgaben und Meilensteine",
+        "taskTitle": "Titel",
+        "description": "Beschreibung",
+        "kind": "Art",
+        "status": "Status",
+        "dueDate": "Fällig am",
+        "assignee": "Zuständig",
+        "completedAt": "Erledigt am",
+        "createdAt": "Angelegt am"
+      }
+    }
+  },
+  "errors": {
+    "subject_not_found": "Die Person wurde in Ihrer Organisation nicht gefunden."
+  },
+  "audit": {
+    "actions": {
+      "transfer": {
+        "subject_access": {
+          "created": "Datenauskunft erstellt"
+        },
+        "team_export": {
+          "created": "Datenpaket eines Teams heruntergeladen"
+        }
+      }
     }
   }
 }

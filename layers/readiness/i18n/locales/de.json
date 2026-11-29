@@ -308,6 +308,45 @@
         "deviating": "Deutliche Abweichungen in der letzten Runde",
         "all": "Alle Teams anzeigen"
       }
+    },
+    "export": {
+      "rounds": {
+        "title": "Bewertungsrunden",
+        "titleStarted": "Bewertungsrunden (gestartet)",
+        "team": "Gründungsteam",
+        "round": "Runde",
+        "status": "Status",
+        "self": "Selbstbewertung",
+        "external": "Fremdbewertung",
+        "startedAt": "Begonnen am",
+        "closedAt": "Abgeschlossen am"
+      },
+      "ratings": {
+        "title": "Bewertungen je Dimension",
+        "titleGiven": "Abgegebene Bewertungen je Dimension",
+        "team": "Gründungsteam",
+        "round": "Runde",
+        "kind": "Art",
+        "status": "Status",
+        "assessor": "Bewertet von",
+        "submittedAt": "Abgegeben am",
+        "dimension": "Dimension",
+        "level": "Stufe",
+        "rationale": "Begründung",
+        "evidence": "Belege"
+      },
+      "suggestions": {
+        "title": "Vorschläge fürs nächste Level",
+        "titleAuthored": "Vorschläge fürs nächste Level (angelegt oder bearbeitet)",
+        "team": "Gründungsteam",
+        "dimension": "Dimension",
+        "targetLevel": "Zielstufe",
+        "suggestionTitle": "Titel",
+        "description": "Beschreibung",
+        "source": "Herkunft",
+        "status": "Status",
+        "createdAt": "Angelegt am"
+      }
     }
   },
   "audit": {

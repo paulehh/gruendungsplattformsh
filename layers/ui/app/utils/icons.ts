@@ -43,6 +43,10 @@ import checkCircle from '@material-symbols/svg-400/outlined/check_circle.svg?raw
 import help from '@material-symbols/svg-400/outlined/help.svg?raw'
 import openInNew from '@material-symbols/svg-400/outlined/open_in_new.svg?raw'
 import download from '@material-symbols/svg-400/outlined/download.svg?raw'
+import folderZip from '@material-symbols/svg-400/outlined/folder_zip.svg?raw'
+import personSearch from '@material-symbols/svg-400/outlined/person_search.svg?raw'
+import deleteForever from '@material-symbols/svg-400/outlined/delete_forever.svg?raw'
+import backup from '@material-symbols/svg-400/outlined/backup.svg?raw'
 import upload from '@material-symbols/svg-400/outlined/upload.svg?raw'
 import dragIndicator from '@material-symbols/svg-400/outlined/drag_indicator.svg?raw'
 import moreVert from '@material-symbols/svg-400/outlined/more_vert.svg?raw'
@@ -116,6 +120,10 @@ export const icons = {
   help: help,
   'open-in-new': openInNew,
   download: download,
+  'folder-zip': folderZip,
+  'person-search': personSearch,
+  'delete-forever': deleteForever,
+  backup: backup,
   upload: upload,
   'drag-indicator': dragIndicator,
   'more-vert': moreVert,

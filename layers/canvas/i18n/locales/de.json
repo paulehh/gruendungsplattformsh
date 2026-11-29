@@ -206,6 +206,50 @@
       "people": "Ebenfalls geöffnet von {names}",
       "rejected": "Eine Änderung konnte nicht übernommen werden. Das Canvas zeigt wieder den gespeicherten Stand.",
       "restored": "Eine frühere Fassung des Canvas wurde wiederhergestellt."
+    },
+    "export": {
+      "notes": {
+        "title": "Business Model Canvas",
+        "field": "Feld",
+        "position": "Nr.",
+        "text": "Notiz"
+      },
+      "board": {
+        "title": "Business Model Canvas (zuletzt bearbeitet)",
+        "team": "Gründungsteam",
+        "updatedAt": "Zuletzt geändert am"
+      },
+      "versions": {
+        "title": "Versionen des Canvas",
+        "titleCreated": "Versionen des Canvas (gespeichert)",
+        "team": "Gründungsteam",
+        "name": "Name",
+        "source": "Art",
+        "noteCount": "Notizen",
+        "createdBy": "Gespeichert von",
+        "createdAt": "Gespeichert am",
+        "sources": {
+          "manual": "von Hand gespeichert",
+          "before_restore": "vor einer Wiederherstellung"
+        }
+      },
+      "comments": {
+        "title": "Kommentare zum Canvas",
+        "titleAuthored": "Kommentare zum Canvas (verfasst oder erledigt)",
+        "team": "Gründungsteam",
+        "field": "Feld",
+        "body": "Kommentar",
+        "author": "Verfasst von",
+        "createdAt": "Verfasst am",
+        "resolvedAt": "Erledigt am",
+        "resolvedBy": "Erledigt von",
+        "relation": "Bezug",
+        "relations": {
+          "author": "verfasst",
+          "resolver": "als erledigt markiert",
+          "both": "verfasst und als erledigt markiert"
+        }
+      }
     }
   },
   "errors": {

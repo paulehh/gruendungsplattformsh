@@ -240,6 +240,50 @@
         "details": "Einzelheiten und Unterlagen finden Sie in der Gründungsplattform:",
         "footer": "Sie erhalten diese E-Mail als Mitglied des Teams bzw. als zuständige Gründungsberatung. Wann erinnert wird, legen Sie bei jeder Frist fest."
       }
+    },
+    "export": {
+      "rights": {
+        "title": "Schutzrechte",
+        "titleCreated": "Schutzrechte (angelegt)",
+        "team": "Gründungsteam",
+        "rightTitle": "Bezeichnung",
+        "kind": "Art",
+        "status": "Status",
+        "applicant": "Anmelder:in",
+        "office": "Amt",
+        "applicationNumber": "Aktenzeichen",
+        "filingDate": "Anmeldetag",
+        "priorityDate": "Prioritätstag",
+        "publicationDate": "Offenlegung",
+        "grantDate": "Erteilung",
+        "costsTotal": "Kosten bisher",
+        "notes": "Notizen",
+        "ftoNotes": "FTO-Notizen",
+        "createdAt": "Angelegt am"
+      },
+      "deadlines": {
+        "title": "Fristen zu Schutzrechten",
+        "titleCreated": "Fristen zu Schutzrechten (angelegt)",
+        "team": "Gründungsteam",
+        "right": "Schutzrecht",
+        "deadlineTitle": "Frist",
+        "dueDate": "Fällig am",
+        "note": "Notiz",
+        "reminderDays": "Erinnerung (Tage vorher)",
+        "done": "Erledigt",
+        "doneAt": "Erledigt am"
+      },
+      "documents": {
+        "title": "Dokumente zu Schutzrechten (nur Angaben, ohne Datei)",
+        "titleUploaded": "Dokumente zu Schutzrechten (hochgeladen, ohne Datei)",
+        "team": "Gründungsteam",
+        "right": "Schutzrecht",
+        "name": "Dateiname",
+        "mime": "Dateityp",
+        "sizeBytes": "Größe in Byte",
+        "uploadedBy": "Hochgeladen von",
+        "uploadedAt": "Hochgeladen am"
+      }
     }
   },
   "errors": {

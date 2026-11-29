@@ -33,7 +33,7 @@ const MODULE_TITLE: Record<string, string> = {
   finance: 'Preismodell und Finanzplanung',
   news: 'News und Förderprogramme',
   backup: 'Backup',
-  transfer: 'Import/Export',
+  transfer: 'Datenexport und Auskunft',
 }
 const DATA_CLASS_LABEL: Record<string, string> = {
   knowledge: 'Wissensdatenbank',
