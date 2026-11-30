@@ -23,7 +23,7 @@ const usage =
 const pool = createPool(adminUrl(), 1)
 const db = createDatabase(pool)
 
-/** A long random password; the person sets their own via "Passwort vergessen". */
+/** A long random initial password; the person changes it under "Mein Konto". */
 function randomPassword(): string {
   return randomBytes(24).toString('base64url')
 }
@@ -46,12 +46,13 @@ try {
       if (!person && createIndex > 0) {
         const name = process.argv[createIndex + 1]?.trim()
         if (!name) throw new Error('--create needs a name')
-        person = await createUserWithPassword(db, {
-          email: rawEmail,
-          name,
-          password: randomPassword(),
-        })
-        console.log('Account created – set a password via "Passwort vergessen" on the login page.')
+        const password = randomPassword()
+        person = await createUserWithPassword(db, { email: rawEmail, name, password })
+        // Printed once to the terminal of the person running this command (not
+        // to the application logs): without SMTP there is no other way in.
+        console.log('Account created. Initial password (shown only now):')
+        console.log(`  ${password}`)
+        console.log('Sign in with it and change it right away under "Mein Konto" (/konto).')
       }
       if (!person) throw new Error('No account with this e-mail address (use --create "<name>").')
       await db.transaction(async (tx) => {

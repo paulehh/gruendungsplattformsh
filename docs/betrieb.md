@@ -41,8 +41,11 @@ Für Server mit [Dokploy](https://dokploy.com) gibt es `docker-compose.dokploy.y
 3. **Domains:** Domain für den Service `app`, Container-Port **3000**, HTTPS an (Let's Encrypt).
    Der DNS-Eintrag der Domain zeigt auf den Server.
 4. **Deploy.** Beim Start laufen die Migrationen (Logs des Service `app`).
-5. **Erste Betreiber:in:** im Dokploy-Terminal des Containers `app`:
+5. **Erste Betreiber:in:** im Dokploy-Terminal des Containers `app` (öffnet in `/`, daher zuerst
+   `cd /app`):
    `node_modules/.bin/tsx --tsconfig tsconfig.tools.json scripts/platform-operator.ts add <email> --create "<Name>"`
+   Das Skript zeigt einmalig ein Startpasswort – damit anmelden und es unter „Mein Konto“ sofort
+   ändern (funktioniert auch ohne SMTP).
    – danach wie unten unter „Plattformbetrieb und erste Organisation“.
 
 Die Anwendung veröffentlicht keinen Port und ist nur über Traefik erreichbar; deshalb vertraut sie
@@ -78,8 +81,8 @@ pnpm platform:operator list
 pnpm platform:operator remove person@hochschule.de
 ```
 
-Mit `--create` entsteht ein Konto mit zufälligem Passwort: Die Person setzt über „Passwort vergessen“
-ein eigenes, meldet sich an, richtet die Zwei-Faktor-Anmeldung ein (Pflicht) und legt unter
+Mit `--create` entsteht ein Konto mit zufälligem Startpasswort, das das Skript einmalig im Terminal
+zeigt (nicht in den Logs): Die Person meldet sich damit an, ändert es unter „Mein Konto“, richtet die Zwei-Faktor-Anmeldung ein (Pflicht) und legt unter
 `/plattform` die erste Organisation an. Deren erste Administrator:in erhält eine Einladung per E-Mail.
 Jede Aktion steht im Plattformprotokoll und im Protokoll der Organisation.
 
