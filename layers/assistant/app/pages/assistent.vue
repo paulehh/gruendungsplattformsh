@@ -37,6 +37,16 @@ const failure = ref<string | null>(null)
 const log = ref<HTMLElement | null>(null)
 /** Answer while it is being written; `null` when no answer is under way. */
 const draft = ref<string | null>(null)
+/**
+ * What the assistant is doing right now: looking for sources (until the
+ * server confirms the question), waiting for the first words of the model,
+ * writing. `null` when no answer is under way.
+ */
+const phase = computed<'searching' | 'thinking' | 'writing' | null>(() => {
+  if (!pending.value) return null
+  if (draft.value === null) return 'searching'
+  return draft.value ? 'writing' : 'thinking'
+})
 let controller: AbortController | null = null
 
 // "internal" only when neither the answer nor the search leaves the organization.
@@ -352,19 +362,20 @@ async function setConsent(
         </ol>
       </div>
 
-      <!-- Not a live region: screen readers hear the finished answer once, from the log. -->
-      <div
-        v-if="draft !== null"
-        class="as-message as-message--assistant"
-        aria-busy="true"
-        data-testid="draft"
-      >
+      <!-- The growing text is not a live region: screen readers hear the finished answer
+           once, from the log. Only the short phase line is announced. -->
+      <div v-if="phase" class="as-message as-message--assistant" data-testid="draft">
         <p class="kern-label as-message__author">
           <UiIcon name="auto-awesome" size="sm" />
           {{ t('assistant.chat.author.assistant') }}
         </p>
-        <UiMarkdown v-if="draft" :source="draft" />
-        <p v-else class="kern-body ui-muted">{{ t('assistant.chat.writing') }}</p>
+        <div v-if="draft" aria-busy="true">
+          <UiMarkdown :source="draft" />
+        </div>
+        <p class="kern-body kern-body--small ui-muted as-phase" role="status">
+          <span class="as-phase__dots" aria-hidden="true"><span /><span /><span /></span>
+          {{ t(`assistant.chat.phase.${phase}`) }}
+        </p>
       </div>
 
       <UiAlert v-if="failure" variant="danger" :title="failure" live="alert" />

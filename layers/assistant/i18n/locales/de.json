@@ -31,7 +31,6 @@
       "inputHint": "Zum Beispiel zu Kundeninterviews, Förderprogrammen, Schutzrechten oder dem nächsten Schritt Ihres Vorhabens.",
       "send": "Senden",
       "cancel": "Antwort abbrechen",
-      "writing": "Der Assistent schreibt …",
       "cancelled": "Antwort abgebrochen.",
       "refused": "Der Assistent hat diese Frage nicht beantwortet. Formulieren Sie sie bitte anders oder wenden Sie sich an Ihr Beratungsteam.",
       "empty": {
@@ -45,7 +44,12 @@
       },
       "embeddingExternal": "Für die Suche in der Wissensdatenbank geht Ihre Frage außerdem an: {provider}.",
       "pseudonymized": "Namen und Kontaktdaten aus Ihrer Organisation werden vorher durch Platzhalter ersetzt.",
-      "newTab": "(öffnet in neuem Tab)"
+      "newTab": "(öffnet in neuem Tab)",
+      "phase": {
+        "searching": "Sucht passende Quellen …",
+        "thinking": "Denkt nach …",
+        "writing": "Schreibt …"
+      }
     },
     "provider": {
       "name": {

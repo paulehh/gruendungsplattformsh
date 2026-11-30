@@ -8,16 +8,32 @@ interface Usage {
   completion_tokens?: number
 }
 
+/**
+ * Message content: a string – or, with newer Mistral models, a list of typed
+ * parts (`text`, `thinking`, …). Only `text` parts belong to the answer.
+ */
+type Content = string | Array<{ type?: string; text?: unknown }> | null | undefined
+
 interface ChatCompletion {
   model?: string
-  choices?: Array<{ message?: { content?: string | null } }>
+  choices?: Array<{ message?: { content?: Content } }>
   usage?: Usage
 }
 
 interface ChatCompletionChunk {
   model?: string
-  choices?: Array<{ delta?: { content?: string | null } }>
+  choices?: Array<{ delta?: { content?: Content } }>
   usage?: Usage | null
+}
+
+/** The answer text of a content value; `null` when it has no recognizable form. */
+export function contentText(content: Content): string | null {
+  if (typeof content === 'string') return content
+  if (!Array.isArray(content)) return null
+  return content
+    .filter((part) => part?.type === 'text' && typeof part.text === 'string')
+    .map((part) => part.text as string)
+    .join('')
 }
 
 function checkStatus(response: Response): void {
@@ -82,9 +98,8 @@ export function createOpenAiCompatibleProvider(options: {
       checkStatus(response)
 
       const data = (await response.json()) as ChatCompletion
-      const text = data.choices?.[0]?.message?.content
-      if (typeof text !== 'string')
-        throw new AiProviderError('ai_unavailable', 'Unexpected response format')
+      const text = contentText(data.choices?.[0]?.message?.content)
+      if (text === null) throw new AiProviderError('ai_unavailable', 'Unexpected response format')
       return {
         text,
         model: data.model ?? options.info.model,
@@ -115,8 +130,8 @@ export function createOpenAiCompatibleProvider(options: {
           }
           if (chunk.model) model = chunk.model
           if (chunk.usage) usage = chunk.usage
-          const delta = chunk.choices?.[0]?.delta?.content
-          if (typeof delta === 'string' && delta) {
+          const delta = contentText(chunk.choices?.[0]?.delta?.content)
+          if (delta) {
             text += delta
             onText(delta)
           }

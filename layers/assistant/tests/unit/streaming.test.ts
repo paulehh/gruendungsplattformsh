@@ -130,6 +130,54 @@ describe('OpenAI-compatible streaming (local models, Mistral)', () => {
       streamUsage,
     })
 
+  it('reads Mistral content given as a list of parts – streamed and in one piece', async () => {
+    // Newer Mistral models send typed parts; thinking parts are not part of the answer.
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(
+        async (_url: string, init: RequestInit) =>
+          new Response(
+            streamOf(
+              sse([
+                {
+                  data: {
+                    choices: [
+                      {
+                        delta: {
+                          content: [
+                            { type: 'thinking', thinking: [{ type: 'text', text: 'Hmm' }] },
+                            { type: 'text', text: 'Gerne' },
+                          ],
+                        },
+                      },
+                    ],
+                  },
+                },
+                { data: { choices: [{ delta: { content: ', hier' } }] } },
+                { data: '[DONE]' },
+              ]),
+              init.signal,
+            ),
+          ),
+      ),
+    )
+    const pieces: string[] = []
+    const streamed = await provider(false).stream!(request, { onText: (d) => pieces.push(d) })
+    expect(pieces).toEqual(['Gerne', ', hier'])
+    expect(streamed.text).toBe('Gerne, hier')
+
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () =>
+        Response.json({
+          model: 'mistral-large',
+          choices: [{ message: { content: [{ type: 'text', text: 'Zusammenfassung' }] } }],
+        }),
+      ),
+    )
+    expect((await provider(false).generate(request)).text).toBe('Zusammenfassung')
+  })
+
   it('streams the deltas and reads the token counts of the last chunk', async () => {
     const fetchMock = vi.fn(
       async (_url: string, init: RequestInit) =>
