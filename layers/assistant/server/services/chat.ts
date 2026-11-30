@@ -285,13 +285,15 @@ export async function chat(
       build: (allowed) => {
         sent = allowed
         const rendered = renderContext(allowed)
+        // Only the role, never the name: the model needs the perspective, not the person.
+        const asker = `<fragende_person>${isFounder ? 'Gründer:in' : ctx.actor.role === 'admin' ? 'Administrator:in der Gründungsberatung' : 'Berater:in der Gründungsberatung'}</fragende_person>\n\n`
         const messages: AiMessage[] = [
           ...prepared.history.map((row) => ({ role: row.role, content: row.content })),
           {
             role: 'user',
             content: rendered.block
-              ? `<kontext>\n${rendered.block}\n</kontext>\n\nFrage: ${input.message}`
-              : `<kontext>\n(keine passenden Quellen gefunden)\n</kontext>\n\nFrage: ${input.message}`,
+              ? `${asker}<kontext>\n${rendered.block}\n</kontext>\n\nFrage: ${input.message}`
+              : `${asker}<kontext>\n(keine passenden Quellen gefunden)\n</kontext>\n\nFrage: ${input.message}`,
           },
         ]
         return {

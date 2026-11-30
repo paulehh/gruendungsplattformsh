@@ -183,6 +183,7 @@ describe('chat with retrieval and audit log', () => {
     )
     const sent = external.requests[0]!.messages.at(-1)!.content
     expect(sent).toContain('<kontext>')
+    expect(sent).toContain('<fragende_person>Gründer:in</fragende_person>')
     expect(sent).not.toContain('Zum Vorhaben')
     expect(result.assistant.blockedClasses).toEqual(['team_internal'])
     expect(await lastAudit()).toMatchObject({
@@ -190,6 +191,23 @@ describe('chat with retrieval and audit log', () => {
       providerId: 'mistral',
       blockedDataClasses: ['team_internal'],
     })
+  })
+
+  it('tells the model that a member of the advisory team asks – by role, not by name', async () => {
+    const provider = recordingProvider(false)
+    await chat(
+      app.db,
+      advisor,
+      env,
+      message('Wie unterstütze ich ein Team bei der Preisfindung?'),
+      {
+        provider,
+      },
+    )
+    const sent = provider.requests[0]!.messages.at(-1)!.content
+    expect(sent).toContain('<fragende_person>Berater:in der Gründungsberatung</fragende_person>')
+    expect(sent).not.toContain(advisor.user.name)
+    expect(await lastAudit()).toMatchObject({ promptId: 'team-advisor', promptVersion: 2 })
   })
 
   it('lets the team withdraw its opt-in – and only the team', async () => {
