@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { DemoAccount } from '#layers/core/shared/demo'
 import { safeRedirect } from '#layers/core/app/middleware/auth.global'
+import { apiErrorCode } from '#layers/core/shared/api-error'
 
 definePageMeta({ layout: 'auth', public: true })
 
@@ -13,7 +14,7 @@ useHead({ title: () => t('ui.login.title') })
 const email = ref('')
 const password = ref('')
 const pending = ref(false)
-const failed = ref<'credentials' | 'rate_limited' | 'no_membership' | null>(null)
+const failed = ref<'credentials' | 'rate_limited' | 'no_membership' | 'rejected' | null>(null)
 /** Back from „Neues Passwort“: the new password works, every old session ended. */
 const passwordChanged = computed(() => route.query.passwort === 'neu')
 
@@ -45,12 +46,24 @@ async function submit() {
     }
     await navigateTo(safeRedirect(route.query.redirect))
   } catch (error) {
-    const status = (error as { statusCode?: number }).statusCode
-    failed.value =
-      status === 429 ? 'rate_limited' : status === 403 ? 'no_membership' : 'credentials'
+    failed.value = signInFailure(error)
   } finally {
     pending.value = false
   }
+}
+
+/**
+ * Only an answer that says so means "no membership". Other refusals (e.g.
+ * Better Auth's origin check when APP_URL does not match the address in the
+ * browser) must not look like a missing access.
+ */
+function signInFailure(error: unknown): NonNullable<typeof failed.value> {
+  const status = (error as { statusCode?: number }).statusCode
+  const code = apiErrorCode(error)
+  if (status === 429) return 'rate_limited'
+  if (code === 'no_membership') return 'no_membership'
+  if (status === 401 || code === 'auth_invalid_email_or_password') return 'credentials'
+  return 'rejected'
 }
 
 function useDemoAccount(account: DemoAccount) {

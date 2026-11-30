@@ -97,6 +97,10 @@
         "no_membership": {
           "title": "Kein aktiver Zugang",
           "text": "Ihr Konto gehört zu keiner Organisation oder wurde deaktiviert. Bitte wenden Sie sich an Ihr Beratungsteam."
+        },
+        "rejected": {
+          "title": "Anmeldung nicht möglich",
+          "text": "Der Server hat die Anmeldung abgelehnt. Bitte laden Sie die Seite neu und versuchen Sie es erneut. Besteht das Problem weiter, wenden Sie sich an den Betrieb der Plattform."
         }
       },
       "demo": {
