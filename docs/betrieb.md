@@ -10,7 +10,7 @@ internen Docker-Netz (`docker-compose.prod.yml`).
 
 ```bash
 git clone <repository> /srv/gruendungsplattform && cd /srv/gruendungsplattform
-cp .env.production.example .env          # alle CHANGE-ME ausfüllen (openssl rand -base64 32)
+cp .env.production.example .env          # alle CHANGE-ME ausfüllen (openssl rand -hex 32)
 chmod 600 .env
 install -d -o 1000 -g 1000 .data/storage   # Dateien der Anwendung (Benutzer node im Container)
 docker compose up -d --build              # COMPOSE_FILE in .env wählt die Produktionsdatei
@@ -36,7 +36,8 @@ Für Server mit [Dokploy](https://dokploy.com) gibt es `docker-compose.dokploy.y
    **Compose Path** `./docker-compose.dokploy.yml`.
 2. **Environment:** Inhalt von `.env.production.example` einfügen und ausfüllen – **ohne**
    `COMPOSE_FILE`, `APP_DOMAIN`, `HTTP_PORT`, `HTTPS_PORT` (die braucht nur die Caddy-Variante).
-   `APP_URL` ist `https://<domain>`. Secrets mit `openssl rand -base64 32` erzeugen.
+   `APP_URL` ist `https://<domain>`. Secrets mit `openssl rand -hex 32` erzeugen – **nicht** `-base64`: Die
+   Datenbank-Passwörter stehen in Verbindungs-URLs, in denen `/`, `+` und `=` nicht funktionieren.
 3. **Domains:** Domain für den Service `app`, Container-Port **3000**, HTTPS an (Let's Encrypt).
    Der DNS-Eintrag der Domain zeigt auf den Server.
 4. **Deploy.** Beim Start laufen die Migrationen (Logs des Service `app`).

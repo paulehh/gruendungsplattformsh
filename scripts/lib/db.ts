@@ -15,6 +15,12 @@ export function appUrl(): string {
 }
 
 export function parseCredentials(url: string) {
+  // Never echo the URL: it contains the password (it would end up in the logs).
+  if (!URL.canParse(url)) {
+    throw new Error(
+      'A database URL is not a valid URL. Passwords must not contain "/", "+", "=", "@" or ":" – generate them with: openssl rand -hex 32',
+    )
+  }
   const parsed = new URL(url)
   return {
     user: decodeURIComponent(parsed.username),
