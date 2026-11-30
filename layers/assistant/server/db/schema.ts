@@ -12,7 +12,7 @@ import {
 } from 'drizzle-orm/pg-core'
 import { createdAt, id, tenantIsolation, updatedAt } from '../../../core/server/db/helpers'
 import { organization, team, user } from '../../../core/server/db/schema'
-import type { SourceDto } from '../../shared/types'
+import type { StoredSource } from '../../shared/types'
 
 const organizationRef = () =>
   uuid('organization_id')
@@ -114,7 +114,7 @@ export const aiMessage = pgTable(
       .references(() => aiConversation.id, { onDelete: 'cascade' }),
     role: aiMessageRole('role').notNull(),
     content: text('content').notNull(),
-    sources: jsonb('sources').$type<SourceDto[]>().notNull().default([]),
+    sources: jsonb('sources').$type<StoredSource[]>().notNull().default([]),
     meta: jsonb('meta').$type<AiMessageMeta>().notNull().default({}),
     createdAt: createdAt(),
   },

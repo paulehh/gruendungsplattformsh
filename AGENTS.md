@@ -51,7 +51,8 @@ Jedes Fachmodul ist ein eigener Nuxt-Layer, damit neue Module ohne Eingriff in d
   und lokale Modelle (ADR 0015).
 - **Erweiterungspunkte (ADR 0013):** Das anzeigende Modul besitzt die Registry, das Modul mit den Daten
   meldet sich an – `registerCalendarSource` und `registerDigestSource` (crm),
-  `registerDimensionHintSource` (readiness), `registerAiContextSource` (assistant),
+  `registerDimensionHintSource` (readiness), `registerAiContextSource` (assistant, Teamdaten),
+  `registerAiSearchSource` (assistant, durchsuchbare öffentliche Quellen wie Förderprogramme),
   `registerKnowledgeEmbedder` (knowledge), `registerOrganizationSetup` (Kern: Startdaten einer neuen
   Organisation, z. B. das Readiness-Standardmodell). Quellen stehen in `server/services/`, ein Nitro-Plugin
   registriert sie; jede Quelle prüft die Rechte selbst. Vorbild: `layers/ip/server/services/integrations.ts`.
@@ -118,7 +119,8 @@ docs/                   adr/, sessions/, domain.md, permissions.md
 Abhängigkeiten zwischen Layern (nur in diese Richtung): `core` ← `ui` ← Fachmodule;
 `knowledge` ← `assistant` ← `readiness`; `crm` ← `assistant`; `crm` ← `readiness`; `crm`,
 `readiness`, `assistant` ← `ip` (nur die Registry des Erweiterungspunkts und ihre Typen) und `crm`,
-`assistant` ← `news` (Kalenderquelle, `runAi`); `crm` ← `assistant` gilt auch für
+`assistant` ← `news` (Kalenderquelle, `runAi`, `registerAiSearchSource`; dazu `questionToOrQuery` aus
+`knowledge/shared`); `crm` ← `assistant` gilt auch für
 `registerConsultationReasons`. `transfer` ← alle Fachmodule (nur `registerExportSource`, Typen und
 `exportList`). `admin` ← `platform` (`insertInvitation`, `deliverInvitation`). Zugriff auf
 ein anderes Modul nur über dessen `server/services/*` oder `shared/*`, nie direkt auf dessen Tabellen.

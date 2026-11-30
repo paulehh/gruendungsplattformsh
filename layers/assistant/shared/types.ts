@@ -15,10 +15,36 @@ import {
 } from './data-policy'
 import type { EscalationReason } from './escalation'
 
+/**
+ * A source cited under an answer: an article of the knowledge base or a hit
+ * of a search source of another module (e.g. a funding call of the news).
+ */
 export interface SourceDto {
+  /** Stable key of the record, e.g. `knowledge_article:<id>` or `news_item:<id>`. */
+  key: string
+  title: string
+  /** Path inside the platform (`/wissen/…`) or an external `https:` address. */
+  href: string
+  external: boolean
+}
+
+/** How answers stored their sources before search sources existed (knowledge only). */
+export interface LegacySourceDto {
   articleId: string
   slug: string
   title: string
+}
+
+export type StoredSource = SourceDto | LegacySourceDto
+
+export function toSourceDto(source: StoredSource): SourceDto {
+  if ('key' in source) return source
+  return {
+    key: `knowledge_article:${source.articleId}`,
+    title: source.title,
+    href: `/wissen/${source.slug}`,
+    external: false,
+  }
 }
 
 export interface ChatMessageDto {

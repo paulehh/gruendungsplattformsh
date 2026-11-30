@@ -25,7 +25,11 @@ weitergeleitet. Datenklasse `knowledge` (öffentliche Information).
 6. **Weiterleiten** an Teams mit Hinweis; übernimmt die Meldung. Teams sehen ihre Förderhinweise auf
    der Startseite (Widget) und unter `/news`; das Beratungsteam im Reiter „Förderhinweise“ der
    Teamseite.
-7. **Kalender:** Fristen übernommener Meldungen (Beratung) bzw. weitergeleiteter Meldungen (Team) über
+7. **KI-Assistent** (H16): `newsAiSearchSource` (`server/services/ai-search.ts`) bietet übernommene
+   Meldungen mit laufender oder ohne Frist dem Chat an – Volltextsuche über Titel, Zusammenfassung und
+   Auszug. Das Beratungsteam findet alle, Gründer:innen nur die an ihr Team weitergeleiteten (wie unter
+   `/news`). Zitiert als „Förderhinweis: …“ mit Frist, verlinkt auf die Ausschreibung.
+8. **Kalender:** Fristen übernommener Meldungen (Beratung) bzw. weitergeleiteter Meldungen (Team) über
    `registerCalendarSource` – damit auch im iCal-Abo und im Wochenüberblick.
 
 ## Rechte

@@ -15,6 +15,23 @@ Versionierung nach [SemVer](https://semver.org/lang/de/).
 - `TRUST_PROXY`: Hinter dem Proxy zählt für Rate-Limits und Sitzungen die von Caddy gesetzte
   Adresse; ohne Proxy nur die Verbindung – gefälschte `X-Forwarded-For`-Kopfzeilen helfen nicht
   mehr gegen die Sperre nach Fehlversuchen (lokal im Produktionsaufbau geprüft).
+- **Förderprogramme im KI-Assistenten** (H16): Der Chat findet übernommene News-Meldungen mit
+  laufender Frist, zitiert sie als „Förderhinweis“ mit Frist und verlinkt die Ausschreibung.
+  Berater:innen finden alle, Gründer:innen nur die an ihr Team weitergeleiteten. Neuer
+  Erweiterungspunkt `registerAiSearchSource` (assistant) für durchsuchbare Quellen anderer Module.
+
+### Behoben
+
+- **Datenbank-Passwörter:** Vorlagen und Doku erzeugen Secrets mit `openssl rand -hex 32` – `/`, `+`
+  und `=` aus Base64 zerbrachen die Verbindungs-URLs; eine ungültige URL steht nicht mehr samt
+  Passwort im Log.
+- **Erste Plattformbetreiber:in ohne SMTP:** `pnpm platform:operator add … --create` zeigt das
+  Startpasswort einmalig im Terminal; geändert wird es im neuen Abschnitt „Passwort“ unter
+  `/plattform` (Betreiber:innen ohne Mitgliedschaft haben kein „Mein Konto“).
+- **Anmeldung:** „Kein aktiver Zugang“ nur noch, wenn wirklich keine Mitgliedschaft besteht; andere
+  Ablehnungen (z. B. falsche `APP_URL`) zeigen „Anmeldung nicht möglich“.
+- **KI-Assistent:** Das Modell erfährt die Rolle der fragenden Person (nie den Namen) und antwortet
+  Berater:innen nicht mehr wie einem Gründungsteam (Prompt `team-advisor` Version 3).
 
 ## [0.8.0] – 2026-11-29 – Session 8: Userverwaltung
 

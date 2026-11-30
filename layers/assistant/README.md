@@ -76,6 +76,23 @@ Bereiche heute: `readiness`, `tasks`, `ip` (Schutzrechte, Datenklasse `ip_confid
 Quellen für Kern und CRM meldet der Assistent selbst an (`builtin-sources.ts`), weil diese Layer unter
 ihm liegen; Tests rufen `registerBuiltinSources()` auf.
 
+## Durchsuchbare Quellen anderer Module (H16)
+
+Neben der Wissensdatenbank kann ein Modul Datensätze anbieten, die zu einer Frage passen – öffentliche
+Informationen (`knowledge`), keine Teamdaten:
+
+```ts
+// layers/<modul>/server/plugins/integrations.ts
+registerAiSearchSource({
+  id: '<modul>.<was>', moduleId: '<modul>', dataClass: 'knowledge',
+  search: (db, ctx, { question, teamId, limit }) => /* nur, was ctx selbst lesen darf */,
+})
+```
+
+Treffer werden wie Artikel nummeriert zitiert und unter der Antwort verlinkt (`href`: Pfad der
+Plattform oder externe Adresse, dann in neuem Tab). Erste Quelle: Förderprogramme aus `news`.
+Antworten vor H16 speicherten nur Artikel (`articleId`, `slug`); `toSourceDto` liest beide Formen.
+
 ## Team-Briefing (H7)
 
 Tab „KI-Briefing“ auf der Teamseite (`assistant.briefing.use`, nur Beratungsteam): Stand, offene Punkte

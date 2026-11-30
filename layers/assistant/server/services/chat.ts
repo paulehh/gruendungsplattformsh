@@ -18,6 +18,7 @@ import type {
   ConversationDto,
   SourceDto,
 } from '../../shared/types'
+import { toSourceDto } from '../../shared/types'
 import { aiConversation, aiMessage } from '../db/schema'
 import { ESCALATION_SUMMARY_LABELS, teamAdvisorPrompt } from '../prompts/team-advisor'
 import type { AiMessage, AiProvider } from '../providers/types'
@@ -25,11 +26,14 @@ import type { EmbeddingProvider } from '../providers/embeddings'
 import { runAi } from './ai'
 import { loadTeamContext } from './context-sources'
 import { embedQuery } from './embeddings'
+import { searchAiSources, sourceKey } from './search-sources'
 
 type MessageRow = typeof aiMessage.$inferSelect
 
 const HISTORY_LIMIT = 10
 const MAX_SOURCES = 4
+/** Hits per search source of another module (e.g. funding calls of the news). */
+const MAX_SEARCH_HITS = 3
 /** Retrieval hits below this relevance are noise for OR-combined queries. */
 const MIN_SOURCE_SCORE = 0.05
 
@@ -39,7 +43,7 @@ function toMessageDto(row: MessageRow): ChatMessageDto {
     id: row.id,
     role: row.role,
     content: row.content,
-    sources: row.sources,
+    sources: row.sources.map(toSourceDto),
     escalation:
       reason && (ESCALATION_REASONS as readonly string[]).includes(reason)
         ? {
@@ -210,16 +214,24 @@ export async function chat(
       title: hit.title,
       text: hit.excerpt,
     }))
+    const found = await searchAiSources(tx, ctx, {
+      question: input.message,
+      teamId,
+      limit: MAX_SEARCH_HITS,
+    })
     const teamContext = teamId ? await loadTeamContext(tx, ctx, teamId) : []
-    const slugs = new Map(hits.map((hit) => [hit.articleId, hit.slug]))
+    const links = new Map(
+      hits.map((hit) => [`knowledge_article:${hit.articleId}`, `/wissen/${hit.slug}`]),
+    )
+    for (const [key, href] of found.links) links.set(key, href)
     return {
       conversation,
       history,
       userMessage: userMessage!,
-      knowledge,
+      knowledge: [...knowledge, ...found.items],
       teamContext,
       teamId,
-      slugs,
+      links,
     }
   })
   options.onStart?.({
@@ -322,11 +334,11 @@ export async function chat(
   }
   const sources: SourceDto[] = sent
     .filter((item) => item.dataClass === 'knowledge')
-    .map((item) => ({
-      articleId: item.ref.id,
-      slug: prepared.slugs.get(item.ref.id) ?? '',
-      title: item.title,
-    }))
+    .map((item) => {
+      const key = sourceKey(item.ref)
+      const href = prepared.links.get(key) ?? ''
+      return { key, title: item.title, href, external: /^https?:\/\//.test(href) }
+    })
 
   // --- 4. Store the answer -----------------------------------------------------------------
   const assistantMessage = await withTenant(db, ctx.scope, async (tx) => {

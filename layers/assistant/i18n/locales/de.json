@@ -44,7 +44,8 @@
         "three": "Was fehlt uns für die nächste Stufe bei den Schutzrechten?"
       },
       "embeddingExternal": "Für die Suche in der Wissensdatenbank geht Ihre Frage außerdem an: {provider}.",
-      "pseudonymized": "Namen und Kontaktdaten aus Ihrer Organisation werden vorher durch Platzhalter ersetzt."
+      "pseudonymized": "Namen und Kontaktdaten aus Ihrer Organisation werden vorher durch Platzhalter ersetzt.",
+      "newTab": "(öffnet in neuem Tab)"
     },
     "provider": {
       "name": {

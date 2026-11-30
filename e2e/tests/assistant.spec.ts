@@ -118,6 +118,39 @@ test('founders see the answer while it is written and can stop it', async ({ pag
   await expect(log.getByText('Welche Finanzierungsformen gibt es für uns?')).toBeVisible()
 })
 
+test('the assistant cites funding calls from the news – founders only those of their team', async ({
+  page,
+}) => {
+  const ask = async (text: string) => {
+    await open(page, '/assistent')
+    await page.getByLabel('Ihre Frage').fill(text)
+    await page.getByRole('button', { name: 'Senden' }).click()
+    await expect(page.getByTestId('draft')).toBeHidden({ timeout: 20_000 })
+    return page.getByRole('log', { name: 'Verlauf der Unterhaltung' })
+  }
+  const question = 'Gibt es ein Stipendium oder einen Accelerator für unser Gründungsvorhaben?'
+
+  await signIn(page, ADVISOR)
+  let log = await ask(question)
+  const stipend = log.getByRole('link', { name: /Förderhinweis: Gründungsstipendium/ })
+  await expect(stipend).toBeVisible()
+  await expect(stipend).toHaveAttribute(
+    'href',
+    'https://foerderung.example/programme/gruendungsstipendium',
+  )
+  await expect(stipend).toHaveAttribute('target', '_blank')
+  await expect(log.getByRole('link', { name: /Förderhinweis: Accelerator/ })).toBeVisible()
+  await expectNoAxeViolations(page, 'assistant with funding calls')
+  await page.getByRole('button', { name: 'Abmelden', exact: true }).click()
+  await page.waitForURL('**/login')
+
+  // SolarSense got the stipend forwarded, not the accelerator.
+  await signIn(page, FOUNDER)
+  log = await ask(question)
+  await expect(log.getByRole('link', { name: /Förderhinweis: Gründungsstipendium/ })).toBeVisible()
+  await expect(log.getByRole('link', { name: /Förderhinweis: Accelerator/ })).toHaveCount(0)
+})
+
 async function openTeam(page: Page, name: string) {
   await open(page, '/teams')
   await page

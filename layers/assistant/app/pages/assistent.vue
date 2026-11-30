@@ -322,12 +322,21 @@ async function setConsent(
               <ol>
                 <li
                   v-for="source in message.sources"
-                  :key="source.articleId"
+                  :key="source.key"
                   class="kern-body kern-body--small"
                 >
-                  <NuxtLink :to="`/wissen/${source.slug}`" class="kern-link">{{
-                    source.title
-                  }}</NuxtLink>
+                  <a
+                    v-if="source.external"
+                    :href="source.href"
+                    class="kern-link"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {{ source.title }}
+                    <UiIcon name="open-in-new" size="sm" />
+                    <span class="kern-sr-only">{{ t('assistant.chat.newTab') }}</span>
+                  </a>
+                  <NuxtLink v-else :to="source.href" class="kern-link">{{ source.title }}</NuxtLink>
                 </li>
               </ol>
             </div>

@@ -207,7 +207,7 @@ describe('chat with retrieval and audit log', () => {
     const sent = provider.requests[0]!.messages.at(-1)!.content
     expect(sent).toContain('<fragende_person>Berater:in der Gründungsberatung</fragende_person>')
     expect(sent).not.toContain(advisor.user.name)
-    expect(await lastAudit()).toMatchObject({ promptId: 'team-advisor', promptVersion: 2 })
+    expect(await lastAudit()).toMatchObject({ promptId: 'team-advisor', promptVersion: 3 })
   })
 
   it('lets the team withdraw its opt-in – and only the team', async () => {
