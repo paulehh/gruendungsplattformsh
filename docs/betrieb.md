@@ -36,7 +36,9 @@ Für Server mit [Dokploy](https://dokploy.com) gibt es `docker-compose.dokploy.y
    **Compose Path** `./docker-compose.dokploy.yml`.
 2. **Environment:** Inhalt von `.env.production.example` einfügen und ausfüllen – **ohne**
    `COMPOSE_FILE`, `APP_DOMAIN`, `HTTP_PORT`, `HTTPS_PORT` (die braucht nur die Caddy-Variante).
-   `APP_URL` ist `https://<domain>`. Secrets mit `openssl rand -hex 32` erzeugen – **nicht** `-base64`: Die
+   `APP_URL` ist `https://<domain>` – genau die Adresse aus der Adresszeile des Browsers (ohne
+   Schrägstrich am Ende). Weicht sie ab, lehnt Better Auth jede Anmeldung ab („Anmeldung nicht
+   möglich“). Secrets mit `openssl rand -hex 32` erzeugen – **nicht** `-base64`: Die
    Datenbank-Passwörter stehen in Verbindungs-URLs, in denen `/`, `+` und `=` nicht funktionieren.
 3. **Domains:** Domain für den Service `app`, Container-Port **3000**, HTTPS an (Let's Encrypt).
    Der DNS-Eintrag der Domain zeigt auf den Server.
@@ -44,7 +46,7 @@ Für Server mit [Dokploy](https://dokploy.com) gibt es `docker-compose.dokploy.y
 5. **Erste Betreiber:in:** im Dokploy-Terminal des Containers `app` (öffnet in `/`, daher zuerst
    `cd /app`):
    `node_modules/.bin/tsx --tsconfig tsconfig.tools.json scripts/platform-operator.ts add <email> --create "<Name>"`
-   Das Skript zeigt einmalig ein Startpasswort – damit anmelden und es unter „Mein Konto“ sofort
+   Das Skript zeigt einmalig ein Startpasswort – damit anmelden und es unter `/plattform` (Abschnitt „Passwort“) sofort
    ändern (funktioniert auch ohne SMTP).
    – danach wie unten unter „Plattformbetrieb und erste Organisation“.
 
@@ -82,7 +84,7 @@ pnpm platform:operator remove person@hochschule.de
 ```
 
 Mit `--create` entsteht ein Konto mit zufälligem Startpasswort, das das Skript einmalig im Terminal
-zeigt (nicht in den Logs): Die Person meldet sich damit an, ändert es unter „Mein Konto“, richtet die Zwei-Faktor-Anmeldung ein (Pflicht) und legt unter
+zeigt (nicht in den Logs): Die Person meldet sich damit an, ändert es unter `/plattform` (Abschnitt „Passwort“), richtet die Zwei-Faktor-Anmeldung ein (Pflicht) und legt unter
 `/plattform` die erste Organisation an. Deren erste Administrator:in erhält eine Einladung per E-Mail.
 Jede Aktion steht im Plattformprotokoll und im Protokoll der Organisation.
 

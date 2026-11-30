@@ -23,7 +23,7 @@ const usage =
 const pool = createPool(adminUrl(), 1)
 const db = createDatabase(pool)
 
-/** A long random initial password; the person changes it under "Mein Konto". */
+/** A long random initial password; the person changes it on /plattform. */
 function randomPassword(): string {
   return randomBytes(24).toString('base64url')
 }
@@ -52,7 +52,7 @@ try {
         // to the application logs): without SMTP there is no other way in.
         console.log('Account created. Initial password (shown only now):')
         console.log(`  ${password}`)
-        console.log('Sign in with it and change it right away under "Mein Konto" (/konto).')
+        console.log('Sign in with it and change it right away on /plattform (section "Passwort").')
       }
       if (!person) throw new Error('No account with this e-mail address (use --create "<name>").')
       await db.transaction(async (tx) => {

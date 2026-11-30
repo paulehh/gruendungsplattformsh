@@ -45,6 +45,8 @@ test('a platform operator sets up 2FA and creates, renames and deletes an organi
 
   const table = page.getByRole('table', { name: /Organisationen der Plattform/ })
   await expect(table.getByRole('rowheader', { name: /Gründungszentrum Nordstadt/ })).toBeVisible()
+  // Operators have no "Mein Konto" (no membership): the password is changed here.
+  await expect(page.getByRole('button', { name: 'Passwort ändern' })).toBeVisible()
   await expectNoAxeViolations(page, 'platform')
 
   // Create

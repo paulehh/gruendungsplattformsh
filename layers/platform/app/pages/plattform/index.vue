@@ -274,4 +274,6 @@ function actionLabel(code: string): string {
     :has-password="operator.hasPassword"
     @changed="onTwoFactorChanged"
   />
+  <!-- Operators without membership cannot open /konto: change the password here. -->
+  <AccountPasswordCard v-if="operator" :has-password="operator.hasPassword" />
 </template>
