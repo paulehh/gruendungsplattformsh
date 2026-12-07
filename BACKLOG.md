@@ -61,6 +61,7 @@ Session 8 verschoben: I6 (SSO); neu I10 (2FA-Pflicht je Organisation) und I11 (O
 | B8  | Als Admin konfiguriere ich die Betreuungsphasen.                         | Anlegen, umbenennen, sortieren; Teams behalten ihre Phase                              | Next  | ✅     | S     |
 | B9  | Als Berater:in plane ich aus einer Gesprächsanfrage direkt einen Termin. | Termin mit Bezug zur Anfrage; Status „terminiert“                                      | Next  | ⬜     | S     |
 | B10 | Als Berater:in sehe ich Wochen- und Tagesansicht im Kalender.            | Umschaltbar; Tastaturbedienung                                                         | Later | ⬜     | M     |
+| B11 | Als Berater:in ordne ich Gründer:innen nachträglich einem Team zu.       | Teamseite: hinzufügen, Rolle ändern, herausnehmen; nur aktive Gründer:innen; Protokoll | Next  | ✅     | S     |
 
 ## C · Mini-CRM der Gründungsteams (Layer `leads`, aktiv seit Session 5)
 

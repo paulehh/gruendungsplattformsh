@@ -105,8 +105,31 @@
         "members": "Mitglieder",
         "noMembers": {
           "title": "Noch keine Mitglieder",
-          "text": "Gründer:innen werden über eine Einladung in der Nutzerverwaltung diesem Team zugeordnet."
+          "text": "Fügen Sie Gründer:innen Ihrer Organisation über „Person hinzufügen“ hinzu. Wer noch kein Konto hat, wird in der Nutzerverwaltung eingeladen."
         }
+      },
+      "members": {
+        "add": "Person hinzufügen",
+        "addTitle": "Person zum Team hinzufügen",
+        "editTitle": "Rolle im Team ändern",
+        "person": "Gründer:in",
+        "personHint": "Aktive Gründer:innen Ihrer Organisation, die noch nicht zu diesem Team gehören.",
+        "placeholder": "Bitte wählen",
+        "option": "{name} ({email})",
+        "optionWithTeams": "{name} ({email}) – schon in: {teams}",
+        "choose": "Bitte wählen Sie eine Person aus.",
+        "access": "Die Person sieht danach alle Daten dieses Teams, die für Gründer:innen freigegeben sind.",
+        "noCandidates": {
+          "title": "Keine weiteren Gründer:innen",
+          "text": "Alle aktiven Gründer:innen Ihrer Organisation gehören schon zu diesem Team. Neue Personen laden Admins in der Nutzerverwaltung ein."
+        },
+        "position": "Rolle im Team",
+        "positionHint": "Zum Beispiel „Geschäftsführung“ oder „Technik“.",
+        "added": "{name} gehört jetzt zum Team.",
+        "editPosition": "Rolle ändern",
+        "remove": "Aus dem Team nehmen",
+        "confirmRemove": "{name} aus dem Team {team} nehmen? Die Person sieht die Daten des Teams danach nicht mehr. Was sie geschrieben hat, bleibt erhalten.",
+        "removed": "{name} gehört nicht mehr zum Team."
       },
       "notes": {
         "hint": "Notizen sind intern: Nur das Beratungsteam kann sie lesen. Gründer:innen sehen sie nie.",
@@ -431,7 +454,10 @@
     "note_not_found": "Die Notiz wurde nicht gefunden.",
     "appointment_not_found": "Der Termin wurde nicht gefunden.",
     "consultation_not_found": "Die Gesprächsanfrage wurde nicht gefunden.",
-    "end_before_start": "Das Ende muss nach dem Beginn liegen."
+    "end_before_start": "Das Ende muss nach dem Beginn liegen.",
+    "founder_not_found": "Die ausgewählte Person gehört nicht zu den aktiven Gründer:innen Ihrer Organisation.",
+    "already_team_member": "Diese Person gehört bereits zum Team.",
+    "team_member_not_found": "Diese Person gehört nicht zum Team."
   },
   "audit": {
     "actions": {
@@ -439,6 +465,10 @@
         "calendar_feed": {
           "created": "Kalender-Link erstellt",
           "revoked": "Kalender-Link gelöscht"
+        },
+        "team_member": {
+          "added": "Person einem Team zugeordnet",
+          "removed": "Person aus einem Team genommen"
         }
       }
     }

@@ -91,6 +91,33 @@ export const teamMoveSchema = z.object({
   position: z.number().int().min(0),
 })
 
+/** Role of a person inside the team, e.g. "Technik". Empty means none. */
+const teamMemberPosition = z
+  .string()
+  .trim()
+  .max(80)
+  .nullish()
+  .transform((value) => value || null)
+
+/** Adds a founder of the organization to a team afterwards. */
+export const teamMemberAddSchema = z.object({
+  userId: z.uuid(),
+  position: teamMemberPosition,
+})
+export type TeamMemberAddInput = z.input<typeof teamMemberAddSchema>
+
+export const teamMemberUpdateSchema = z.object({ position: teamMemberPosition })
+export type TeamMemberUpdateInput = z.input<typeof teamMemberUpdateSchema>
+
+/** Active founder of the organization who is not yet in the team. */
+export interface CrmTeamMemberCandidate {
+  userId: string
+  name: string
+  email: string
+  /** Names of the teams the person already belongs to. */
+  teams: string[]
+}
+
 export interface CrmTeamRow {
   id: string
   name: string

@@ -19,6 +19,12 @@ Versionierung nach [SemVer](https://semver.org/lang/de/).
   laufender Frist, zitiert sie als „Förderhinweis“ mit Frist und verlinkt die Ausschreibung.
   Berater:innen finden alle, Gründer:innen nur die an ihr Team weitergeleiteten. Neuer
   Erweiterungspunkt `registerAiSearchSource` (assistant) für durchsuchbare Quellen anderer Module.
+- **Gründer:innen nachträglich einem Team zuordnen** (B11): Auf der Teamseite (Übersicht →
+  Mitglieder) fügen Admins und Berater:innen aktive Gründer:innen der Organisation hinzu, ändern
+  ihre Rolle im Team oder nehmen sie heraus. Bisher ging das nur über die Einladung – wer schon
+  Mitglied war, ließ sich keinem (weiteren) Team zuordnen. Zuordnen und Herausnehmen stehen im
+  Protokoll; die Rechte gelten sofort. Die Fehlermeldung „bereits Mitglied“ beim Einladen verweist
+  auf die Teamseite.
 
 ### Behoben
 

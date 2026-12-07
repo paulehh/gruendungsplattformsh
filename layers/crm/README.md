@@ -44,7 +44,8 @@ erDiagram
 | `crm.calendar.subscribe` (eigenes Kalender-Abo)     | ja    | ja         | nur für sich selbst            |
 | `crm.digest.read` (Wochenüberblick, E-Mail)         | ja    | ja         | –                              |
 
-Teams anlegen, bearbeiten und verschieben nutzt das Kern-Recht `core.team.manage`.
+Teams anlegen, bearbeiten und verschieben sowie Gründer:innen einem Team zuordnen nutzt das
+Kern-Recht `core.team.manage` (Admins und Beratung).
 
 ## API (`/api/crm`)
 
@@ -56,6 +57,9 @@ Teams anlegen, bearbeiten und verschieben nutzt das Kern-Recht `core.team.manage
 | `GET board`                                          | Phasen mit Teams in Board-Reihenfolge                                                       |
 | `GET meta`                                           | Phasen, Hochschulen, Berater:innen für Auswahlfelder                                        |
 | `GET/POST teams/:id/notes`, `DELETE notes/:id`       | Interne Notizen                                                                             |
+| `GET teams/:id/members/candidates`                   | Aktive Gründer:innen der Organisation, die noch nicht im Team sind, mit ihren Teams         |
+| `POST teams/:id/members`                             | Person nachträglich zuordnen: `{ userId, position? }`; protokolliert                        |
+| `PATCH/DELETE teams/:id/members/:userId`             | Rolle im Team ändern (`{ position }`) / Person aus dem Team nehmen (protokolliert)          |
 | `GET appointments`                                   | `from`, `to` (Kalendertage, inklusive), `teamId`, `limit`                                   |
 | `POST appointments`, `PATCH/DELETE appointments/:id` | Termine verwalten                                                                           |
 | `GET consultations`                                  | `status`, `pending=true`, `teamId`                                                          |
@@ -114,6 +118,8 @@ nur Zahlen und ein Link, keine Teamnamen. Leere Überblicke werden nicht verschi
   Board selbst ist `UiKanban` aus dem UI-Layer; `CrmKanban` liefert Spalten, Karteninhalt und Speichern.
 - `/teams/:id` – Reiter aus der Modul-Registry (`teamTabs`). Dieser Layer liefert Übersicht, Notizen
   und Termine; weitere Module hängen eigene Reiter an. Aktiver Reiter steht in der URL (`?tab=`).
+  In der Übersicht ordnet das Beratungsteam Gründer:innen der Organisation dem Team zu, ändert ihre
+  Rolle im Team oder nimmt sie heraus (`CrmTeamMemberDialog.vue`); die Rechte gelten sofort.
 - `/kalender` – eigene Monatsansicht als Tabelle (Montag zuerst) plus Liste; für Gründer:innen nur
   lesend. Monat steht in der URL (`?monat=2026-11`). Einträge anderer Module (Fristen) stehen als
   Links mit gestricheltem Rahmen in den Tagen und in einer eigenen Liste. Darunter das persönliche
@@ -139,6 +145,9 @@ eingegeben (`shared/calendar.ts`, Tagesfunktionen in `layers/core/shared/time.ts
   nach Fehler, Abmeldung.
 - `tests/integration/calendar-feed.test.ts` – Token nur als Hash, Erneuern und Löschen mit Protokoll,
   die Lookup-Policy zeigt genau eine Zeile, deaktivierte Mitgliedschaft, Inhalt je Rolle.
+- `tests/integration/team-members.test.ts` – nachträgliche Zuordnung: nur aktive Gründer:innen der
+  eigenen Organisation, Zugriff gilt sofort und endet mit dem Herausnehmen, Protokoll, Gründer:innen
+  dürfen nichts ändern, fremde Organisation → „nicht gefunden“.
 
 ## Offene Punkte
 
@@ -153,7 +162,6 @@ eingegeben (`shared/calendar.ts`, Tagesfunktionen in `layers/core/shared/time.ts
 - **Termine für alle Teams** (Veranstaltungen): ein Termin gehört bisher zu genau einem Team oder ist
   intern.
 - Kalender: Wochen- und Tagesansicht, Verschieben per Ziehen, Serientermine.
-- Teammitglieder im CRM zuordnen/entfernen (bisher nur über Einladungen in der Nutzerverwaltung).
 - Tabellenspalte „Readiness-Status“ – braucht einen Erweiterungspunkt, damit das CRM nicht vom
   Readiness-Modul abhängt.
 - Notizen bearbeiten, anpinnen und durchsuchen.

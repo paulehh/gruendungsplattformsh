@@ -282,7 +282,7 @@
     "member_not_found": "Das Mitglied wurde nicht gefunden.",
     "self_change": "Ihre eigene Rolle und Ihren eigenen Zugang können Sie nicht selbst ändern.",
     "last_admin": "Mindestens eine aktive Administrator:in muss erhalten bleiben.",
-    "already_member": "Diese Person ist bereits Mitglied Ihrer Organisation.",
+    "already_member": "Diese Person ist bereits Mitglied Ihrer Organisation. Einem Team ordnen Sie sie auf der Seite des Teams zu („Person hinzufügen“).",
     "team_only_for_founders": "Ein Gründungsteam kann nur Gründer:innen zugeordnet werden.",
     "invitation_not_found": "Die Einladung wurde nicht gefunden.",
     "invitation_already_accepted": "Die Einladung wurde bereits angenommen.",
