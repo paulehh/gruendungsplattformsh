@@ -131,6 +131,7 @@ erDiagram
   TEAM ||--o{ AI_TEAM_CONSENT : "Datenfreigabe"
   USER ||--o{ AI_CONVERSATION : "private Unterhaltung"
   AI_CONVERSATION ||--o{ AI_MESSAGE : enthält
+  AI_CONVERSATION ||--o{ AI_CONVERSATION_SHARE : "geteilt mit Team/Beratung"
   ORGANIZATION ||--o{ AI_AUDIT_LOG : protokolliert
   TEAM ||--o{ CANVAS_BOARD : hat
   CANVAS_BOARD ||--o{ CANVAS_VERSION : Versionen
@@ -218,7 +219,10 @@ typgeprüft ohne Migration in `layers/<modul>/server/db/schema.draft.ts`, mit ER
 4. Für Vorschläge und Übersichten zählt die Fremdbewertung; fehlt sie, die Selbstbewertung.
 5. KI-Empfehlungen werden nur mit mindestens einer Quelle aus der Wissensdatenbank übernommen.
 6. Eine Eskalation des Assistenten erzeugt je Unterhaltung und Grund höchstens eine Gesprächsanfrage.
-7. Unterhaltungen mit dem Assistenten sind privat – auch gegenüber Admins.
+7. Unterhaltungen mit dem Assistenten sind privat – auch gegenüber Admins –, bis die Person, die sie
+   führt, sie teilt: lesend mit dem eigenen Team oder dem Beratungsteam, nur wenn jede bisherige
+   Antwort allein auf Angaben beruht, die dieser Kreis ohnehin sehen darf. Solange geteilt ist, nutzt
+   der Assistent nur solche Angaben (ADR 0026).
 8. Das Canvas bearbeitet nur das Team selbst; das Beratungsteam liest und kommentiert. Kommentare als
    erledigt markieren dürfen beide Seiten, löschen nur das Beratungsteam.
 9. Eine Wiederherstellung überschreibt nichts unwiederbringlich: der vorherige Stand wird vorher als

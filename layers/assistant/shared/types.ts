@@ -5,6 +5,7 @@ import type {
   EmbeddingChoice,
   EmbeddingProviderId,
   ProviderId,
+  ShareAudience,
 } from './data-policy'
 import {
   CONSENT_AREAS,
@@ -12,6 +13,7 @@ import {
   EMBEDDING_OFF,
   EMBEDDING_PROVIDER_IDS,
   PROVIDER_IDS,
+  SHARE_AUDIENCES,
 } from './data-policy'
 import type { EscalationReason } from './escalation'
 
@@ -58,6 +60,8 @@ export interface ChatMessageDto {
   blockedClasses: DataClass[]
   /** `cancelled`: stopped by the user (partial text); `refused`: the model declined. */
   status: 'complete' | 'cancelled' | 'refused'
+  /** The conversation was shared: data the recipients may not see was left out (H18). */
+  limitedByShare: boolean
   createdAt: string
 }
 
@@ -90,7 +94,31 @@ export interface ConversationDto {
   title: string
   teamId: string | null
   updatedAt: string
+  /** With whom the owner shares the conversation (H18). */
+  sharedWith: ShareAudience[]
 }
+
+/** A conversation someone else shares with the viewer – read only (H18). */
+export interface SharedConversationDto extends ConversationDto {
+  ownerName: string
+  teamName: string | null
+}
+
+export interface ConversationDetailDto {
+  conversation: ConversationDto & { teamName: string | null }
+  messages: ChatMessageDto[]
+  /** Set when the viewer is not the owner: the conversation is shared with them, read only. */
+  owner: { name: string } | null
+  /**
+   * Owner only: audiences the conversation can be shared with now – every
+   * answer so far used only data they may see (ADR 0026).
+   */
+  shareable: ShareAudience[]
+}
+
+export const shareUpdateSchema = z.object({
+  audiences: z.array(z.enum(SHARE_AUDIENCES)).max(SHARE_AUDIENCES.length),
+})
 
 export const chatRequestSchema = z.object({
   conversationId: z.uuid().nullable().default(null),

@@ -98,6 +98,13 @@ export const aiMessageRole = pgEnum('ai_message_role', ['user', 'assistant'])
 export interface AiMessageMeta {
   escalation?: { reason: string; requestId: string | null }
   blockedClasses?: string[]
+  /**
+   * Who besides the owner may see all data the answer used (H18): `team`
+   * and/or `advisory`. Missing on answers stored before H18.
+   */
+  visibleTo?: string[]
+  /** Data was left out because the conversation is shared (H18). */
+  limitedByShare?: boolean
   /** The user stopped the answer; `content` holds what was written until then. */
   cancelled?: boolean
   /** The model declined to answer. */
@@ -121,6 +128,33 @@ export const aiMessage = pgTable(
   (t) => [
     index('ai_message_conversation_idx').on(t.conversationId, t.createdAt),
     tenantIsolation('ai_message', t.organizationId),
+  ],
+)
+
+export const aiShareAudience = pgEnum('ai_share_audience', ['team', 'advisory'])
+
+/**
+ * A conversation shared read-only (H18, ADR 0026): with the founding team it
+ * is about (`team_id` = the conversation's team) or with the advisory team.
+ * The share belongs to the conversation, not to a state of it – later
+ * messages are shared too. Only the owner of the conversation shares.
+ */
+export const aiConversationShare = pgTable(
+  'ai_conversation_share',
+  {
+    id: id(),
+    organizationId: organizationRef(),
+    conversationId: uuid('conversation_id')
+      .notNull()
+      .references(() => aiConversation.id, { onDelete: 'cascade' }),
+    audience: aiShareAudience('audience').notNull(),
+    teamId: uuid('team_id').references(() => team.id, { onDelete: 'cascade' }),
+    createdAt: createdAt(),
+  },
+  (t) => [
+    uniqueIndex('ai_conversation_share_unique').on(t.conversationId, t.audience),
+    index('ai_conversation_share_team_idx').on(t.teamId),
+    tenantIsolation('ai_conversation_share', t.organizationId),
   ],
 )
 

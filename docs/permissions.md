@@ -45,14 +45,15 @@ Modul `admin`, immer aktiv.
 
 Modul `assistant`, je Organisation abschaltbar.
 
-| Aktion                      | Bedeutung                                                                                              | Admin              | Berater:in         | Gründer:in         |
-| --------------------------- | ------------------------------------------------------------------------------------------------------ | ------------------ | ------------------ | ------------------ |
-| `assistant.chat.use`        | KI-Assistenten nutzen (eigene Unterhaltungen; Kontext nur im Rahmen der eigenen Rechte)                | ganze Organisation | ganze Organisation | ganze Organisation |
-| `assistant.consent.read`    | Datenfreigabe eines Teams für den Assistenten einsehen                                                 | ganze Organisation | ganze Organisation | eigenes Team       |
-| `assistant.consent.manage`  | Datenfreigabe des eigenen Teams für den Assistenten festlegen (Opt-in)                                 | –                  | –                  | eigenes Team       |
-| `assistant.settings.manage` | KI-Provider und Datenklassen-Matrix der Organisation festlegen                                         | ganze Organisation | –                  | –                  |
-| `assistant.audit.read`      | KI-Audit-Log einsehen                                                                                  | ganze Organisation | –                  | –                  |
-| `assistant.briefing.use`    | KI-Briefing zu einem Team erstellen (Stand und Gesprächsvorbereitung; nur vom Team freigegebene Daten) | ganze Organisation | ganze Organisation | –                  |
+| Aktion                         | Bedeutung                                                                                                                                               | Admin              | Berater:in         | Gründer:in         |
+| ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------ | ------------------ | ------------------ |
+| `assistant.chat.use`           | KI-Assistenten nutzen (eigene Unterhaltungen, dazu lesend die mit einem geteilten; Kontext nur im Rahmen der eigenen Rechte)                            | ganze Organisation | ganze Organisation | ganze Organisation |
+| `assistant.conversation.share` | Eigene Unterhaltungen lesend teilen – mit dem eigenen bzw. betreuten Team oder dem Beratungsteam, nur wenn alle verwendeten Daten für sie sichtbar sind | ganze Organisation | ganze Organisation | ganze Organisation |
+| `assistant.consent.read`       | Datenfreigabe eines Teams für den Assistenten einsehen                                                                                                  | ganze Organisation | ganze Organisation | eigenes Team       |
+| `assistant.consent.manage`     | Datenfreigabe des eigenen Teams für den Assistenten festlegen (Opt-in)                                                                                  | –                  | –                  | eigenes Team       |
+| `assistant.settings.manage`    | KI-Provider und Datenklassen-Matrix der Organisation festlegen                                                                                          | ganze Organisation | –                  | –                  |
+| `assistant.audit.read`         | KI-Audit-Log einsehen                                                                                                                                   | ganze Organisation | –                  | –                  |
+| `assistant.briefing.use`       | KI-Briefing zu einem Team erstellen (Stand und Gesprächsvorbereitung; nur vom Team freigegebene Daten)                                                  | ganze Organisation | ganze Organisation | –                  |
 
 ### Sicherungen
 

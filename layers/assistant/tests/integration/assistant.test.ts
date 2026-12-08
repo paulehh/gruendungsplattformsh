@@ -103,6 +103,7 @@ beforeAll(async () => {
     moduleId: 'core',
     area: 'tasks',
     dataClass: 'team_internal',
+    visibleTo: ['team', 'advisory'],
     async load(db, ctx, teamId) {
       const tasks = await listTasks(db, ctx, { teamId, open: true })
       return tasks.map((entry) => ({

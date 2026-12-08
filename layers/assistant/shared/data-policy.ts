@@ -28,6 +28,13 @@ export type DataClass = (typeof DATA_CLASSES)[number]
 export const CONSENT_AREAS = ['readiness', 'tasks', 'ip', 'advisory'] as const
 export type ConsentArea = (typeof CONSENT_AREAS)[number]
 
+/**
+ * Who a conversation can be shared with (H18, ADR 0026): the founding team the
+ * conversation is about, or the advisory team (advisors and admins).
+ */
+export const SHARE_AUDIENCES = ['team', 'advisory'] as const
+export type ShareAudience = (typeof SHARE_AUDIENCES)[number]
+
 /** The closed list of permitted providers (ADR 0015) plus the demo model. */
 export const PROVIDER_IDS = ['mock', 'local', 'mistral', 'anthropic'] as const
 export type ProviderId = (typeof PROVIDER_IDS)[number]
@@ -57,6 +64,35 @@ export interface ContextItem {
   ref: { type: string; id: string }
   title: string
   text: string
+  /**
+   * Who besides the asker may see the record (H18): the team of the
+   * conversation and/or the advisory team. Missing means nobody else – such
+   * an item keeps a conversation from being shared.
+   */
+  visibleTo?: readonly ShareAudience[]
+}
+
+/** Both audiences: data the team and the advisory team may see. */
+export const EVERYONE: readonly ShareAudience[] = SHARE_AUDIENCES
+export const ADVISORY_ONLY: readonly ShareAudience[] = ['advisory']
+
+/** Whether every audience may see the item. */
+export function visibleToAll(item: ContextItem, audiences: readonly ShareAudience[]): boolean {
+  return audiences.every((audience) => item.visibleTo?.includes(audience) ?? false)
+}
+
+/** Audiences that may see all of the items – both when there are none. */
+export function commonAudiences(items: readonly ContextItem[]): ShareAudience[] {
+  return SHARE_AUDIENCES.filter((audience) => items.every((item) => visibleToAll(item, [audience])))
+}
+
+/**
+ * Audiences that may see an answer stored before H18, which did not record
+ * them: founders only ever saw data of their own team and the published
+ * knowledge base; the advisory team may have used internal notes.
+ */
+export function legacyAudiences(ownerRole: Role): ShareAudience[] {
+  return ownerRole === 'founder' ? [...SHARE_AUDIENCES] : [...ADVISORY_ONLY]
 }
 
 export type DataMatrix = Record<DataClass, boolean>

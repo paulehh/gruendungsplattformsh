@@ -87,6 +87,8 @@ export const ipAiContextSource: AiContextSource = {
   moduleId: 'ip',
   area: 'ip',
   dataClass: 'ip_confidential',
+  // Rights and deadlines are seen by the team and the advisory team alike.
+  visibleTo: ['team', 'advisory'],
   async load(db, ctx, teamId) {
     if (!ctx.can('ip.right.read', { teamId })) return []
     const { rights } = await listTeamRights(db, ctx, teamId)

@@ -51,6 +51,45 @@
         "writing": "Schreibt …"
       }
     },
+    "share": {
+      "button": "Teilen",
+      "title": "Unterhaltung teilen",
+      "lead": "Wer die Unterhaltung lesen darf, sieht alle Fragen und Antworten – auch die, die später dazukommen. Weiterschreiben kannst nur du. Die Freigabe kannst du jederzeit zurücknehmen.",
+      "legend": "Teilen mit",
+      "team": {
+        "label": "Meinem Team „{team}“",
+        "labelAdvisory": "Dem Team „{team}“",
+        "hint": "Alle Mitglieder des Teams können die Unterhaltung lesen.",
+        "noTeam": "Nicht möglich: Die Unterhaltung bezieht sich auf kein Gründungsteam.",
+        "notShareable": "Nicht möglich: Eine Antwort verwendet Angaben, die das Team nicht sehen darf – zum Beispiel interne Notizen der Beratung."
+      },
+      "advisory": {
+        "label": "Dem Beratungsteam",
+        "hint": "Alle Berater:innen und Admins deiner Organisation können die Unterhaltung lesen.",
+        "hintAdvisory": "Alle Kolleg:innen im Beratungsteam deiner Organisation können die Unterhaltung lesen.",
+        "notShareable": "Nicht möglich: Eine Antwort verwendet Angaben, die das Beratungsteam nicht sehen darf."
+      },
+      "limits": "Solange die Unterhaltung geteilt ist, verwendet der Assistent für neue Antworten nur Angaben, die alle Empfänger:innen sehen dürfen.",
+      "saved": "Die Freigabe ist gespeichert.",
+      "revoked": "Die Unterhaltung ist nicht mehr geteilt.",
+      "shared": "geteilt",
+      "sharedWithMe": "Mit dir geteilt",
+      "noneSharedWithMe": "Noch keine. Teilt jemand eine Unterhaltung mit dir oder deinem Team, steht sie hier.",
+      "from": "von {name}",
+      "fromWithTeam": "von {name} · {team}",
+      "readOnly": {
+        "title": "Geteilt von {name}",
+        "text": "Du kannst diese Unterhaltung nur lesen. Fragen stellt {name}; neue Antworten siehst du, wenn du sie wieder öffnest."
+      },
+      "status": {
+        "private": "Nur für dich sichtbar.",
+        "sharedWith": "Geteilt mit: {audiences}.",
+        "team": "Team „{team}“",
+        "advisory": "Beratungsteam",
+        "limited": "Der Assistent verwendet hier nur Angaben, die alle sehen dürfen, mit denen du die Unterhaltung teilst."
+      },
+      "limitedAnswer": "Einige Angaben hat der Assistent weggelassen, weil die Unterhaltung geteilt ist."
+    },
     "provider": {
       "name": {
         "mock": "Demo-Modell (ohne KI)",
@@ -234,8 +273,13 @@
         "startedAt": "Begonnen am",
         "lastActivity": "Letzte Nachricht am",
         "messages": "Nachrichten",
+        "sharedWith": "Geteilt mit",
+        "audience": {
+          "team": "Gründungsteam",
+          "advisory": "Beratungsteam"
+        },
         "contents": "Inhalte",
-        "contentsValue": "Privat: nur für dich im KI-Assistenten einsehbar"
+        "contentsValue": "Nur im KI-Assistenten einsehbar – für dich und für die, mit denen du das Gespräch teilst"
       },
       "requests": {
         "title": "KI-Anfragen (Protokoll ohne Inhalte)",
@@ -283,12 +327,17 @@
         },
         "settings": {
           "updated": "KI-Einstellungen geändert"
+        },
+        "conversation": {
+          "shared": "KI-Unterhaltung geteilt",
+          "unshared": "Freigabe einer KI-Unterhaltung zurückgenommen"
         }
       }
     }
   },
   "errors": {
     "conversation_not_found": "Die Unterhaltung wurde nicht gefunden.",
+    "conversation_not_shareable": "So lässt sich die Unterhaltung nicht teilen: Eine Antwort verwendet Angaben, die die Empfänger:innen nicht sehen dürfen.",
     "ai_unavailable": "Das KI-Modell ist gerade nicht erreichbar. Bitte versuche es später erneut.",
     "ai_misconfigured": "Das KI-Modell ist nicht korrekt eingerichtet. Bitte informiere die Administrator:innen.",
     "ai_rate_limited": "Das KI-Modell ist gerade ausgelastet. Bitte versuche es in einer Minute erneut.",

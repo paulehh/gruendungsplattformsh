@@ -2,6 +2,7 @@ import { and, asc, desc, eq, gte, lte, sql } from 'drizzle-orm'
 import type { SQL } from 'drizzle-orm'
 import type { Tx } from '../../../core/server/db/client'
 import type { RequestContext } from '../../../core/server/services/context'
+import type { ArticleAudience } from '../../shared/schemas'
 import { HIGHLIGHT_END, HIGHLIGHT_START } from '../../shared/schemas'
 import { questionToOrQuery } from '../../shared/search-terms'
 import { markdownToPlain, stripHighlight } from '../../shared/text'
@@ -33,6 +34,8 @@ export interface KnowledgeHit {
   /** Relevance, higher is better. Only comparable within one result list. */
   score: number
   categoryName: string | null
+  /** `advisors`: the article is meant for the advisory team only. */
+  audience: ArticleAudience
   /** How the hit was found: matching words, similar meaning (vectors) or both. */
   match: 'text' | 'meaning' | 'both'
 }
@@ -77,6 +80,7 @@ export async function searchKnowledge(
       summary: knowledgeArticle.summary,
       body: knowledgeArticle.body,
       categoryName: knowledgeCategory.name,
+      audience: knowledgeArticle.audience,
       score,
       headline: sql<string>`ts_headline('german', ${knowledgeArticle.summary} || ' ' || ${knowledgeArticle.body}, ${tsQuery}, ${HEADLINE_OPTIONS})`,
     })
@@ -101,6 +105,7 @@ export interface SemanticHit {
   title: string
   summary: string
   categoryName: string | null
+  audience: ArticleAudience
   /** Best matching chunk of the article. */
   content: string
   /** Cosine similarity of that chunk, -1…1. */
@@ -132,6 +137,7 @@ export async function semanticArticles(
       title: knowledgeArticle.title,
       summary: knowledgeArticle.summary,
       categoryName: knowledgeCategory.name,
+      audience: knowledgeArticle.audience,
     })
     .from(knowledgeChunk)
     .innerJoin(knowledgeArticle, eq(knowledgeArticle.id, knowledgeChunk.articleId))
@@ -195,6 +201,7 @@ export function fuseRankings(
         title: hit.title,
         summary: hit.summary,
         categoryName: hit.categoryName,
+        audience: hit.audience,
         excerpt: hit.content,
         match: 'meaning',
         score,
@@ -267,6 +274,7 @@ async function retrieveLexical(
       title: knowledgeArticle.title,
       summary: knowledgeArticle.summary,
       categoryName: knowledgeCategory.name,
+      audience: knowledgeArticle.audience,
     })
     .from(knowledgeChunk)
     .innerJoin(knowledgeArticle, eq(knowledgeArticle.id, knowledgeChunk.articleId))
@@ -316,6 +324,7 @@ export async function findArticlesForReadiness(
       summary: knowledgeArticle.summary,
       body: knowledgeArticle.body,
       categoryName: knowledgeCategory.name,
+      audience: knowledgeArticle.audience,
       span,
     })
     .from(knowledgeArticleLink)

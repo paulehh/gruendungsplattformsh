@@ -3,6 +3,7 @@ import { addDays, todayKey, zonedDayKey } from '#layers/core/shared/time'
 import { listAppointments } from '#layers/crm/server/services/appointments'
 import { listConsultations } from '#layers/crm/server/services/consultations'
 import { listNotes } from '#layers/crm/server/services/notes'
+import { ADVISORY_ONLY, EVERYONE } from '../../shared/data-policy'
 import { ESCALATION_SUMMARY_LABELS } from '../prompts/team-advisor'
 import type { AiContextSource } from './context-sources'
 import { registerAiContextSource } from './context-sources'
@@ -40,10 +41,13 @@ export const BUILTIN_SOURCES: AiContextSource[] = [
     moduleId: 'core',
     area: 'tasks',
     dataClass: 'team_internal',
+    visibleTo: EVERYONE,
     async load(db, ctx, teamId) {
       const tasks = await listTasks(db, ctx, { teamId, open: true })
       return tasks.slice(0, 8).map((task) => ({
         ref: { type: 'task', id: task.id },
+        // Tasks of the advisory team are not shown to the founding team.
+        visibleTo: task.audience === 'team' ? EVERYONE : ADVISORY_ONLY,
         title: task.kind === 'milestone' ? 'Offener Meilenstein' : 'Offene Aufgabe',
         text: task.dueDate ? `${task.title} (fällig ${task.dueDate})` : task.title,
       }))
@@ -55,6 +59,7 @@ export const BUILTIN_SOURCES: AiContextSource[] = [
     moduleId: 'crm',
     area: 'advisory',
     dataClass: 'personal',
+    visibleTo: ADVISORY_ONLY,
     async load(db, ctx, teamId) {
       if (!ctx.can('crm.note.read', { teamId })) return []
       const notes = await listNotes(db, ctx, teamId)
@@ -70,6 +75,8 @@ export const BUILTIN_SOURCES: AiContextSource[] = [
     moduleId: 'crm',
     area: 'advisory',
     dataClass: 'personal',
+    // Founders see the requests of their own team (`crm.consultation.read`).
+    visibleTo: EVERYONE,
     async load(db, ctx, teamId) {
       if (!ctx.can('crm.consultation.read', { teamId })) return []
       const requests = await listConsultations(db, ctx, { teamId, pending: true })
@@ -85,6 +92,7 @@ export const BUILTIN_SOURCES: AiContextSource[] = [
     moduleId: 'crm',
     area: 'advisory',
     dataClass: 'team_internal',
+    visibleTo: EVERYONE,
     async load(db, ctx, teamId) {
       if (!ctx.can('crm.appointment.read', { teamId })) return []
       const today = todayKey()
@@ -105,6 +113,8 @@ export const BUILTIN_SOURCES: AiContextSource[] = [
         ...upcoming.map((entry) => ({ entry, when: 'Nächster' })),
       ].map(({ entry, when }) => ({
         ref: { type: 'crm_appointment', id: entry.id },
+        // Internal appointments are not released to the founding team.
+        visibleTo: entry.visibleToTeam ? EVERYONE : ADVISORY_ONLY,
         title: `${when} ${KIND[entry.kind]}`,
         text: `${entry.title} am ${zonedDayKey(entry.startsAt)}`,
       }))

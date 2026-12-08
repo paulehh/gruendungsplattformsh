@@ -10,6 +10,7 @@ const lexical = (id: string): KnowledgeHit => ({
   excerpt: `Wörter ${id}`,
   score: 0.5,
   categoryName: null,
+  audience: 'all',
   match: 'text',
 })
 const semantic = (id: string): SemanticHit => ({
@@ -18,6 +19,7 @@ const semantic = (id: string): SemanticHit => ({
   title: `Artikel ${id}`,
   summary: '',
   categoryName: null,
+  audience: 'all',
   content: `Bedeutung ${id}`,
   similarity: 0.8,
 })

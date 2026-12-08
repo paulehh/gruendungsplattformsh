@@ -1,11 +1,13 @@
 <script setup lang="ts">
-import type { ConsentArea } from '#layers/assistant/shared/data-policy'
+import type { ConsentArea, ShareAudience } from '#layers/assistant/shared/data-policy'
 import { CONSENT_AREAS, DATA_CLASSES } from '#layers/assistant/shared/data-policy'
 import { readSse } from '#layers/assistant/shared/sse'
 import type {
   AssistantStatusDto,
   ChatMessageDto,
+  ConversationDetailDto,
   ConversationDto,
+  SharedConversationDto,
 } from '#layers/assistant/shared/types'
 
 definePageMeta({ module: 'assistant', access: 'assistant.chat.use' })
@@ -23,6 +25,10 @@ const { data: conversations, refresh: refreshConversations } = await useFetch<Co
   '/api/assistant/conversations',
   { default: () => [] },
 )
+const { data: sharedConversations } = await useFetch<SharedConversationDto[]>(
+  '/api/assistant/conversations/shared',
+  { default: () => [] },
+)
 const { data: teams } = await useFetch<Array<{ id: string; name: string }>>('/api/teams', {
   default: () => [],
   immediate: isAdvisoryTeam.value,
@@ -30,6 +36,13 @@ const { data: teams } = await useFetch<Array<{ id: string; name: string }>>('/ap
 
 const conversationId = ref<string | null>(null)
 const messages = ref<ChatMessageDto[]>([])
+/** Set when the open conversation is someone else's, shared with the viewer (read only). */
+const owner = ref<{ name: string } | null>(null)
+const sharedWith = ref<ShareAudience[]>([])
+const shareable = ref<ShareAudience[]>([])
+const conversationTeamName = ref<string | null>(null)
+const shareOpen = ref(false)
+const readOnly = computed(() => owner.value !== null)
 const input = ref('')
 const teamId = ref('')
 const pending = ref(false)
@@ -69,22 +82,65 @@ const examples = computed(() => [
 function startNew() {
   conversationId.value = null
   messages.value = []
+  owner.value = null
+  sharedWith.value = []
+  shareable.value = []
+  conversationTeamName.value = null
   failure.value = null
+}
+
+async function load(id: string): Promise<ConversationDetailDto> {
+  return await $fetch<ConversationDetailDto>(`/api/assistant/conversations/${id}`)
 }
 
 async function open(id: string) {
   try {
-    const loaded = await $fetch<{ conversation: ConversationDto; messages: ChatMessageDto[] }>(
-      `/api/assistant/conversations/${id}`,
-    )
+    const loaded = await load(id)
     conversationId.value = id
     messages.value = loaded.messages
     teamId.value = loaded.conversation.teamId ?? ''
+    owner.value = loaded.owner
+    sharedWith.value = loaded.conversation.sharedWith
+    shareable.value = loaded.shareable
+    conversationTeamName.value = loaded.conversation.teamName
     failure.value = null
   } catch (error) {
     toast.error(apiError(error))
   }
 }
+
+/** Opens the share dialog with what can be shared after the latest answer. */
+async function openShare() {
+  if (!conversationId.value) return
+  try {
+    const loaded = await load(conversationId.value)
+    sharedWith.value = loaded.conversation.sharedWith
+    shareable.value = loaded.shareable
+    conversationTeamName.value = loaded.conversation.teamName
+    shareOpen.value = true
+  } catch (error) {
+    toast.error(apiError(error))
+  }
+}
+
+async function onShared(audiences: ShareAudience[]) {
+  sharedWith.value = audiences
+  await refreshConversations()
+}
+
+const audienceNames = (audiences: readonly ShareAudience[], teamName: string | null) =>
+  audiences
+    .map((audience) =>
+      audience === 'team'
+        ? t('assistant.share.status.team', { team: teamName ?? '' })
+        : t('assistant.share.status.advisory'),
+    )
+    .join(', ')
+
+const author = (message: ChatMessageDto) =>
+  message.role === 'user' && owner.value
+    ? owner.value.name
+    : t(`assistant.chat.author.${message.role}`)
 
 /** Same shape as an API error from `$fetch`, so `useApiError` can translate it. */
 const codeError = (code: string, statusCode?: number) => ({ statusCode, data: { data: { code } } })
@@ -156,6 +212,7 @@ async function send() {
             escalation: null,
             blockedClasses: [],
             status: 'cancelled',
+            limitedByShare: false,
             createdAt: new Date().toISOString(),
           },
         ]
@@ -245,15 +302,73 @@ async function setConsent(
             @click="open(conversation.id)"
           >
             <span>{{ conversation.title }}</span>
-            <span class="kern-body kern-body--small ui-muted">{{
-              format.date(conversation.updatedAt)
-            }}</span>
+            <span class="kern-body kern-body--small ui-muted">
+              {{ format.date(conversation.updatedAt) }}
+              <template v-if="conversation.sharedWith.length">
+                · <UiIcon name="group" size="sm" /> {{ t('assistant.share.shared') }}
+              </template>
+            </span>
+          </button>
+        </li>
+      </ul>
+
+      <h2 class="kern-label">{{ t('assistant.share.sharedWithMe') }}</h2>
+      <p v-if="sharedConversations.length === 0" class="kern-body kern-body--small ui-muted">
+        {{ t('assistant.share.noneSharedWithMe') }}
+      </p>
+      <ul v-else class="ui-plain-list as-side__list">
+        <li v-for="conversation in sharedConversations" :key="conversation.id">
+          <button
+            type="button"
+            class="as-side__item"
+            :aria-current="conversation.id === conversationId ? 'true' : undefined"
+            @click="open(conversation.id)"
+          >
+            <span>{{ conversation.title }}</span>
+            <span class="kern-body kern-body--small ui-muted">
+              {{
+                conversation.teamName
+                  ? t('assistant.share.fromWithTeam', {
+                      name: conversation.ownerName,
+                      team: conversation.teamName,
+                    })
+                  : t('assistant.share.from', { name: conversation.ownerName })
+              }}
+              · {{ format.date(conversation.updatedAt) }}
+            </span>
           </button>
         </li>
       </ul>
     </aside>
 
     <section class="as-main" :aria-label="t('assistant.chat.current')">
+      <UiAlert
+        v-if="owner"
+        variant="info"
+        :title="t('assistant.share.readOnly.title', { name: owner.name })"
+      >
+        <p class="kern-body">{{ t('assistant.share.readOnly.text', { name: owner.name }) }}</p>
+      </UiAlert>
+
+      <div v-else-if="conversationId && messages.length" class="as-share">
+        <p class="kern-body kern-body--small">
+          <UiIcon :name="sharedWith.length ? 'group' : 'lock'" size="sm" />
+          {{
+            sharedWith.length
+              ? t('assistant.share.status.sharedWith', {
+                  audiences: audienceNames(sharedWith, conversationTeamName),
+                })
+              : t('assistant.share.status.private')
+          }}
+        </p>
+        <UiButton variant="secondary" size="small" icon="share" @click="openShare">{{
+          t('assistant.share.button')
+        }}</UiButton>
+        <p v-if="sharedWith.length" class="kern-body kern-body--small ui-muted as-share__hint">
+          {{ t('assistant.share.status.limited') }}
+        </p>
+      </div>
+
       <UiSelect
         v-if="isAdvisoryTeam && !conversationId"
         v-model="teamId"
@@ -296,7 +411,7 @@ async function setConsent(
                 :name="message.role === 'user' ? 'account-circle' : 'auto-awesome'"
                 size="sm"
               />
-              {{ t(`assistant.chat.author.${message.role}`) }}
+              {{ author(message) }}
             </p>
             <p v-if="message.role === 'user'" class="kern-body as-message__text">
               {{ message.content }}
@@ -358,6 +473,9 @@ async function setConsent(
                   .join(', ')
               }}.
             </p>
+            <p v-if="message.limitedByShare" class="kern-body kern-body--small ui-muted">
+              {{ t('assistant.share.limitedAnswer') }}
+            </p>
           </li>
         </ol>
       </div>
@@ -380,7 +498,7 @@ async function setConsent(
 
       <UiAlert v-if="failure" variant="danger" :title="failure" live="alert" />
 
-      <form class="as-form" novalidate @submit.prevent="send">
+      <form v-if="!readOnly" class="as-form" novalidate @submit.prevent="send">
         <UiTextarea
           v-model="input"
           :label="t('assistant.chat.input')"
@@ -400,6 +518,16 @@ async function setConsent(
       </form>
     </section>
   </div>
+
+  <AssistantShareDialog
+    v-if="conversationId && !readOnly"
+    v-model:open="shareOpen"
+    :conversation-id="conversationId"
+    :team-name="conversationTeamName"
+    :shared-with="sharedWith"
+    :shareable="shareable"
+    @saved="onShared"
+  />
 
   <UiCard
     v-if="status && status.teams.length"

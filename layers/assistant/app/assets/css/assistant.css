@@ -165,3 +165,17 @@
 .as-briefing p {
   margin: 0;
 }
+/* H18: share status of an own conversation – text, button and hint wrap on narrow screens. */
+.as-share {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--kern-metric-space-small);
+}
+.as-share > p {
+  margin: 0;
+}
+.as-share__hint {
+  flex-basis: 100%;
+}

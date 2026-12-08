@@ -28,6 +28,7 @@ jeden KI-Aufruf der Plattform.
 | Chat als Stream (Server-Sent Events, Abbruch)                     | `server/api/assistant/chat/stream.post.ts`, Parser `shared/sse.ts`            |
 | Team-Briefing für das Beratungsteam (H7)                          | `server/services/briefing.ts`, Tab `AssistantBriefingTab`                     |
 | Eigene Kontextquellen (Aufgaben, CRM)                             | `server/services/builtin-sources.ts`                                          |
+| Geteilte Unterhaltungen (H18, ADR 0026)                           | `server/services/conversation-shares.ts`, `AssistantShareDialog`              |
 | Pseudonymisierung vor externen Aufrufen (H10)                     | `shared/pseudonym.ts`, Personen aus `server/services/pseudonyms.ts`           |
 | Einstellungen, Opt-in, Audit-Liste                                | `server/services/settings.ts`                                                 |
 | Prompts (versioniert)                                             | `server/prompts/`                                                             |
@@ -66,9 +67,13 @@ damit das Streaming sichtbar ist. `POST /api/assistant/chat` antwortet weiterhin
 // layers/<modul>/server/plugins/ai-context.ts
 registerAiContextSource({
   id: '<modul>.<was>', moduleId: '<modul>', area: '<bereich>', dataClass: '<klasse>',
+  visibleTo: ['team', 'advisory'], // oder ['advisory'] für Interna der Beratung
   load: (db, ctx, teamId) => /* über die eigenen Services mit ctx laden */,
 })
 ```
+
+`visibleTo` sagt, wer die Angaben ohnehin sehen darf; eine Angabe kann es überschreiben (z. B. eine
+Aufgabe nur für die Beratung). Davon hängt ab, mit wem sich eine Unterhaltung teilen lässt (H18).
 
 Ein neuer Bereich braucht einen Eintrag in `CONSENT_AREAS` und Texte unter `assistant.consent.area`.
 Bereiche heute: `readiness`, `tasks`, `ip` (Schutzrechte, Datenklasse `ip_confidential`, seit Session 3),
@@ -85,7 +90,7 @@ Informationen (`knowledge`), keine Teamdaten:
 // layers/<modul>/server/plugins/integrations.ts
 registerAiSearchSource({
   id: '<modul>.<was>', moduleId: '<modul>', dataClass: 'knowledge',
-  search: (db, ctx, { question, teamId, limit }) => /* nur, was ctx selbst lesen darf */,
+  search: (db, ctx, { question, teamId, limit }) => /* nur, was ctx selbst lesen darf; je Treffer visibleTo */,
 })
 ```
 
@@ -120,3 +125,18 @@ Zeichen („Al“) ersetzt sie nur als Teil des vollen Namens; ein Name, der zug
 trifft selten auch dieses Wort.
 
 Offene Punkte: Epic H in `BACKLOG.md` (News).
+
+## Geteilte Unterhaltungen (H18)
+
+Die Person, die eine Unterhaltung führt, teilt sie lesend mit dem Team, auf das sie sich bezieht
+(dessen Gründer:innen), und/oder dem Beratungsteam (Berater:innen und Admins) –
+`PUT /api/assistant/conversations/:id/shares` mit `{ audiences }`. Geteilt wird die Unterhaltung,
+nicht ein Stand: Spätere Antworten lesen die Empfänger:innen mit (`GET …/conversations/shared` listet
+sie, `GET …/conversations/:id` öffnet sie lesend). Regeln (ADR 0026):
+
+- Jede Antwort speichert in `meta.visibleTo`, welche Kreise alle verwendeten Angaben sehen dürfen.
+  Ein Kreis lässt sich nur hinzufügen, wenn ihn jede bisherige Antwort enthält
+  (`conversation_not_shareable`). Antworten von vor H18 gelten als nur für die eigene Seite sichtbar.
+- Solange geteilt ist, lässt der Chat Angaben weg, die nicht alle Empfänger:innen sehen dürfen, und
+  markiert die Antwort mit `limitedByShare`.
+- Teilen und Widerrufen stehen im Protokoll; die Freigabe endet mit der Unterhaltung oder dem Team.

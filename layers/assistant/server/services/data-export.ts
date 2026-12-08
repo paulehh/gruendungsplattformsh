@@ -1,12 +1,18 @@
 import type { ExportSource, ExportTable } from '../../../transfer/server/services/sources'
-import { asc, count, eq } from 'drizzle-orm'
+import { asc, count, eq, inArray } from 'drizzle-orm'
 import { alias } from 'drizzle-orm/pg-core'
 import type { Tx } from '../../../core/server/db/client'
 import { team, user } from '../../../core/server/db/schema'
 import { assertSubjectAccess, labelOf } from '../../../transfer/server/services/sources'
 import messages from '../../i18n/locales/de.json'
-import { CONSENT_AREAS } from '../../shared/data-policy'
-import { aiAuditLog, aiConversation, aiMessage, aiTeamConsent } from '../db/schema'
+import { CONSENT_AREAS, SHARE_AUDIENCES } from '../../shared/data-policy'
+import {
+  aiAuditLog,
+  aiConversation,
+  aiConversationShare,
+  aiMessage,
+  aiTeamConsent,
+} from '../db/schema'
 
 /**
  * What the assistant contributes to the subject access and the team package
@@ -37,6 +43,28 @@ async function subjectTables(db: Tx, userId: string): Promise<ExportTable[]> {
     .where(eq(aiConversation.userId, userId))
     .groupBy(aiConversation.id, team.name)
     .orderBy(asc(aiConversation.createdAt), asc(aiConversation.id))
+  const shares = conversations.length
+    ? await db
+        .select({
+          conversationId: aiConversationShare.conversationId,
+          audience: aiConversationShare.audience,
+        })
+        .from(aiConversationShare)
+        .where(
+          inArray(
+            aiConversationShare.conversationId,
+            conversations.map((row) => row.id),
+          ),
+        )
+    : []
+  const sharedWith = (conversationId: string) =>
+    SHARE_AUDIENCES.filter((audience) =>
+      shares.some(
+        (share) => share.conversationId === conversationId && share.audience === audience,
+      ),
+    )
+      .map((audience) => m.audience[audience])
+      .join(', ')
   const requests = await db
     .select()
     .from(aiAuditLog)
@@ -61,6 +89,7 @@ async function subjectTables(db: Tx, userId: string): Promise<ExportTable[]> {
         { key: 'startedAt', label: m.startedAt, type: 'datetime' },
         { key: 'lastActivity', label: m.lastActivity, type: 'datetime' },
         { key: 'messages', label: m.messages, type: 'number' },
+        { key: 'sharedWith', label: m.sharedWith },
         { key: 'contents', label: m.contents },
       ],
       rows: conversations.map((row) => ({
@@ -68,6 +97,7 @@ async function subjectTables(db: Tx, userId: string): Promise<ExportTable[]> {
         startedAt: row.createdAt.toISOString(),
         lastActivity: row.updatedAt.toISOString(),
         messages: row.messages,
+        sharedWith: sharedWith(row.id),
         contents: m.contentsValue,
       })),
     },

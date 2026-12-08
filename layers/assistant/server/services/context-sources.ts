@@ -1,6 +1,6 @@
 import type { Tx } from '#layers/core/server/db/client'
 import type { RequestContext } from '#layers/core/server/services/context'
-import type { ConsentArea, ContextItem, DataClass } from '../../shared/data-policy'
+import type { ConsentArea, ContextItem, DataClass, ShareAudience } from '../../shared/data-policy'
 
 /**
  * Registry of team-related context the assistant may draw on. Each module
@@ -10,6 +10,11 @@ import type { ConsentArea, ContextItem, DataClass } from '../../shared/data-poli
  * `load` runs inside the caller's tenant transaction and MUST go through the
  * module's own services with the caller's `ctx`, so the assistant can never
  * see more than the user it acts for.
+ *
+ * `visibleTo` says who besides the caller may see the loaded records (H18,
+ * ADR 0026): the team (`team`) and/or the advisory team (`advisory`). A record
+ * that only some may see sets its own `visibleTo`. It decides whether a
+ * conversation can be shared and what the assistant may use while it is.
  */
 export interface AiContextSource {
   id: string
@@ -17,11 +22,13 @@ export interface AiContextSource {
   moduleId: string
   area: ConsentArea
   dataClass: DataClass
+  /** Who besides the caller may see the records, unless a record says otherwise. */
+  visibleTo: readonly ShareAudience[]
   load(
     db: Tx,
     ctx: RequestContext,
     teamId: string,
-  ): Promise<Array<Pick<ContextItem, 'ref' | 'title' | 'text'>>>
+  ): Promise<Array<Pick<ContextItem, 'ref' | 'title' | 'text' | 'visibleTo'>>>
 }
 
 const sources = new Map<string, AiContextSource>()
@@ -50,6 +57,7 @@ export async function loadTeamContext(
         teamId,
         area: source.area,
         dataClass: source.dataClass,
+        visibleTo: entry.visibleTo ?? source.visibleTo,
       })),
     )
   }

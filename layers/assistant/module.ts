@@ -18,7 +18,12 @@ export default defineModule({
     'assistant.chat.use': {
       rule: rules.everyone,
       description:
-        'KI-Assistenten nutzen (eigene Unterhaltungen; Kontext nur im Rahmen der eigenen Rechte)',
+        'KI-Assistenten nutzen (eigene Unterhaltungen, dazu lesend die mit einem geteilten; Kontext nur im Rahmen der eigenen Rechte)',
+    },
+    'assistant.conversation.share': {
+      rule: rules.everyone,
+      description:
+        'Eigene Unterhaltungen lesend teilen – mit dem eigenen bzw. betreuten Team oder dem Beratungsteam, nur wenn alle verwendeten Daten für sie sichtbar sind',
     },
     'assistant.consent.read': {
       rule: rules.advisorsAndOwnTeam,
@@ -93,6 +98,11 @@ export default defineModule({
       purpose: 'Nachrichten eines Gesprächs mit dem KI-Assistenten',
       deletedWith: 'parent',
       note: 'Mit dem Gespräch.',
+    },
+    ai_conversation_share: {
+      purpose: 'Freigabe eines Gesprächs mit dem KI-Assistenten an Team oder Beratungsteam',
+      deletedWith: 'parent',
+      note: 'Beim Widerruf, mit dem Gespräch und – bei einer Freigabe an ein Team – mit dem Team.',
     },
     ai_audit_log: {
       purpose:

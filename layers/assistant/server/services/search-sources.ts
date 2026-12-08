@@ -14,6 +14,8 @@ import type { ContextItem, DataClass } from '../../shared/data-policy'
  */
 export interface AiSearchHit extends Pick<ContextItem, 'ref' | 'title' | 'text'> {
   href: string
+  /** Who besides the caller may see the hit (H18) – the team of the question and/or the advisory team. */
+  visibleTo: NonNullable<ContextItem['visibleTo']>
 }
 
 export interface AiSearchSource {
@@ -50,7 +52,13 @@ export async function searchAiSources(
   for (const source of sources.values()) {
     if (!ctx.isModuleEnabled(source.moduleId)) continue
     for (const hit of await source.search(db, ctx, query)) {
-      items.push({ ref: hit.ref, title: hit.title, text: hit.text, dataClass: source.dataClass })
+      items.push({
+        ref: hit.ref,
+        title: hit.title,
+        text: hit.text,
+        dataClass: source.dataClass,
+        visibleTo: hit.visibleTo,
+      })
       links.set(sourceKey(hit.ref), hit.href)
     }
   }

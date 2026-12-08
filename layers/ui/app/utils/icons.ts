@@ -11,6 +11,8 @@ import menuBook from '@material-symbols/svg-400/outlined/menu_book.svg?raw'
 import forum from '@material-symbols/svg-400/outlined/forum.svg?raw'
 import settings from '@material-symbols/svg-400/outlined/settings.svg?raw'
 import group from '@material-symbols/svg-400/outlined/group.svg?raw'
+import lock from '@material-symbols/svg-400/outlined/lock.svg?raw'
+import share from '@material-symbols/svg-400/outlined/share.svg?raw'
 import palette from '@material-symbols/svg-400/outlined/palette.svg?raw'
 import extension from '@material-symbols/svg-400/outlined/extension.svg?raw'
 import gavel from '@material-symbols/svg-400/outlined/gavel.svg?raw'
@@ -93,6 +95,8 @@ export const icons = {
   forum: forum,
   settings: settings,
   group: group,
+  lock: lock,
+  share: share,
   palette: palette,
   extension: extension,
   gavel: gavel,

@@ -60,14 +60,15 @@ Daten über die Datenauskunft (J3, `/admin/datenauskunft`).
 
 ## KI-Assistent
 
-| Tabelle           | Zweck                                                                                  | Gelöscht                                     | Hinweis                                                            |
-| ----------------- | -------------------------------------------------------------------------------------- | -------------------------------------------- | ------------------------------------------------------------------ |
-| `ai_settings`     | KI-Einstellungen der Organisation                                                      | mit der Organisation                         |                                                                    |
-| `ai_data_policy`  | Datenklassen-Matrix für KI-Anfragen                                                    | mit der Organisation                         |                                                                    |
-| `ai_team_consent` | Freigaben eines Teams für den KI-Assistenten                                           | mit dem Gründungsteam                        |                                                                    |
-| `ai_conversation` | Gespräche mit dem KI-Assistenten                                                       | **automatisch 1 Jahr nach letzter Änderung** | Auch mit dem Konto; die Nachrichten verschwinden mit dem Gespräch. |
-| `ai_message`      | Nachrichten eines Gesprächs mit dem KI-Assistenten                                     | mit dem übergeordneten Eintrag               | Mit dem Gespräch.                                                  |
-| `ai_audit_log`    | Nachweis jeder Anfrage an ein KI-Modell (Zweck, Datenklassen, Anbieter; keine Inhalte) | **automatisch 2 Jahre nach Anlage**          |                                                                    |
+| Tabelle                 | Zweck                                                                                  | Gelöscht                                     | Hinweis                                                                              |
+| ----------------------- | -------------------------------------------------------------------------------------- | -------------------------------------------- | ------------------------------------------------------------------------------------ |
+| `ai_settings`           | KI-Einstellungen der Organisation                                                      | mit der Organisation                         |                                                                                      |
+| `ai_data_policy`        | Datenklassen-Matrix für KI-Anfragen                                                    | mit der Organisation                         |                                                                                      |
+| `ai_team_consent`       | Freigaben eines Teams für den KI-Assistenten                                           | mit dem Gründungsteam                        |                                                                                      |
+| `ai_conversation`       | Gespräche mit dem KI-Assistenten                                                       | **automatisch 1 Jahr nach letzter Änderung** | Auch mit dem Konto; die Nachrichten verschwinden mit dem Gespräch.                   |
+| `ai_message`            | Nachrichten eines Gesprächs mit dem KI-Assistenten                                     | mit dem übergeordneten Eintrag               | Mit dem Gespräch.                                                                    |
+| `ai_conversation_share` | Freigabe eines Gesprächs mit dem KI-Assistenten an Team oder Beratungsteam             | mit dem übergeordneten Eintrag               | Beim Widerruf, mit dem Gespräch und – bei einer Freigabe an ein Team – mit dem Team. |
+| `ai_audit_log`          | Nachweis jeder Anfrage an ein KI-Modell (Zweck, Datenklassen, Anbieter; keine Inhalte) | **automatisch 2 Jahre nach Anlage**          |                                                                                      |
 
 ## Sicherungen
 

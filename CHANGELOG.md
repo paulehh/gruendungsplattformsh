@@ -25,6 +25,15 @@ Versionierung nach [SemVer](https://semver.org/lang/de/).
   Mitglied war, ließ sich keinem (weiteren) Team zuordnen. Zuordnen und Herausnehmen stehen im
   Protokoll; die Rechte gelten sofort. Die Fehlermeldung „bereits Mitglied“ beim Einladen verweist
   auf die Teamseite.
+- **Unterhaltungen mit dem Assistenten teilen** (H18, ADR 0026): Wer eine Unterhaltung führt, teilt
+  sie lesend mit dem Team, auf das sie sich bezieht, und/oder dem Beratungsteam – und nimmt die
+  Freigabe jederzeit zurück. Geteilt wird die Unterhaltung selbst; spätere Antworten lesen die
+  Empfänger:innen mit („Mit dir geteilt“ in der Seitenleiste). Teilen geht nur, wenn jede bisherige
+  Antwort allein auf Angaben beruht, die der Kreis ohnehin sehen darf (z. B. nicht mit dem Team,
+  wenn eine Antwort interne Notizen der Beratung verwendet hat); solange geteilt ist, lässt der
+  Assistent solche Angaben weg und sagt das an der Antwort. Teilen und Widerrufen stehen im
+  Protokoll, die Datenauskunft nennt, mit wem geteilt ist. KI-Kontext- und Suchquellen geben dafür
+  neu `visibleTo` an.
 
 ### Geändert
 

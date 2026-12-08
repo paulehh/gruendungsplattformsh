@@ -58,6 +58,8 @@ Jedes Fachmodul ist ein eigener Nuxt-Layer, damit neue Module ohne Eingriff in d
   registriert sie; jede Quelle prüft die Rechte selbst. Vorbild: `layers/ip/server/services/integrations.ts`.
   Quellen für Layer _unter_ dem Assistenten (Kern, CRM) meldet der Assistent selbst an
   (`builtin-sources.ts`); ein neuer Freigabebereich braucht einen Eintrag in `CONSENT_AREAS`.
+  KI-Kontext- und Suchquellen geben `visibleTo` an (`['team', 'advisory']` oder nur `['advisory']`,
+  bei Bedarf je Angabe): Davon hängt ab, mit wem sich eine Unterhaltung teilen lässt (ADR 0026).
 - **Datenexport (ADR 0021):** Jedes Modul mit Daten meldet über `registerExportSource` (transfer) eine
   Quelle in `server/services/data-export.ts` an: `subject()` für die Datenauskunft (alles über die
   Person, auch bei abgeschaltetem Modul, nie Passwörter oder Token-Hashes) und `team()` für das

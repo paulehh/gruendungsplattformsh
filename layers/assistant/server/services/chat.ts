@@ -1,6 +1,7 @@
 import { and, asc, desc, eq } from 'drizzle-orm'
 import type { Database, Tx } from '#layers/core/server/db/client'
 import { withTenant } from '#layers/core/server/db/client'
+import { team, user } from '#layers/core/server/db/schema'
 import type { Env } from '#layers/core/server/env'
 import type { RequestContext } from '#layers/core/server/services/context'
 import { requireTeamAccess } from '#layers/core/server/services/teams'
@@ -8,13 +9,15 @@ import { DomainError, notFound } from '#layers/core/shared/errors'
 import { createConsultationRequest } from '#layers/crm/server/services/consultations'
 import { retrieveForQuestion } from '#layers/knowledge/server/services/search'
 import type { z } from 'zod'
-import type { ContextItem, DataClass } from '../../shared/data-policy'
+import type { ContextItem, DataClass, ShareAudience } from '../../shared/data-policy'
+import { ADVISORY_ONLY, commonAudiences, EVERYONE, visibleToAll } from '../../shared/data-policy'
 import type { Escalation, EscalationReason } from '../../shared/escalation'
 import { detectEscalation, ESCALATION_REASONS } from '../../shared/escalation'
 import type {
   chatRequestSchema,
   ChatMessageDto,
   ChatResponseDto,
+  ConversationDetailDto,
   ConversationDto,
   SourceDto,
 } from '../../shared/types'
@@ -25,6 +28,7 @@ import type { AiMessage, AiProvider } from '../providers/types'
 import type { EmbeddingProvider } from '../providers/embeddings'
 import { runAi } from './ai'
 import { loadTeamContext } from './context-sources'
+import { isRecipient, shareableAudiences, sharesOf } from './conversation-shares'
 import { embedQuery } from './embeddings'
 import { searchAiSources, sourceKey } from './search-sources'
 
@@ -53,23 +57,32 @@ function toMessageDto(row: MessageRow): ChatMessageDto {
         : null,
     blockedClasses: (row.meta.blockedClasses ?? []) as DataClass[],
     status: row.meta.cancelled ? 'cancelled' : row.meta.refused ? 'refused' : 'complete',
+    limitedByShare: row.meta.limitedByShare ?? false,
     createdAt: row.createdAt.toISOString(),
   }
 }
 
-/** Conversations are private: only the user who started one can see it. */
+/**
+ * The user's own conversations. Conversations are private unless their owner
+ * shares them (H18, see `conversation-shares.ts`).
+ */
 export async function listConversations(db: Tx, ctx: RequestContext): Promise<ConversationDto[]> {
   const rows = await db
     .select()
     .from(aiConversation)
     .where(eq(aiConversation.userId, ctx.user.id))
-    .orderBy(desc(aiConversation.updatedAt))
+    .orderBy(desc(aiConversation.updatedAt), desc(aiConversation.id))
     .limit(30)
+  const shares = await sharesOf(
+    db,
+    rows.map((row) => row.id),
+  )
   return rows.map((row) => ({
     id: row.id,
     title: row.title,
     teamId: row.teamId,
     updatedAt: row.updatedAt.toISOString(),
+    sharedWith: shares.get(row.id) ?? [],
   }))
 }
 
@@ -82,25 +95,42 @@ async function loadOwnConversation(db: Tx, ctx: RequestContext, conversationId: 
   return row
 }
 
+/** An own conversation, or one shared with the viewer (read only). Anything else: 404. */
 export async function getConversation(
   db: Tx,
   ctx: RequestContext,
   conversationId: string,
-): Promise<{ conversation: ConversationDto; messages: ChatMessageDto[] }> {
-  const row = await loadOwnConversation(db, ctx, conversationId)
+): Promise<ConversationDetailDto> {
+  const [row] = await db
+    .select({ conversation: aiConversation, ownerName: user.name, teamName: team.name })
+    .from(aiConversation)
+    .innerJoin(user, eq(user.id, aiConversation.userId))
+    .leftJoin(team, eq(team.id, aiConversation.teamId))
+    .where(eq(aiConversation.id, conversationId))
+  if (!row) throw notFound('conversation_not_found')
+  const conversation = row.conversation
+  const sharedWith = (await sharesOf(db, [conversationId])).get(conversationId) ?? []
+  const own = conversation.userId === ctx.user.id
+  if (!own && !isRecipient(ctx, conversation, sharedWith)) {
+    throw notFound('conversation_not_found')
+  }
   const messages = await db
     .select()
     .from(aiMessage)
     .where(eq(aiMessage.conversationId, conversationId))
-    .orderBy(asc(aiMessage.createdAt))
+    .orderBy(asc(aiMessage.createdAt), asc(aiMessage.id))
   return {
     conversation: {
-      id: row.id,
-      title: row.title,
-      teamId: row.teamId,
-      updatedAt: row.updatedAt.toISOString(),
+      id: conversation.id,
+      title: conversation.title,
+      teamId: conversation.teamId,
+      teamName: row.teamName,
+      updatedAt: conversation.updatedAt.toISOString(),
+      sharedWith,
     },
     messages: messages.map(toMessageDto),
+    owner: own ? null : { name: row.ownerName },
+    shareable: own ? await shareableAudiences(db, ctx, conversation) : [],
   }
 }
 
@@ -162,6 +192,10 @@ export async function chat(
     const existing = input.conversationId
       ? await loadOwnConversation(tx, ctx, input.conversationId)
       : null
+    // H18: while the conversation is shared, only data all recipients may see is used.
+    const sharedWith: ShareAudience[] = existing
+      ? ((await sharesOf(tx, [existing.id])).get(existing.id) ?? [])
+      : []
     // Founders always talk about their own team; advisors may pick one.
     const teamId =
       existing?.teamId ?? input.teamId ?? (isFounder ? (ctx.teams[0]?.id ?? null) : null)
@@ -213,6 +247,7 @@ export async function chat(
       ref: { type: 'knowledge_article', id: hit.articleId },
       title: hit.title,
       text: hit.excerpt,
+      visibleTo: hit.audience === 'all' ? EVERYONE : ADVISORY_ONLY,
     }))
     const found = await searchAiSources(tx, ctx, {
       question: input.message,
@@ -224,12 +259,19 @@ export async function chat(
       hits.map((hit) => [`knowledge_article:${hit.articleId}`, `/wissen/${hit.slug}`]),
     )
     for (const [key, href] of found.links) links.set(key, href)
+    const candidates = [...knowledge, ...found.items]
+    const forRecipients = (items: ContextItem[]) =>
+      sharedWith.length ? items.filter((item) => visibleToAll(item, sharedWith)) : items
+    const shownKnowledge = forRecipients(candidates)
+    const shownTeamContext = forRecipients(teamContext)
     return {
       conversation,
       history,
       userMessage: userMessage!,
-      knowledge: [...knowledge, ...found.items],
-      teamContext,
+      knowledge: shownKnowledge,
+      teamContext: shownTeamContext,
+      limitedByShare:
+        shownKnowledge.length < candidates.length || shownTeamContext.length < teamContext.length,
       teamId,
       links,
     }
@@ -353,6 +395,9 @@ export async function chat(
         meta: {
           ...(escalation ? { escalation: { reason: escalation.reason, requestId } } : {}),
           ...(blockedClasses.length ? { blockedClasses } : {}),
+          // H18: who may see everything this answer used – decides whether it can be shared.
+          visibleTo: commonAudiences(sent),
+          ...(prepared.limitedByShare ? { limitedByShare: true } : {}),
           ...(cancelled ? { cancelled } : {}),
           ...(refused ? { refused } : {}),
         },

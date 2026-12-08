@@ -1,4 +1,4 @@
-import { and, desc, gte, inArray, isNull, or, sql, eq, asc } from 'drizzle-orm'
+import { and, desc, exists, gte, inArray, isNull, or, sql, eq, asc } from 'drizzle-orm'
 import type { Tx } from '../../../core/server/db/client'
 import type { RequestContext } from '../../../core/server/services/context'
 import { teamCondition } from '../../../core/server/services/teams'
@@ -15,7 +15,8 @@ const MIN_SCORE = 0.05
  * passed, found by the words of the question. The advisory team finds every
  * curated item, founders only the items forwarded to their own team – the
  * same as on /news. Public information (`knowledge`), so no team opt-in.
- * Registered by `server/plugins/integrations.ts`.
+ * The team of the conversation sees an item only once it was forwarded to it
+ * (`visibleTo`, H18). Registered by `server/plugins/integrations.ts`.
  */
 export const newsAiSearchSource: AiSearchSource = {
   id: 'news.items',
@@ -27,7 +28,7 @@ export const newsAiSearchSource: AiSearchSource = {
 export async function searchNewsForQuestion(
   db: Tx,
   ctx: RequestContext,
-  query: { question: string; limit: number; today?: string },
+  query: { question: string; limit: number; teamId?: string | null; today?: string },
 ): Promise<AiSearchHit[]> {
   const orQuery = questionToOrQuery(query.question)
   if (!orQuery) return []
@@ -39,6 +40,15 @@ export async function searchNewsForQuestion(
   // Normalization 32 maps the rank to 0…1, as in the knowledge base.
   const score = sql<number>`ts_rank_cd(${document}, ${tsQuery}, 32)`
   const today = query.today ?? todayKey()
+  const teamId = query.teamId ?? null
+  const sharedWithTeam = teamId
+    ? exists(
+        db
+          .select({ id: newsShare.id })
+          .from(newsShare)
+          .where(and(eq(newsShare.itemId, newsItem.id), eq(newsShare.teamId, teamId))),
+      )
+    : sql`false`
 
   const rows = await db
     .select({
@@ -48,6 +58,7 @@ export async function searchNewsForQuestion(
       summary: newsItem.summary,
       excerpt: newsItem.excerpt,
       deadline: newsItem.deadline,
+      sharedWithTeam: sql<boolean>`${sharedWithTeam}`,
       score,
     })
     .from(newsItem)
@@ -74,6 +85,7 @@ export async function searchNewsForQuestion(
       .join('\n'),
     // Only web addresses become links; anything else leads to the news page.
     href: /^https?:\/\//i.test(row.url) ? row.url : '/news',
+    visibleTo: row.sharedWithTeam ? ['team', 'advisory'] : ['advisory'],
   }))
 }
 
