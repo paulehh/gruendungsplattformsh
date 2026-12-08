@@ -219,9 +219,14 @@ Drop hat immer eine Alternative ohne Ziehen (SC 2.5.7; Kanban immer über `UiKan
 (`UiEmptyState`). Kein `role`, das die Semantik von Listen oder Tabellen überschreibt (Live-Region als
 eigenes Element darum legen). Mehrere Schaltflächen je Zeile gehören in eine eigene umbrechende Zeile.
 Diagramme: nie Farbe allein (Linienart, Markerform), immer mit Legende und Tabellenansicht.
-In kleinen Schaltflächen (`size="small"`) kein `.kern-sr-only`-Text: KERN macht sie dann quadratisch
-(40 px). Zusatzkontext stattdessen per `aria-label`, das mit dem sichtbaren Text beginnt (SC 2.5.3);
-bei Kontrollkästchen je Zeile `UiCheckbox` mit `sr-suffix` („Erledigt: <Titel>“).
+Zusatzkontext in Schaltflächen per `aria-label`, das mit dem sichtbaren Text beginnt (SC 2.5.3); bei
+Kontrollkästchen je Zeile `UiCheckbox` mit `sr-suffix` („Erledigt: <Titel>“). (KERN macht Schaltflächen
+mit `.kern-sr-only`-Text quadratisch; `app.css` hebt das für alle außer `iconOnly` auf.)
+
+**Layout:** Breite Inhalte (Tabellen) immer in `.ui-table-wrap` oder einem eigenen Scrollrahmen mit
+`position: relative` – sonst verbreitern unsichtbare Screenreader-Texte die ganze Seite. Eigene Flex-
+oder Grid-Container mit Tabellen darin brauchen `min-width: 0` an den Kindern (`.ui-stack`, `.ui-grid`
+und Kartenkörper haben das schon). Jede neue Seite in 360 px Breite ansehen.
 
 **Styles:** Nur Design-Tokens (`--kern-*`, `--gp-*`). **Keine Inline-Styles**: kein `:style`, kein
 `v-show` auf serverseitig gerenderten Elementen (CSP `style-src 'self'`). Dynamik über Klassen,

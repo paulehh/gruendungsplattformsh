@@ -79,6 +79,12 @@ body {
   padding-inline: var(--kern-metric-space-small);
   min-width: 2.75rem;
 }
+/* KERN makes every button with a visually hidden text square (48 px) – also
+   buttons with visible text plus a hidden suffix ("Öffnen: <Team>"). Only
+   real icon buttons stay square. */
+.kern-btn:has(.kern-sr-only):not(.ui-btn--icon-only) {
+  width: auto;
+}
 
 /* ---------- Shell ---------- */
 .gp-skip-link {
@@ -346,6 +352,34 @@ body {
   }
 }
 
+/* Narrow phones: the organization name may wrap, "Abmelden" keeps only its
+   icon (the text stays the accessible name). */
+@media (max-width: 30rem) {
+  .gp-header {
+    gap: var(--kern-metric-space-small);
+    padding: 0 var(--kern-metric-space-small);
+  }
+  .gp-header__brand {
+    min-width: 0;
+    font-size: 0.875rem;
+  }
+  .gp-header__org {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .gp-header__user {
+    gap: 0;
+  }
+  .gp-header__signout .kern-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
 /* ---------- Page header ---------- */
 .ui-page-header {
   display: flex;
@@ -383,6 +417,9 @@ body {
   background: var(--kern-color-layout-background-default);
   width: 100%;
   max-width: none;
+  /* KERN sets `height: 100%`: two cards stacked in a grid cell would each
+     take the full cell. Grid items stretch to equal height anyway. */
+  height: auto;
 }
 .ui-card__header {
   display: flex;
@@ -448,9 +485,10 @@ body {
   background: var(--kern-color-layout-background-hued);
   border: 1px solid var(--kern-color-layout-border);
 }
+/* The second grid column already lines the hint up with the label text. */
 .ui-check-hint {
   grid-column: 2;
-  margin-left: 2.75rem;
+  margin-left: var(--kern-metric-space-default);
 }
 .ui-textarea {
   min-height: 6rem;
@@ -458,6 +496,28 @@ body {
   resize: vertical;
   padding-block: var(--kern-metric-space-small);
   line-height: 1.5;
+}
+
+/* KERN gives terms 30 % of the row: in a narrow card "Betreuungsphase" broke
+   mid-word. Terms keep whole words (hyphenated if needed), the value moves
+   below the term when the row gets too narrow. */
+@media (min-width: 768px) {
+  .kern-description-list-item {
+    gap: var(--kern-metric-space-x-small) var(--kern-metric-space-large);
+  }
+  .kern-description-list-item__key {
+    flex: 0 0 30%;
+    width: auto;
+    min-width: min(100%, 10rem);
+    word-break: normal;
+    overflow-wrap: normal;
+    hyphens: auto;
+  }
+  .kern-description-list-item__value {
+    flex: 1 1 8rem;
+    width: auto;
+    min-width: 0;
+  }
 }
 
 /* ---------- Layout helpers ---------- */
@@ -478,6 +538,20 @@ body {
 }
 .ui-stack--sm {
   gap: var(--kern-metric-space-small);
+}
+/* Flex and grid items default to `min-width: auto`: a wide table inside would
+   stretch the whole page instead of scrolling in its own frame. */
+.ui-stack,
+.ui-stack > *,
+.ui-grid > *,
+.ui-card,
+.ui-card__body > * {
+  min-width: 0;
+}
+.ui-card__body > *,
+.ui-row > *,
+.kern-btn {
+  max-width: 100%;
 }
 .ui-stack--lg {
   gap: var(--kern-metric-space-large);
@@ -548,6 +622,21 @@ body {
 }
 .ui-tabs__panel {
   padding-top: var(--kern-metric-space-large);
+}
+/* Narrow screens: one row that scrolls sideways instead of five wrapped rows.
+   The padding keeps the focus ring inside the scroll frame. */
+@media (max-width: 40rem) {
+  .ui-tabs__list {
+    position: relative;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding: 4px 4px 0;
+    scrollbar-width: thin;
+  }
+  .ui-tabs__tab {
+    flex: none;
+    white-space: nowrap;
+  }
 }
 .ui-tabs__panel:focus-visible {
   outline: none;
@@ -634,11 +723,19 @@ body {
 }
 
 /* ---------- Tables ---------- */
+/* `position: relative` keeps visually hidden texts (absolutely positioned)
+   inside the scroll frame; otherwise they widen the whole page. */
 .ui-table-wrap {
+  position: relative;
+  max-width: 100%;
   overflow-x: auto;
   background: var(--kern-color-layout-background-default);
   border: 1px solid var(--kern-color-layout-border);
   border-radius: var(--kern-metric-border-radius-default);
+}
+.ui-table-wrap:focus-visible {
+  outline: none;
+  box-shadow: var(--gp-focus-ring);
 }
 .ui-table-wrap .kern-table {
   width: 100%;
@@ -887,6 +984,7 @@ body {
   max-width: 60rem;
 }
 .ui-kanban {
+  position: relative;
   display: flex;
   align-items: flex-start;
   gap: var(--kern-metric-space-default);

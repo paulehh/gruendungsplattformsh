@@ -24,6 +24,20 @@ function onKeydown(event: KeyboardEvent, index: number) {
   active.value = props.tabs[next]!.id
   buttons.value[next]?.focus()
 }
+
+// On narrow screens the tab list scrolls sideways: keep the active tab in view.
+function revealActive() {
+  const index = props.tabs.findIndex((tab) => tab.id === active.value)
+  const button = buttons.value[index]
+  const list = button?.parentElement
+  if (!button || !list || list.scrollWidth <= list.clientWidth) return
+  // Scroll only the list, never the page. The scrolling list is positioned,
+  // so `offsetLeft` is relative to it. Centered, the cut-off neighbours show
+  // that there are more tabs.
+  list.scrollLeft = button.offsetLeft - (list.clientWidth - button.offsetWidth) / 2
+}
+onMounted(revealActive)
+watch(active, () => nextTick(revealActive))
 </script>
 
 <template>

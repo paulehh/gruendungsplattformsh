@@ -28,6 +28,18 @@ Versionierung nach [SemVer](https://semver.org/lang/de/).
 
 ### Behoben
 
+- **Darstellung auf schmalen Bildschirmen** (M12, aus einem automatischen Durchlauf über alle Seiten,
+  Rollen und Breiten 360/768/1280 px):
+  - Breite Tabellen machten die ganze Seite breiter, statt in ihrem Rahmen zu scrollen. Ursache waren
+    unsichtbare Screenreader-Texte und Flex-Elemente, die nicht schrumpfen durften.
+  - Scrollende Tabellen sind jetzt per Tastatur erreichbar und nach ihrer Überschrift benannt.
+  - Kopfzeile: „Abmelden“ wurde auf Handys abgeschnitten und zeigt dort jetzt nur das Symbol.
+  - Zwei Karten untereinander wurden jede so hoch wie die ganze Spalte.
+  - Begriffe in Beschreibungslisten brachen mitten im Wort um („Betreuung/sphase“).
+  - Schaltflächen mit zusätzlichem Screenreader-Text wurden auf 48 px gequetscht („Reifegrad ansehen“).
+  - Hinweise unter Kontrollkästchen waren doppelt eingerückt.
+  - Viele Reiter (Teamseite) stehen auf schmalen Bildschirmen in einer waagerecht scrollbaren Zeile
+    statt in fünf Zeilen.
 - **Datenbank-Passwörter:** Vorlagen und Doku erzeugen Secrets mit `openssl rand -hex 32` – `/`, `+`
   und `=` aus Base64 zerbrachen die Verbindungs-URLs; eine ungültige URL steht nicht mehr samt
   Passwort im Log.

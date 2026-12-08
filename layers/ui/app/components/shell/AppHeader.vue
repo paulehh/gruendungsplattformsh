@@ -55,7 +55,13 @@ const logoUrl = computed(() =>
         </span>
         <span class="kern-sr-only">– {{ $t('ui.account.link') }}</span>
       </NuxtLink>
-      <UiButton variant="tertiary" size="small" icon="logout" @click="signOut()">
+      <UiButton
+        class="gp-header__signout"
+        variant="tertiary"
+        size="small"
+        icon="logout"
+        @click="signOut()"
+      >
         {{ $t('ui.shell.signOut') }}
       </UiButton>
     </div>

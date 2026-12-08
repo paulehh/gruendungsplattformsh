@@ -230,7 +230,7 @@ Organisation ohne Anmeldung noch nicht bestimmbar ist (hängt an L3).
 | M9  | Nachrichten-Limit für WebSocket-Verbindungen.            | Begrenzung je Verbindung und Person; heute nur Größenlimit je Nachricht                         | Later | ⬜     | S     |
 | M10 | Virenprüfung hochgeladener Dateien.                      | ClamAV o. ä. on-premise vor dem Speichern; betrifft E3, A11, D7                                 | Next  | ⬜     | M     |
 | M11 | Übersicht der Hintergrundjobs für Betreiber.             | Letzte Läufe, Fehler, erneut ausführen; heute nur Logs                                          | Later | ⬜     | S     |
-| M12 | Darstellungsfehler aus dem ersten Feedback beheben.      | Überlaufende Texte, zu kleine Abstände; alle Seiten in Mobil-, Tablet- und Desktopbreite prüfen | Now   | ⬜     | M     |
+| M12 | Darstellungsfehler aus dem ersten Feedback beheben.      | Überlaufende Texte, zu kleine Abstände; alle Seiten in Mobil-, Tablet- und Desktopbreite prüfen | Now   | 🔶     | M     |
 | M13 | Die Plattform duzt (auch der KI-Assistent).              | Alle Texte, E-Mails und Prompts; ADR und Konvention in `AGENTS.md`; Umfang siehe O18            | Now   | ⬜     | M     |
 
 ---
