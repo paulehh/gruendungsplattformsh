@@ -3,13 +3,13 @@
     "mail": {
       "invitation": {
         "subject": "Einladung zur Gründungsplattform – {organization}",
-        "greeting": "Guten Tag,",
-        "intro": "{inviter} lädt Sie ein, die Gründungsplattform von „{organization}“ zu nutzen.",
-        "role": "Ihre Rolle: {role}",
-        "roleInTeam": "Ihre Rolle: {role} im Team „{team}“",
-        "link": "Über diesen Link richten Sie Ihren Zugang ein:",
+        "greeting": "Hallo,",
+        "intro": "{inviter} lädt dich ein, die Gründungsplattform von „{organization}“ zu nutzen.",
+        "role": "Deine Rolle: {role}",
+        "roleInTeam": "Deine Rolle: {role} im Team „{team}“",
+        "link": "Über diesen Link richtest du deinen Zugang ein:",
         "validity": "Der Link ist {days} Tage gültig und kann nur einmal verwendet werden.",
-        "ignore": "Wenn Sie diese Einladung nicht erwartet haben, können Sie diese E-Mail ignorieren."
+        "ignore": "Wenn du diese Einladung nicht erwartet hast, kannst du diese E-Mail ignorieren."
       }
     },
     "module": {
@@ -25,7 +25,7 @@
     },
     "members": {
       "title": "Nutzer:innen",
-      "lead": "Wer hat Zugang zu Ihrer Organisation und in welcher Rolle? Neue Personen kommen ausschließlich per Einladung dazu.",
+      "lead": "Wer hat Zugang zu deiner Organisation und in welcher Rolle? Neue Personen kommen ausschließlich per Einladung dazu.",
       "invite": "Person einladen",
       "heading": "Mitglieder",
       "caption": "Mitglieder der Organisation mit Rolle und Status",
@@ -38,7 +38,7 @@
         "joined": "Mitglied seit",
         "actions": "Aktionen"
       },
-      "you": "Sie",
+      "you": "Du",
       "noTeams": "Kein Team",
       "status": {
         "active": "Aktiv",
@@ -50,7 +50,7 @@
       "confirmRole": "Rolle von {name} wirklich auf „{role}“ ändern?",
       "confirmDeactivate": "{name} wirklich deaktivieren? Die Person kann sich danach nicht mehr in dieser Organisation anmelden. Ihre Daten bleiben erhalten.",
       "confirmReactivate": "{name} wieder Zugang geben?",
-      "selfHint": "Ihre eigene Rolle und Ihren eigenen Zugang können Sie nicht selbst ändern – so bleibt immer mindestens eine Administrator:in handlungsfähig.",
+      "selfHint": "Deine eigene Rolle und deinen eigenen Zugang kannst du nicht selbst ändern – so bleibt immer mindestens eine Administrator:in handlungsfähig.",
       "roleChanged": "Rolle geändert.",
       "deactivated": "Zugang deaktiviert.",
       "reactivated": "Zugang reaktiviert.",
@@ -63,10 +63,10 @@
         "deleted": "Gelöscht werden die Mitgliedschaft, Teamzuordnungen, persönliche Einstellungen (Kalender-Abo, Wochenüberblick) und Gespräche mit dem KI-Assistenten in dieser Organisation.",
         "kept": "Was die Person geschrieben hat (Notizen, Bewertungen, Aufgaben, Kommentare …), bleibt erhalten – ohne ihren Namen.",
         "account": "Gehört die Person keiner anderen Organisation an, wird auch ihr Konto mit Name, E-Mail-Adresse und Passwort gelöscht.",
-        "access": "Braucht die Person eine Auskunft über ihre Daten? Erstellen Sie sie vorher – danach ist das nicht mehr möglich.",
+        "access": "Braucht die Person eine Auskunft über ihre Daten? Erstelle sie vorher – danach ist das nicht mehr möglich.",
         "accessLink": "Zur Datenauskunft",
         "confirm": "Zur Bestätigung den Namen eingeben",
-        "confirmHint": "Geben Sie „{name}“ ein.",
+        "confirmHint": "Gib „{name}“ ein.",
         "mismatch": "Der Name stimmt nicht überein.",
         "submit": "Endgültig entfernen"
       }
@@ -93,13 +93,13 @@
       "revoke": "Widerrufen",
       "resend": "Erneut senden",
       "resent": "Neuer Link an {email} gesendet; der alte Link gilt nicht mehr.",
-      "resentNoMail": "Neuer Link erstellt. Die E-Mail konnte nicht versendet werden – bitte geben Sie den Link direkt an {email} weiter.",
+      "resentNoMail": "Neuer Link erstellt. Die E-Mail konnte nicht versendet werden – bitte gib den Link direkt an {email} weiter.",
       "revokeFor": "Einladung für {email} widerrufen",
       "confirmRevoke": "Einladung für {email} wirklich widerrufen? Der Link funktioniert danach nicht mehr.",
       "revoked": "Einladung widerrufen.",
       "empty": {
         "title": "Keine offenen Einladungen",
-        "text": "Laden Sie Kolleg:innen aus dem Beratungsteam oder Mitglieder eines Gründungsteams per E-Mail ein. Die Einladung ist sieben Tage gültig."
+        "text": "Lade Kolleg:innen aus dem Beratungsteam oder Mitglieder eines Gründungsteams per E-Mail ein. Die Einladung ist sieben Tage gültig."
       },
       "dialog": {
         "title": "Person einladen",
@@ -114,48 +114,48 @@
       "created": {
         "title": "Einladung erstellt",
         "mailSent": "Die Einladung wurde per E-Mail an {email} gesendet.",
-        "mailNotSent": "Die E-Mail konnte nicht versendet werden oder der Versand ist nicht eingerichtet. Bitte geben Sie den Link direkt an {email} weiter.",
+        "mailNotSent": "Die E-Mail konnte nicht versendet werden oder der Versand ist nicht eingerichtet. Bitte gib den Link direkt an {email} weiter.",
         "linkLabel": "Einladungslink",
         "linkHint": "Der Link wird nur jetzt angezeigt und ist sieben Tage gültig.",
         "copy": "Link kopieren",
         "copied": "Link in die Zwischenablage kopiert.",
-        "copyFailed": "Kopieren nicht möglich. Bitte markieren und kopieren Sie den Link manuell."
+        "copyFailed": "Kopieren nicht möglich. Bitte markiere und kopiere den Link manuell."
       }
     },
     "accept": {
       "title": "Einladung annehmen",
-      "lead": "{organization} lädt Sie zur Gründungsplattform ein.",
-      "role": "Ihre Rolle",
-      "email": "Ihre E-Mail-Adresse",
+      "lead": "{organization} lädt dich zur Gründungsplattform ein.",
+      "role": "Deine Rolle",
+      "email": "Deine E-Mail-Adresse",
       "name": "Vor- und Nachname",
       "password": "Passwort festlegen",
       "passwordHint": "Mindestens 10 Zeichen.",
       "passwordRepeat": "Passwort wiederholen",
       "submit": "Zugang einrichten",
       "existing": {
-        "title": "Sie haben bereits ein Konto",
-        "text": "Für diese E-Mail-Adresse gibt es schon ein Konto. Nehmen Sie die Einladung an und melden Sie sich anschließend mit Ihrem bestehenden Passwort an.",
+        "title": "Du hast bereits ein Konto",
+        "text": "Für diese E-Mail-Adresse gibt es schon ein Konto. Nimm die Einladung an und melde dich anschließend mit deinem bestehenden Passwort an.",
         "submit": "Einladung annehmen"
       },
       "done": {
         "title": "Einladung angenommen",
-        "text": "Sie gehören jetzt zu {organization}. Bitte melden Sie sich mit Ihrem bestehenden Passwort an.",
+        "text": "Du gehörst jetzt zu {organization}. Bitte melde dich mit deinem bestehenden Passwort an.",
         "login": "Zur Anmeldung"
       },
       "invalid": {
         "title": "Diese Einladung ist nicht mehr gültig",
-        "text": "Der Link ist abgelaufen, wurde bereits verwendet oder widerrufen. Bitte wenden Sie sich an die Person, die Sie eingeladen hat, und bitten Sie um eine neue Einladung.",
+        "text": "Der Link ist abgelaufen, wurde bereits verwendet oder widerrufen. Bitte wende dich an die Person, die dich eingeladen hat, und bitte um eine neue Einladung.",
         "login": "Zur Anmeldung"
       },
       "errors": {
-        "nameRequired": "Bitte geben Sie Ihren Namen an.",
+        "nameRequired": "Bitte gib deinen Namen an.",
         "passwordTooShort": "Das Passwort muss mindestens 10 Zeichen lang sein.",
         "passwordMismatch": "Die beiden Passwörter stimmen nicht überein."
       }
     },
     "branding": {
       "title": "Erscheinungsbild",
-      "lead": "Logo, Primärfarbe und Rechtstexte Ihrer Organisation. Änderungen wirken sofort für alle Nutzer:innen Ihrer Organisation.",
+      "lead": "Logo, Primärfarbe und Rechtstexte deiner Organisation. Änderungen wirken sofort für alle Nutzer:innen deiner Organisation.",
       "color": {
         "heading": "Primärfarbe",
         "text": "Die Primärfarbe wird für Schaltflächen, Links und Hervorhebungen verwendet.",
@@ -167,8 +167,8 @@
         "contrastOnColor": "Kontrast der Schrift auf der Farbe: {ratio} : 1",
         "passed": "Kontrast ausreichend",
         "failed": "Kontrast nicht ausreichend",
-        "invalid": "Bitte geben Sie einen Farbwert im Format #RRGGBB ein.",
-        "tooLight": "Diese Farbe ist zu hell: Text und Links wären auf weißem Hintergrund schlecht lesbar. Bitte wählen Sie einen dunkleren Ton.",
+        "invalid": "Bitte gib einen Farbwert im Format #RRGGBB ein.",
+        "tooLight": "Diese Farbe ist zu hell: Text und Links wären auf weißem Hintergrund schlecht lesbar. Bitte wähle einen dunkleren Ton.",
         "previewHeading": "Vorschau",
         "previewLabel": "Vorschau einer Schaltfläche und eines Links in der gewählten Farbe",
         "previewButton": "Schaltfläche",
@@ -187,14 +187,14 @@
         "uploaded": "Logo gespeichert.",
         "removed": "Logo entfernt.",
         "errors": {
-          "missing": "Bitte wählen Sie eine Datei aus.",
+          "missing": "Bitte wähle eine Datei aus.",
           "tooLarge": "Die Datei ist zu groß (höchstens 512 KB).",
-          "invalidType": "Bitte wählen Sie eine PNG-, JPEG- oder WebP-Datei."
+          "invalidType": "Bitte wähle eine PNG-, JPEG- oder WebP-Datei."
         }
       },
       "legal": {
         "heading": "Rechtstexte",
-        "text": "Impressum und Datenschutzerklärung sind über die Fußzeile für alle erreichbar. Sie können Markdown verwenden (Überschriften mit ##, Listen mit -).",
+        "text": "Impressum und Datenschutzerklärung sind über die Fußzeile für alle erreichbar. Du kannst Markdown verwenden (Überschriften mit ##, Listen mit -).",
         "imprint": "Impressum",
         "privacy": "Datenschutzerklärung",
         "preview": "Vorschau: {name}",
@@ -205,7 +205,7 @@
     },
     "modules": {
       "title": "Module",
-      "lead": "Schalten Sie Fachmodule für Ihre Organisation ein oder aus. Ausgeschaltete Module verschwinden aus der Navigation; vorhandene Daten bleiben erhalten.",
+      "lead": "Schalte Fachmodule für deine Organisation ein oder aus. Ausgeschaltete Module verschwinden aus der Navigation; vorhandene Daten bleiben erhalten.",
       "listLabel": "Module der Plattform",
       "planned": "In Vorbereitung",
       "plannedSession": "In Vorbereitung (Session {session})",
@@ -216,7 +216,7 @@
     },
     "audit": {
       "title": "Protokoll",
-      "lead": "Sicherheitsrelevante Aktionen in Ihrer Organisation: Wer hat wann was geändert? Das Protokoll enthält bewusst nur Verweise, keine Inhalte.",
+      "lead": "Sicherheitsrelevante Aktionen in deiner Organisation: Wer hat wann was geändert? Das Protokoll enthält bewusst nur Verweise, keine Inhalte.",
       "caption": "Protokoll sicherheitsrelevanter Aktionen, neueste zuerst",
       "columns": {
         "time": "Zeitpunkt",
@@ -237,12 +237,12 @@
     },
     "phases": {
       "title": "Betreuungsphasen",
-      "lead": "Die Phasen, die Gründungsteams in Ihrer Organisation durchlaufen – die Spalten des Kanbans im CRM, von links nach rechts. Umbenennen und Umsortieren ändert nichts an der Zuordnung der Teams.",
+      "lead": "Die Phasen, die Gründungsteams in deiner Organisation durchlaufen – die Spalten des Kanbans im CRM, von links nach rechts. Umbenennen und Umsortieren ändert nichts an der Zuordnung der Teams.",
       "name": "Name der Phase {position}",
       "unnamed": "Phase {position}",
       "add": "Phase hinzufügen",
       "teams": "kein Team in dieser Phase | 1 Team in dieser Phase | {count} Teams in dieser Phase",
-      "inUse": "Entfernen geht erst, wenn kein Team mehr in dieser Phase ist. Verschieben Sie die Teams vorher im Kanban.",
+      "inUse": "Entfernen geht erst, wenn kein Team mehr in dieser Phase ist. Verschiebe die Teams vorher im Kanban.",
       "atLeastOne": "Es muss mindestens eine Phase geben.",
       "save": "Phasen speichern",
       "saved": "Die Betreuungsphasen sind gespeichert."
@@ -280,24 +280,24 @@
   },
   "errors": {
     "member_not_found": "Das Mitglied wurde nicht gefunden.",
-    "self_change": "Ihre eigene Rolle und Ihren eigenen Zugang können Sie nicht selbst ändern.",
+    "self_change": "Deine eigene Rolle und deinen eigenen Zugang kannst du nicht selbst ändern.",
     "last_admin": "Mindestens eine aktive Administrator:in muss erhalten bleiben.",
-    "already_member": "Diese Person ist bereits Mitglied Ihrer Organisation. Einem Team ordnen Sie sie auf der Seite des Teams zu („Person hinzufügen“).",
+    "already_member": "Diese Person ist bereits Mitglied deiner Organisation. Einem Team ordnest du sie auf der Seite des Teams zu („Person hinzufügen“).",
     "team_only_for_founders": "Ein Gründungsteam kann nur Gründer:innen zugeordnet werden.",
     "invitation_not_found": "Die Einladung wurde nicht gefunden.",
     "invitation_already_accepted": "Die Einladung wurde bereits angenommen.",
-    "invitation_revoked": "Die Einladung wurde widerrufen. Laden Sie die Person bitte neu ein.",
+    "invitation_revoked": "Die Einladung wurde widerrufen. Lade die Person bitte neu ein.",
     "invitation_invalid": "Diese Einladung ist nicht mehr gültig.",
-    "name_required": "Bitte geben Sie Ihren Namen an.",
+    "name_required": "Bitte gib deinen Namen an.",
     "password_too_short": "Das Passwort muss mindestens 10 Zeichen lang sein.",
-    "invalid_color": "Bitte geben Sie einen Farbwert im Format #RRGGBB ein.",
-    "low_contrast": "Die Farbe hat zu wenig Kontrast zu Weiß. Bitte wählen Sie einen dunkleren Ton.",
-    "logo_missing": "Bitte wählen Sie eine Datei aus.",
+    "invalid_color": "Bitte gib einen Farbwert im Format #RRGGBB ein.",
+    "low_contrast": "Die Farbe hat zu wenig Kontrast zu Weiß. Bitte wähle einen dunkleren Ton.",
+    "logo_missing": "Bitte wähle eine Datei aus.",
     "logo_too_large": "Die Datei ist zu groß (höchstens 512 KB).",
-    "logo_invalid_type": "Bitte wählen Sie eine PNG-, JPEG- oder WebP-Datei.",
+    "logo_invalid_type": "Bitte wähle eine PNG-, JPEG- oder WebP-Datei.",
     "module_not_found": "Das Modul wurde nicht gefunden.",
     "module_not_toggleable": "Dieses Modul gehört zur Basis und kann nicht ausgeschaltet werden.",
-    "team_phase_in_use": "In einer der entfernten Phasen sind noch Teams. Verschieben Sie sie vorher in eine andere Phase.",
-    "team_phase_invalid": "Eine der Phasen gibt es nicht mehr. Bitte laden Sie die Seite neu."
+    "team_phase_in_use": "In einer der entfernten Phasen sind noch Teams. Verschiebe sie vorher in eine andere Phase.",
+    "team_phase_invalid": "Eine der Phasen gibt es nicht mehr. Bitte lade die Seite neu."
   }
 }

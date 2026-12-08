@@ -37,7 +37,7 @@ test('an advisor adds a founder to a team and takes them out again', async ({ pa
   const person = dialog.getByLabel('Gründer:in')
   await expect(person.getByRole('option', { name: /Petersen|Schulte|Albers/ })).toHaveCount(0)
   await dialog.getByRole('button', { name: 'Speichern' }).click()
-  await expect(dialog.getByText('Bitte wählen Sie eine Person aus.')).toBeVisible()
+  await expect(dialog.getByText('Bitte wähle eine Person aus.')).toBeVisible()
   await person.selectOption({ label: `${NAME} (${FOUNDER}) – schon in: SolarSense` })
   await dialog.getByLabel('Rolle im Team – optional').fill('Technik')
   await expectNoAxeViolations(page, 'add team member dialog')

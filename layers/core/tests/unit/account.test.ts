@@ -12,7 +12,7 @@ describe('password reset mail', () => {
     })
     expect(mail.to).toBe('lena@example.org')
     expect(mail.subject).toBe('Neues Passwort für die Gründungsplattform')
-    expect(mail.text).toContain('Guten Tag Lena Hoffmann,')
+    expect(mail.text).toContain('Hallo Lena Hoffmann,')
     expect(mail.text).toContain(
       'https://gruendung.example/api/auth/reset-password/abc?callbackURL=%2Fpasswort-neu',
     )

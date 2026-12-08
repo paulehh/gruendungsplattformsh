@@ -38,8 +38,8 @@ test('founders keep contacts and a pipeline of their own', async ({ page }) => {
   const dialog = page.getByRole('dialog', { name: 'Kontakt anlegen' })
   await dialog.getByLabel('E-Mail-Adresse').fill('kein-at')
   await dialog.getByRole('button', { name: 'Speichern' }).click()
-  await expect(dialog.getByText('Bitte geben Sie einen Namen an.')).toBeVisible()
-  await expect(dialog.getByText('Bitte geben Sie eine gültige E-Mail-Adresse an')).toBeVisible()
+  await expect(dialog.getByText('Bitte gib einen Namen an.')).toBeVisible()
+  await expect(dialog.getByText('Bitte gib eine gültige E-Mail-Adresse an')).toBeVisible()
   await expectNoAxeViolations(page, 'contact dialog with errors')
   await dialog.getByLabel('Name', { exact: true }).fill(CONTACT)
   await dialog.getByLabel('Organisation').fill('Pflegedienst Sonnenschein GmbH')
@@ -85,7 +85,7 @@ test('founders keep contacts and a pipeline of their own', async ({ page }) => {
   await hydrated(page)
   await expect(page.getByRole('heading', { level: 1, name: CONTACT })).toBeVisible()
   await page.getByRole('button', { name: 'Aktivität speichern' }).click()
-  await expect(page.getByText('Bitte beschreiben Sie kurz, was passiert ist.')).toBeVisible()
+  await expect(page.getByText('Bitte beschreib kurz, was passiert ist.')).toBeVisible()
   // Closed dialogs on the page hold fields with the same labels: ask by role.
   await page.getByRole('combobox', { name: 'Art' }).selectOption({ label: 'Treffen' })
   await page

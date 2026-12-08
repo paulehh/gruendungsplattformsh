@@ -34,7 +34,7 @@ test('an admin resends an invitation and removes the person again (I9)', async (
     'Einladung zur Gründungsplattform – Gründungszentrum Nordstadt',
     resent,
   )
-  expect(mail).toContain('Katrin Albers lädt Sie ein')
+  expect(mail).toContain('Katrin Albers lädt dich ein')
   expect(linkIn(mail)).toBe(secondLink)
 
   const invited = await browser.newContext()

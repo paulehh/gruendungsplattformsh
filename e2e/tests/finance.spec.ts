@@ -37,7 +37,7 @@ test('founders calculate prices, plan their finances and export the plan', async
   await page.getByRole('button', { name: 'Preis kalkulieren' }).first().click()
   const priceDialog = page.getByRole('dialog', { name: 'Preis kalkulieren' })
   await priceDialog.getByRole('button', { name: 'Speichern' }).click()
-  await expect(priceDialog.getByText('Bitte geben Sie an, was Sie kalkulieren.')).toBeVisible()
+  await expect(priceDialog.getByText('Bitte gib an, was du kalkulierst.')).toBeVisible()
   await priceDialog.getByLabel('Produkt oder Leistung').fill('Pflege-Dashboard')
   await priceDialog.getByLabel('Einheit – optional', { exact: true }).fill('Lizenz pro Monat')
   const firstCost = priceDialog.getByRole('group', { name: 'Kostenposition 1' })

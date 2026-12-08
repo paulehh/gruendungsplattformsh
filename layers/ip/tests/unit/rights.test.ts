@@ -185,7 +185,7 @@ describe('reminder mail', () => {
     })
     expect(mail.to).toBe('lena@example.org')
     expect(mail.subject).toBe('Erinnerung: Fristen bei Schutzrechten von SolarSense')
-    expect(mail.text).toContain('Guten Tag Lena Hoffmann,')
+    expect(mail.text).toContain('Hallo Lena Hoffmann,')
     expect(mail.text).toContain('– 05.12.2026: Prioritätsfrist (Patent), fällig in 7 Tagen')
     expect(mail.text).toContain('– 29.11.2026: Verlängerung (Marke), morgen fällig')
     expect(mail.text).toContain('https://plattform.example/schutzrechte/team-1')

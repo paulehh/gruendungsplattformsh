@@ -26,6 +26,13 @@ Versionierung nach [SemVer](https://semver.org/lang/de/).
   Protokoll; die Rechte gelten sofort. Die Fehlermeldung „bereits Mitglied“ beim Einladen verweist
   auf die Teamseite.
 
+### Geändert
+
+- **Die Plattform duzt** (M13, ADR 0025): alle Rollen, alle Oberflächentexte, Fehlermeldungen,
+  E-Mails („Hallo {name},“), Datenpakete und die Datenauskunft. Die KI-Prompts verlangen die
+  Du-Form (`team-advisor` v4, `team-briefing` v2, `news-summary` v2, `readiness-next-level` v2);
+  Demo-Modell, Demo-Wissensartikel und Import-Beispiele sind ebenfalls umgestellt.
+
 ### Behoben
 
 - **Darstellung auf schmalen Bildschirmen** (M12, aus einem automatischen Durchlauf über alle Seiten,

@@ -87,10 +87,10 @@ test('advisors summarize a call and forward it to a team', async ({ page }) => {
   const dialog = page.getByRole('dialog', { name: 'An Teams weiterleiten' })
   await expect(dialog).toBeVisible()
   await dialog.getByRole('button', { name: 'Weiterleiten', exact: true }).click()
-  await expect(dialog.getByText('Bitte wählen Sie mindestens ein Team.')).toBeVisible()
+  await expect(dialog.getByText('Bitte wähle mindestens ein Team.')).toBeVisible()
   await expectNoAxeViolations(page, 'forward dialog with error')
   await dialog.getByLabel('MediTrack').check()
-  await dialog.getByLabel('Hinweis für die Teams').fill('Für Ihre Sensorik interessant.')
+  await dialog.getByLabel('Hinweis für die Teams').fill('Für eure Sensorik interessant.')
   await dialog.getByRole('button', { name: 'Weiterleiten', exact: true }).click()
   await expect(page.getByText('An ein Team weitergeleitet.')).toBeVisible()
 
@@ -139,7 +139,7 @@ test('advisors add a feed that the server fetches in the background', async ({ p
 test('founders see what was forwarded to their team', async ({ page }) => {
   await signIn(page, FOUNDER_MEDITRACK)
   const widget = page.locator('section').filter({
-    has: page.getByRole('heading', { name: 'Förderhinweise für Sie' }),
+    has: page.getByRole('heading', { name: 'Förderhinweise für dich' }),
   })
   await expect(
     widget.getByRole('link', { name: /Ideenwettbewerb Klima und Energie/ }),
@@ -148,9 +148,9 @@ test('founders see what was forwarded to their team', async ({ page }) => {
   await widget.getByRole('link', { name: 'Alle Förderhinweise' }).click()
   await hydrated(page)
   await expect(
-    page.getByRole('heading', { level: 1, name: 'Förderhinweise für Ihr Team' }),
+    page.getByRole('heading', { level: 1, name: 'Förderhinweise für dein Team' }),
   ).toBeVisible()
-  await expect(page.getByText('Für Ihre Sensorik interessant.')).toBeVisible()
+  await expect(page.getByText('Für eure Sensorik interessant.')).toBeVisible()
   // Founders do not get the inbox of the advisory team.
   await expect(page.getByRole('tab', { name: /^Neu/ })).toHaveCount(0)
   await expectNoAxeViolations(page, 'news for founders')

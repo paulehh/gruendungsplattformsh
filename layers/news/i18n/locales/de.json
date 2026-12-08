@@ -6,15 +6,15 @@
     },
     "nav": "News",
     "title": "News und Förderprogramme",
-    "lead": "Neue Meldungen aus Ihren Quellen: prüfen, übernehmen oder verwerfen und passende Programme an Gründungsteams weiterleiten.",
+    "lead": "Neue Meldungen aus deinen Quellen: prüfen, übernehmen oder verwerfen und passende Programme an Gründungsteams weiterleiten.",
     "newTab": "(öffnet in neuem Tab)",
     "deadline": "Frist: {date}",
     "team": {
-      "title": "Förderhinweise für Ihr Team",
-      "lead": "Förderprogramme, Wettbewerbe und Ausschreibungen, die Ihr Beratungsteam für Ihr Vorhaben ausgewählt hat.",
+      "title": "Förderhinweise für dein Team",
+      "lead": "Förderprogramme, Wettbewerbe und Ausschreibungen, die dein Beratungsteam für dein Vorhaben ausgewählt hat.",
       "empty": {
         "title": "Noch keine Förderhinweise",
-        "text": "Sobald Ihr Beratungsteam ein passendes Programm für Ihr Vorhaben findet, erscheint es hier. Fragen Sie gern im nächsten Gespräch nach Fördermöglichkeiten."
+        "text": "Sobald dein Beratungsteam ein passendes Programm für dein Vorhaben findet, erscheint es hier. Frag gern im nächsten Gespräch nach Fördermöglichkeiten."
       }
     },
     "shared": {
@@ -28,7 +28,7 @@
       "published": "veröffentlicht am {date}",
       "summary": "Zusammenfassung:",
       "excerpt": "Auszug der Quelle:",
-      "noText": "Die Quelle liefert keinen Text. Öffnen Sie die Meldung oder lassen Sie sie zusammenfassen.",
+      "noText": "Die Quelle liefert keinen Text. Öffne die Meldung oder lass sie zusammenfassen.",
       "sharedWith": "Weitergeleitet an:"
     },
     "actions": {
@@ -67,28 +67,28 @@
     "empty": {
       "new": {
         "title": "Keine neuen Meldungen",
-        "text": "Neue Meldungen Ihrer Quellen erscheinen hier, sobald die Plattform sie abgerufen hat. Sie können eine Meldung auch selbst erfassen."
+        "text": "Neue Meldungen deiner Quellen erscheinen hier, sobald die Plattform sie abgerufen hat. Du kannst eine Meldung auch selbst erfassen."
       },
       "curated": {
         "title": "Noch nichts übernommen",
-        "text": "Übernehmen Sie passende Meldungen aus „Neu“ – danach können Sie sie an Gründungsteams weiterleiten. Fristen übernommener Meldungen stehen im Kalender."
+        "text": "Übernimm passende Meldungen aus „Neu“ – danach kannst du sie an Gründungsteams weiterleiten. Fristen übernommener Meldungen stehen im Kalender."
       },
       "dismissed": {
         "title": "Nichts verworfen",
-        "text": "Verworfene Meldungen landen hier. Sie können sie wiederherstellen oder löschen."
+        "text": "Verworfene Meldungen landen hier. Du kannst sie wiederherstellen oder löschen."
       },
-      "filtered": "Keine Meldung passt zu den Filtern. Ändern oder setzen Sie die Filter zurück."
+      "filtered": "Keine Meldung passt zu den Filtern. Ändere die Filter oder setze sie zurück."
     },
     "noSources": {
       "title": "Noch keine Quellen",
-      "text": "Legen Sie unter „Quellen verwalten“ Feeds oder Webseiten an, die die Plattform regelmäßig abruft."
+      "text": "Lege unter „Quellen verwalten“ Feeds oder Webseiten an, die die Plattform regelmäßig abruft."
     },
     "statusChanged": {
       "new": "„{title}“ steht wieder unter „Neu“.",
       "curated": "„{title}“ ist übernommen.",
       "dismissed": "„{title}“ ist verworfen."
     },
-    "summarized": "Die Zusammenfassung für „{title}“ ist fertig. Prüfen Sie sie bitte, bevor Sie sie weiterleiten.",
+    "summarized": "Die Zusammenfassung für „{title}“ ist fertig. Prüfe sie bitte, bevor du sie weiterleitest.",
     "deleted": "„{title}“ ist gelöscht.",
     "confirmDelete": {
       "title": "Meldung löschen?",
@@ -97,12 +97,12 @@
     "form": {
       "addTitle": "Meldung erfassen",
       "editTitle": "Meldung bearbeiten",
-      "addLead": "Für Programme, die keine Ihrer Quellen liefert. Die Meldung ist sofort übernommen und kann weitergeleitet werden.",
+      "addLead": "Für Programme, die keine deiner Quellen liefert. Die Meldung ist sofort übernommen und kann weitergeleitet werden.",
       "title": "Titel",
-      "titleRequired": "Bitte geben Sie einen Titel an.",
+      "titleRequired": "Bitte gib einen Titel an.",
       "url": "Adresse der Meldung",
       "urlHint": "Die Seite, auf der das Programm beschrieben ist, z. B. https://…",
-      "urlInvalid": "Bitte geben Sie eine Webadresse an, die mit https:// oder http:// beginnt.",
+      "urlInvalid": "Bitte gib eine Webadresse an, die mit https:// oder http:// beginnt.",
       "summary": "Zusammenfassung",
       "summaryHint": "Was wird gefördert, für wen und bis wann? Gründungsteams sehen diesen Text.",
       "deadline": "Frist",
@@ -113,11 +113,11 @@
     },
     "share": {
       "title": "An Teams weiterleiten",
-      "lead": "Leiten Sie „{title}“ an Gründungsteams weiter. Die Teams sehen Titel, Link, Zusammenfassung, Frist und Ihren Hinweis.",
+      "lead": "Leite „{title}“ an Gründungsteams weiter. Die Teams sehen Titel, Link, Zusammenfassung, Frist und deinen Hinweis.",
       "current": "Bereits weitergeleitet an",
       "teams": "Teams",
-      "teamsHint": "Wählen Sie ein oder mehrere Teams.",
-      "teamsRequired": "Bitte wählen Sie mindestens ein Team.",
+      "teamsHint": "Wähle ein oder mehrere Teams.",
+      "teamsRequired": "Bitte wähle mindestens ein Team.",
       "allTeams": "Die Meldung ist bereits an alle aktiven Teams weitergeleitet.",
       "note": "Hinweis für die Teams",
       "noteHint": "Optional, z. B. warum das Programm passt.",
@@ -139,7 +139,7 @@
       "addTitle": "Quelle hinzufügen",
       "editTitle": "Quelle bearbeiten",
       "name": "Name",
-      "nameRequired": "Bitte geben Sie einen Namen an.",
+      "nameRequired": "Bitte gib einen Namen an.",
       "kind": "Art",
       "kinds": {
         "rss": "Feed (RSS oder Atom)",
@@ -150,7 +150,7 @@
         "rss": "Adresse des Feeds, meist auf „.xml“, „/feed“ oder „/rss“ endend.",
         "web": "Seite mit einer Liste von Ausschreibungen. Beim ersten Abruf merkt sich die Plattform alle Links; jeder später hinzukommende Link wird eine Meldung."
       },
-      "urlInvalid": "Bitte geben Sie eine Webadresse an, die mit https:// beginnt.",
+      "urlInvalid": "Bitte gib eine Webadresse an, die mit https:// beginnt.",
       "linkFilter": "Nur Links mit diesem Text in der Adresse",
       "linkFilterHint": "Optional, z. B. „/ausschreibungen/“ – grenzt auf einen Bereich der Seite ein.",
       "filterShort": "Filter: {filter}",
@@ -162,11 +162,11 @@
       "deleted": "Die Quelle „{name}“ ist gelöscht.",
       "privacy": {
         "title": "So werden Quellen abgerufen",
-        "text": "Nur der Server der Plattform ruft die Quellen ab – Ihr Browser verbindet sich nie mit ihnen. Gespeichert werden Titel, Link, ein kurzer Auszug und die Zusammenfassung, nie der ganze Text. Adressen im internen Netz sind gesperrt."
+        "text": "Nur der Server der Plattform ruft die Quellen ab – dein Browser verbindet sich nie mit ihnen. Gespeichert werden Titel, Link, ein kurzer Auszug und die Zusammenfassung, nie der ganze Text. Adressen im internen Netz sind gesperrt."
       },
       "empty": {
         "title": "Noch keine Quellen",
-        "text": "Fügen Sie Feeds von Förderdatenbanken, Ministerien oder Wettbewerben hinzu. Neue Meldungen erscheinen danach unter „News“.",
+        "text": "Füge Feeds von Förderdatenbanken, Ministerien oder Wettbewerben hinzu. Neue Meldungen erscheinen danach unter „News“.",
         "readOnly": "Quellen legt das Beratungsteam an."
       },
       "caption": "Quellen der News",
@@ -190,13 +190,13 @@
       "lead": "Förderprogramme und Wettbewerbe, die das Beratungsteam an dieses Team weitergeleitet hat. Das Team sieht dieselbe Liste.",
       "empty": {
         "title": "Noch keine Förderhinweise",
-        "text": "Leiten Sie passende Meldungen aus den News an dieses Team weiter."
+        "text": "Leite passende Meldungen aus den News an dieses Team weiter."
       },
       "toNews": "Zu den übernommenen Meldungen"
     },
     "widget": {
-      "title": "Förderhinweise für Sie",
-      "empty": "Ihr Beratungsteam hat noch keine Förderprogramme für Sie ausgewählt.",
+      "title": "Förderhinweise für dich",
+      "empty": "Dein Beratungsteam hat noch keine Förderprogramme für dich ausgewählt.",
       "all": "Alle Förderhinweise"
     },
     "calendar": {
@@ -280,6 +280,6 @@
     "news_fetch_redirects": "Die Quelle leitet zu oft weiter.",
     "news_fetch_failed": "Die Quelle war nicht erreichbar.",
     "news_summary_no_text": "Zu dieser Meldung gibt es keinen Text, den das Modell zusammenfassen könnte.",
-    "news_summary_unavailable": "Das Modell hat keine Zusammenfassung erstellt. Prüfen Sie in den KI-Einstellungen, ob es die Wissensdatenbank erhalten darf."
+    "news_summary_unavailable": "Das Modell hat keine Zusammenfassung erstellt. Prüfe in den KI-Einstellungen, ob es die Wissensdatenbank erhalten darf."
   }
 }

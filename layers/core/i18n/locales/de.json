@@ -13,7 +13,7 @@
     "teamStatus": { "active": "Aktiv", "paused": "Pausiert", "archived": "Archiviert" },
     "tasks": {
       "title": "Aufgaben",
-      "leadFounder": "Aufgaben und Meilensteine Ihres Teams – vom Beratungsteam zugewiesen oder selbst angelegt.",
+      "leadFounder": "Aufgaben und Meilensteine deines Teams – vom Beratungsteam zugewiesen oder selbst angelegt.",
       "leadAdvisory": "Alle Aufgaben der betreuten Teams sowie interne Aufgaben des Beratungsteams.",
       "open": "Offen",
       "done": "Erledigt",
@@ -52,8 +52,8 @@
       "allTeams": "Alle Teams",
       "empty": {
         "title": "Keine offenen Aufgaben",
-        "founder": "Aufgaben entstehen zum Beispiel, wenn Ihr Beratungsteam Vorschläge aus der Readiness-Bewertung freigibt. Sie können auch selbst Aufgaben für Ihr Team anlegen.",
-        "advisory": "Legen Sie eine Aufgabe an oder übernehmen Sie Vorschläge aus einer Readiness-Bewertung als Aufgaben."
+        "founder": "Aufgaben entstehen zum Beispiel, wenn dein Beratungsteam Vorschläge aus der Readiness-Bewertung freigibt. Du kannst auch selbst Aufgaben für dein Team anlegen.",
+        "advisory": "Lege eine Aufgabe an oder übernimm Vorschläge aus einer Readiness-Bewertung als Aufgaben."
       },
       "widget": {
         "title": "Offene Aufgaben",
@@ -64,41 +64,41 @@
     "mail": {
       "passwordReset": {
         "subject": "Neues Passwort für die Gründungsplattform",
-        "greeting": "Guten Tag {name},",
-        "intro": "Sie haben ein neues Passwort für die Gründungsplattform angefordert. Über diesen Link vergeben Sie es:",
+        "greeting": "Hallo {name},",
+        "intro": "du hast ein neues Passwort für die Gründungsplattform angefordert. Über diesen Link vergibst du es:",
         "validity": "Der Link ist eine Stunde gültig und kann nur einmal verwendet werden.",
-        "ignore": "Wenn Sie das nicht angefordert haben, können Sie diese E-Mail ignorieren – Ihr Passwort bleibt dann unverändert."
+        "ignore": "Wenn du das nicht angefordert hast, kannst du diese E-Mail ignorieren – dein Passwort bleibt dann unverändert."
       }
     }
   },
   "errors": {
-    "unknown": "Das hat leider nicht geklappt. Bitte versuchen Sie es erneut.",
-    "unauthenticated": "Ihre Sitzung ist abgelaufen. Bitte melden Sie sich erneut an.",
-    "forbidden": "Dafür fehlt Ihnen die Berechtigung.",
+    "unknown": "Das hat leider nicht geklappt. Bitte versuche es erneut.",
+    "unauthenticated": "Deine Sitzung ist abgelaufen. Bitte melde dich erneut an.",
+    "forbidden": "Dafür fehlt dir die Berechtigung.",
     "not_found": "Der Eintrag wurde nicht gefunden.",
     "team_not_found": "Das Gründungsteam wurde nicht gefunden.",
     "task_not_found": "Die Aufgabe wurde nicht gefunden.",
-    "validation_failed": "Bitte prüfen Sie Ihre Eingaben.",
-    "rate_limited": "Zu viele Anfragen. Bitte warten Sie einen Moment.",
-    "module_disabled": "Dieses Modul ist für Ihre Organisation nicht aktiviert.",
+    "validation_failed": "Bitte prüfe deine Eingaben.",
+    "rate_limited": "Zu viele Anfragen. Bitte warte einen Moment.",
+    "module_disabled": "Dieses Modul ist für deine Organisation nicht aktiviert.",
     "csrf_rejected": "Die Anfrage wurde aus Sicherheitsgründen abgelehnt.",
-    "no_membership": "Ihr Konto hat keinen aktiven Zugang zu einer Organisation.",
-    "team_not_archived": "Nur archivierte Teams lassen sich löschen. Bitte archivieren Sie das Team zuerst.",
-    "organization_not_found": "Sie gehören dieser Organisation nicht (mehr) an.",
-    "auth_unauthorized": "Ihre Sitzung ist abgelaufen. Bitte melden Sie sich erneut an.",
+    "no_membership": "Dein Konto hat keinen aktiven Zugang zu einer Organisation.",
+    "team_not_archived": "Nur archivierte Teams lassen sich löschen. Bitte archiviere das Team zuerst.",
+    "organization_not_found": "Du gehörst dieser Organisation nicht (mehr) an.",
+    "auth_unauthorized": "Deine Sitzung ist abgelaufen. Bitte melde dich erneut an.",
     "auth_invalid_password": "Das Passwort stimmt nicht.",
     "auth_invalid_email_or_password": "E-Mail-Adresse oder Passwort stimmen nicht.",
     "auth_password_too_short": "Das Passwort muss mindestens 10 Zeichen lang sein.",
     "auth_password_too_long": "Das Passwort darf höchstens 128 Zeichen lang sein.",
-    "auth_invalid_token": "Der Link ist ungültig oder abgelaufen. Bitte fordern Sie einen neuen an.",
-    "auth_credential_account_not_found": "Ihr Konto hat kein Passwort, weil Sie sich über Ihre Hochschule anmelden.",
-    "auth_session_expired": "Bitte melden Sie sich zur Sicherheit erneut an und versuchen Sie es dann noch einmal.",
-    "auth_invalid_code": "Der Code stimmt nicht. Bitte nehmen Sie den aktuellen Code aus der App.",
+    "auth_invalid_token": "Der Link ist ungültig oder abgelaufen. Bitte fordere einen neuen an.",
+    "auth_credential_account_not_found": "Dein Konto hat kein Passwort, weil du dich über deine Hochschule anmeldest.",
+    "auth_session_expired": "Bitte melde dich zur Sicherheit erneut an und versuche es dann noch einmal.",
+    "auth_invalid_code": "Der Code stimmt nicht. Bitte nimm den aktuellen Code aus der App.",
     "auth_invalid_backup_code": "Dieser Backup-Code stimmt nicht oder wurde schon verwendet.",
-    "auth_account_temporarily_locked": "Zu viele falsche Codes. Bitte warten Sie einige Minuten und melden Sie sich dann erneut an.",
-    "auth_too_many_attempts_request_new_code": "Zu viele Versuche. Bitte melden Sie sich erneut an.",
+    "auth_account_temporarily_locked": "Zu viele falsche Codes. Bitte warte einige Minuten und melde dich dann erneut an.",
+    "auth_too_many_attempts_request_new_code": "Zu viele Versuche. Bitte melde dich erneut an.",
     "auth_totp_already_enabled": "Die Zwei-Faktor-Anmeldung ist bereits eingeschaltet.",
-    "auth_session_not_fresh": "Bitte melden Sie sich zur Sicherheit erneut an und versuchen Sie es dann noch einmal."
+    "auth_session_not_fresh": "Bitte melde dich zur Sicherheit erneut an und versuche es dann noch einmal."
   },
   "audit": {
     "actions": {

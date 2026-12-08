@@ -10,31 +10,31 @@
     "fields": {
       "key_partners": {
         "title": "Schlüsselpartnerschaften",
-        "hint": "Mit wem arbeiten Sie zusammen? Welche Partner und Lieferanten brauchen Sie?"
+        "hint": "Mit wem arbeitest du zusammen? Welche Partner und Lieferanten brauchst du?"
       },
       "key_activities": {
         "title": "Schlüsselaktivitäten",
-        "hint": "Was müssen Sie besonders gut können, damit Ihr Angebot funktioniert?"
+        "hint": "Was musst du besonders gut können, damit dein Angebot funktioniert?"
       },
       "key_resources": {
         "title": "Schlüsselressourcen",
-        "hint": "Welche Mittel brauchen Sie: Wissen, Technik, Personen, Kapital, Rechte?"
+        "hint": "Welche Mittel brauchst du: Wissen, Technik, Personen, Kapital, Rechte?"
       },
       "value_propositions": {
         "title": "Wertangebote",
-        "hint": "Welches Problem lösen Sie? Welchen Nutzen haben Ihre Kund:innen?"
+        "hint": "Welches Problem löst du? Welchen Nutzen haben deine Kund:innen?"
       },
       "customer_relationships": {
         "title": "Kundenbeziehungen",
-        "hint": "Wie gewinnen, betreuen und halten Sie Ihre Kund:innen?"
+        "hint": "Wie gewinnst, betreust und hältst du deine Kund:innen?"
       },
       "channels": {
         "title": "Kanäle",
-        "hint": "Wie erfahren Kund:innen von Ihnen, und wie erhalten sie Ihr Angebot?"
+        "hint": "Wie erfahren Kund:innen von dir, und wie erhalten sie dein Angebot?"
       },
       "customer_segments": {
         "title": "Kundensegmente",
-        "hint": "Für wen schaffen Sie Wert? Wer sind Ihre wichtigsten Kund:innen?"
+        "hint": "Für wen schaffst du Wert? Wer sind deine wichtigsten Kund:innen?"
       },
       "cost_structure": {
         "title": "Kostenstruktur",
@@ -42,12 +42,12 @@
       },
       "revenue_streams": {
         "title": "Einnahmequellen",
-        "hint": "Wofür zahlen Ihre Kund:innen, wie viel und auf welche Weise?"
+        "hint": "Wofür zahlen deine Kund:innen, wie viel und auf welche Weise?"
       }
     },
     "overview": {
-      "leadAdvisory": "Die Geschäftsmodelle der betreuten Teams. Öffnen Sie ein Canvas, um es zu lesen und einzelne Felder zu kommentieren.",
-      "leadTeam": "Das Geschäftsmodell Ihres Teams auf einen Blick.",
+      "leadAdvisory": "Die Geschäftsmodelle der betreuten Teams. Öffne ein Canvas, um es zu lesen und einzelne Felder zu kommentieren.",
+      "leadTeam": "Das Geschäftsmodell deines Teams auf einen Blick.",
       "caption": "Business Model Canvas der Gründungsteams",
       "team": "Gründungsteam",
       "phase": "Phase",
@@ -60,7 +60,7 @@
       "empty": {
         "title": "Keine Gründungsteams",
         "advisory": "Sobald Gründungsteams angelegt sind, erscheinen ihre Canvas hier.",
-        "team": "Sie gehören noch keinem Gründungsteam an. Wenden Sie sich an Ihr Beratungsteam."
+        "team": "Du gehörst noch keinem Gründungsteam an. Wende dich an dein Beratungsteam."
       }
     },
     "board": {
@@ -69,11 +69,11 @@
       "lastSaved": "Zuletzt gespeichert am {date} von {name}",
       "lastSavedUnknown": "Zuletzt gespeichert am {date}",
       "neverSaved": "Noch keine Einträge",
-      "readOnly": "Bearbeiten kann nur das Team selbst. Sie können einzelne Felder kommentieren; das Team sieht Ihre Kommentare direkt am Feld.",
+      "readOnly": "Bearbeiten kann nur das Team selbst. Du kannst einzelne Felder kommentieren; das Team sieht deine Kommentare direkt am Feld.",
       "empty": {
         "title": "Noch kein Business Model Canvas",
-        "team": "Im Canvas beschreiben Sie Ihr Geschäftsmodell auf einer Seite: neun Felder von Kundensegmenten bis Kostenstruktur. Legen Sie es an und beginnen Sie mit dem Feld, zu dem Sie am meisten wissen.",
-        "advisory": "Das Team hat noch kein Canvas angelegt. Sobald es angelegt ist, können Sie es hier lesen und kommentieren.",
+        "team": "Im Canvas beschreibst du dein Geschäftsmodell auf einer Seite: neun Felder von Kundensegmenten bis Kostenstruktur. Leg es an und beginne mit dem Feld, zu dem du am meisten weißt.",
+        "advisory": "Das Team hat noch kein Canvas angelegt. Sobald es angelegt ist, kannst du es hier lesen und kommentieren.",
         "create": "Canvas anlegen"
       },
       "created": "Canvas angelegt.",
@@ -101,7 +101,7 @@
       "save": "Speichern",
       "delete": "Notiz löschen",
       "deleteConfirm": "Diese Notiz wirklich löschen?",
-      "required": "Bitte geben Sie einen Text ein.",
+      "required": "Bitte gib einen Text ein.",
       "dragHint": "Notizen lassen sich mit der Maus in ein anderes Feld ziehen. Ohne Ziehen: Notiz bearbeiten und Feld oder Position wählen.",
       "added": "Notiz in {field} hinzugefügt.",
       "saved": "Notiz gespeichert.",
@@ -118,11 +118,11 @@
       "title": "Versionen",
       "open": "Versionen",
       "back": "Zum Canvas",
-      "lead": "Gespeicherte Zwischenstände des Business Model Canvas von {team}. Vergleichen Sie zwei Fassungen oder stellen Sie eine frühere wieder her.",
+      "lead": "Gespeicherte Zwischenstände des Business Model Canvas von {team}. Vergleiche zwei Fassungen oder stelle eine frühere wieder her.",
       "save": "Version speichern",
       "name": "Name der Version",
       "nameHint": "Zum Beispiel „Nach den Kundeninterviews“.",
-      "nameRequired": "Bitte geben Sie einen Namen ein.",
+      "nameRequired": "Bitte gib einen Namen ein.",
       "defaultName": "Stand vom {date}",
       "saved": "Version „{name}“ gespeichert.",
       "listHeading": "Gespeicherte Versionen",
@@ -144,7 +144,7 @@
       "restored": "Version wiederhergestellt. Der vorherige Stand ist als Version gesichert.",
       "empty": {
         "title": "Noch keine Versionen",
-        "team": "Speichern Sie im Canvas eine Version, um einen Zwischenstand festzuhalten – zum Beispiel vor einem Workshop oder nach Kundeninterviews.",
+        "team": "Speichere im Canvas eine Version, um einen Zwischenstand festzuhalten – zum Beispiel vor einem Workshop oder nach Kundeninterviews.",
         "advisory": "Das Team hat noch keine Version gespeichert."
       },
       "comparison": {
@@ -155,7 +155,7 @@
         "showUnchanged": "Unveränderte Notizen anzeigen",
         "summary": "{added} neu, {removed} entfernt, {changed} geändert, {moved} verschoben",
         "same": "Die beiden Fassungen sind gleich.",
-        "sameSelection": "Wählen Sie zwei unterschiedliche Fassungen aus.",
+        "sameSelection": "Wähle zwei unterschiedliche Fassungen aus.",
         "fieldUnchanged": "Keine Änderungen.",
         "fieldEmpty": "Leer.",
         "kind": {
@@ -177,9 +177,9 @@
       "dialogTitle": "Kommentare zu {field}",
       "listLabel": "Kommentare zu {field}",
       "new": "Neuer Kommentar",
-      "newHint": "Das Team sieht Ihren Kommentar sofort und kann ihn als erledigt markieren.",
+      "newHint": "Das Team sieht deinen Kommentar sofort und kann ihn als erledigt markieren.",
       "submit": "Kommentar speichern",
-      "required": "Bitte geben Sie einen Kommentar ein.",
+      "required": "Bitte gib einen Kommentar ein.",
       "saved": "Kommentar gespeichert.",
       "by": "{name} am {date}",
       "unknownAuthor": "Unbekannte Person",
@@ -195,14 +195,14 @@
       "deleteConfirm": "Diesen Kommentar wirklich löschen?",
       "deleted": "Kommentar gelöscht.",
       "empty": "Zu diesem Feld gibt es noch keine Kommentare.",
-      "emptyAdvisory": "Zu diesem Feld gibt es noch keine Kommentare. Ihr Kommentar erscheint beim Team direkt am Feld."
+      "emptyAdvisory": "Zu diesem Feld gibt es noch keine Kommentare. Dein Kommentar erscheint beim Team direkt am Feld."
     },
     "live": {
       "connecting": "Live-Verbindung wird hergestellt …",
       "online": "Live verbunden: Änderungen werden automatisch gespeichert und sind sofort für alle sichtbar.",
       "onlineReadOnly": "Live verbunden: Änderungen des Teams erscheinen hier sofort.",
       "offline": "Live-Verbindung unterbrochen. Änderungen werden weiterhin einzeln gespeichert; die Verbindung wird wiederhergestellt.",
-      "unavailable": "Keine Live-Verbindung möglich. Bitte laden Sie die Seite neu oder melden Sie sich erneut an.",
+      "unavailable": "Keine Live-Verbindung möglich. Bitte lade die Seite neu oder melde dich erneut an.",
       "people": "Ebenfalls geöffnet von {names}",
       "rejected": "Eine Änderung konnte nicht übernommen werden. Das Canvas zeigt wieder den gespeicherten Stand.",
       "restored": "Eine frühere Fassung des Canvas wurde wiederhergestellt."
@@ -254,7 +254,7 @@
   },
   "errors": {
     "canvas_not_found": "Das Canvas wurde nicht gefunden.",
-    "canvas_field_full": "Dieses Feld ist voll. Fassen Sie Notizen zusammen oder löschen Sie eine.",
+    "canvas_field_full": "Dieses Feld ist voll. Fasse Notizen zusammen oder lösche eine.",
     "canvas_invalid_document": "Die Änderung wurde abgelehnt, weil sie das Canvas beschädigen würde.",
     "canvas_version_not_found": "Die Version wurde nicht gefunden.",
     "canvas_comment_not_found": "Der Kommentar wurde nicht gefunden."

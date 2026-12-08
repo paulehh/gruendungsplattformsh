@@ -82,7 +82,7 @@ test('founders see the answer while it is written and can stop it', async ({ pag
   await open(page, '/assistent')
   await expectNoAxeViolations(page, 'assistant without conversation')
 
-  const question = page.getByLabel('Ihre Frage')
+  const question = page.getByLabel('Deine Frage')
   const draft = page.getByTestId('draft')
   const log = page.getByRole('log', { name: 'Verlauf der Unterhaltung' })
 
@@ -123,7 +123,7 @@ test('the assistant cites funding calls from the news – founders only those of
 }) => {
   const ask = async (text: string) => {
     await open(page, '/assistent')
-    await page.getByLabel('Ihre Frage').fill(text)
+    await page.getByLabel('Deine Frage').fill(text)
     await page.getByRole('button', { name: 'Senden' }).click()
     await expect(page.getByTestId('draft')).toBeHidden({ timeout: 20_000 })
     return page.getByRole('log', { name: 'Verlauf der Unterhaltung' })

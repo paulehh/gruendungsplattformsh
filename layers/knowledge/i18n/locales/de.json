@@ -8,8 +8,8 @@
       "articles": "Wissensdatenbank"
     },
     "title": "Wissensdatenbank",
-    "leadFounder": "Artikel, Vorlagen und Checklisten Ihres Beratungsteams – passend zu den Stufen Ihrer Readiness-Bewertung.",
-    "leadAdvisory": "Inhalte für Ihre Gründungsteams pflegen. Veröffentlichte Artikel sind auch die Wissensgrundlage des KI-Assistenten.",
+    "leadFounder": "Artikel, Vorlagen und Checklisten deines Beratungsteams – passend zu den Stufen deiner Readiness-Bewertung.",
+    "leadAdvisory": "Inhalte für deine Gründungsteams pflegen. Veröffentlichte Artikel sind auch die Wissensgrundlage des KI-Assistenten.",
     "actions": {
       "create": "Artikel anlegen",
       "import": "Import",
@@ -40,19 +40,19 @@
       "removeTag": "Schlagwort-Filter entfernen",
       "semantic": {
         "used": "Gesucht wurde nach den Begriffen und nach ähnlicher Bedeutung.",
-        "external": "Ihre Suchbegriffe wurden dafür an einen externen Dienst übermittelt.",
+        "external": "Deine Suchbegriffe wurden dafür an einen externen Dienst übermittelt.",
         "meaningOnly": "Gefunden über ähnliche Bedeutung – der Artikel verwendet andere Begriffe."
       }
     },
     "empty": {
       "noArticles": {
         "title": "Noch keine Artikel",
-        "founder": "Ihr Beratungsteam hat noch keine Inhalte veröffentlicht. Fragen Sie gern direkt nach – oder schauen Sie später wieder vorbei.",
-        "advisory": "Legen Sie den ersten Artikel an oder importieren Sie bestehende Inhalte, zum Beispiel aus der bisherigen Gründerplattform."
+        "founder": "Dein Beratungsteam hat noch keine Inhalte veröffentlicht. Frag gern direkt nach – oder schau später wieder vorbei.",
+        "advisory": "Lege den ersten Artikel an oder importiere bestehende Inhalte, zum Beispiel aus der bisherigen Gründerplattform."
       },
       "noResults": {
         "title": "Keine Treffer",
-        "text": "Zu Ihrer Suche wurde nichts gefunden. Versuchen Sie es mit einem anderen oder kürzeren Begriff, oder setzen Sie die Filter zurück."
+        "text": "Zu deiner Suche wurde nichts gefunden. Versuch es mit einem anderen oder kürzeren Begriff, oder setze die Filter zurück."
       }
     },
     "type": {
@@ -139,9 +139,9 @@
       "linkGroup": "Verknüpfung {index}",
       "noLinks": "Noch keine Verknüpfung.",
       "errors": {
-        "titleRequired": "Bitte geben Sie einen Titel ein.",
-        "urlRequired": "Bitte geben Sie für die Art „Link“ eine Adresse an.",
-        "urlInvalid": "Bitte geben Sie eine vollständige Adresse ein, die mit http:// oder https:// beginnt.",
+        "titleRequired": "Bitte gib einen Titel ein.",
+        "urlRequired": "Bitte gib für die Art „Link“ eine Adresse an.",
+        "urlInvalid": "Bitte gib eine vollständige Adresse ein, die mit http:// oder https:// beginnt.",
         "levelRange": "„Von Stufe“ darf nicht größer sein als „Bis Stufe“."
       }
     },
@@ -163,26 +163,26 @@
       "moved": "Reihenfolge geändert.",
       "empty": {
         "title": "Noch keine Kategorien",
-        "text": "Legen Sie Kategorien wie „Finanzierung & Förderung“ oder „Recht & Schutzrechte“ an, damit Gründungsteams Inhalte schneller finden."
+        "text": "Lege Kategorien wie „Finanzierung & Förderung“ oder „Recht & Schutzrechte“ an, damit Gründungsteams Inhalte schneller finden."
       },
-      "nameRequired": "Bitte geben Sie einen Namen ein."
+      "nameRequired": "Bitte gib einen Namen ein."
     },
     "import": {
       "title": "Artikel importieren",
-      "lead": "Übernehmen Sie bestehende Inhalte als JSON- oder CSV-Datei, zum Beispiel einen Export der bisherigen Gründerplattform. Erst prüfen, dann importieren.",
+      "lead": "Übernimm bestehende Inhalte als JSON- oder CSV-Datei, zum Beispiel einen Export der bisherigen Gründerplattform. Erst prüfen, dann importieren.",
       "format": "Format",
       "formatJson": "JSON",
       "formatCsv": "CSV (Trennzeichen Semikolon, Komma oder Tabulator)",
       "file": "Datei auswählen",
-      "fileHint": "Die Datei wird nur in Ihrem Browser gelesen und unten eingefügt. Maximal 2 MB.",
-      "fileTooLarge": "Die Datei ist größer als 2 MB. Bitte teilen Sie den Import auf.",
+      "fileHint": "Die Datei wird nur in deinem Browser gelesen und unten eingefügt. Maximal 2 MB.",
+      "fileTooLarge": "Die Datei ist größer als 2 MB. Bitte teile den Import auf.",
       "content": "Inhalt",
-      "contentHint": "Alternativ können Sie den Inhalt hier direkt einfügen.",
+      "contentHint": "Alternativ kannst du den Inhalt hier direkt einfügen.",
       "defaultStatus": "Status importierter Artikel",
       "defaultStatusHint": "Gilt für Zeilen ohne eigene Statusangabe. Bereits vorhandene Artikel behalten ihren Status.",
       "check": "Prüfen (Vorschau)",
       "run": "Kein gültiger Artikel | 1 Artikel importieren | {count} Artikel importieren",
-      "contentRequired": "Bitte wählen Sie eine Datei aus oder fügen Sie Inhalt ein.",
+      "contentRequired": "Bitte wähle eine Datei aus oder füge Inhalt ein.",
       "help": {
         "title": "Welche Felder werden gelesen?",
         "intro": "Pflicht ist nur der Titel. Spaltennamen dürfen deutsch oder englisch sein; unbekannte Spalten werden ignoriert.",
@@ -226,7 +226,7 @@
         "not_a_list": "Im JSON wurde keine Liste von Artikeln gefunden.",
         "no_rows": "Die Datei enthält keine Artikel.",
         "missing_title_column": "Es fehlt eine Spalte „title“ bzw. „Titel“.",
-        "too_many_rows": "Die Datei enthält mehr als 500 Artikel. Bitte teilen Sie den Import auf.",
+        "too_many_rows": "Die Datei enthält mehr als 500 Artikel. Bitte teile den Import auf.",
         "unterminated_quote": "Ein Textfeld in Anführungszeichen wurde nicht geschlossen."
       },
       "errors": {
@@ -266,7 +266,7 @@
   "errors": {
     "article_not_found": "Der Artikel wurde nicht gefunden.",
     "category_not_found": "Die Kategorie wurde nicht gefunden.",
-    "category_not_empty": "Die Kategorie enthält noch Artikel. Ordnen Sie diese zuerst einer anderen Kategorie zu.",
+    "category_not_empty": "Die Kategorie enthält noch Artikel. Ordne diese zuerst einer anderen Kategorie zu.",
     "category_exists": "Eine Kategorie mit diesem Namen gibt es bereits.",
     "url_required": "Für die Art „Link“ wird eine Adresse benötigt.",
     "embedding_invalid": "Das Modell hat ungültige Vektoren geliefert."

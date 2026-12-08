@@ -91,7 +91,7 @@ describe('values', () => {
       'Konto (2)',
       'Übersicht (2)',
     ])
-    const long = 'Notizen des Beratungsteams zu Ihren Teams'
+    const long = 'Notizen des Beratungsteams zu deinen Teams'
     const names = uniqueSheetNames([long, long])
     expect(names[0]).toHaveLength(31)
     expect(names[1]).toHaveLength(31)

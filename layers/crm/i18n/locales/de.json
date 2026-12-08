@@ -12,7 +12,7 @@
     },
     "teams": {
       "title": "Gründungsteams",
-      "lead": "Alle betreuten Gründungsteams Ihrer Organisation – als Tabelle zum Filtern und Sortieren oder als Kanban nach Betreuungsphasen.",
+      "lead": "Alle betreuten Gründungsteams deiner Organisation – als Tabelle zum Filtern und Sortieren oder als Kanban nach Betreuungsphasen.",
       "views": {
         "label": "Ansicht",
         "table": "Tabelle",
@@ -38,7 +38,7 @@
         "status": "Status"
       },
       "errors": {
-        "nameRequired": "Bitte geben Sie einen Namen für das Team an."
+        "nameRequired": "Bitte gib einen Namen für das Team an."
       },
       "columns": {
         "name": "Team",
@@ -66,16 +66,16 @@
         "none": "–",
         "emptyFiltered": {
           "title": "Keine Teams gefunden",
-          "text": "Zu Ihren Filtern passt kein Gründungsteam. Passen Sie die Suche an oder setzen Sie die Filter zurück."
+          "text": "Zu deinen Filtern passt kein Gründungsteam. Passe die Suche an oder setze die Filter zurück."
         },
         "empty": {
           "title": "Noch keine Gründungsteams",
-          "text": "Legen Sie das erste Gründungsteam an. Danach können Sie Termine planen, Notizen festhalten und Aufgaben vergeben."
+          "text": "Lege das erste Gründungsteam an. Danach kannst du Termine planen, Notizen festhalten und Aufgaben vergeben."
         }
       },
       "kanban": {
         "label": "Kanban nach Betreuungsphasen",
-        "hint": "Ziehen Sie ein Team in eine andere Phase oder nutzen Sie die Auswahl „Phase ändern“ auf der Karte. Mit der Tastatur: Schaltfläche „Verschieben“ aktivieren, mit den Pfeiltasten bewegen, mit Eingabe- oder Leertaste ablegen, mit Escape abbrechen.",
+        "hint": "Zieh ein Team in eine andere Phase oder nutze die Auswahl „Phase ändern“ auf der Karte. Mit der Tastatur: Schaltfläche „Verschieben“ aktivieren, mit den Pfeiltasten bewegen, mit Eingabe- oder Leertaste ablegen, mit Escape abbrechen.",
         "count": "kein Team | 1 Team | {count} Teams",
         "unassigned": "Ohne Phase",
         "emptyColumn": "Kein Team in dieser Phase",
@@ -84,7 +84,7 @@
         "moved": "{name} ist jetzt in Phase „{phase}“.",
         "empty": {
           "title": "Noch keine Betreuungsphasen",
-          "text": "Für das Kanban braucht Ihre Organisation Betreuungsphasen. Bitte wenden Sie sich an die Administrator:innen."
+          "text": "Für das Kanban braucht deine Organisation Betreuungsphasen. Bitte wende dich an die Administrator:innen."
         }
       }
     },
@@ -99,13 +99,13 @@
       },
       "overview": {
         "about": "Über das Vorhaben",
-        "noDescription": "Noch keine Beschreibung hinterlegt. Über „Team bearbeiten“ können Sie sie ergänzen.",
+        "noDescription": "Noch keine Beschreibung hinterlegt. Über „Team bearbeiten“ kannst du sie ergänzen.",
         "facts": "Eckdaten",
         "createdAt": "Im CRM seit",
         "members": "Mitglieder",
         "noMembers": {
           "title": "Noch keine Mitglieder",
-          "text": "Fügen Sie Gründer:innen Ihrer Organisation über „Person hinzufügen“ hinzu. Wer noch kein Konto hat, wird in der Nutzerverwaltung eingeladen."
+          "text": "Füge Gründer:innen deiner Organisation über „Person hinzufügen“ hinzu. Wer noch kein Konto hat, wird in der Nutzerverwaltung eingeladen."
         }
       },
       "members": {
@@ -113,15 +113,15 @@
         "addTitle": "Person zum Team hinzufügen",
         "editTitle": "Rolle im Team ändern",
         "person": "Gründer:in",
-        "personHint": "Aktive Gründer:innen Ihrer Organisation, die noch nicht zu diesem Team gehören.",
+        "personHint": "Aktive Gründer:innen deiner Organisation, die noch nicht zu diesem Team gehören.",
         "placeholder": "Bitte wählen",
         "option": "{name} ({email})",
         "optionWithTeams": "{name} ({email}) – schon in: {teams}",
-        "choose": "Bitte wählen Sie eine Person aus.",
+        "choose": "Bitte wähle eine Person aus.",
         "access": "Die Person sieht danach alle Daten dieses Teams, die für Gründer:innen freigegeben sind.",
         "noCandidates": {
           "title": "Keine weiteren Gründer:innen",
-          "text": "Alle aktiven Gründer:innen Ihrer Organisation gehören schon zu diesem Team. Neue Personen laden Admins in der Nutzerverwaltung ein."
+          "text": "Alle aktiven Gründer:innen deiner Organisation gehören schon zu diesem Team. Neue Personen laden Admins in der Nutzerverwaltung ein."
         },
         "position": "Rolle im Team",
         "positionHint": "Zum Beispiel „Geschäftsführung“ oder „Technik“.",
@@ -136,7 +136,7 @@
         "hintTitle": "Nur für das Beratungsteam",
         "new": "Neue Notiz",
         "add": "Notiz speichern",
-        "required": "Bitte schreiben Sie zuerst eine Notiz.",
+        "required": "Bitte schreib zuerst eine Notiz.",
         "by": "{name} am {date}",
         "unknownAuthor": "Ehemaliges Mitglied",
         "delete": "Notiz vom {date} löschen",
@@ -144,7 +144,7 @@
         "listLabel": "Bisherige Notizen",
         "empty": {
           "title": "Noch keine Notizen",
-          "text": "Halten Sie hier Beobachtungen und Absprachen aus Beratungsgesprächen fest."
+          "text": "Halte hier Beobachtungen und Absprachen aus Beratungsgesprächen fest."
         }
       }
     },
@@ -183,14 +183,14 @@
       "upcoming": "Anstehende Termine",
       "past": "Vergangene Termine ({count})",
       "errors": {
-        "titleRequired": "Bitte geben Sie einen Titel an.",
-        "startRequired": "Bitte geben Sie den Beginn an.",
+        "titleRequired": "Bitte gib einen Titel an.",
+        "startRequired": "Bitte gib den Beginn an.",
         "endBeforeStart": "Das Ende muss nach dem Beginn liegen."
       },
       "empty": {
         "title": "Keine anstehenden Termine",
-        "advisory": "Planen Sie das nächste Beratungsgespräch oder tragen Sie eine Frist ein.",
-        "founder": "Sobald Ihr Beratungsteam einen Termin für Ihr Team einträgt, erscheint er hier."
+        "advisory": "Plane das nächste Beratungsgespräch oder trag eine Frist ein.",
+        "founder": "Sobald dein Beratungsteam einen Termin für dein Team einträgt, erscheint er hier."
       },
       "widget": {
         "title": "Nächste Termine",
@@ -201,7 +201,7 @@
     "calendar": {
       "title": "Kalender",
       "leadAdvisory": "Beratungsgespräche, Fristen und Veranstaltungen aller Gründungsteams – dazu die Fristen ihrer Schutzrechte.",
-      "leadFounder": "Termine und Fristen Ihres Teams: was das Beratungsteam eingetragen hat und die Fristen Ihrer Schutzrechte.",
+      "leadFounder": "Termine und Fristen deines Teams: was das Beratungsteam eingetragen hat und die Fristen deiner Schutzrechte.",
       "navLabel": "Monat wechseln",
       "previous": "Vorheriger Monat",
       "next": "Nächster Monat",
@@ -211,8 +211,8 @@
       "agenda": "Alle Termine im {month}",
       "agendaEmpty": {
         "title": "Keine Termine in diesem Monat",
-        "advisory": "Legen Sie einen Termin an oder wechseln Sie den Monat.",
-        "founder": "In diesem Monat ist für Ihr Team nichts eingetragen. Wechseln Sie den Monat oder fragen Sie ein Gespräch an."
+        "advisory": "Lege einen Termin an oder wechsle den Monat.",
+        "founder": "In diesem Monat ist für dein Team nichts eingetragen. Wechsle den Monat oder frag ein Gespräch an."
       },
       "entries": "Fristen aus Schutzrechten und anderen Bereichen im {month}",
       "entryDone": "erledigt",
@@ -262,25 +262,25 @@
       },
       "request": {
         "title": "Persönliches Gespräch",
-        "text": "Sie kommen allein nicht weiter oder möchten etwas persönlich besprechen? Ihr Beratungsteam meldet sich bei Ihnen.",
+        "text": "Du kommst allein nicht weiter oder möchtest etwas persönlich besprechen? Dein Beratungsteam meldet sich bei dir.",
         "action": "Gespräch anfragen",
         "dialogTitle": "Gespräch anfragen",
         "team": "Für welches Team?",
         "topic": "Worum geht es?",
-        "summary": "Ihr Anliegen",
-        "summaryHint": "Beschreiben Sie kurz, wobei Sie Unterstützung brauchen. Die Anfrage geht an Ihr Beratungsteam.",
-        "summaryRequired": "Bitte beschreiben Sie Ihr Anliegen.",
+        "summary": "Dein Anliegen",
+        "summaryHint": "Beschreib kurz, wobei du Unterstützung brauchst. Die Anfrage geht an dein Beratungsteam.",
+        "summaryRequired": "Bitte beschreib dein Anliegen.",
         "submit": "Anfrage senden",
-        "sent": "Ihre Anfrage wurde an das Beratungsteam gesendet.",
-        "pending": "Ihre offenen Anfragen"
+        "sent": "Deine Anfrage wurde an das Beratungsteam gesendet.",
+        "pending": "Deine offenen Anfragen"
       }
     },
     "feed": {
       "title": "Kalender abonnieren",
-      "lead": "Mit einem persönlichen Link zeigt Ihr Kalenderprogramm – etwa Outlook, Thunderbird oder der Kalender Ihres Smartphones – Ihre Termine und Fristen an. Der Link enthält nur, was Sie hier sehen dürfen: Titel, Zeit und Ort, keine Beschreibungen.",
-      "privacy": "Wer ihn kennt, sieht diese Termine. Wenn Sie ihn in einem Online-Kalender abonnieren, verarbeitet dessen Anbieter die Daten.",
-      "inactive": "Sie haben noch keinen Kalender-Link.",
-      "active": "Ihr Kalender-Link ist aktiv, erstellt am {date}.",
+      "lead": "Mit einem persönlichen Link zeigt dein Kalenderprogramm – etwa Outlook, Thunderbird oder der Kalender deines Smartphones – deine Termine und Fristen an. Der Link enthält nur, was du hier sehen darfst: Titel, Zeit und Ort, keine Beschreibungen.",
+      "privacy": "Wer ihn kennt, sieht diese Termine. Wenn du ihn in einem Online-Kalender abonnierst, verarbeitet dessen Anbieter die Daten.",
+      "inactive": "Du hast noch keinen Kalender-Link.",
+      "active": "Dein Kalender-Link ist aktiv, erstellt am {date}.",
       "lastUsed": "Zuletzt abgerufen am {date}.",
       "neverUsed": "Noch nicht abgerufen.",
       "create": "Kalender-Link erstellen",
@@ -289,17 +289,17 @@
       "revoke": "Kalender-Link löschen",
       "created": "Kalender-Link erstellt.",
       "revoked": "Kalender-Link gelöscht. Abos mit diesem Link erhalten keine Daten mehr.",
-      "url": "Ihr Kalender-Link",
-      "urlHint": "Wird nur jetzt angezeigt. Fügen Sie ihn in Ihrem Kalenderprogramm als abonnierten Kalender bzw. Kalender aus dem Internet hinzu.",
+      "url": "Dein Kalender-Link",
+      "urlHint": "Wird nur jetzt angezeigt. Füge ihn in deinem Kalenderprogramm als abonnierten Kalender bzw. Kalender aus dem Internet hinzu.",
       "copy": "Link kopieren",
       "copied": "Link kopiert.",
-      "copyFailed": "Kopieren nicht möglich. Markieren Sie den Link und kopieren Sie ihn selbst.",
+      "copyFailed": "Kopieren nicht möglich. Markiere den Link und kopiere ihn selbst.",
       "calendarName": "{organization} – Gründungsplattform",
-      "privacyTitle": "Behandeln Sie den Link wie ein Passwort."
+      "privacyTitle": "Behandle den Link wie ein Passwort."
     },
     "digest": {
       "title": "Wochenüberblick",
-      "lead": "Was sich in den letzten sieben Tagen bei Ihren Gründungsteams getan hat, wo es stockt und was ansteht.",
+      "lead": "Was sich in den letzten sieben Tagen bei deinen Gründungsteams getan hat, wo es stockt und was ansteht.",
       "period": "Zeitraum: {since} bis heute ({today})",
       "progress": {
         "title": "Fortschritt",
@@ -333,8 +333,8 @@
         "title": "Per E-Mail",
         "label": "Wochenüberblick jeden Montag per E-Mail erhalten",
         "hint": "Die E-Mail nennt nur Zahlen und verlinkt auf diese Seite – keine Teamnamen oder Inhalte.",
-        "on": "Sie erhalten den Wochenüberblick ab jetzt montags per E-Mail.",
-        "off": "Sie erhalten den Wochenüberblick nicht mehr per E-Mail."
+        "on": "Du erhältst den Wochenüberblick ab jetzt montags per E-Mail.",
+        "off": "Du erhältst den Wochenüberblick nicht mehr per E-Mail."
       }
     },
     "mail": {
@@ -346,8 +346,8 @@
         "standstill": "Teams ohne Aktivität seit drei Wochen: {n}",
         "requests": "Offene Gesprächsanfragen: {n}",
         "upcoming": "Termine und Fristen in den nächsten 14 Tagen: {n}",
-        "details": "Einzelheiten finden Sie in der Gründungsplattform:",
-        "footer": "Sie erhalten diese E-Mail, weil Sie zum Beratungsteam gehören. Abbestellen können Sie sie auf der Seite „Wochenüberblick“."
+        "details": "Einzelheiten findest du in der Gründungsplattform:",
+        "footer": "Du erhältst diese E-Mail, weil du zum Beratungsteam gehörst. Abbestellen kannst du sie auf der Seite „Wochenüberblick“."
       }
     },
     "export": {
@@ -358,7 +358,7 @@
         "createdAt": "Verfasst am"
       },
       "notesAbout": {
-        "title": "Notizen des Beratungsteams zu Ihren Teams",
+        "title": "Notizen des Beratungsteams zu deinen Teams",
         "team": "Gründungsteam",
         "author": "Verfasst von",
         "body": "Notiz",
@@ -426,7 +426,7 @@
       },
       "appointments": {
         "dialogTitle": "Termine exportieren",
-        "hint": "Die Datei enthält die Termine und Fristen im {month}, die Sie sehen dürfen. Einträge anderer Module (z. B. Schutzrechtsfristen) sind nicht enthalten.",
+        "hint": "Die Datei enthält die Termine und Fristen im {month}, die du sehen darfst. Einträge anderer Module (z. B. Schutzrechtsfristen) sind nicht enthalten.",
         "title": "Termine"
       },
       "consultations": {
@@ -439,8 +439,8 @@
       "button": "Team löschen",
       "title": "Team endgültig löschen",
       "warning": "Das lässt sich nicht rückgängig machen",
-      "text": "Damit löschen Sie {team} mit allen Daten aller Module – Aufgaben, Bewertungen, Canvas, Schutzrechte mit Dokumenten, Finanzplanung, Kontakte, Notizen, Termine und Anfragen.",
-      "export": "Wenn Sie die Daten noch brauchen, laden Sie vorher unter „Datenexport“ das Datenpaket des Teams herunter.",
+      "text": "Damit löschst du {team} mit allen Daten aller Module – Aufgaben, Bewertungen, Canvas, Schutzrechte mit Dokumenten, Finanzplanung, Kontakte, Notizen, Termine und Anfragen.",
+      "export": "Wenn du die Daten noch brauchst, lade vorher unter „Datenexport“ das Datenpaket des Teams herunter.",
       "confirmLabel": "Zur Bestätigung den Namen des Teams eingeben",
       "mismatch": "Der Name stimmt nicht mit „{team}“ überein.",
       "confirm": "Endgültig löschen",
@@ -455,7 +455,7 @@
     "appointment_not_found": "Der Termin wurde nicht gefunden.",
     "consultation_not_found": "Die Gesprächsanfrage wurde nicht gefunden.",
     "end_before_start": "Das Ende muss nach dem Beginn liegen.",
-    "founder_not_found": "Die ausgewählte Person gehört nicht zu den aktiven Gründer:innen Ihrer Organisation.",
+    "founder_not_found": "Die ausgewählte Person gehört nicht zu den aktiven Gründer:innen deiner Organisation.",
     "already_team_member": "Diese Person gehört bereits zum Team.",
     "team_member_not_found": "Diese Person gehört nicht zum Team."
   },

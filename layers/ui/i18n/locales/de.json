@@ -38,7 +38,7 @@
       "down": "Nach unten: {name}",
       "remove": "Entfernen: {name}",
       "moved": "{name}: Position {position} von {total}.",
-      "required": "Bitte geben Sie einen Namen an.",
+      "required": "Bitte gib einen Namen an.",
       "duplicate": "Diesen Namen gibt es in der Liste schon."
     },
     "pagination": {
@@ -76,31 +76,31 @@
     },
     "login": {
       "title": "Anmelden",
-      "lead": "Melden Sie sich mit Ihrer E-Mail-Adresse und Ihrem Passwort an. Zugänge werden per Einladung vergeben.",
+      "lead": "Melde dich mit deiner E-Mail-Adresse und deinem Passwort an. Zugänge werden per Einladung vergeben.",
       "email": "E-Mail-Adresse",
       "password": "Passwort",
       "submit": "Anmelden",
       "forgot": "Passwort vergessen?",
       "passwordChanged": {
         "title": "Neues Passwort gespeichert",
-        "text": "Bitte melden Sie sich mit Ihrem neuen Passwort an. Alle bisherigen Sitzungen wurden beendet."
+        "text": "Bitte melde dich mit deinem neuen Passwort an. Alle bisherigen Sitzungen wurden beendet."
       },
       "errors": {
         "credentials": {
           "title": "Anmeldung fehlgeschlagen",
-          "text": "E-Mail-Adresse oder Passwort stimmen nicht. Bitte prüfen Sie Ihre Eingaben."
+          "text": "E-Mail-Adresse oder Passwort stimmen nicht. Bitte prüfe deine Eingaben."
         },
         "rate_limited": {
           "title": "Zu viele Versuche",
-          "text": "Bitte warten Sie eine Minute und versuchen Sie es dann erneut."
+          "text": "Bitte warte eine Minute und versuche es dann erneut."
         },
         "no_membership": {
           "title": "Kein aktiver Zugang",
-          "text": "Ihr Konto gehört zu keiner Organisation oder wurde deaktiviert. Bitte wenden Sie sich an Ihr Beratungsteam."
+          "text": "Dein Konto gehört zu keiner Organisation oder wurde deaktiviert. Bitte wende dich an dein Beratungsteam."
         },
         "rejected": {
           "title": "Anmeldung nicht möglich",
-          "text": "Der Server hat die Anmeldung abgelehnt. Bitte laden Sie die Seite neu und versuchen Sie es erneut. Besteht das Problem weiter, wenden Sie sich an den Betrieb der Plattform."
+          "text": "Der Server hat die Anmeldung abgelehnt. Bitte lade die Seite neu und versuche es erneut. Besteht das Problem weiter, wende dich an den Betrieb der Plattform."
         }
       },
       "demo": {
@@ -111,49 +111,49 @@
     },
     "account": {
       "title": "Mein Konto",
-      "lead": "Ihre Angaben, Ihr Passwort und die Absicherung Ihrer Anmeldung.",
+      "lead": "Deine Angaben, dein Passwort und die Absicherung deiner Anmeldung.",
       "link": "Mein Konto",
       "profile": {
-        "title": "Ihre Angaben",
-        "lead": "So erscheinen Sie für andere in der Plattform.",
+        "title": "Deine Angaben",
+        "lead": "So erscheinst du für andere in der Plattform.",
         "name": "Name",
         "email": "E-Mail-Adresse",
-        "emailHint": "Ihre Adresse ändert die Administration Ihrer Organisation.",
+        "emailHint": "Deine Adresse ändert die Administration deiner Organisation.",
         "save": "Name speichern",
-        "saved": "Ihr Name ist gespeichert.",
+        "saved": "Dein Name ist gespeichert.",
         "errors": {
-          "name": "Bitte geben Sie Ihren Namen ein."
+          "name": "Bitte gib deinen Namen ein."
         }
       },
       "password": {
         "title": "Passwort",
-        "lead": "Ändern Sie Ihr Passwort, wenn Sie vermuten, dass jemand anderes es kennt.",
+        "lead": "Ändere dein Passwort, wenn du vermutest, dass jemand anderes es kennt.",
         "current": "Aktuelles Passwort",
         "submit": "Passwort ändern",
-        "changed": "Ihr Passwort ist geändert.",
+        "changed": "Dein Passwort ist geändert.",
         "signOutOthers": "Auf allen anderen Geräten abmelden",
         "signOutOthersHint": "Empfohlen. Diese Sitzung bleibt angemeldet.",
         "none": {
           "title": "Kein Passwort hinterlegt",
-          "text": "Sie melden sich über Ihre Hochschule an. Ihr Passwort verwaltet die Hochschule."
+          "text": "Du meldest dich über deine Hochschule an. Dein Passwort verwaltet die Hochschule."
         },
         "errors": {
-          "current": "Bitte geben Sie Ihr aktuelles Passwort ein."
+          "current": "Bitte gib dein aktuelles Passwort ein."
         }
       },
       "organizations": {
         "title": "Organisationen",
-        "lead": "Sie gehören mehreren Organisationen an. Daten, Rechte und Erscheinungsbild gelten je Organisation.",
-        "leadSingle": "Ihre Organisation und Ihre Rolle darin.",
+        "lead": "Du gehörst mehreren Organisationen an. Daten, Rechte und Erscheinungsbild gelten je Organisation.",
+        "leadSingle": "Deine Organisation und deine Rolle darin.",
         "current": "Aktuell",
         "switch": "Wechseln",
         "headerSwitch": "Organisation wechseln",
         "dialogTitle": "Organisation wechseln",
-        "dialogText": "Wählen Sie, in welcher Organisation Sie arbeiten möchten. Die Seite lädt danach neu."
+        "dialogText": "Wähle, in welcher Organisation du arbeiten möchtest. Die Seite lädt danach neu."
       },
       "sessions": {
         "title": "Angemeldete Geräte",
-        "text": "Haben Sie sich auf einem fremden Gerät nicht abgemeldet? Beenden Sie alle Sitzungen außer dieser.",
+        "text": "Hast du dich auf einem fremden Gerät nicht abgemeldet? Beende alle Sitzungen außer dieser.",
         "revoke": "Andere Geräte abmelden",
         "revoked": "Alle anderen Sitzungen sind beendet."
       }
@@ -161,33 +161,33 @@
     "twoFactor": {
       "signIn": {
         "title": "Anmeldung bestätigen",
-        "lead": "Ihr Konto ist mit einer Zwei-Faktor-Anmeldung geschützt. Geben Sie den Code aus Ihrer Authenticator-App ein.",
-        "leadBackup": "Geben Sie einen Ihrer Backup-Codes ein. Jeder Code funktioniert nur einmal.",
+        "lead": "Dein Konto ist mit einer Zwei-Faktor-Anmeldung geschützt. Gib den Code aus deiner Authenticator-App ein.",
+        "leadBackup": "Gib einen deiner Backup-Codes ein. Jeder Code funktioniert nur einmal.",
         "code": "Code aus der App",
         "codeHint": "Sechs Ziffern; der Code wechselt alle 30 Sekunden.",
         "backup": "Backup-Code",
-        "backupHint": "Zum Beispiel abcde-12345 – so, wie Sie ihn notiert haben.",
+        "backupHint": "Zum Beispiel abcde-12345 – so, wie du ihn notiert hast.",
         "trust": "Diesem Gerät 30 Tage vertrauen",
-        "trustHint": "Nur auf Ihrem eigenen Gerät. Danach fragt die Anmeldung hier nur noch nach dem Passwort.",
+        "trustHint": "Nur auf deinem eigenen Gerät. Danach fragt die Anmeldung hier nur noch nach dem Passwort.",
         "submit": "Bestätigen",
         "useBackup": "Stattdessen einen Backup-Code verwenden",
         "useApp": "Stattdessen den Code aus der App verwenden",
         "expired": {
-          "title": "Bitte melden Sie sich erneut an",
+          "title": "Bitte melde dich erneut an",
           "text": "Für die Bestätigung bleiben zehn Minuten nach der Eingabe des Passworts. Diese Zeit ist abgelaufen."
         },
         "errors": {
-          "format": "Bitte geben Sie die sechs Ziffern aus der App ein.",
-          "backupRequired": "Bitte geben Sie einen Backup-Code ein."
+          "format": "Bitte gib die sechs Ziffern aus der App ein.",
+          "backupRequired": "Bitte gib einen Backup-Code ein."
         }
       },
       "account": {
         "title": "Zwei-Faktor-Anmeldung",
-        "lead": "Zusätzlich zum Passwort fragt die Anmeldung nach einem Code aus einer App auf Ihrem Smartphone.",
+        "lead": "Zusätzlich zum Passwort fragt die Anmeldung nach einem Code aus einer App auf deinem Smartphone.",
         "on": "Eingeschaltet",
         "off": "Ausgeschaltet",
-        "onText": "Ihre Anmeldung ist mit einer Authenticator-App geschützt.",
-        "offText": "Wer Ihr Passwort kennt, kann sich anmelden. Wir empfehlen die Zwei-Faktor-Anmeldung.",
+        "onText": "Deine Anmeldung ist mit einer Authenticator-App geschützt.",
+        "offText": "Wer dein Passwort kennt, kann sich anmelden. Wir empfehlen die Zwei-Faktor-Anmeldung.",
         "setUp": "Einrichten",
         "newCodes": "Neue Backup-Codes erzeugen",
         "disable": "Ausschalten",
@@ -196,50 +196,50 @@
         "enabled": "Die Zwei-Faktor-Anmeldung ist eingeschaltet.",
         "disabled": "Die Zwei-Faktor-Anmeldung ist ausgeschaltet.",
         "passwordFor": {
-          "enable": "Bitte bestätigen Sie zuerst Ihr Passwort.",
-          "disable": "Zum Ausschalten bestätigen Sie bitte Ihr Passwort.",
-          "codes": "Neue Codes ersetzen alle bisherigen. Bitte bestätigen Sie Ihr Passwort."
+          "enable": "Bitte bestätige zuerst dein Passwort.",
+          "disable": "Zum Ausschalten bestätige bitte dein Passwort.",
+          "codes": "Neue Codes ersetzen alle bisherigen. Bitte bestätige dein Passwort."
         },
-        "scan1": "Öffnen Sie eine Authenticator-App, zum Beispiel FreeOTP, Aegis, Google oder Microsoft Authenticator.",
-        "scan2": "Scannen Sie den QR-Code oder geben Sie den Schlüssel von Hand ein.",
-        "scan3": "Geben Sie den Code ein, den die App anzeigt.",
-        "qrLabel": "QR-Code zum Einrichten der Authenticator-App. Den gleichen Schlüssel finden Sie daneben als Text.",
+        "scan1": "Öffne eine Authenticator-App, zum Beispiel FreeOTP, Aegis, Google oder Microsoft Authenticator.",
+        "scan2": "Scanne den QR-Code oder gib den Schlüssel von Hand ein.",
+        "scan3": "Gib den Code ein, den die App anzeigt.",
+        "qrLabel": "QR-Code zum Einrichten der Authenticator-App. Den gleichen Schlüssel findest du daneben als Text.",
         "manual": "Schlüssel zur Eingabe von Hand:",
-        "codesTitle": "Bewahren Sie Ihre Backup-Codes sicher auf",
-        "codesText": "Mit diesen Codes melden Sie sich an, wenn Sie Ihr Smartphone nicht zur Hand haben. Jeder Code funktioniert einmal. Sie werden nur jetzt angezeigt.",
+        "codesTitle": "Bewahre deine Backup-Codes sicher auf",
+        "codesText": "Mit diesen Codes meldest du dich an, wenn du dein Smartphone nicht zur Hand hast. Jeder Code funktioniert einmal. Sie werden nur jetzt angezeigt.",
         "codesList": "Backup-Codes",
         "codesFileTitle": "Backup-Codes für die Gründungsplattform – jeder Code funktioniert einmal.",
         "download": "Als Textdatei speichern",
         "done": "Fertig",
         "sso": {
-          "title": "Ihre Hochschule regelt die Anmeldung",
-          "text": "Sie melden sich über Ihre Hochschule an. Eine Zwei-Faktor-Anmeldung richtet die Hochschule dort ein."
+          "title": "Deine Hochschule regelt die Anmeldung",
+          "text": "Du meldest dich über deine Hochschule an. Eine Zwei-Faktor-Anmeldung richtet die Hochschule dort ein."
         }
       }
     },
     "passwordForgot": {
       "title": "Passwort vergessen",
-      "lead": "Geben Sie die E-Mail-Adresse Ihres Kontos ein. Sie erhalten einen Link, über den Sie ein neues Passwort vergeben.",
+      "lead": "Gib die E-Mail-Adresse deines Kontos ein. Du erhältst einen Link, über den du ein neues Passwort vergibst.",
       "submit": "Link anfordern",
       "back": "Zurück zur Anmeldung",
       "sent": {
         "title": "E-Mail ist unterwegs",
-        "text": "Wenn zu {email} ein Konto besteht, haben wir einen Link geschickt. Er ist eine Stunde gültig. Bitte sehen Sie auch im Spam-Ordner nach."
+        "text": "Wenn zu {email} ein Konto besteht, haben wir einen Link geschickt. Er ist eine Stunde gültig. Bitte sieh auch im Spam-Ordner nach."
       },
       "errors": {
-        "email": "Bitte geben Sie eine gültige E-Mail-Adresse ein."
+        "email": "Bitte gib eine gültige E-Mail-Adresse ein."
       }
     },
     "passwordReset": {
       "title": "Neues Passwort vergeben",
-      "lead": "Wählen Sie ein neues Passwort. Danach melden Sie sich damit an; alle bisherigen Sitzungen werden beendet.",
+      "lead": "Wähle ein neues Passwort. Danach meldest du dich damit an; alle bisherigen Sitzungen werden beendet.",
       "password": "Neues Passwort",
       "passwordRepeat": "Neues Passwort wiederholen",
       "hint": "Mindestens {n} Zeichen.",
       "submit": "Passwort speichern",
       "invalid": {
         "title": "Der Link ist nicht mehr gültig",
-        "text": "Links zum Zurücksetzen gelten eine Stunde und nur einmal. Bitte fordern Sie einen neuen an.",
+        "text": "Links zum Zurücksetzen gelten eine Stunde und nur einmal. Bitte fordere einen neuen an.",
         "again": "Neuen Link anfordern"
       },
       "errors": {
@@ -255,30 +255,30 @@
     },
     "dashboard": {
       "greeting": "Hallo {name}",
-      "leadFounder": "Hier sehen Sie, wo Ihr Gründungsvorhaben steht und was als Nächstes ansteht.",
-      "leadAdvisory": "Ihr Überblick über die betreuten Gründungsteams und offene Vorgänge.",
+      "leadFounder": "Hier siehst du, wo dein Gründungsvorhaben steht und was als Nächstes ansteht.",
+      "leadAdvisory": "Dein Überblick über die betreuten Gründungsteams und offene Vorgänge.",
       "empty": {
         "title": "Noch nichts zu tun",
-        "text": "Sobald Ihrem Konto ein Gründungsteam zugeordnet ist, erscheinen hier Ihre nächsten Schritte. Bitte wenden Sie sich an Ihr Beratungsteam."
+        "text": "Sobald deinem Konto ein Gründungsteam zugeordnet ist, erscheinen hier deine nächsten Schritte. Bitte wende dich an dein Beratungsteam."
       }
     },
     "error": {
       "home": "Zur Startseite",
       "forbidden": {
         "title": "Kein Zugriff",
-        "text": "Für diese Seite fehlt Ihnen die Berechtigung. Wenn Sie Zugriff benötigen, wenden Sie sich an die Administrator:innen Ihrer Organisation."
+        "text": "Für diese Seite fehlt dir die Berechtigung. Wenn du Zugriff brauchst, wende dich an die Administrator:innen deiner Organisation."
       },
       "notFound": {
         "title": "Seite nicht gefunden",
-        "text": "Diese Seite gibt es nicht (mehr) oder das Modul ist für Ihre Organisation nicht aktiviert."
+        "text": "Diese Seite gibt es nicht (mehr) oder das Modul ist für deine Organisation nicht aktiviert."
       },
       "generic": {
         "title": "Etwas ist schiefgelaufen",
-        "text": "Die Seite konnte nicht geladen werden. Bitte versuchen Sie es erneut."
+        "text": "Die Seite konnte nicht geladen werden. Bitte versuche es erneut."
       }
     },
     "chart": {
-      "keyboardHint": "Mit den Pfeiltasten links und rechts zeigen Sie die Werte einzelner Zeitpunkte an."
+      "keyboardHint": "Mit den Pfeiltasten links und rechts zeigst du die Werte einzelner Zeitpunkte an."
     },
     "export": {
       "format": "Format",
@@ -289,7 +289,7 @@
       },
       "count": "Einträge: {count}",
       "tooLargeTitle": "Zu viele Einträge für eine Datei",
-      "tooLarge": "Die Liste hat mehr als {limit} Einträge. Bitte schränken Sie die Filter ein, um sie zu exportieren.",
+      "tooLarge": "Die Liste hat mehr als {limit} Einträge. Bitte schränke die Filter ein, um sie zu exportieren.",
       "empty": "Die Liste ist leer. Die Datei enthält nur die Spaltenüberschriften.",
       "download": "Herunterladen",
       "started": "Die Datei wird heruntergeladen."

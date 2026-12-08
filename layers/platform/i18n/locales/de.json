@@ -7,12 +7,12 @@
     "title": "Plattformbetrieb",
     "backToOrganization": "Zur Organisation",
     "twoFactor": {
-      "title": "Bitte richten Sie zuerst die Zwei-Faktor-Anmeldung ein",
-      "text": "Wer Organisationen anlegt und löscht, meldet sich mit Passwort und einem Code aus einer Authenticator-App an. Danach sehen Sie hier die Organisationen."
+      "title": "Bitte richte zuerst die Zwei-Faktor-Anmeldung ein",
+      "text": "Wer Organisationen anlegt und löscht, meldet sich mit Passwort und einem Code aus einer Authenticator-App an. Danach siehst du hier die Organisationen."
     },
     "organizations": {
       "title": "Organisationen",
-      "lead": "Jede Organisation ist ein eigener Mandant mit strikt getrennten Daten. Sie sehen hier nur Anzahlen – keine Inhalte und keine Personen.",
+      "lead": "Jede Organisation ist ein eigener Mandant mit strikt getrennten Daten. Du siehst hier nur Anzahlen – keine Inhalte und keine Personen.",
       "heading": "Alle Organisationen",
       "create": "Organisation anlegen",
       "caption": "Organisationen der Plattform mit Anzahl der Personen, Teams und Admins",
@@ -30,7 +30,7 @@
       "delete": "Löschen",
       "empty": {
         "title": "Noch keine Organisation",
-        "text": "Legen Sie die erste Organisation an. Ihre erste Administrator:in erhält eine Einladung per E-Mail und richtet alles Weitere ein."
+        "text": "Lege die erste Organisation an. Ihre erste Administrator:in erhält eine Einladung per E-Mail und richtet alles Weitere ein."
       }
     },
     "createDialog": {
@@ -45,9 +45,9 @@
       "submit": "Anlegen",
       "created": "Die Organisation „{name}“ ist angelegt.",
       "errors": {
-        "name": "Bitte geben Sie einen Namen mit mindestens zwei Zeichen ein.",
+        "name": "Bitte gib einen Namen mit mindestens zwei Zeichen ein.",
         "slug": "Bitte nur Kleinbuchstaben, Ziffern und einzelne Bindestriche verwenden (mindestens zwei Zeichen).",
-        "email": "Bitte geben Sie eine gültige E-Mail-Adresse ein."
+        "email": "Bitte gib eine gültige E-Mail-Adresse ein."
       }
     },
     "renameDialog": {
@@ -58,19 +58,19 @@
     },
     "inviteDialog": {
       "title": "Admin für „{name}“ einladen",
-      "intro": "Zum Beispiel, wenn die letzte Administrator:in gegangen ist. Sie selbst werden dadurch nicht Mitglied und sehen keine Daten der Organisation.",
+      "intro": "Zum Beispiel, wenn die letzte Administrator:in gegangen ist. Du selbst wirst dadurch nicht Mitglied und siehst keine Daten der Organisation.",
       "email": "E-Mail-Adresse",
       "submit": "Einladen"
     },
     "invitation": {
       "title": "Einladung erstellt",
       "mailSent": "Die Einladung wurde per E-Mail an {email} gesendet.",
-      "mailNotSent": "Die E-Mail konnte nicht versendet werden oder der Versand ist nicht eingerichtet. Bitte geben Sie den Link direkt an {email} weiter.",
+      "mailNotSent": "Die E-Mail konnte nicht versendet werden oder der Versand ist nicht eingerichtet. Bitte gib den Link direkt an {email} weiter.",
       "linkLabel": "Einladungslink",
       "linkHint": "Der Link wird nur jetzt angezeigt und ist sieben Tage gültig.",
       "copy": "Link kopieren",
       "copied": "Link in die Zwischenablage kopiert.",
-      "copyFailed": "Kopieren nicht möglich. Bitte markieren und kopieren Sie den Link manuell."
+      "copyFailed": "Kopieren nicht möglich. Bitte markiere und kopiere den Link manuell."
     },
     "deleteDialog": {
       "title": "„{name}“ löschen",
@@ -79,7 +79,7 @@
       "accounts": "Konten von Personen, die keiner anderen Organisation angehören, werden ebenfalls gelöscht.",
       "backup": "In den Sicherungen bleiben die Daten bis zu deren Ablauf erhalten.",
       "confirm": "Name der Organisation zur Bestätigung",
-      "confirmHint": "Geben Sie „{name}“ ein.",
+      "confirmHint": "Gib „{name}“ ein.",
       "mismatch": "Der Name stimmt nicht überein.",
       "submit": "Endgültig löschen",
       "deleted": "Die Organisation „{name}“ ist gelöscht.",
@@ -122,7 +122,7 @@
     }
   },
   "errors": {
-    "organization_slug_taken": "Diese Kennung ist schon vergeben. Bitte wählen Sie eine andere.",
+    "organization_slug_taken": "Diese Kennung ist schon vergeben. Bitte wähle eine andere.",
     "organization_name_mismatch": "Der Name stimmt nicht überein.",
     "platform_two_factor_required": "Für den Plattformbetrieb ist die Zwei-Faktor-Anmeldung nötig.",
     "platform_organization_not_found": "Die Organisation wurde nicht gefunden. Vielleicht wurde sie gerade gelöscht."

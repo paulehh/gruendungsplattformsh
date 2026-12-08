@@ -29,8 +29,8 @@
       "upcoming": "Geplant"
     },
     "overview": {
-      "leadAdvisory": "Schutzrechte aller Teams Ihrer Organisation mit den nächsten Fristen.",
-      "leadTeam": "Wählen Sie ein Team, um seine Schutzrechte zu sehen.",
+      "leadAdvisory": "Schutzrechte aller Teams deiner Organisation mit den nächsten Fristen.",
+      "leadTeam": "Wähle ein Team, um seine Schutzrechte zu sehen.",
       "filters": "Schutzrechte filtern",
       "team": "Team",
       "allTeams": "Alle Teams",
@@ -44,12 +44,12 @@
       "caption": "Schutzrechte aller Teams",
       "count": "Keine Schutzrechte | Ein Schutzrecht | {n} Schutzrechte",
       "upcoming": "Fristen der nächsten 90 Tage",
-      "teams": "Ihre Teams",
+      "teams": "Deine Teams",
       "empty": {
         "title": "Noch keine Schutzrechte erfasst",
-        "advisory": "Sobald Teams Patente, Gebrauchsmuster, Marken oder Designs erfassen, erscheinen sie hier. Sie können auch selbst eines erfassen: Öffnen Sie dazu die Schutzrechte eines Teams.",
-        "filtered": "Keine Schutzrechte passen zu den Filtern. Setzen Sie die Filter zurück oder wählen Sie andere.",
-        "team": "Sie sind noch keinem Team zugeordnet. Wenden Sie sich an Ihre Gründungsberatung."
+        "advisory": "Sobald Teams Patente, Gebrauchsmuster, Marken oder Designs erfassen, erscheinen sie hier. Du kannst auch selbst eines erfassen: Öffne dazu die Schutzrechte eines Teams.",
+        "filtered": "Keine Schutzrechte passen zu den Filtern. Setze die Filter zurück oder wähle andere.",
+        "team": "Du bist noch keinem Team zugeordnet. Wende dich an deine Gründungsberatung."
       }
     },
     "columns": {
@@ -71,9 +71,9 @@
       "noUpcoming": "In den nächsten 90 Tagen stehen keine Fristen an.",
       "empty": {
         "title": "Noch keine Schutzrechte erfasst",
-        "text": "Erfassen Sie hier Patente, Gebrauchsmuster, Marken und Designs – auch Ideen, die Sie schützen lassen möchten. So behalten Sie Fristen, Kosten und Unterlagen im Blick.",
+        "text": "Erfasse hier Patente, Gebrauchsmuster, Marken und Designs – auch Ideen, die du schützen lassen möchtest. So behältst du Fristen, Kosten und Unterlagen im Blick.",
         "readonly": "Das Team hat noch keine Schutzrechte erfasst.",
-        "warning": "Wichtig: Veröffentlichen Sie eine Erfindung oder ein Design nicht, bevor es angemeldet ist – sonst kann es nicht mehr geschützt werden."
+        "warning": "Wichtig: Veröffentliche eine Erfindung oder ein Design nicht, bevor es angemeldet ist – sonst kann es nicht mehr geschützt werden."
       }
     },
     "create": {
@@ -84,12 +84,12 @@
       "status": "Status",
       "submit": "Erfassen",
       "created": "Schutzrecht erfasst.",
-      "nameRequired": "Bitte geben Sie eine Bezeichnung ein."
+      "nameRequired": "Bitte gib eine Bezeichnung ein."
     },
     "detail": {
       "back": "Zurück zu den Schutzrechten von {team}",
       "lead": "{kind} von {team} · {status}",
-      "confidential": "Diese Angaben sehen nur Ihr Team und das Beratungsteam. Der KI-Assistent verwendet sie nur, wenn das Team den Bereich „Schutzrechte“ freigegeben hat und die Organisation das gewählte Modell für vertrauliche Schutzrechtsdaten zugelassen hat.",
+      "confidential": "Diese Angaben sehen nur dein Team und das Beratungsteam. Der KI-Assistent verwendet sie nur, wenn das Team den Bereich „Schutzrechte“ freigegeben hat und die Organisation das gewählte Modell für vertrauliche Schutzrechtsdaten zugelassen hat.",
       "sections": {
         "data": "Stammdaten",
         "deadlines": "Fristen",
@@ -127,7 +127,7 @@
       "save": "Stammdaten speichern",
       "saved": "Gespeichert.",
       "fto": {
-        "lead": "Halten Sie fest, welche Schutzrechte Dritter Ihr Vorhaben berühren könnten, wie Sie das Risiko einschätzen und was als Nächstes zu tun ist.",
+        "lead": "Halte fest, welche Schutzrechte Dritter dein Vorhaben berühren könnten, wie du das Risiko einschätzt und was als Nächstes zu tun ist.",
         "field": "Notizen zur Handlungsfreiheit",
         "save": "Notizen speichern",
         "empty": "Noch keine Notizen zur Handlungsfreiheit."
@@ -144,7 +144,7 @@
     },
     "deadlines": {
       "listLabel": "Fristen",
-      "empty": "Noch keine Fristen. Tragen Sie eine Frist ein oder übernehmen Sie eine der typischen Fristen.",
+      "empty": "Noch keine Fristen. Trag eine Frist ein oder übernimm eine der typischen Fristen.",
       "add": "Frist eintragen",
       "addTitle": "Frist eintragen",
       "editTitle": "Frist bearbeiten",
@@ -170,14 +170,14 @@
       "relative": "heute | morgen | in {n} Tagen",
       "overdueBy": "seit einem Tag überfällig | seit {n} Tagen überfällig",
       "doneOn": "erledigt am {date}",
-      "nameRequired": "Bitte geben Sie eine Bezeichnung ein.",
-      "dueRequired": "Bitte geben Sie das Datum ein, an dem die Frist abläuft.",
+      "nameRequired": "Bitte gib eine Bezeichnung ein.",
+      "dueRequired": "Bitte gib das Datum ein, an dem die Frist abläuft.",
       "deleteConfirm": "Frist „{title}“ löschen?"
     },
     "suggestions": {
       "title": "Typische Fristen",
-      "lead": "Aus Anmelde- und Prioritätstag berechnet. Prüfen Sie jede Frist mit Ihrer Patentanwaltskanzlei – es gibt Ausnahmen, Verlängerungen und andere Regeln je Amt.",
-      "none": "Tragen Sie in den Stammdaten den Anmeldetag ein, um typische Fristen vorgeschlagen zu bekommen.",
+      "lead": "Aus Anmelde- und Prioritätstag berechnet. Prüfe jede Frist mit deiner Patentanwaltskanzlei – es gibt Ausnahmen, Verlängerungen und andere Regeln je Amt.",
+      "none": "Trag in den Stammdaten den Anmeldetag ein, um typische Fristen vorgeschlagen zu bekommen.",
       "allTaken": "Alle typischen Fristen sind eingetragen.",
       "take": "Übernehmen",
       "takeLabel": "Übernehmen: {title}",
@@ -231,14 +231,14 @@
     "mail": {
       "reminder": {
         "subject": "Erinnerung: Fristen bei Schutzrechten von {team}",
-        "greeting": "Guten Tag {name},",
+        "greeting": "Hallo {name},",
         "intro": "für das Team „{team}“ stehen folgende Fristen bei gewerblichen Schutzrechten an:",
         "line": "– {date}: {title} ({kind}), {when}",
         "today": "heute fällig",
         "tomorrow": "morgen fällig",
         "inDays": "fällig in {n} Tagen",
-        "details": "Einzelheiten und Unterlagen finden Sie in der Gründungsplattform:",
-        "footer": "Sie erhalten diese E-Mail als Mitglied des Teams bzw. als zuständige Gründungsberatung. Wann erinnert wird, legen Sie bei jeder Frist fest."
+        "details": "Einzelheiten und Unterlagen findest du in der Gründungsplattform:",
+        "footer": "Du erhältst diese E-Mail als Mitglied des Teams bzw. als zuständige Gründungsberatung. Wann erinnert wird, legst du bei jeder Frist fest."
       }
     },
     "export": {
@@ -290,10 +290,10 @@
     "ip_right_not_found": "Das Schutzrecht wurde nicht gefunden.",
     "ip_deadline_not_found": "Die Frist wurde nicht gefunden.",
     "ip_document_not_found": "Das Dokument wurde nicht gefunden.",
-    "ip_document_missing": "Bitte wählen Sie eine Datei aus.",
+    "ip_document_missing": "Bitte wähle eine Datei aus.",
     "ip_document_too_large": "Die Datei ist größer als 20 MB.",
     "ip_document_invalid_type": "Dieser Dateityp wird nicht unterstützt. Erlaubt sind PDF, PNG, JPEG und Office-Dokumente.",
-    "ip_document_limit_reached": "Es sind bereits 50 Dokumente hinterlegt. Löschen Sie nicht mehr benötigte Dokumente."
+    "ip_document_limit_reached": "Es sind bereits 50 Dokumente hinterlegt. Lösche nicht mehr benötigte Dokumente."
   },
   "crm": {
     "digest": {

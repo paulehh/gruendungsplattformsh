@@ -28,7 +28,7 @@ test('admins delete an archived team with all its data', async ({ page }) => {
   await hydrated(page)
   await page.getByRole('button', { name: 'Team löschen' }).click()
   const dialog = page.getByRole('dialog', { name: 'Team endgültig löschen' })
-  await expect(dialog.getByText(`Damit löschen Sie ${NAME} mit allen Daten`)).toBeVisible()
+  await expect(dialog.getByText(`Damit löschst du ${NAME} mit allen Daten`)).toBeVisible()
   await expectNoAxeViolations(page, 'delete team dialog')
 
   const confirmation = dialog.getByLabel('Zur Bestätigung den Namen des Teams eingeben')

@@ -26,18 +26,18 @@
       "note": "Notiz"
     },
     "overview": {
-      "lead": "Wählen Sie das Team, dessen Kontakte Sie pflegen möchten.",
-      "leadAdvisory": "Die Kontakte eines Teams sehen Sie auf seiner Teamseite im Reiter „Kontakte“. Bearbeiten kann sie nur das Team selbst.",
-      "teams": "Ihre Teams",
+      "lead": "Wähle das Team, dessen Kontakte du pflegen möchtest.",
+      "leadAdvisory": "Die Kontakte eines Teams siehst du auf seiner Teamseite im Reiter „Kontakte“. Bearbeiten kann sie nur das Team selbst.",
+      "teams": "Deine Teams",
       "allTeams": "Teams",
       "empty": {
         "title": "Noch kein Team",
-        "text": "Sobald Sie Mitglied eines Gründungsteams sind, pflegen Sie hier seine Kontakte."
+        "text": "Sobald du Mitglied eines Gründungsteams bist, pflegst du hier seine Kontakte."
       }
     },
     "team": {
       "lead": "Potenzielle Kund:innen, Partner und Investor:innen von {team} – mit Phase in der Pipeline und nächstem Schritt.",
-      "leadReadOnly": "Kontakte und Pipeline von {team}. Sie sehen sie nur lesend; bearbeiten kann sie das Team.",
+      "leadReadOnly": "Kontakte und Pipeline von {team}. Du siehst sie nur lesend; bearbeiten kann sie das Team.",
       "back": "Zur Teamseite",
       "views": {
         "label": "Ansicht",
@@ -48,7 +48,7 @@
       "editStages": "Pipeline bearbeiten",
       "setupStages": "Pipeline einrichten",
       "summary": "keine Kontakte | 1 Kontakt | {count} Kontakte",
-      "privacy": "Hier stehen personenbezogene Daten Dritter. Erfassen Sie nur, was Sie für die Ansprache brauchen, und löschen Sie Kontakte, mit denen Sie nicht mehr arbeiten."
+      "privacy": "Hier stehen personenbezogene Daten Dritter. Erfasse nur, was du für die Ansprache brauchst, und lösche Kontakte, mit denen du nicht mehr arbeitest."
     },
     "list": {
       "caption": "Kontakte von {team}",
@@ -79,17 +79,17 @@
       "none": "–",
       "empty": {
         "title": "Noch keine Kontakte",
-        "text": "Legen Sie Personen an, mit denen Sie über Ihr Vorhaben sprechen: mögliche Kund:innen, Partner oder Investor:innen. Mit Phase und nächstem Schritt behalten Sie den Überblick.",
+        "text": "Lege Personen an, mit denen du über dein Vorhaben sprichst: mögliche Kund:innen, Partner oder Investor:innen. Mit Phase und nächstem Schritt behältst du den Überblick.",
         "readOnly": "Das Team hat noch keine Kontakte erfasst."
       },
       "noMatch": {
         "title": "Keine Treffer",
-        "text": "Kein Kontakt passt zu den Filtern. Ändern Sie die Suche oder setzen Sie die Filter zurück."
+        "text": "Kein Kontakt passt zu den Filtern. Ändere die Suche oder setze die Filter zurück."
       }
     },
     "board": {
       "label": "Kanban der Pipeline",
-      "hint": "Ziehen Sie einen Kontakt in eine andere Phase oder nutzen Sie die Auswahl „Phase ändern“ auf der Karte. Mit der Tastatur: Schaltfläche „Verschieben“ aktivieren, mit den Pfeiltasten bewegen, mit Eingabe- oder Leertaste ablegen, mit Escape abbrechen.",
+      "hint": "Zieh einen Kontakt in eine andere Phase oder nutze die Auswahl „Phase ändern“ auf der Karte. Mit der Tastatur: Schaltfläche „Verschieben“ aktivieren, mit den Pfeiltasten bewegen, mit Eingabe- oder Leertaste ablegen, mit Escape abbrechen.",
       "count": "kein Kontakt | 1 Kontakt | {count} Kontakte",
       "unassigned": "Nicht in der Pipeline",
       "emptyColumn": "Kein Kontakt in dieser Phase",
@@ -97,7 +97,7 @@
       "moved": "{name} ist jetzt in Phase „{stage}“.",
       "empty": {
         "title": "Noch keine Pipeline",
-        "text": "Legen Sie fest, welche Phasen ein Kontakt bei Ihnen durchläuft – zum Beispiel vom Erstkontakt bis zum Abschluss. Vorschläge stehen schon bereit.",
+        "text": "Lege fest, welche Phasen ein Kontakt bei dir durchläuft – zum Beispiel vom Erstkontakt bis zum Abschluss. Vorschläge stehen schon bereit.",
         "readOnly": "Das Team hat noch keine Phasen für seine Pipeline festgelegt."
       }
     },
@@ -108,7 +108,7 @@
       "add": "Phase hinzufügen",
       "removeHint": "keine Kontakte | Ein Kontakt verlässt beim Speichern die Pipeline. | {count} Kontakte verlassen beim Speichern die Pipeline.",
       "unnamed": "Phase {position}",
-      "nameRequired": "Bitte geben Sie der Phase einen Namen.",
+      "nameRequired": "Bitte gib der Phase einen Namen.",
       "duplicate": "Diesen Namen hat schon eine andere Phase.",
       "empty": "Ohne Phasen gibt es kein Kanban; die Kontakte bleiben in der Liste.",
       "saved": "Die Pipeline ist gespeichert.",
@@ -153,9 +153,9 @@
       "noNextStep": "Kein nächster Schritt geplant.",
       "notes": "Notizen",
       "noNotes": "Keine Notizen.",
-      "nameRequired": "Bitte geben Sie einen Namen an.",
-      "emailInvalid": "Bitte geben Sie eine gültige E-Mail-Adresse an, zum Beispiel name{'@'}firma.example.",
-      "phoneInvalid": "Bitte verwenden Sie nur Ziffern, Leerzeichen und + ( ) / . -",
+      "nameRequired": "Bitte gib einen Namen an.",
+      "emailInvalid": "Bitte gib eine gültige E-Mail-Adresse an, zum Beispiel name{'@'}firma.example.",
+      "phoneInvalid": "Bitte verwende nur Ziffern, Leerzeichen und + ( ) / . -",
       "createdOn": "Angelegt am {date}"
     },
     "activities": {
@@ -169,8 +169,8 @@
       "delete": "Löschen",
       "deleteLabel": "Löschen: {kind} vom {date}",
       "by": "{date} · {name}",
-      "bodyRequired": "Bitte beschreiben Sie kurz, was passiert ist.",
-      "empty": "Noch keine Aktivitäten. Halten Sie Gespräche, Treffen und E-Mails hier fest."
+      "bodyRequired": "Bitte beschreib kurz, was passiert ist.",
+      "empty": "Noch keine Aktivitäten. Halte Gespräche, Treffen und E-Mails hier fest."
     },
     "tab": {
       "open": "Kontakte öffnen",
@@ -221,6 +221,6 @@
   "errors": {
     "leads_contact_not_found": "Der Kontakt wurde nicht gefunden.",
     "leads_activity_not_found": "Die Aktivität wurde nicht gefunden.",
-    "leads_stage_invalid": "Diese Phase gehört nicht zur Pipeline des Teams. Bitte laden Sie die Seite neu."
+    "leads_stage_invalid": "Diese Phase gehört nicht zur Pipeline des Teams. Bitte lade die Seite neu."
   }
 }

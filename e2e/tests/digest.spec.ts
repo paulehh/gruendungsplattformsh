@@ -38,14 +38,14 @@ test('advisors see the weekly digest and can opt out of the e-mail', async ({ pa
   await expect(mail).toBeChecked()
   await mail.uncheck()
   await expect(
-    page.getByText('Sie erhalten den Wochenüberblick nicht mehr per E-Mail.'),
+    page.getByText('Du erhältst den Wochenüberblick nicht mehr per E-Mail.'),
   ).toBeVisible()
   await page.reload()
   await hydrated(page)
   await expect(mail).not.toBeChecked()
   await mail.check()
   await expect(
-    page.getByText('Sie erhalten den Wochenüberblick ab jetzt montags per E-Mail.'),
+    page.getByText('Du erhältst den Wochenüberblick ab jetzt montags per E-Mail.'),
   ).toBeVisible()
 })
 

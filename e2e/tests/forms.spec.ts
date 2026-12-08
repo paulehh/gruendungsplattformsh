@@ -150,7 +150,7 @@ test('admin configures the support phases', async ({ page }) => {
   await page.getByRole('button', { name: 'Phase hinzufügen' }).click()
   await expect(page.getByLabel('Name der Phase 7')).toBeFocused()
   await page.getByRole('button', { name: 'Phasen speichern' }).click()
-  await expect(page.getByText('Bitte geben Sie einen Namen an.')).toBeVisible()
+  await expect(page.getByText('Bitte gib einen Namen an.')).toBeVisible()
   await page.getByLabel('Name der Phase 7').fill('Nachbetreuung')
   await page.getByRole('button', { name: 'Nach oben: Nachbetreuung' }).click()
   await expect(page.getByLabel('Name der Phase 6')).toHaveValue('Nachbetreuung')

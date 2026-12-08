@@ -10,9 +10,9 @@
     },
     "chat": {
       "title": "KI-Assistent",
-      "lead": "Fragen Sie nach Wissen aus der Wissensdatenbank. Der Assistent nennt seine Quellen und gibt an das Beratungsteam weiter, wenn er an seine Grenzen kommt.",
+      "lead": "Frag nach Wissen aus der Wissensdatenbank. Der Assistent nennt seine Quellen und gibt an das Beratungsteam weiter, wenn er an seine Grenzen kommt.",
       "usedClasses": "Für Antworten darf er verwenden:",
-      "externalHint": "Geben Sie hier keine vertraulichen Informationen ein – Ihre Nachrichten werden an den externen Dienst übertragen.",
+      "externalHint": "Gib hier keine vertraulichen Informationen ein – deine Nachrichten werden an den externen Dienst übertragen.",
       "conversations": "Bisherige Unterhaltungen",
       "noConversations": "Noch keine Unterhaltungen.",
       "new": "Neue Unterhaltung",
@@ -22,28 +22,28 @@
       "noTeam": "Kein Team – nur Wissensdatenbank",
       "log": "Verlauf der Unterhaltung",
       "author": {
-        "user": "Sie",
+        "user": "Du",
         "assistant": "Assistent"
       },
       "sources": "Quellen",
-      "blocked": "Nicht verwendet (Datenfreigabe oder Einstellungen Ihrer Organisation):",
-      "input": "Ihre Frage",
-      "inputHint": "Zum Beispiel zu Kundeninterviews, Förderprogrammen, Schutzrechten oder dem nächsten Schritt Ihres Vorhabens.",
+      "blocked": "Nicht verwendet (Datenfreigabe oder Einstellungen deiner Organisation):",
+      "input": "Deine Frage",
+      "inputHint": "Zum Beispiel zu Kundeninterviews, Förderprogrammen, Schutzrechten oder dem nächsten Schritt deines Vorhabens.",
       "send": "Senden",
       "cancel": "Antwort abbrechen",
       "cancelled": "Antwort abgebrochen.",
-      "refused": "Der Assistent hat diese Frage nicht beantwortet. Formulieren Sie sie bitte anders oder wenden Sie sich an Ihr Beratungsteam.",
+      "refused": "Der Assistent hat diese Frage nicht beantwortet. Formuliere sie bitte anders oder wende dich an dein Beratungsteam.",
       "empty": {
         "title": "Womit kann ich helfen?",
-        "text": "Stellen Sie eine Frage oder wählen Sie ein Beispiel. Antworten stützen sich auf die Wissensdatenbank Ihrer Organisation."
+        "text": "Stell eine Frage oder wähle ein Beispiel. Antworten stützen sich auf die Wissensdatenbank deiner Organisation."
       },
       "examples": {
         "one": "Wie bereite ich Kundeninterviews vor?",
         "two": "Welche Finanzierungsformen gibt es für uns?",
         "three": "Was fehlt uns für die nächste Stufe bei den Schutzrechten?"
       },
-      "embeddingExternal": "Für die Suche in der Wissensdatenbank geht Ihre Frage außerdem an: {provider}.",
-      "pseudonymized": "Namen und Kontaktdaten aus Ihrer Organisation werden vorher durch Platzhalter ersetzt.",
+      "embeddingExternal": "Für die Suche in der Wissensdatenbank geht deine Frage außerdem an: {provider}.",
+      "pseudonymized": "Namen und Kontaktdaten aus deiner Organisation werden vorher durch Platzhalter ersetzt.",
       "newTab": "(öffnet in neuem Tab)",
       "phase": {
         "searching": "Sucht passende Quellen …",
@@ -61,15 +61,15 @@
       "internal": "läuft in der eigenen Infrastruktur",
       "external": "externer Dienst",
       "notice": {
-        "internal": "Antworten kommen von: {provider}. Es verlassen keine Daten die Infrastruktur Ihrer Organisation.",
+        "internal": "Antworten kommen von: {provider}. Es verlassen keine Daten die Infrastruktur deiner Organisation.",
         "external": "Antworten kommen von einem externen Dienst: {provider}.",
-        "externalSearch": "Antworten kommen von: {provider}. Für die Suche in der Wissensdatenbank geht Ihre Frage an einen externen Dienst."
+        "externalSearch": "Antworten kommen von: {provider}. Für die Suche in der Wissensdatenbank geht deine Frage an einen externen Dienst."
       }
     },
     "dataClass": {
       "knowledge": {
         "name": "Wissensdatenbank",
-        "hint": "Artikel, Vorlagen und Checklisten Ihrer Organisation"
+        "hint": "Artikel, Vorlagen und Checklisten deiner Organisation"
       },
       "team_internal": {
         "name": "Teaminterna",
@@ -89,17 +89,17 @@
       }
     },
     "escalation": {
-      "title": "An Ihr Beratungsteam weitergegeben",
-      "created": "Ich habe eine Gesprächsanfrage mit einer Zusammenfassung Ihres Anliegens angelegt. Ihr Beratungsteam meldet sich bei Ihnen.",
-      "alreadyInformed": "Ihr Beratungsteam ist zu diesem Anliegen bereits informiert.",
+      "title": "An dein Beratungsteam weitergegeben",
+      "created": "Ich habe eine Gesprächsanfrage mit einer Zusammenfassung deines Anliegens angelegt. Dein Beratungsteam meldet sich bei dir.",
+      "alreadyInformed": "Dein Beratungsteam ist zu diesem Anliegen bereits informiert.",
       "reason": {
-        "explicit_request": "Sie möchten mit einer Beraterin oder einem Berater sprechen.",
+        "explicit_request": "Du möchtest mit einer Beraterin oder einem Berater sprechen.",
         "legal_tax": "Bei rechtlichen und steuerlichen Detailfragen komme ich an meine Grenzen – dafür braucht es ein persönliches Gespräch.",
         "ip_strategy": "Fragen zur Schutzrechtsstrategie hängen stark vom Einzelfall ab und gehören in ein persönliches Gespräch.",
-        "funding_decision": "Finanzierungsentscheidungen sollten Sie nicht auf Grundlage einer KI-Antwort treffen.",
+        "funding_decision": "Finanzierungsentscheidungen solltest du nicht auf Grundlage einer KI-Antwort treffen.",
         "distress": "Das klingt nach einer belastenden Situation. Dafür ist ein persönliches Gespräch der bessere Rahmen.",
-        "dissatisfaction": "Meine Antworten helfen Ihnen offenbar nicht weiter.",
-        "no_sources": "Zu Ihren Fragen finde ich in der Wissensdatenbank keine passenden Quellen."
+        "dissatisfaction": "Meine Antworten helfen dir offenbar nicht weiter.",
+        "no_sources": "Zu deinen Fragen finde ich in der Wissensdatenbank keine passenden Quellen."
       }
     },
     "briefing": {
@@ -107,7 +107,7 @@
       "lead": "Das Briefing fasst den Stand des Teams zusammen und schlägt Themen für das nächste Gespräch vor. Externe Modelle erhalten nur Daten, die das Team für den Assistenten freigegeben hat. Das Briefing wird nicht gespeichert.",
       "released": "Vom Team freigegeben:",
       "notReleased": "Nicht freigegeben:",
-      "waivesConsent": "Das Modell läuft in der Infrastruktur Ihrer Organisation. Für die Arbeit des Beratungsteams nutzt es deshalb auch Bereiche, die das Team nicht freigegeben hat – soweit die Datenklassen-Freigabe Ihrer Organisation es erlaubt.",
+      "waivesConsent": "Das Modell läuft in der Infrastruktur deiner Organisation. Für die Arbeit des Beratungsteams nutzt es deshalb auch Bereiche, die das Team nicht freigegeben hat – soweit die Datenklassen-Freigabe deiner Organisation es erlaubt.",
       "waived": "Ohne Freigabe des Teams verwendet (Modell in der eigenen Infrastruktur):",
       "none": "keine Bereiche",
       "create": "Briefing erstellen",
@@ -117,9 +117,9 @@
       "done": "Das Briefing ist fertig.",
       "result": "KI-Briefing",
       "createdWith": "Erstellt am {date} mit: {provider}",
-      "check": "Prüfen Sie die Angaben vor dem Gespräch – das Modell kann sich irren.",
+      "check": "Prüfe die Angaben vor dem Gespräch – das Modell kann sich irren.",
       "cancelled": "Das Briefing wurde abgebrochen.",
-      "refused": "Das Modell hat kein Briefing erstellt. Bereiten Sie das Gespräch bitte anhand der Teamseite vor.",
+      "refused": "Das Modell hat kein Briefing erstellt. Bereite das Gespräch bitte anhand der Teamseite vor.",
       "withheld": "Nicht verwendet, weil das Team sie nicht freigegeben hat:",
       "saveNote": "Als Notiz speichern",
       "noteSaved": "Das Briefing ist als interne Notiz gespeichert.",
@@ -127,45 +127,45 @@
       "noteHeader": "KI-Briefing vom {date}",
       "noData": {
         "title": "Keine freigegebenen Daten",
-        "text": "Es liegen keine Teamdaten vor, die dieses Modell erhalten darf. Externe Modelle erhalten Teamdaten nur mit Freigabe des Teams – sprechen Sie das Team gern darauf an, die Freigabe legt es selbst im KI-Assistenten fest. Welche Datenklassen ein Modell erhält, legt Ihre Organisation in den KI-Einstellungen fest."
+        "text": "Es liegen keine Teamdaten vor, die dieses Modell erhalten darf. Externe Modelle erhalten Teamdaten nur mit Freigabe des Teams – sprich das Team gern darauf an, die Freigabe legt es selbst im KI-Assistenten fest. Welche Datenklassen ein Modell erhält, legt deine Organisation in den KI-Einstellungen fest."
       },
       "empty": {
         "title": "Noch kein Briefing",
-        "text": "Erstellen Sie vor einem Gespräch ein Briefing. Es wird nicht gespeichert – übernehmen Sie es bei Bedarf als interne Notiz."
+        "text": "Erstelle vor einem Gespräch ein Briefing. Es wird nicht gespeichert – übernimm es bei Bedarf als interne Notiz."
       }
     },
     "consent": {
-      "title": "Datenfreigabe Ihres Teams",
-      "text": "Sie entscheiden, welche Bereiche Ihres Teams der Assistent für Antworten und Empfehlungen verwenden darf. Ohne Freigabe arbeitet er nur mit der Wissensdatenbank.",
-      "advisoryNote": "Ihre Freigabe gilt immer für Modelle externer Anbieter. Nutzt Ihre Organisation ein Modell in der eigenen Infrastruktur, darf das Beratungsteam es für seine Arbeit mit Ihrem Team (zum Beispiel die Vorbereitung eines Gesprächs) auch ohne Ihre Freigabe einsetzen. Jede Anfrage wird protokolliert.",
+      "title": "Datenfreigabe deines Teams",
+      "text": "Du entscheidest, welche Bereiche deines Teams der Assistent für Antworten und Empfehlungen verwenden darf. Ohne Freigabe arbeitet er nur mit der Wissensdatenbank.",
+      "advisoryNote": "Deine Freigabe gilt immer für Modelle externer Anbieter. Nutzt deine Organisation ein Modell in der eigenen Infrastruktur, darf das Beratungsteam es für seine Arbeit mit deinem Team (zum Beispiel die Vorbereitung eines Gesprächs) auch ohne deine Freigabe einsetzen. Jede Anfrage wird protokolliert.",
       "area": {
         "readiness": {
           "name": "Reifegrad-Bewertungen",
-          "hint": "Stufen und Begründungen Ihrer Bewertungsrunden"
+          "hint": "Stufen und Begründungen deiner Bewertungsrunden"
         },
         "tasks": {
           "name": "Aufgaben und Meilensteine",
-          "hint": "Titel und Fristen der offenen Aufgaben Ihres Teams"
+          "hint": "Titel und Fristen der offenen Aufgaben deines Teams"
         },
         "ip": {
           "name": "Schutzrechte",
-          "hint": "Art, Status und Fristen Ihrer Schutzrechte – vertraulich, externe Modelle nur mit Zulassung durch die Organisation"
+          "hint": "Art, Status und Fristen deiner Schutzrechte – vertraulich, externe Modelle nur mit Zulassung durch die Organisation"
         },
         "advisory": {
           "name": "Beratungsgespräche",
-          "hint": "Notizen, Gesprächsanfragen und Termine, die das Beratungsteam zu Ihrem Vorhaben führt – zum Beispiel für die Vorbereitung des nächsten Gesprächs"
+          "hint": "Notizen, Gesprächsanfragen und Termine, die das Beratungsteam zu deinem Vorhaben führt – zum Beispiel für die Vorbereitung des nächsten Gesprächs"
         }
       }
     },
     "settings": {
       "title": "KI-Einstellungen",
-      "lead": "Legen Sie fest, welches Modell Ihre Organisation nutzt und welche Datenklassen es erhalten darf. Jede Anfrage wird im Audit-Log festgehalten.",
+      "lead": "Lege fest, welches Modell deine Organisation nutzt und welche Datenklassen es erhalten darf. Jede Anfrage wird im Audit-Log festgehalten.",
       "notConfigured": "nicht eingerichtet",
       "provider": {
         "title": "Modell",
         "text": "Zugangsdaten werden ausschließlich in der Serverkonfiguration hinterlegt. Nicht eingerichtete Modelle sind nicht wählbar.",
-        "label": "Modell für Ihre Organisation",
-        "permitted": "Zulässig sind Claude, Mistral und Modelle in der eigenen Infrastruktur. Bevor Sie Claude oder Mistral nutzen, schließt Ihre Organisation mit dem Anbieter einen Auftragsverarbeitungsvertrag ab und prüft, wo die Daten verarbeitet werden."
+        "label": "Modell für deine Organisation",
+        "permitted": "Zulässig sind Claude, Mistral und Modelle in der eigenen Infrastruktur. Bevor du Claude oder Mistral nutzt, schließt deine Organisation mit dem Anbieter einen Auftragsverarbeitungsvertrag ab und prüft, wo die Daten verarbeitet werden."
       },
       "matrix": {
         "title": "Datenklassen-Freigabe",
@@ -191,7 +191,7 @@
         "title": "Pseudonymisierung",
         "text": "Vor jeder Anfrage an einen externen Dienst ersetzt die Plattform bekannte Namen und Kontaktdaten durch Platzhalter.",
         "label": "Namen und Kontaktdaten vor externen Anfragen durch Platzhalter ersetzen",
-        "hint": "Gilt für Claude, Mistral und die semantische Suche über Mistral. Ersetzt werden die Namen der Personen Ihrer Organisation, E-Mail-Adressen und Telefonnummern. Die Zuordnung bleibt in der Plattform; Antworten werden vor der Anzeige zurückübersetzt. Namen, die die Plattform nicht kennt, etwa von Kund:innen, erkennt sie nicht."
+        "hint": "Gilt für Claude, Mistral und die semantische Suche über Mistral. Ersetzt werden die Namen der Personen deiner Organisation, E-Mail-Adressen und Telefonnummern. Die Zuordnung bleibt in der Plattform; Antworten werden vor der Anzeige zurückübersetzt. Namen, die die Plattform nicht kennt, etwa von Kund:innen, erkennt sie nicht."
       }
     },
     "audit": {
@@ -235,7 +235,7 @@
         "lastActivity": "Letzte Nachricht am",
         "messages": "Nachrichten",
         "contents": "Inhalte",
-        "contentsValue": "Privat: nur für Sie im KI-Assistenten einsehbar"
+        "contentsValue": "Privat: nur für dich im KI-Assistenten einsehbar"
       },
       "requests": {
         "title": "KI-Anfragen (Protokoll ohne Inhalte)",
@@ -289,12 +289,12 @@
   },
   "errors": {
     "conversation_not_found": "Die Unterhaltung wurde nicht gefunden.",
-    "ai_unavailable": "Das KI-Modell ist gerade nicht erreichbar. Bitte versuchen Sie es später erneut.",
-    "ai_misconfigured": "Das KI-Modell ist nicht korrekt eingerichtet. Bitte informieren Sie die Administrator:innen.",
-    "ai_rate_limited": "Das KI-Modell ist gerade ausgelastet. Bitte versuchen Sie es in einer Minute erneut.",
+    "ai_unavailable": "Das KI-Modell ist gerade nicht erreichbar. Bitte versuche es später erneut.",
+    "ai_misconfigured": "Das KI-Modell ist nicht korrekt eingerichtet. Bitte informiere die Administrator:innen.",
+    "ai_rate_limited": "Das KI-Modell ist gerade ausgelastet. Bitte versuche es in einer Minute erneut.",
     "ai_cancelled": "Die Anfrage wurde abgebrochen.",
     "ai_provider_not_configured": "Dieses Modell ist in der Serverkonfiguration nicht eingerichtet.",
-    "ai_embedding_knowledge_blocked": "Das Verfahren für die semantische Suche braucht die Freigabe der Datenklasse „Wissensdatenbank“. Geben Sie sie frei oder wählen Sie ein anderes Verfahren.",
-    "jobs_unavailable": "Hintergrundjobs laufen auf diesem Server nicht. Bitte versuchen Sie es später erneut."
+    "ai_embedding_knowledge_blocked": "Das Verfahren für die semantische Suche braucht die Freigabe der Datenklasse „Wissensdatenbank“. Gib sie frei oder wähle ein anderes Verfahren.",
+    "jobs_unavailable": "Hintergrundjobs laufen auf diesem Server nicht. Bitte versuche es später erneut."
   }
 }

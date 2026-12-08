@@ -29,3 +29,4 @@ Neue ADRs fortlaufend nummerieren; überholte Entscheidungen nicht löschen, son
 | [0022](0022-loeschkonzept-und-sicherungen.md)                  | Löschkonzept in den Moduldefinitionen, Sicherungen außerhalb der Anwendung      | angenommen                          |
 | [0023](0023-personen-entfernen-ueber-fremdschluesselregeln.md) | Personen entfernen über die Regeln der Fremdschlüssel                           | angenommen                          |
 | [0024](0024-plattformbetrieb-ohne-mitgliedschaft.md)           | Plattformbetrieb (Super-Admin) ohne Mitgliedschaft und ohne Einblick in Inhalte | angenommen                          |
+| [0025](0025-die-plattform-duzt.md)                             | Die Plattform duzt – überall                                                    | angenommen                          |

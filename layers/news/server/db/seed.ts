@@ -132,7 +132,7 @@ export async function seed(db: Database, refs: SeedRefs) {
       organizationId: n.id,
       itemId: stipend.id,
       teamId: n.teams.solarsense!,
-      note: 'Passt zu Ihrem Stand nach dem Prototyp – lassen Sie uns im nächsten Termin über den Antrag sprechen.',
+      note: 'Passt zu eurem Stand nach dem Prototyp – lasst uns im nächsten Termin über den Antrag sprechen.',
       sharedBy: n.users.advisor,
       sharedAt: daysAgo(8),
     },

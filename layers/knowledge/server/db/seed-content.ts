@@ -44,54 +44,54 @@ export const NORDSTADT_ARTICLES: SeedArticle[] = [
     title: 'Kundeninterviews führen: Leitfaden',
     category: 'Kunden & Markt',
     summary:
-      'Wie Sie mit zehn bis fünfzehn Gesprächen herausfinden, ob Ihr Problem für Kund:innen wirklich wichtig ist – ohne die Antworten zu beeinflussen.',
+      'Wie du mit zehn bis fünfzehn Gesprächen herausfindest, ob dein Problem für Kund:innen wirklich wichtig ist – ohne die Antworten zu beeinflussen.',
     tags: ['Kundeninterviews', 'Validierung', 'Zielgruppe'],
     links: [{ dimensionKey: 'customer', levelMin: 1, levelMax: 3 }],
     body: `## Wozu Kundeninterviews?
 
-Am Anfang steht eine Vermutung: Jemand hat ein Problem, und Ihre Idee löst es. Kundeninterviews prüfen diese Vermutung, bevor Sie Zeit und Geld in die Entwicklung stecken. Ziel ist nicht, die eigene Idee zu verkaufen, sondern zuzuhören.
+Am Anfang steht eine Vermutung: Jemand hat ein Problem, und deine Idee löst es. Kundeninterviews prüfen diese Vermutung, bevor du Zeit und Geld in die Entwicklung steckst. Ziel ist nicht, die eigene Idee zu verkaufen, sondern zuzuhören.
 
 ## Vorbereitung
 
-- Schreiben Sie Ihre wichtigste Annahme in einem Satz auf: „Person X hat Problem Y in Situation Z.“
-- Suchen Sie zehn bis fünfzehn Gesprächspartner:innen, die zu Ihrer Zielgruppe gehören – nicht Freund:innen oder Familie.
-- Planen Sie 20 bis 30 Minuten pro Gespräch ein und bitten Sie um Erlaubnis, Notizen zu machen.
+- Schreib deine wichtigste Annahme in einem Satz auf: „Person X hat Problem Y in Situation Z.“
+- Such zehn bis fünfzehn Gesprächspartner:innen, die zu deiner Zielgruppe gehören – nicht Freund:innen oder Familie.
+- Plane 20 bis 30 Minuten pro Gespräch ein und bitte um Erlaubnis, Notizen zu machen.
 
 ## Gute Fragen
 
-Fragen Sie nach der Vergangenheit, nicht nach der Zukunft. „Wann ist das Problem zuletzt aufgetreten?“ liefert verlässlichere Antworten als „Würden Sie dafür bezahlen?“.
+Frag nach der Vergangenheit, nicht nach der Zukunft. „Wann ist das Problem zuletzt aufgetreten?“ liefert verlässlichere Antworten als „Würden Sie dafür bezahlen?“.
 
 - Erzählen Sie mir vom letzten Mal, als …
 - Was haben Sie dann unternommen?
 - Was war daran am mühsamsten?
 - Welche Lösungen haben Sie schon ausprobiert, und was hat gestört?
 
-Vermeiden Sie es, Ihre Lösung zu früh zu zeigen. Sobald Menschen wissen, was Sie bauen, werden sie höflich.
+Vermeide es, deine Lösung zu früh zu zeigen. Sobald Menschen wissen, was du baust, werden sie höflich.
 
 ## Auswertung
 
-Notieren Sie direkt nach jedem Gespräch die drei wichtigsten Aussagen im Wortlaut. Nach fünf Gesprächen erkennen Sie erste Muster, nach zehn wissen Sie meist, ob Ihre Annahme trägt. Halten Sie fest, was Sie überrascht hat – dort steckt die wertvollste Erkenntnis.
+Notiere direkt nach jedem Gespräch die drei wichtigsten Aussagen im Wortlaut. Nach fünf Gesprächen erkennst du erste Muster, nach zehn weißt du meist, ob deine Annahme trägt. Halte fest, was dich überrascht hat – dort steckt die wertvollste Erkenntnis.
 
 ## Nächster Schritt
 
-Formulieren Sie Ihre Problemhypothese neu und besprechen Sie das Ergebnis mit Ihrem Beratungsteam. Die Interviewnotizen sind ein guter Beleg für die Selbstbewertung in der Dimension „Kunde“.`,
+Formuliere deine Problemhypothese neu und besprich das Ergebnis mit deinem Beratungsteam. Die Interviewnotizen sind ein guter Beleg für die Selbstbewertung in der Dimension „Kunde“.`,
   },
   {
     title: 'Problem-Solution-Fit prüfen',
     category: 'Kunden & Markt',
     summary:
-      'Woran Sie erkennen, dass Ihre Lösung ein relevantes Problem trifft – und welche Belege dafür überzeugen.',
+      'Woran du erkennst, dass deine Lösung ein relevantes Problem trifft – und welche Belege dafür überzeugen.',
     tags: ['Validierung', 'Problem-Solution-Fit'],
     links: [{ dimensionKey: 'customer', levelMin: 2, levelMax: 4 }],
     body: `## Was bedeutet Problem-Solution-Fit?
 
-Problem-Solution-Fit ist erreicht, wenn drei Dinge zusammenkommen: Eine klar beschriebene Zielgruppe hat ein Problem, das ihr wichtig ist; sie ist mit bestehenden Lösungen unzufrieden; und Ihre Lösungsidee wird als deutlich besser wahrgenommen.
+Problem-Solution-Fit ist erreicht, wenn drei Dinge zusammenkommen: Eine klar beschriebene Zielgruppe hat ein Problem, das ihr wichtig ist; sie ist mit bestehenden Lösungen unzufrieden; und deine Lösungsidee wird als deutlich besser wahrgenommen.
 
 ## Belege sammeln
 
 Aussagen wie „Klingt interessant“ sind keine Belege. Überzeugender sind Verhaltenssignale:
 
-- Menschen geben Ihnen Zeit, zum Beispiel für ein zweites Gespräch oder einen Test.
+- Menschen geben dir Zeit, zum Beispiel für ein zweites Gespräch oder einen Test.
 - Sie stellen Kontakte zu Kolleg:innen oder Entscheider:innen her.
 - Sie unterschreiben eine Absichtserklärung oder tragen sich in eine Warteliste ein.
 - Sie zahlen für einen Piloten oder eine Vorbestellung.
@@ -100,19 +100,19 @@ Je mehr ein Signal die Person kostet, desto aussagekräftiger ist es.
 
 ## Einfache Tests
 
-- **Landingpage:** Beschreiben Sie das Nutzenversprechen und messen Sie, wie viele Besucher:innen sich eintragen.
-- **Concierge-Test:** Erbringen Sie die Leistung zunächst von Hand für wenige Kund:innen.
-- **Klick-Prototyp:** Zeigen Sie einen Ablauf und beobachten Sie, wo Menschen zögern.
+- **Landingpage:** Beschreib das Nutzenversprechen und miss, wie viele Besucher:innen sich eintragen.
+- **Concierge-Test:** Erbringe die Leistung zunächst von Hand für wenige Kund:innen.
+- **Klick-Prototyp:** Zeig einen Ablauf und beobachte, wo Menschen zögern.
 
-Legen Sie vor jedem Test fest, welches Ergebnis Ihre Annahme bestätigt und welches sie widerlegt.
+Lege vor jedem Test fest, welches Ergebnis deine Annahme bestätigt und welches sie widerlegt.
 
 ## Typische Fehler
 
-Zu breite Zielgruppen („alle kleinen Unternehmen“) führen zu widersprüchlichen Rückmeldungen. Grenzen Sie ein, bis Sie zehn Personen namentlich nennen können, die das Problem haben.
+Zu breite Zielgruppen („alle kleinen Unternehmen“) führen zu widersprüchlichen Rückmeldungen. Grenze ein, bis du zehn Personen namentlich nennen kannst, die das Problem haben.
 
 ## Nächster Schritt
 
-Dokumentieren Sie Tests und Ergebnisse kurz. Wenn mehrere unabhängige Personen ein kostspieliges Signal senden, ist das ein guter Zeitpunkt für die nächste Readiness-Bewertung.`,
+Dokumentiere Tests und Ergebnisse kurz. Wenn mehrere unabhängige Personen ein kostspieliges Signal senden, ist das ein guter Zeitpunkt für die nächste Readiness-Bewertung.`,
   },
   {
     title: 'Business Model Canvas ausfüllen',
@@ -123,42 +123,42 @@ Dokumentieren Sie Tests und Ergebnisse kurz. Wenn mehrere unabhängige Personen 
     links: [{ dimensionKey: 'business_model', levelMin: 1, levelMax: 3 }],
     body: `## Wofür das Canvas gut ist
 
-Das Business Model Canvas bringt ein Geschäftsmodell auf eine Seite. Es ersetzt keinen Businessplan, zeigt aber schnell, wo Annahmen noch ungeprüft sind. Arbeiten Sie mit Stichworten und rechnen Sie damit, dass die erste Version falsch ist.
+Das Business Model Canvas bringt ein Geschäftsmodell auf eine Seite. Es ersetzt keinen Businessplan, zeigt aber schnell, wo Annahmen noch ungeprüft sind. Arbeite mit Stichworten und rechne damit, dass die erste Version falsch ist.
 
 ## Empfohlene Reihenfolge
 
-1. **Kundensegmente:** Für wen schaffen Sie Wert? Beginnen Sie mit dem Segment, das Sie am besten kennen.
-2. **Wertangebot:** Welches Problem lösen Sie, welchen Nutzen stiften Sie?
-3. **Kanäle:** Wie erfahren Kund:innen von Ihnen, wie kaufen sie?
+1. **Kundensegmente:** Für wen schaffst du Wert? Beginne mit dem Segment, das du am besten kennst.
+2. **Wertangebot:** Welches Problem löst du, welchen Nutzen stiftest du?
+3. **Kanäle:** Wie erfahren Kund:innen von dir, wie kaufen sie?
 4. **Kundenbeziehungen:** Persönliche Betreuung, Selbstbedienung, Community?
 5. **Einnahmequellen:** Wofür zahlen Kund:innen, und in welcher Form?
-6. **Schlüsselressourcen:** Was brauchen Sie unbedingt – Technologie, Daten, Personen?
-7. **Schlüsselaktivitäten:** Was müssen Sie besonders gut können?
+6. **Schlüsselressourcen:** Was brauchst du unbedingt – Technologie, Daten, Personen?
+7. **Schlüsselaktivitäten:** Was musst du besonders gut können?
 8. **Schlüsselpartner:** Wer liefert zu, wer öffnet Türen?
 9. **Kostenstruktur:** Welche Kosten entstehen aus den Feldern 6 bis 8?
 
 ## Annahmen markieren
 
-Kennzeichnen Sie jeden Eintrag: belegt, vermutet oder offen. Die vermuteten Einträge mit dem größten Risiko sind Ihre nächsten Arbeitsaufträge, zum Beispiel für Kundeninterviews.
+Kennzeichne jeden Eintrag: belegt, vermutet oder offen. Die vermuteten Einträge mit dem größten Risiko sind deine nächsten Arbeitsaufträge, zum Beispiel für Kundeninterviews.
 
 ## Varianten vergleichen
 
-Legen Sie bewusst zwei unterschiedliche Versionen an, etwa Direktvertrieb und Vertrieb über Partner. Der Vergleich macht Abhängigkeiten sichtbar.
+Lege bewusst zwei unterschiedliche Versionen an, etwa Direktvertrieb und Vertrieb über Partner. Der Vergleich macht Abhängigkeiten sichtbar.
 
 ## Nächster Schritt
 
-Besprechen Sie das Canvas mit Ihrem Beratungsteam und halten Sie fest, welche drei Annahmen Sie als Nächstes prüfen.`,
+Besprich das Canvas mit deinem Beratungsteam und halte fest, welche drei Annahmen du als Nächstes prüfst.`,
   },
   {
     title: 'Preisfindung: vom Bauchgefühl zum begründeten Preis',
     category: 'Geschäftsmodell & Preise',
     summary:
-      'Drei Blickwinkel auf den Preis – Kosten, Wettbewerb und Kundennutzen – und wie Sie daraus ein erstes Preismodell ableiten.',
+      'Drei Blickwinkel auf den Preis – Kosten, Wettbewerb und Kundennutzen – und wie du daraus ein erstes Preismodell ableitest.',
     tags: ['Preis', 'Preismodell', 'Geschäftsmodell'],
     links: [{ dimensionKey: 'business_model', levelMin: 3, levelMax: 5 }],
     body: `## Drei Blickwinkel
 
-**Kosten:** Was kostet es Sie, die Leistung zu erbringen? Die Kosten markieren die Untergrenze, sagen aber nichts über den Wert für Kund:innen.
+**Kosten:** Was kostet es dich, die Leistung zu erbringen? Die Kosten markieren die Untergrenze, sagen aber nichts über den Wert für Kund:innen.
 
 **Wettbewerb:** Was zahlen Kund:innen heute für Alternativen – auch für Behelfslösungen wie Tabellen oder Handarbeit?
 
@@ -173,11 +173,11 @@ Ein guter Preis liegt über den Kosten, in Sichtweite der Alternativen und deutl
 - Nutzungsabhängig, pro Vorgang oder Messwert
 - Kombinationen, zum Beispiel Gerät plus Service
 
-Achten Sie darauf, dass die Bezugsgröße mit dem Nutzen wächst: Wer mehr profitiert, zahlt mehr.
+Achte darauf, dass die Bezugsgröße mit dem Nutzen wächst: Wer mehr profitiert, zahlt mehr.
 
 ## Preise testen
 
-Fragen Sie nicht „Was würden Sie zahlen?“. Nennen Sie einen konkreten Preis und beobachten Sie die Reaktion. Bleibt jeder Widerspruch aus, sind Sie vermutlich zu günstig. Im Geschäftskundenbereich ist ein bezahlter Pilot der ehrlichste Test.
+Frag nicht „Was würden Sie zahlen?“. Nenne einen konkreten Preis und beobachte die Reaktion. Bleibt jeder Widerspruch aus, bist du vermutlich zu günstig. Im Geschäftskundenbereich ist ein bezahlter Pilot der ehrlichste Test.
 
 ## Häufige Fehler
 
@@ -187,18 +187,18 @@ Fragen Sie nicht „Was würden Sie zahlen?“. Nennen Sie einen konkreten Preis
 
 ## Nächster Schritt
 
-Rechnen Sie zwei Szenarien durch und prüfen Sie, ab welcher Kundenzahl Ihre laufenden Kosten gedeckt sind. Die Annahmen dahinter gehören in Ihr Geschäftsmodell.`,
+Rechne zwei Szenarien durch und prüfe, ab welcher Kundenzahl deine laufenden Kosten gedeckt sind. Die Annahmen dahinter gehören in dein Geschäftsmodell.`,
   },
   {
     title: 'Technologiereifegrade (TRL) verstehen',
     category: 'Technologie & Produkt',
     summary:
-      'Die neun Technology Readiness Levels kurz erklärt – und wie Sie Ihren Stand ehrlich einordnen.',
+      'Die neun Technology Readiness Levels kurz erklärt – und wie du deinen Stand ehrlich einordnest.',
     tags: ['TRL', 'Technologie', 'Reifegrad'],
     links: [{ dimensionKey: 'technology', levelMin: 1, levelMax: 9 }],
     body: `## Wozu Reifegrade?
 
-Technology Readiness Levels (TRL) beschreiben, wie weit eine Technologie auf dem Weg von der Idee zum bewährten Produkt ist. Fördergeber und Investor:innen nutzen die Skala, um Risiken einzuschätzen. Für Sie ist sie ein Werkzeug, um den nächsten sinnvollen Entwicklungsschritt zu benennen.
+Technology Readiness Levels (TRL) beschreiben, wie weit eine Technologie auf dem Weg von der Idee zum bewährten Produkt ist. Fördergeber und Investor:innen nutzen die Skala, um Risiken einzuschätzen. Für dich ist sie ein Werkzeug, um den nächsten sinnvollen Entwicklungsschritt zu benennen.
 
 ## Die neun Stufen
 
@@ -214,31 +214,31 @@ Technology Readiness Levels (TRL) beschreiben, wie weit eine Technologie auf dem
 
 ## Ehrlich einordnen
 
-Maßgeblich ist, was Sie belegen können: Messprotokolle, Testberichte, Fotos vom Aufbau, Rückmeldungen aus Pilotanwendungen. Eine Stufe gilt erst als erreicht, wenn ihre Kriterien vollständig erfüllt sind – nicht, wenn Sie daran arbeiten.
+Maßgeblich ist, was du belegen kannst: Messprotokolle, Testberichte, Fotos vom Aufbau, Rückmeldungen aus Pilotanwendungen. Eine Stufe gilt erst als erreicht, wenn ihre Kriterien vollständig erfüllt sind – nicht, wenn du daran arbeitest.
 
 Bei Software wird die Skala sinngemäß angewendet: Aus dem Laboraufbau wird die Testumgebung, aus der Einsatzumgebung der Betrieb mit echten Nutzer:innen.
 
 ## Typische Hürden
 
-Zwischen den Stufen 4 und 7 scheitern viele Vorhaben, weil Tests unter realen Bedingungen Zeit, Partner und Geld brauchen. Planen Sie diese Phase früh und sprechen Sie mögliche Pilotpartner rechtzeitig an.
+Zwischen den Stufen 4 und 7 scheitern viele Vorhaben, weil Tests unter realen Bedingungen Zeit, Partner und Geld brauchen. Plane diese Phase früh und sprich mögliche Pilotpartner rechtzeitig an.
 
 ## Nächster Schritt
 
-Tragen Sie Ihre Einschätzung in die Readiness-Bewertung ein und hinterlegen Sie die Belege als Begründung.`,
+Trag deine Einschätzung in die Readiness-Bewertung ein und hinterlege die Belege als Begründung.`,
   },
   {
     title: 'Vom Mock-up zum MVP',
     category: 'Technologie & Produkt',
     summary:
-      'Welche Art von Prototyp zu welcher Frage passt – und wie Sie den Umfang eines Minimum Viable Product begrenzen.',
+      'Welche Art von Prototyp zu welcher Frage passt – und wie du den Umfang eines Minimum Viable Product begrenzt.',
     tags: ['Prototyp', 'MVP', 'Produktentwicklung'],
     links: [{ dimensionKey: 'technology', levelMin: 2, levelMax: 5 }],
     body: `## Erst die Frage, dann der Prototyp
 
-Ein Prototyp beantwortet eine Frage. Legen Sie fest, welche das ist, bevor Sie bauen:
+Ein Prototyp beantwortet eine Frage. Lege fest, welche das ist, bevor du baust:
 
 - **Verstehen Menschen die Idee?** Ein Mock-up aus Papier oder ein Klick-Prototyp genügt.
-- **Funktioniert das technische Prinzip?** Sie brauchen einen Funktionsmuster-Aufbau, der nicht schön sein muss.
+- **Funktioniert das technische Prinzip?** Du brauchst einen Funktionsmuster-Aufbau, der nicht schön sein muss.
 - **Nutzen Menschen das Produkt wirklich?** Dafür braucht es ein Minimum Viable Product (MVP).
 
 ## Was ein MVP ist
@@ -247,10 +247,10 @@ Ein MVP ist die kleinste Version, mit der echte Nutzer:innen ein echtes Problem 
 
 ## Umfang begrenzen
 
-1. Schreiben Sie den wichtigsten Ablauf in fünf Schritten auf.
-2. Streichen Sie alles, was dafür nicht zwingend nötig ist.
-3. Ersetzen Sie Automatisierung zunächst durch Handarbeit, wo niemand es bemerkt.
-4. Legen Sie fest, woran Sie Erfolg messen, etwa an wiederkehrender Nutzung.
+1. Schreib den wichtigsten Ablauf in fünf Schritten auf.
+2. Streich alles, was dafür nicht zwingend nötig ist.
+3. Ersetze Automatisierung zunächst durch Handarbeit, wo niemand es bemerkt.
+4. Lege fest, woran du Erfolg misst, etwa an wiederkehrender Nutzung.
 
 ## Hardware und Software
 
@@ -258,17 +258,17 @@ Bei Hardware lohnt es sich, Gehäuse und Elektronik getrennt zu erproben und fü
 
 ## Aus Tests lernen
 
-Beobachten Sie Nutzer:innen bei der ersten Verwendung, ohne zu helfen. Notieren Sie, wo sie hängen bleiben. Drei bis fünf Beobachtungen decken meist die größten Probleme auf.
+Beobachte Nutzer:innen bei der ersten Verwendung, ohne zu helfen. Notiere, wo sie hängen bleiben. Drei bis fünf Beobachtungen decken meist die größten Probleme auf.
 
 ## Nächster Schritt
 
-Vereinbaren Sie mit Ihrem Beratungsteam einen Meilenstein für den ersten Feldtest und halten Sie die Ergebnisse als Beleg fest.`,
+Vereinbare mit deinem Beratungsteam einen Meilenstein für den ersten Feldtest und halte die Ergebnisse als Beleg fest.`,
   },
   {
     title: 'Schutzrechte im Überblick: Patent, Gebrauchsmuster, Marke, Design',
     category: 'Recht & Schutzrechte',
     summary:
-      'Welches gewerbliche Schutzrecht was schützt – und warum Sie vor der ersten Veröffentlichung darüber nachdenken sollten.',
+      'Welches gewerbliche Schutzrecht was schützt – und warum du vor der ersten Veröffentlichung darüber nachdenken solltest.',
     tags: ['Schutzrechte', 'Patent', 'Marke', 'Design'],
     links: [{ dimensionKey: 'ip', levelMin: 1, levelMax: 3 }],
     body: `## Die vier wichtigsten Schutzrechte
@@ -281,13 +281,13 @@ Vereinbaren Sie mit Ihrem Beratungsteam einen Meilenstein für den ersten Feldte
 
 **Eingetragenes Design:** schützt die äußere Gestaltung eines Produkts, also Form und Farbe.
 
-Software als solche ist nicht patentierbar; der Quellcode ist durch das Urheberrecht geschützt, ohne dass Sie etwas anmelden müssen.
+Software als solche ist nicht patentierbar; der Quellcode ist durch das Urheberrecht geschützt, ohne dass du etwas anmelden musst.
 
 ## Erst anmelden, dann veröffentlichen
 
-Wer eine Erfindung vor der Anmeldung öffentlich macht – im Vortrag, in einer Abschlussarbeit, auf einer Messe –, gefährdet in der Regel den Patentschutz. Sprechen Sie deshalb früh mit Ihrem Beratungsteam, und nutzen Sie Vertraulichkeitsvereinbarungen für Gespräche mit Dritten.
+Wer eine Erfindung vor der Anmeldung öffentlich macht – im Vortrag, in einer Abschlussarbeit, auf einer Messe –, gefährdet in der Regel den Patentschutz. Sprich deshalb früh mit deinem Beratungsteam, und nutze Vertraulichkeitsvereinbarungen für Gespräche mit Dritten.
 
-## Was passt zu Ihrem Vorhaben?
+## Was passt zu deinem Vorhaben?
 
 - Technischer Vorsprung, schwer zu umgehen: Patent prüfen
 - Kurzlebiges Produkt, schneller Schutz nötig: Gebrauchsmuster prüfen
@@ -304,12 +304,12 @@ Dieser Artikel ersetzt keine Rechtsberatung. Verbindliche Auskünfte geben Paten
     title: 'Erfindungsmeldung an der Hochschule',
     category: 'Recht & Schutzrechte',
     summary:
-      'Was Beschäftigte und Studierende wissen sollten, wenn eine Erfindung an der Hochschule entsteht – und wann Sie das Gespräch suchen.',
+      'Was Beschäftigte und Studierende wissen sollten, wenn eine Erfindung an der Hochschule entsteht – und wann du das Gespräch suchst.',
     tags: ['Erfindungsmeldung', 'Schutzrechte', 'Hochschule'],
     links: [{ dimensionKey: 'ip', levelMin: 2, levelMax: 4 }],
     body: `## Wem gehört die Erfindung?
 
-Das hängt von Ihrer Rolle ab. Für Beschäftigte der Hochschule gilt das Arbeitnehmererfindungsrecht: Erfindungen, die aus der dienstlichen Tätigkeit entstehen, müssen der Hochschule gemeldet werden. Sie kann die Erfindung in Anspruch nehmen und verwerten; die Erfinder:innen werden an den Erlösen beteiligt.
+Das hängt von deiner Rolle ab. Für Beschäftigte der Hochschule gilt das Arbeitnehmererfindungsrecht: Erfindungen, die aus der dienstlichen Tätigkeit entstehen, müssen der Hochschule gemeldet werden. Sie kann die Erfindung in Anspruch nehmen und verwerten; die Erfinder:innen werden an den Erlösen beteiligt.
 
 Studierende ohne Arbeitsvertrag sind in der Regel freie Erfinder:innen. Vorsicht ist geboten, wenn die Erfindung in einem Drittmittelprojekt, mit Geräten der Hochschule oder gemeinsam mit Beschäftigten entstanden ist – dann können Vereinbarungen etwas anderes regeln.
 
@@ -322,32 +322,32 @@ Die Meldung erfolgt schriftlich an die zuständige Stelle der Hochschule, meist 
 - alle Beteiligten und ihren Anteil
 - die Umstände, unter denen die Erfindung entstanden ist
 
-Bis zur Entscheidung der Hochschule sollten Sie nichts veröffentlichen.
+Bis zur Entscheidung der Hochschule solltest du nichts veröffentlichen.
 
 ## Was heißt das für die Gründung?
 
-Wenn Ihre Geschäftsidee auf einer Erfindung der Hochschule beruht, brauchen Sie eine Vereinbarung über die Nutzung, zum Beispiel eine Lizenz oder eine Übertragung. Solche Verhandlungen dauern. Beginnen Sie früh und klären Sie, welche Konditionen für Ausgründungen üblich sind.
+Wenn deine Geschäftsidee auf einer Erfindung der Hochschule beruht, brauchst du eine Vereinbarung über die Nutzung, zum Beispiel eine Lizenz oder eine Übertragung. Solche Verhandlungen dauern. Beginne früh und kläre, welche Konditionen für Ausgründungen üblich sind.
 
-## Wann Sie das Gespräch suchen sollten
+## Wann du das Gespräch suchen solltest
 
-- bevor Sie über Ergebnisse vortragen oder veröffentlichen
-- bevor Sie einen Förderantrag stellen, der auf der Erfindung aufbaut
-- bevor Sie mit Investor:innen über Rechte an der Technologie sprechen
+- bevor du über Ergebnisse vorträgst oder sie veröffentlichst
+- bevor du einen Förderantrag stellst, der auf der Erfindung aufbaut
+- bevor du mit Investor:innen über Rechte an der Technologie sprichst
 
 ## Hinweis
 
-Die Regelungen unterscheiden sich im Detail zwischen Hochschulen. Verbindlich ist die Auskunft Ihrer Transferstelle; dieser Artikel ersetzt keine Rechtsberatung.`,
+Die Regelungen unterscheiden sich im Detail zwischen Hochschulen. Verbindlich ist die Auskunft deiner Transferstelle; dieser Artikel ersetzt keine Rechtsberatung.`,
   },
   {
     title: 'Rollen und Anteile im Gründungsteam',
     category: 'Team & Organisation',
     summary:
-      'Wie Sie Verantwortung klar verteilen und über Anteile sprechen, bevor daraus ein Konflikt wird.',
+      'Wie ihr Verantwortung klar verteilt und über Anteile sprecht, bevor daraus ein Konflikt wird.',
     tags: ['Team', 'Rollen', 'Anteile'],
     links: [{ dimensionKey: 'team', levelMin: 1, levelMax: 4 }],
     body: `## Rollen klären
 
-Viele Teams starten mit „Alle machen alles“. Das funktioniert, bis Entscheidungen anstehen. Legen Sie früh fest, wer wofür das letzte Wort hat:
+Viele Teams starten mit „Alle machen alles“. Das funktioniert, bis Entscheidungen anstehen. Legt früh fest, wer wofür das letzte Wort hat:
 
 - Produkt und Technik
 - Kund:innen und Vertrieb
@@ -357,11 +357,11 @@ Eine Person kann mehrere Bereiche verantworten. Wichtig ist, dass jeder Bereich 
 
 ## Lücken erkennen
 
-Schreiben Sie auf, welche Fähigkeiten Ihr Vorhaben in den nächsten zwölf Monaten braucht, und markieren Sie, was im Team vorhanden ist. Lücken lassen sich über Mitgründer:innen, Mitarbeitende, Mentor:innen oder Dienstleister schließen – jede Lösung hat einen anderen Preis.
+Schreibt auf, welche Fähigkeiten euer Vorhaben in den nächsten zwölf Monaten braucht, und markiert, was im Team vorhanden ist. Lücken lassen sich über Mitgründer:innen, Mitarbeitende, Mentor:innen oder Dienstleister schließen – jede Lösung hat einen anderen Preis.
 
 ## Über Anteile sprechen
 
-Gleiche Anteile sind bequem, aber nicht immer fair. Sprechen Sie offen über:
+Gleiche Anteile sind bequem, aber nicht immer fair. Sprecht offen über:
 
 - den bisherigen Beitrag, etwa Idee, Technologie oder Vorarbeit
 - den künftigen Einsatz in Zeit und Verantwortung
@@ -371,11 +371,11 @@ Gleiche Anteile sind bequem, aber nicht immer fair. Sprechen Sie offen über:
 
 ## Entscheidungen und Konflikte
 
-Vereinbaren Sie, wie Sie entscheiden, wenn Sie uneins sind, und halten Sie die wichtigsten Punkte schriftlich fest. Ein kurzes Papier genügt zunächst; vor der Gründung einer Gesellschaft gehört es in die Gesellschaftervereinbarung.
+Vereinbart, wie ihr entscheidet, wenn ihr uneins seid, und haltet die wichtigsten Punkte schriftlich fest. Ein kurzes Papier genügt zunächst; vor der Gründung einer Gesellschaft gehört es in die Gesellschaftervereinbarung.
 
 ## Nächster Schritt
 
-Nehmen Sie sich zwei Stunden für ein Teamgespräch und nutzen Sie die Checkliste Gesellschaftervereinbarung als Gesprächsleitfaden.`,
+Nehmt euch zwei Stunden für ein Teamgespräch und nutzt die Checkliste Gesellschaftervereinbarung als Gesprächsleitfaden.`,
   },
   {
     title: 'Checkliste Gesellschaftervereinbarung',
@@ -385,7 +385,7 @@ Nehmen Sie sich zwei Stunden für ein Teamgespräch und nutzen Sie die Checklist
       'Die Punkte, die Gründungsteams vor dem Notartermin miteinander geklärt haben sollten.',
     tags: ['Checkliste', 'Team', 'Gesellschaftervereinbarung'],
     links: [{ dimensionKey: 'team', levelMin: 3, levelMax: 5 }],
-    body: `Die Gesellschaftervereinbarung regelt das Verhältnis der Gesellschafter:innen untereinander. Diese Checkliste hilft Ihnen, das Gespräch mit Anwält:innen vorzubereiten. Sie ersetzt keine Rechtsberatung.
+    body: `Die Gesellschaftervereinbarung regelt das Verhältnis der Gesellschafter:innen untereinander. Diese Checkliste hilft euch, das Gespräch mit Anwält:innen vorzubereiten. Sie ersetzt keine Rechtsberatung.
 
 ## Beteiligung und Einsatz
 
@@ -414,7 +414,7 @@ Nehmen Sie sich zwei Stunden für ein Teamgespräch und nutzen Sie die Checklist
 ## Künftige Finanzierung
 
 - [ ] Gibt es Regeln für den Verkauf von Anteilen an Dritte, zum Beispiel Vorkaufs- und Mitverkaufsrechte?
-- [ ] Wie gehen Sie mit der Verwässerung bei Finanzierungsrunden um?
+- [ ] Wie geht ihr mit der Verwässerung bei Finanzierungsrunden um?
 
 ## Vertraulichkeit und Wettbewerb
 
@@ -422,7 +422,7 @@ Nehmen Sie sich zwei Stunden für ein Teamgespräch und nutzen Sie die Checklist
 
 ## Nächster Schritt
 
-Markieren Sie die Punkte, bei denen Sie noch uneins sind, und nehmen Sie diese in das nächste Beratungsgespräch mit.`,
+Markiert die Punkte, bei denen ihr noch uneins seid, und nehmt sie in das nächste Beratungsgespräch mit.`,
   },
   {
     title: 'Finanzierungsformen im Überblick',
@@ -441,7 +441,7 @@ Markieren Sie die Punkte, bei denen Sie noch uneins sind, und nehmen Sie diese i
 
 **Beteiligungskapital:** Business Angels und Wagniskapitalgeber investieren gegen Anteile. Das passt zu Vorhaben mit hohem Wachstumspotenzial und bringt oft Erfahrung und Kontakte mit.
 
-**Umsatz:** Zahlende Kund:innen sind die unabhängigste Finanzierung – und der beste Beleg für Ihr Geschäftsmodell.
+**Umsatz:** Zahlende Kund:innen sind die unabhängigste Finanzierung – und der beste Beleg für dein Geschäftsmodell.
 
 ## Was passt wann?
 
@@ -454,9 +454,9 @@ Die Übergänge sind fließend, und viele Teams kombinieren mehrere Quellen.
 
 ## Den Bedarf kennen
 
-Bevor Sie Geld suchen, sollten Sie wissen, wie viel Sie wofür brauchen und wie lange es reicht. Eine einfache Liquiditätsplanung über zwölf bis achtzehn Monate genügt für den Anfang.
+Bevor du Geld suchst, solltest du wissen, wie viel du wofür brauchst und wie lange es reicht. Eine einfache Liquiditätsplanung über zwölf bis achtzehn Monate genügt für den Anfang.
 
-## Worauf Sie achten sollten
+## Worauf du achten solltest
 
 - Förderprogramme schließen sich teilweise gegenseitig aus.
 - Viele Programme verlangen, dass das Vorhaben noch nicht begonnen wurde.
@@ -466,7 +466,7 @@ Aktuelle Konditionen und Fristen ändern sich; maßgeblich sind immer die offizi
 
 ## Nächster Schritt
 
-Sprechen Sie mit Ihrem Beratungsteam darüber, welche Programme zu Ihrem Vorhaben und Ihrer Hochschule passen.`,
+Sprich mit deinem Beratungsteam darüber, welche Programme zu deinem Vorhaben und deiner Hochschule passen.`,
   },
   {
     title: 'EXIST-Förderung: Orientierung',
@@ -495,7 +495,7 @@ Welche Personen gefördert werden können, wie hoch die Förderung ist und welch
 3. Mentor:in gewinnen und Arbeitsplatz an der Hochschule klären.
 4. Antrag gemeinsam mit der Hochschule fertigstellen und einreichen.
 
-Planen Sie für die Vorbereitung mehrere Monate ein. Die Qualität des Ideenpapiers entscheidet.
+Plane für die Vorbereitung mehrere Monate ein. Die Qualität des Ideenpapiers entscheidet.
 
 ## Häufige Stolpersteine
 
@@ -505,11 +505,11 @@ Planen Sie für die Vorbereitung mehrere Monate ein. Die Qualität des Ideenpapi
 
 ## Aktuelle Informationen
 
-Konditionen, Fördersätze und Fristen ändern sich. Verbindlich sind die Angaben auf der offiziellen Programmseite und die Auskunft Ihres Gründungszentrums.
+Konditionen, Fördersätze und Fristen ändern sich. Verbindlich sind die Angaben auf der offiziellen Programmseite und die Auskunft deines Gründungszentrums.
 
 ## Nächster Schritt
 
-Vereinbaren Sie ein Beratungsgespräch und bringen Sie eine erste Skizze Ihres Ideenpapiers mit.`,
+Vereinbare ein Beratungsgespräch und bring eine erste Skizze deines Ideenpapiers mit.`,
   },
   {
     title: 'EXIST – offizielle Programmseite',
@@ -529,43 +529,43 @@ Vereinbaren Sie ein Beratungsgespräch und bringen Sie eine erste Skizze Ihres I
     summary: 'Zehn Folien, die in fast jedem Pitch erwartet werden – als Gliederung zum Ausfüllen.',
     tags: ['Pitch', 'Vorlage', 'Investoren'],
     links: [{ dimensionKey: 'funding', levelMin: 3, levelMax: 6 }],
-    body: `Nutzen Sie diese Gliederung als Vorlage. Eine Aussage pro Folie, große Schrift, wenig Text.
+    body: `Nutze diese Gliederung als Vorlage. Eine Aussage pro Folie, große Schrift, wenig Text.
 
 ## 1. Titel
 Name, ein Satz zum Nutzen, Kontakt.
 
 ## 2. Problem
-Wer hat welches Problem? Am besten mit einem Beispiel aus Ihren Kundeninterviews.
+Wer hat welches Problem? Am besten mit einem Beispiel aus deinen Kundeninterviews.
 
 ## 3. Lösung
-Was bieten Sie an, und warum ist es besser als die heutigen Alternativen?
+Was bietest du an, und warum ist es besser als die heutigen Alternativen?
 
 ## 4. Produkt
-Bild, Demo oder Ablauf in drei Schritten. Zeigen Sie den aktuellen Stand, nicht die Vision.
+Bild, Demo oder Ablauf in drei Schritten. Zeig den aktuellen Stand, nicht die Vision.
 
 ## 5. Markt
-Wie viele Kund:innen gibt es, und mit welchem Segment beginnen Sie? Rechnen Sie von unten nach oben.
+Wie viele Kund:innen gibt es, und mit welchem Segment beginnst du? Rechne von unten nach oben.
 
 ## 6. Geschäftsmodell
 Wer zahlt wofür wie viel?
 
 ## 7. Belege
-Was haben Sie erreicht? Pilotkund:innen, Tests, Absichtserklärungen, Umsatz.
+Was hast du erreicht? Pilotkund:innen, Tests, Absichtserklärungen, Umsatz.
 
 ## 8. Wettbewerb
-Welche Alternativen gibt es, und worin unterscheiden Sie sich?
+Welche Alternativen gibt es, und worin unterscheidest du dich?
 
 ## 9. Team
-Wer macht was, und warum sind Sie die Richtigen?
+Wer macht was, und warum seid ihr die Richtigen?
 
 ## 10. Bedarf und nächste Schritte
-Wie viel Geld oder welche Unterstützung brauchen Sie, wofür, und was erreichen Sie damit?
+Wie viel Geld oder welche Unterstützung brauchst du, wofür, und was erreichst du damit?
 
 ## Tipps
 
-- Üben Sie die ersten 30 Sekunden auswendig.
-- Halten Sie Zahlen im Anhang bereit.
-- Passen Sie Schwerpunkt und Länge an das Publikum an: Jury, Investor:in oder Förderprogramm.`,
+- Übe die ersten 30 Sekunden auswendig.
+- Halte Zahlen im Anhang bereit.
+- Passe Schwerpunkt und Länge an das Publikum an: Jury, Investor:in oder Förderprogramm.`,
   },
   {
     title: 'Leitfaden Erstgespräch (intern)',
@@ -630,7 +630,7 @@ export const SUEDHAFEN_ARTICLES: SeedArticle[] = [
     title: 'Hafenwirtschaft verstehen: Akteure und Entscheidungswege',
     category: 'Praxiswissen',
     summary:
-      'Wer im Hafenbetrieb entscheidet, wer zahlt und wen Sie für ein Pilotprojekt gewinnen müssen.',
+      'Wer im Hafenbetrieb entscheidet, wer zahlt und wen du für ein Pilotprojekt gewinnen musst.',
     tags: ['Hafenwirtschaft', 'Zielgruppe'],
     links: [{ dimensionKey: 'customer', levelMin: 1, levelMax: 3 }],
     body: `## Viele Beteiligte, lange Wege
@@ -643,26 +643,26 @@ In der Hafenwirtschaft arbeiten Hafenbetreiber, Terminalbetriebe, Reedereien, Sp
 - **Fachliche Entscheider:innen** verantworten den Betrieb.
 - **Einkauf und IT** prüfen Verträge, Schnittstellen und Sicherheit.
 
-Klären Sie in jedem Gespräch, welche Rolle Ihr Gegenüber hat und wer sonst zustimmen muss.
+Kläre in jedem Gespräch, welche Rolle dein Gegenüber hat und wer sonst zustimmen muss.
 
 ## Zugang finden
 
-Verbände, Hafentage und Hochschulkontakte öffnen Türen. Bringen Sie ein konkretes Beispiel aus dem Betrieb mit, kein allgemeines Versprechen.
+Verbände, Hafentage und Hochschulkontakte öffnen Türen. Bring ein konkretes Beispiel aus dem Betrieb mit, kein allgemeines Versprechen.
 
 ## Nächster Schritt
 
-Zeichnen Sie eine Karte der Beteiligten für Ihren ersten Zielkunden und besprechen Sie sie mit dem Startup Service.`,
+Zeichne eine Karte der Beteiligten für deinen ersten Zielkunden und besprich sie mit dem Startup Service.`,
   },
   {
     title: 'Pilotprojekte mit Betrieben vereinbaren',
     category: 'Praxiswissen',
     summary:
-      'Wie Sie einen Piloten so zuschneiden, dass er für beide Seiten überschaubar bleibt und zu einem Ergebnis führt.',
+      'Wie du einen Piloten so zuschneidest, dass er für beide Seiten überschaubar bleibt und zu einem Ergebnis führt.',
     tags: ['Pilotprojekt', 'Validierung'],
     links: [{ dimensionKey: 'customer', levelMin: 3, levelMax: 5 }],
     body: `## Klein anfangen
 
-Ein Pilotprojekt soll eine Frage beantworten, nicht das ganze Produkt beweisen. Begrenzen Sie Umfang, Dauer und Beteiligte.
+Ein Pilotprojekt soll eine Frage beantworten, nicht das ganze Produkt beweisen. Begrenze Umfang, Dauer und Beteiligte.
 
 ## Was in die Vereinbarung gehört
 
@@ -673,31 +673,31 @@ Ein Pilotprojekt soll eine Frage beantworten, nicht das ganze Produkt beweisen. 
 
 ## Bezahlter oder unbezahlter Pilot?
 
-Ein bezahlter Pilot zeigt, dass das Problem dem Betrieb etwas wert ist. Ist das nicht durchsetzbar, vereinbaren Sie wenigstens einen festen Ansprechpartner und einen Termin für die Auswertung.
+Ein bezahlter Pilot zeigt, dass das Problem dem Betrieb etwas wert ist. Ist das nicht durchsetzbar, vereinbare wenigstens einen festen Ansprechpartner und einen Termin für die Auswertung.
 
 ## Nächster Schritt
 
-Entwerfen Sie eine einseitige Pilotvereinbarung und lassen Sie sie vor dem Gespräch gegenlesen.`,
+Entwirf eine einseitige Pilotvereinbarung und lass sie vor dem Gespräch gegenlesen.`,
   },
   {
     title: 'Förderlandschaft im Süden: erste Orientierung',
     category: 'Förderung',
     summary:
-      'Welche Arten von Förderung es gibt und wie Sie mit dem Startup Service das passende Programm finden.',
+      'Welche Arten von Förderung es gibt und wie du mit dem Startup Service das passende Programm findest.',
     tags: ['Förderung', 'Orientierung'],
     links: [{ dimensionKey: 'funding', levelMin: 1, levelMax: 3 }],
     body: `## Drei Ebenen
 
 Förderung für Gründungen gibt es auf Bundes-, Landes- und europäischer Ebene. Hinzu kommen Wettbewerbe und Stiftungen. Programme unterscheiden sich darin, wen sie fördern, in welcher Phase und in welcher Form.
 
-## So gehen Sie vor
+## So gehst du vor
 
-1. Beschreiben Sie Ihr Vorhaben auf einer Seite.
-2. Klären Sie Ihren Status: Studium, Beschäftigung, Abschluss.
-3. Besprechen Sie mit dem Startup Service, welche Programme infrage kommen.
+1. Beschreib dein Vorhaben auf einer Seite.
+2. Kläre deinen Status: Studium, Beschäftigung, Abschluss.
+3. Besprich mit dem Startup Service, welche Programme infrage kommen.
 
 ## Wichtig
 
-Bedingungen und Fristen ändern sich regelmäßig. Verlassen Sie sich auf die offiziellen Seiten der Programme und beginnen Sie nicht mit dem Vorhaben, bevor die Förderfähigkeit geklärt ist.`,
+Bedingungen und Fristen ändern sich regelmäßig. Verlass dich auf die offiziellen Seiten der Programme und beginne nicht mit dem Vorhaben, bevor die Förderfähigkeit geklärt ist.`,
   },
 ]

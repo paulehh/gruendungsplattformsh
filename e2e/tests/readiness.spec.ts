@@ -217,15 +217,17 @@ test('assistant answers with sources and hands over to the advisory team', async
     .getByRole('link', { name: 'KI-Assistent' })
     .click()
   await hydrated(page)
-  await page.getByLabel('Ihre Frage').fill('Wie bereite ich Kundeninterviews vor?')
+  await page.getByLabel('Deine Frage').fill('Wie bereite ich Kundeninterviews vor?')
   await page.getByRole('button', { name: 'Senden' }).click()
   const log = page.getByRole('log')
   await expect(log.getByText('Quellen', { exact: true })).toBeVisible()
   await expect(log.getByRole('link', { name: /Kundeninterviews/ })).toBeVisible()
 
-  await page.getByLabel('Ihre Frage').fill('Müssen wir im ersten Jahr schon Umsatzsteuer abführen?')
+  await page
+    .getByLabel('Deine Frage')
+    .fill('Müssen wir im ersten Jahr schon Umsatzsteuer abführen?')
   await page.getByRole('button', { name: 'Senden' }).click()
-  await expect(log.getByText('An Ihr Beratungsteam weitergegeben')).toBeVisible()
+  await expect(log.getByText('An dein Beratungsteam weitergegeben')).toBeVisible()
   await expectNoAxeViolations(page, 'assistant')
   await signOut(page)
 

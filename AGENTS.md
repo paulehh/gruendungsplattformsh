@@ -157,7 +157,9 @@ Der Kern (`layers/core`, `layers/ui`) wird dafür **nicht** angefasst.
 
 ## 6. Konventionen
 
-**Sprache:** UI Deutsch, gendergerecht mit Doppelpunkt („Gründer:innen“), Anrede „Sie“. Code,
+**Sprache:** UI Deutsch, gendergerecht mit Doppelpunkt („Gründer:innen“). Die Plattform **duzt**
+alle Rollen, auch in E-Mails und KI-Prompts – kleingeschrieben („du“, „dein“), Einzahl, E-Mails mit
+„Hallo {name},“ (ADR 0025). Code,
 Bezeichner und Code-Kommentare Englisch. Doku Deutsch. URL-Pfade sind UI → Deutsch, kebab-case, ohne
 Umlaute (`/aufgaben`, `/wissen`).
 

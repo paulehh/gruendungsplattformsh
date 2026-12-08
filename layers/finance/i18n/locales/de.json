@@ -8,17 +8,17 @@
     "teamTab": "Finanzen",
     "title": "Preise und Finanzplanung",
     "overview": {
-      "lead": "Kalkulieren Sie Ihre Preise und planen Sie Umsatz, Kosten und Liquidität Ihres Vorhabens.",
-      "leadAdvisory": "Die Finanzplanung eines Teams sehen Sie auch auf seiner Teamseite im Reiter „Finanzen“.",
-      "teams": "Ihre Teams",
+      "lead": "Kalkuliere deine Preise und plane Umsatz, Kosten und Liquidität deines Vorhabens.",
+      "leadAdvisory": "Die Finanzplanung eines Teams siehst du auch auf seiner Teamseite im Reiter „Finanzen“.",
+      "teams": "Deine Teams",
       "allTeams": "Alle Teams",
       "empty": {
         "title": "Noch kein Team",
-        "text": "Sobald Sie zu einem Gründungsteam gehören, planen Sie hier dessen Preise und Finanzen."
+        "text": "Sobald du zu einem Gründungsteam gehörst, planst du hier dessen Preise und Finanzen."
       }
     },
     "team": {
-      "lead": "Kalkulieren Sie die Preise von {team} und planen Sie Umsatz, Kosten und Liquidität für drei bis fünf Jahre.",
+      "lead": "Kalkuliere die Preise von {team} und plane Umsatz, Kosten und Liquidität für drei bis fünf Jahre.",
       "leadReadOnly": "Preise und Finanzplanung von {team}. Bearbeiten kann nur das Team selbst.",
       "back": "Zurück zur Teamseite"
     },
@@ -29,12 +29,12 @@
       "preise": "Preise"
     },
     "errors": {
-      "amount": "Bitte geben Sie einen Betrag in Euro an, z. B. 1.250,50.",
-      "amountPositive": "Bitte geben Sie einen Betrag in Euro ab 0 an, z. B. 1.250,50.",
-      "percent": "Bitte geben Sie einen Prozentsatz an, z. B. 35 oder 12,5."
+      "amount": "Bitte gib einen Betrag in Euro an, z. B. 1.250,50.",
+      "amountPositive": "Bitte gib einen Betrag in Euro ab 0 an, z. B. 1.250,50.",
+      "percent": "Bitte gib einen Prozentsatz an, z. B. 35 oder 12,5."
     },
     "prices": {
-      "intro": "Was kostet eine Einheit, und zu welchem Preis verkaufen Sie sie? Halten Sie Ihre Annahmen fest, damit die Kalkulation nachvollziehbar bleibt.",
+      "intro": "Was kostet eine Einheit, und zu welchem Preis verkaufst du sie? Halte deine Annahmen fest, damit die Kalkulation nachvollziehbar bleibt.",
       "create": "Preis kalkulieren",
       "createTitle": "Preis kalkulieren",
       "editTitle": "Kalkulation bearbeiten",
@@ -56,7 +56,7 @@
       "removeCost": "Kostenposition {n} entfernen",
       "empty": {
         "title": "Noch keine Kalkulation",
-        "text": "Kalkulieren Sie den Preis eines Produkts oder einer Leistung: variable Kosten je Einheit, Aufschlag oder Marge, Umsatzsteuer und die Menge, ab der sich Ihre Fixkosten tragen.",
+        "text": "Kalkuliere den Preis eines Produkts oder einer Leistung: variable Kosten je Einheit, Aufschlag oder Marge, Umsatzsteuer und die Menge, ab der sich deine Fixkosten tragen.",
         "readOnly": "Das Team hat noch keinen Preis kalkuliert."
       },
       "methods": {
@@ -67,7 +67,7 @@
       "methodHints": {
         "markup": "Nettopreis = Kosten je Einheit plus Aufschlag. 40 % Aufschlag auf 50 € ergeben 70 €.",
         "margin": "Der Anteil am Nettopreis, der nach den variablen Kosten bleibt. 30 % Marge bei 50 € Kosten ergeben 71,43 €.",
-        "price": "Zum Beispiel ein Marktpreis. Sie sehen, welche Marge und welcher Aufschlag sich daraus ergeben."
+        "price": "Zum Beispiel ein Marktpreis. Du siehst, welche Marge und welcher Aufschlag sich daraus ergeben."
       },
       "methodSummary": {
         "markup": "Aufschlag von {rate} auf die Kosten",
@@ -115,8 +115,8 @@
         "belowCost": "Der Preis deckt die variablen Kosten nicht: Jede verkaufte Einheit macht Verlust."
       },
       "errors": {
-        "name": "Bitte geben Sie an, was Sie kalkulieren.",
-        "costLabel": "Bitte benennen Sie die Kostenposition.",
+        "name": "Bitte gib an, was du kalkulierst.",
+        "costLabel": "Bitte benenne die Kostenposition.",
         "marginTooHigh": "Eine Marge muss unter 100 % liegen."
       }
     },
@@ -164,7 +164,7 @@
       "minBalance": "Tiefster Kontostand ({month})",
       "endBalance": "Kontostand am Ende",
       "fundingGap": "Finanzierungslücke: Im {month} fehlen {amount}.",
-      "fundingGapHint": "Der Kontostand wird negativ. Planen Sie zusätzliche Finanzierung ein, verschieben Sie Ausgaben oder senken Sie die Kosten – und sprechen Sie mit Ihrer Beratung.",
+      "fundingGapHint": "Der Kontostand wird negativ. Plane zusätzliche Finanzierung ein, verschiebe Ausgaben oder senke die Kosten – und sprich mit deiner Beratung.",
       "noGap": "Mit Anfangsbestand und geplanter Finanzierung bleibt der Kontostand in jedem Monat positiv."
     },
     "plan": {
@@ -187,15 +187,15 @@
       "groupSum": "Summe {group}",
       "summary": "Ergebnis und Liquidität",
       "noTotal": "keine Summe",
-      "simplified": "Die Planung rechnet mit Nettobeträgen ohne Umsatzsteuer, Ertragsteuern und Abschreibungen; Zahlungen fallen in den geplanten Monat. Für Bank oder Förderantrag prüfen Sie die Zahlen mit Ihrer Beratung.",
+      "simplified": "Die Planung rechnet mit Nettobeträgen ohne Umsatzsteuer, Ertragsteuern und Abschreibungen; Zahlungen fallen in den geplanten Monat. Für Bank oder Förderantrag prüfst du die Zahlen mit deiner Beratung.",
       "empty": {
         "title": "Noch keine Finanzplanung",
-        "text": "Legen Sie fest, ab wann und für wie viele Jahre Sie planen und mit welchem Geld Sie starten. Danach erfassen Sie Umsätze, Kosten, Investitionen und Finanzierung.",
+        "text": "Lege fest, ab wann und für wie viele Jahre du planst und mit welchem Geld du startest. Danach erfasst du Umsätze, Kosten, Investitionen und Finanzierung.",
         "readOnly": "Das Team hat noch keine Finanzplanung begonnen."
       },
       "fields": {
         "start": "Beginn der Planung",
-        "startHint": "Der erste Monat, für den Sie planen – z. B. der Monat der Gründung.",
+        "startHint": "Der erste Monat, für den du planst – z. B. der Monat der Gründung.",
         "month": "Monat",
         "year": "Jahr",
         "horizon": "Planungszeitraum",
@@ -262,10 +262,10 @@
         "kindFixed": "Art: {kind}",
         "label": "Bezeichnung",
         "type": "Wie ergeben sich die Beträge?",
-        "typeHintNoModels": "Für „Menge × Preis“ kalkulieren Sie zuerst einen Preis im Bereich „Preise“.",
+        "typeHintNoModels": "Für „Menge × Preis“ kalkulierst du zuerst einen Preis im Bereich „Preise“.",
         "amount": "Betrag in Euro",
         "amountRecurring": "Betrag je Zahlung in Euro",
-        "amountFundingHint": "Tilgungen eines Darlehens geben Sie als negativen Betrag ein, z. B. -500.",
+        "amountFundingHint": "Tilgungen eines Darlehens gibst du als negativen Betrag ein, z. B. -500.",
         "interval": "Rhythmus",
         "month": "Monat",
         "priceModel": "Kalkulation",
@@ -279,7 +279,7 @@
         "growthHint": "Zum Beispiel 5 für 5 % mehr je Zeitraum, -10 für einen Rückgang.",
         "growthPer": "Zeitraum der Steigerung",
         "manual": "Monatswerte in Euro",
-        "manualHint": "Leere Felder zählen als 0. Wählen Sie das Planjahr, das Sie bearbeiten möchten.",
+        "manualHint": "Leere Felder zählen als 0. Wähle das Planjahr, das du bearbeiten möchtest.",
         "manualYear": "Planjahr",
         "note": "Notiz",
         "noteHint": "Zum Beispiel Quelle oder Annahme hinter der Zahl."
@@ -302,15 +302,15 @@
         }
       },
       "errors": {
-        "label": "Bitte benennen Sie die Position.",
-        "growth": "Bitte geben Sie eine Steigerung zwischen -50 und 100 Prozent an.",
+        "label": "Bitte benenne die Position.",
+        "growth": "Bitte gib eine Steigerung zwischen -50 und 100 Prozent an.",
         "to": "Das Ende liegt vor dem Beginn.",
-        "priceModel": "Bitte wählen Sie eine Kalkulation.",
-        "units": "Bitte geben Sie eine ganze Zahl ab 0 an."
+        "priceModel": "Bitte wähle eine Kalkulation.",
+        "units": "Bitte gib eine ganze Zahl ab 0 an."
       }
     },
     "scenarios": {
-      "intro": "Wie robust ist Ihr Plan? Die beiden Szenarien verändern die Basisplanung: weniger oder mehr Umsatz, höhere oder niedrigere Kosten und ein späterer Markteintritt. Investitionen und Finanzierung bleiben gleich.",
+      "intro": "Wie robust ist dein Plan? Die beiden Szenarien verändern die Basisplanung: weniger oder mehr Umsatz, höhere oder niedrigere Kosten und ein späterer Markteintritt. Investitionen und Finanzierung bleiben gleich.",
       "names": {
         "base": "Basis",
         "cautious": "Vorsichtig",
@@ -321,11 +321,11 @@
       "paramsCaption": "Annahmen der Szenarien im Verhältnis zur Basisplanung",
       "edit": "Szenarien anpassen",
       "editTitle": "Szenarien anpassen",
-      "editIntro": "Geben Sie an, wie sich das vorsichtige und das optimistische Szenario von der Basisplanung unterscheiden.",
+      "editIntro": "Gib an, wie sich das vorsichtige und das optimistische Szenario von der Basisplanung unterscheiden.",
       "saved": "Die Szenarien sind gespeichert.",
       "months": "keine Verzögerung | 1 Monat | {n} Monate",
       "chartTitle": "Kontostand am Monatsende im Vergleich",
-      "chartHint": "Fahren Sie mit der Maus über das Diagramm oder nutzen Sie die Pfeiltasten, um die Werte eines Monats zu sehen.",
+      "chartHint": "Fahr mit der Maus über das Diagramm oder nutze die Pfeiltasten, um die Werte eines Monats zu sehen.",
       "chartRange": "Kontostand am Monatsende von {from} bis {to}.",
       "chartSummary": "{name}: tiefster Stand {min} im {month}, am Ende {end}.",
       "legend": "Legende",
@@ -342,7 +342,7 @@
       "noGap": "keine",
       "empty": {
         "title": "Noch keine Planung zum Vergleichen",
-        "text": "Sobald es eine Finanzplanung gibt, vergleichen Sie hier die Basis mit einem vorsichtigen und einem optimistischen Szenario."
+        "text": "Sobald es eine Finanzplanung gibt, vergleichst du hier die Basis mit einem vorsichtigen und einem optimistischen Szenario."
       },
       "fields": {
         "revenue": "Umsatz und Absatz in Prozent der Basis",
@@ -356,8 +356,8 @@
         "delayShort": "Verzögerung"
       },
       "errors": {
-        "percent": "Bitte geben Sie einen Prozentsatz zwischen 0 und 300 an.",
-        "delay": "Bitte geben Sie eine ganze Zahl von 0 bis 24 an."
+        "percent": "Bitte gib einen Prozentsatz zwischen 0 und 300 an.",
+        "delay": "Bitte gib eine ganze Zahl von 0 bis 24 an."
       }
     },
     "export": {
@@ -420,15 +420,15 @@
   "errors": {
     "finance_price_model_not_found": "Die Kalkulation wurde nicht gefunden.",
     "finance_price_model_limit": "Ein Team kann höchstens 30 Kalkulationen anlegen.",
-    "finance_price_model_in_use": "Die Kalkulation wird in der Finanzplanung verwendet. Ändern oder löschen Sie zuerst die Positionen, die sie nutzen.",
-    "finance_price_model_invalid": "Diese Kalkulation gehört nicht zum Team. Bitte laden Sie die Seite neu.",
+    "finance_price_model_in_use": "Die Kalkulation wird in der Finanzplanung verwendet. Ändere oder lösche zuerst die Positionen, die sie nutzen.",
+    "finance_price_model_invalid": "Diese Kalkulation gehört nicht zum Team. Bitte lade die Seite neu.",
     "finance_margin_too_high": "Eine Marge muss unter 100 % liegen.",
-    "finance_price_required": "Bitte geben Sie einen Nettopreis an.",
+    "finance_price_required": "Bitte gib einen Nettopreis an.",
     "finance_line_not_found": "Die Position wurde nicht gefunden.",
-    "finance_line_invalid": "Die Angaben zur Position passen nicht zusammen. Bitte prüfen Sie Art, Berechnung und Kalkulation.",
+    "finance_line_invalid": "Die Angaben zur Position passen nicht zusammen. Bitte prüfe Art, Berechnung und Kalkulation.",
     "finance_line_limit": "Eine Planung kann höchstens 100 Positionen haben.",
     "finance_month_outside_plan": "Der Monat liegt außerhalb des Planungszeitraums.",
-    "finance_plan_missing": "Bitte legen Sie zuerst Beginn und Zeitraum der Planung fest.",
+    "finance_plan_missing": "Bitte lege zuerst Beginn und Zeitraum der Planung fest.",
     "finance_plan_missing_export": "Es gibt noch keine Finanzplanung zum Exportieren."
   }
 }

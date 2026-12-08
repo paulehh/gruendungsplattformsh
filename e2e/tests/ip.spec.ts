@@ -49,7 +49,7 @@ test('team records a right, takes over a typical deadline and uploads a document
   await page.getByRole('button', { name: 'Schutzrecht erfassen' }).first().click()
   const dialog = page.getByRole('dialog', { name: 'Schutzrecht erfassen' })
   await dialog.getByRole('button', { name: 'Erfassen' }).click()
-  await expect(dialog.getByText('Bitte geben Sie eine Bezeichnung ein.').first()).toBeVisible()
+  await expect(dialog.getByText('Bitte gib eine Bezeichnung ein.').first()).toBeVisible()
   await dialog.getByLabel('Art des Schutzrechts').selectOption({ label: 'Patent' })
   await dialog.getByLabel('Bezeichnung').fill('Dosierhilfe mit Erinnerungsfunktion')
   await expectNoAxeViolations(page, 'ip create dialog')
@@ -61,7 +61,7 @@ test('team records a right, takes over a typical deadline and uploads a document
     page.getByRole('heading', { level: 1, name: 'Dosierhilfe mit Erinnerungsfunktion' }),
   ).toBeVisible()
   await expect(page.getByText('Vertraulich', { exact: true })).toBeVisible()
-  await expect(page.getByText('Tragen Sie in den Stammdaten den Anmeldetag ein')).toBeVisible()
+  await expect(page.getByText('Trag in den Stammdaten den Anmeldetag ein')).toBeVisible()
 
   // Master data: the filing date makes the typical deadlines appear.
   await page.getByLabel('Anmeldetag').fill(dayFromNow(-60))
@@ -182,7 +182,7 @@ test('deadlines appear in the calendar and in the personal calendar feed', async
 
   await page.getByRole('button', { name: 'Kalender-Link erstellen' }).click()
   await expect(page.getByText('Kalender-Link erstellt.')).toBeVisible()
-  const url = await page.getByLabel('Ihr Kalender-Link').inputValue()
+  const url = await page.getByLabel('Dein Kalender-Link').inputValue()
   expect(url).toMatch(/\/api\/crm\/feed\/[\w-]{43}\.ics$/)
   await expectNoAxeViolations(page, 'calendar feed link')
 

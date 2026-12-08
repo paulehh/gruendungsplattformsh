@@ -10,8 +10,8 @@
     },
     "export": {
       "title": "Datenexport",
-      "leadFounder": "Laden Sie alle Daten Ihres Gründungsvorhabens als ein Paket herunter – zum Archivieren, für Förderanträge oder zum Mitnehmen.",
-      "leadAdvisory": "Laden Sie das Datenpaket eines Gründungsteams herunter. Es enthält alles, was Sie zu diesem Team sehen dürfen.",
+      "leadFounder": "Lade alle Daten deines Gründungsvorhabens als ein Paket herunter – zum Archivieren, für Förderanträge oder zum Mitnehmen.",
+      "leadAdvisory": "Lade das Datenpaket eines Gründungsteams herunter. Es enthält alles, was du zu diesem Team sehen darfst.",
       "team": "Gründungsteam",
       "download": "Datenpaket herunterladen",
       "downloadTeam": "Datenpaket herunterladen: {team}",
@@ -29,12 +29,12 @@
       },
       "empty": {
         "title": "Kein Gründungsteam",
-        "text": "Ein Datenpaket gibt es für Gründungsteams. Sobald Sie einem Team angehören oder ein Team betreuen, können Sie es hier herunterladen."
+        "text": "Ein Datenpaket gibt es für Gründungsteams. Sobald du einem Team angehörst oder ein Team betreust, kannst du es hier herunterladen."
       }
     },
     "subjectAccess": {
       "title": "Datenauskunft",
-      "lead": "Erstellen Sie die Auskunft nach Art. 15 DSGVO für eine Person Ihrer Organisation: alle über sie gespeicherten Daten aus allen Modulen als ein Paket – auch aus ausgeschalteten Modulen.",
+      "lead": "Erstelle die Auskunft nach Art. 15 DSGVO für eine Person deiner Organisation: alle über sie gespeicherten Daten aus allen Modulen als ein Paket – auch aus ausgeschalteten Modulen.",
       "person": "Person",
       "choose": "Bitte wählen",
       "deactivated": "{name} (deaktiviert)",
@@ -47,13 +47,13 @@
       },
       "review": {
         "title": "Vor der Herausgabe prüfen",
-        "text": "Die Auskunft enthält auch interne Notizen des Beratungsteams zu den Teams der Person. Prüfen Sie vor der Herausgabe, ob Rechte und Freiheiten anderer Personen entgegenstehen (Art. 15 Abs. 4 DSGVO), und schwärzen Sie diese Stellen gegebenenfalls."
+        "text": "Die Auskunft enthält auch interne Notizen des Beratungsteams zu den Teams der Person. Prüfe vor der Herausgabe, ob Rechte und Freiheiten anderer Personen entgegenstehen (Art. 15 Abs. 4 DSGVO), und schwärze diese Stellen gegebenenfalls."
       },
       "download": "Auskunft herunterladen",
       "started": "Die Auskunft für {name} wird heruntergeladen. Der Vorgang ist im Protokoll vermerkt.",
       "empty": {
         "title": "Noch keine Person ausgewählt",
-        "text": "Wählen Sie oben die Person, die um Auskunft gebeten hat. Danach sehen Sie, welche Daten das Paket enthält."
+        "text": "Wähle oben die Person, die um Auskunft gebeten hat. Danach siehst du, welche Daten das Paket enthält."
       },
       "outOfScope": "Personen ohne Konto – etwa Kontakte im Mini-CRM der Teams – erfasst diese Auskunft nicht. Für sie geben die Gründungsteams Auskunft."
     },
@@ -88,7 +88,7 @@
             "2": "Organisation: {organization}",
             "3": "Erstellt am: {date} von {creator}"
           },
-          "text": "Dieses Paket enthält alle Daten, die auf der Gründungsplattform von {organization} über Sie gespeichert sind – aus allen Modulen, auch aus solchen, die gerade ausgeschaltet sind."
+          "text": "Dieses Paket enthält alle Daten, die auf der Gründungsplattform von {organization} über dich gespeichert sind – aus allen Modulen, auch aus solchen, die gerade ausgeschaltet sind."
         },
         "team": {
           "title": "Datenpaket: {name}",
@@ -111,14 +111,14 @@
         "article15": {
           "1": "Zwecke: Beratung und Begleitung von Gründungsvorhaben, Verwaltung der Zugänge, Nachweis sicherheitsrelevanter Vorgänge.",
           "2": "Kategorien von Daten: siehe „Enthaltene Bereiche“.",
-          "3": "Empfänger: Die Plattform betreibt Ihre Organisation selbst oder ein Hoster in Deutschland; Daten gehen nicht an weitere Stellen. An Anbieter von KI-Modellen gehen Daten nur, wenn Ihre Organisation ein externes Modell eingeschaltet hat; Namen und Kontaktdaten werden vorher ersetzt. Jede Anfrage an ein Modell steht im Bereich „KI-Anfragen“.",
-          "4": "Speicherdauer: Wie lange welche Daten gespeichert bleiben, regelt das Löschkonzept der Plattform; Einzelheiten nennt die Datenschutzerklärung Ihrer Organisation.",
-          "5": "Herkunft: Die Daten stammen von Ihnen selbst, von Ihrem Gründungsteam und vom Beratungsteam.",
-          "6": "Ihre Rechte: Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18), Datenübertragbarkeit (Art. 20), Widerspruch (Art. 21) und Beschwerde bei einer Aufsichtsbehörde (Art. 77 DSGVO).",
+          "3": "Empfänger: Die Plattform betreibt deine Organisation selbst oder ein Hoster in Deutschland; Daten gehen nicht an weitere Stellen. An Anbieter von KI-Modellen gehen Daten nur, wenn deine Organisation ein externes Modell eingeschaltet hat; Namen und Kontaktdaten werden vorher ersetzt. Jede Anfrage an ein Modell steht im Bereich „KI-Anfragen“.",
+          "4": "Speicherdauer: Wie lange welche Daten gespeichert bleiben, regelt das Löschkonzept der Plattform; Einzelheiten nennt die Datenschutzerklärung deiner Organisation.",
+          "5": "Herkunft: Die Daten stammen von dir selbst, von deinem Gründungsteam und vom Beratungsteam.",
+          "6": "Deine Rechte: Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18), Datenübertragbarkeit (Art. 20), Widerspruch (Art. 21) und Beschwerde bei einer Aufsichtsbehörde (Art. 77 DSGVO).",
           "7": "Automatisierte Entscheidungen im Sinne von Art. 22 DSGVO finden nicht statt.",
-          "8": "Ihre Gespräche mit dem KI-Assistenten sind privat – auch gegenüber den Admins, die diese Auskunft erstellen. Die Auskunft nennt daher nur Anzahl und Zeitpunkte; die Inhalte sehen Sie selbst im KI-Assistenten."
+          "8": "Deine Gespräche mit dem KI-Assistenten sind privat – auch gegenüber den Admins, die diese Auskunft erstellen. Die Auskunft nennt daher nur Anzahl und Zeitpunkte; die Inhalte siehst du selbst im KI-Assistenten."
         },
-        "review": "Bei Fragen zu dieser Auskunft wenden Sie sich an Ihre Organisation.",
+        "review": "Bei Fragen zu dieser Auskunft wende dich an deine Organisation.",
         "notIncludedTitle": "Nicht enthalten",
         "notIncluded": {
           "1": "Dokumente zu Schutzrechten: einzeln unter „Schutzrechte“ herunterladen.",
@@ -248,8 +248,8 @@
     }
   },
   "errors": {
-    "subject_not_found": "Die Person wurde in Ihrer Organisation nicht gefunden.",
-    "export_too_large": "Die Liste hat zu viele Einträge für eine Datei. Bitte schränken Sie die Filter ein."
+    "subject_not_found": "Die Person wurde in deiner Organisation nicht gefunden.",
+    "export_too_large": "Die Liste hat zu viele Einträge für eine Datei. Bitte schränke die Filter ein."
   },
   "audit": {
     "actions": {

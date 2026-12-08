@@ -66,7 +66,7 @@ test('admins create the subject access for a person', async ({ page }) => {
   const preview = page.getByRole('table', { name: 'Bereiche der Auskunft mit Anzahl der Einträge' })
   await expect(preview.getByRole('rowheader', { name: 'Konto', exact: true })).toBeVisible()
   await expect(
-    preview.getByRole('rowheader', { name: 'Notizen des Beratungsteams zu Ihren Teams' }),
+    preview.getByRole('rowheader', { name: 'Notizen des Beratungsteams zu deinen Teams' }),
   ).toBeVisible()
   await expect(page.getByText('Vor der Herausgabe prüfen')).toBeVisible()
   await expectNoAxeViolations(page, 'subject access, preview')

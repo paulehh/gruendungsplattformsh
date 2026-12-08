@@ -6,7 +6,7 @@
     },
     "nav": "Sicherungen",
     "title": "Sicherungen",
-    "lead": "Die Plattform sichert Datenbank und Dateien aller Organisationen täglich. Hier sehen Sie, ob die letzte Sicherung gelungen ist.",
+    "lead": "Die Plattform sichert Datenbank und Dateien aller Organisationen täglich. Hier siehst du, ob die letzte Sicherung gelungen ist.",
     "state": {
       "ok": {
         "title": "Die Sicherung ist aktuell",
@@ -14,13 +14,13 @@
       },
       "stale": {
         "title": "Die letzte Sicherung ist älter als einen Tag",
-        "text": "Letzte erfolgreiche Sicherung: {date}. Bitte wenden Sie sich an den Betrieb der Plattform."
+        "text": "Letzte erfolgreiche Sicherung: {date}. Bitte wende dich an den Betrieb der Plattform."
       },
-      "staleNever": "Es gibt noch keine erfolgreiche Sicherung. Bitte wenden Sie sich an den Betrieb der Plattform.",
+      "staleNever": "Es gibt noch keine erfolgreiche Sicherung. Bitte wende dich an den Betrieb der Plattform.",
       "failed": {
         "title": "Die letzte Sicherung ist fehlgeschlagen",
-        "text": "Bitte wenden Sie sich an den Betrieb der Plattform. Letzte erfolgreiche Sicherung: {date}.",
-        "never": "Bitte wenden Sie sich an den Betrieb der Plattform. Es gibt noch keine erfolgreiche Sicherung."
+        "text": "Bitte wende dich an den Betrieb der Plattform. Letzte erfolgreiche Sicherung: {date}.",
+        "never": "Bitte wende dich an den Betrieb der Plattform. Es gibt noch keine erfolgreiche Sicherung."
       }
     },
     "empty": {
@@ -32,7 +32,7 @@
       "schedule": "Täglich, außerhalb der Plattform: Der Betrieb führt die Sicherung als Zeitplan auf dem Server aus. Eine Sicherung umfasst alle Organisationen der Plattform.",
       "encryption": "Verschlüsselung: {value}",
       "keep": "Aufbewahrung: {days} Tage, danach werden Sicherungen gelöscht.",
-      "restore": "Die Wiederherstellung übernimmt der Betrieb; sie stellt immer die ganze Plattform wieder her. Einzelne Daten Ihrer Organisation laden Sie über „Datenexport“ und „Datenauskunft“ herunter."
+      "restore": "Die Wiederherstellung übernimmt der Betrieb; sie stellt immer die ganze Plattform wieder her. Einzelne Daten deiner Organisation lädst du über „Datenexport“ und „Datenauskunft“ herunter."
     },
     "encrypted": "ja (AES-256)",
     "notEncrypted": "nein",

@@ -22,9 +22,7 @@ test('a platform operator sets up 2FA and creates, renames and deletes an organi
   await page.getByRole('button', { name: 'Anmelden' }).click()
   await page.waitForURL('**/plattform')
   await hydrated(page)
-  await expect(
-    page.getByText('Bitte richten Sie zuerst die Zwei-Faktor-Anmeldung ein'),
-  ).toBeVisible()
+  await expect(page.getByText('Bitte richte zuerst die Zwei-Faktor-Anmeldung ein')).toBeVisible()
   await expect(page.getByRole('button', { name: 'Organisation anlegen' })).toHaveCount(0)
   expect((await page.request.get('/api/platform/organizations')).status()).toBe(403)
 
@@ -100,8 +98,6 @@ test('a platform operator sets up 2FA and creates, renames and deletes an organi
   await card.getByRole('button', { name: 'Ausschalten' }).click()
   await card.getByLabel('Aktuelles Passwort').fill(PASSWORD)
   await card.getByRole('button', { name: 'Weiter' }).click()
-  await expect(
-    page.getByText('Bitte richten Sie zuerst die Zwei-Faktor-Anmeldung ein'),
-  ).toBeVisible()
+  await expect(page.getByText('Bitte richte zuerst die Zwei-Faktor-Anmeldung ein')).toBeVisible()
   await signOut(page)
 })

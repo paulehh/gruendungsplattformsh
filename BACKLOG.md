@@ -30,7 +30,7 @@ Session 8 verschoben: I6 (SSO); neu I10 (2FA-Pflicht je Organisation) und I11 (O
 Erstes Feedback (Dezember 2026): MS Forms wird durch eine eigene Erstanfrage ersetzt (B12), die
 Plattform duzt (M13), Spickzettel (D9), Links zu Dateien (N1), geteilte Unterhaltungen (H18) und
 Darstellungsfehler (M12) kommen in Session 9; Kontakte der Beratung mit Weitergabe (B5, B13) danach.
-Dafür offen: O17–O21.
+Dafür offen: O17, O19–O21; O18 ist entschieden (überall duzen, ADR 0025).
 
 ---
 
@@ -231,7 +231,7 @@ Organisation ohne Anmeldung noch nicht bestimmbar ist (hängt an L3).
 | M10 | Virenprüfung hochgeladener Dateien.                      | ClamAV o. ä. on-premise vor dem Speichern; betrifft E3, A11, D7                                 | Next  | ⬜     | M     |
 | M11 | Übersicht der Hintergrundjobs für Betreiber.             | Letzte Läufe, Fehler, erneut ausführen; heute nur Logs                                          | Later | ⬜     | S     |
 | M12 | Darstellungsfehler aus dem ersten Feedback beheben.      | Überlaufende Texte, zu kleine Abstände; alle Seiten in Mobil-, Tablet- und Desktopbreite prüfen | Now   | 🔶     | M     |
-| M13 | Die Plattform duzt (auch der KI-Assistent).              | Alle Texte, E-Mails und Prompts; ADR und Konvention in `AGENTS.md`; Umfang siehe O18            | Now   | ⬜     | M     |
+| M13 | Die Plattform duzt (auch der KI-Assistent).              | Alle Texte, E-Mails und Prompts; ADR und Konvention in `AGENTS.md`; Umfang siehe O18            | Now   | ✅     | M     |
 
 ---
 
@@ -288,7 +288,7 @@ Organisation ohne Anmeldung noch nicht bestimmbar ist (hängt an L3).
 | O15 | **Finanzplanung fachlich prüfen lassen.**                                                                                        | Kennzahlen (Kapitalbedarf, Finanzierungslücke, Gewinnschwelle), die vereinfachte Liquiditätsrechnung und die Vorgaben der Szenarien (80 %/110 %/3 Monate, 120 %/100 %) mit der Gründungsberatung oder einer Steuerberatung gegenlesen, bevor Teams die Zahlen für Bank oder Förderantrag nutzen. |
 | O16 | **Organisations-Export: Wofür genau?**                                                                                           | Datenpaket je Team, Listenexporte und Datenauskunft gibt es (Session 7). Ein Export der ganzen Organisation (K3) braucht ein Ziel: Umzug auf eine andere Plattform, Archiv beim Ende der Nutzung oder Prüfung? Davon hängen Format und Umfang ab.                                                |
 | O17 | **Fragen der Erstanfrage (B12).**                                                                                                | Ablauf und Fragen des bisherigen MS-Forms-Formulars werden gebraucht; dazu: wer bekommt die Anfrage, wie lange bleibt sie gespeichert?                                                                                                                                                           |
-| O18 | **Duzen überall?**                                                                                                               | Gilt das Du auch für Beratungsteam, Admins und E-Mails oder nur gegenüber Gründer:innen (M13)?                                                                                                                                                                                                   |
+| O18 | ✅ **Duzen überall?** – entschieden in Session 9: ja, für alle Rollen, E-Mails und den KI-Assistenten (ADR 0025).                | Gilt das Du auch für Beratungsteam, Admins und E-Mails oder nur gegenüber Gründer:innen (M13)?                                                                                                                                                                                                   |
 | O19 | **Was fehlt beim Aufgabenmanagement?**                                                                                           | Aufgaben mit Frist, Zuständigkeit und Status für Teams gibt es. Offen: Übersicht überfälliger Aufgaben aller Teams, Erinnerung an Fristen, Unteraufgaben oder Fortschritt?                                                                                                                       |
 | O20 | **Braucht es einen Chat?**                                                                                                       | Kontakte weitergeben geht auch ohne Chat (B13). Ein Chat zwischen Beratung und Teams wäre ein eigenes, großes Modul.                                                                                                                                                                             |
 | O21 | **Wie weit soll die Dateianbindung gehen?**                                                                                      | Erst Links auf Dateien (N1), echte Nextcloud-Anbindung (N2) nur bei Bedarf.                                                                                                                                                                                                                      |

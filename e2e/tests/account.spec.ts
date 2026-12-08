@@ -35,7 +35,7 @@ test('a forgotten password is reset by e-mail and every old session ends (I4)', 
   await expect(page.getByText('E-Mail ist unterwegs')).toBeVisible()
 
   const mail = await latestMailTo(FOUNDER, 'Neues Passwort für die Gründungsplattform', requested)
-  expect(mail).toContain('Guten Tag Felix Winter,')
+  expect(mail).toContain('Hallo Felix Winter,')
   const link = linkIn(mail)
 
   await page.goto(link)
@@ -86,7 +86,7 @@ test('a forgotten password is reset by e-mail and every old session ends (I4)', 
   await expect(page.getByText('Das Passwort stimmt nicht.')).toBeVisible()
   await page.getByLabel('Aktuelles Passwort').fill(TEMPORARY)
   await page.getByRole('button', { name: 'Passwort ändern' }).click()
-  await expect(page.getByText('Ihr Passwort ist geändert.')).toBeVisible()
+  await expect(page.getByText('Dein Passwort ist geändert.')).toBeVisible()
 })
 
 test('the own name is changed on "Mein Konto"', async ({ page }) => {
@@ -96,10 +96,10 @@ test('the own name is changed on "Mein Konto"', async ({ page }) => {
   const name = page.getByLabel('Name', { exact: true })
   await name.fill('')
   await page.getByRole('button', { name: 'Name speichern' }).click()
-  await expect(page.getByText('Bitte geben Sie Ihren Namen ein.')).toBeVisible()
+  await expect(page.getByText('Bitte gib deinen Namen ein.')).toBeVisible()
   await name.fill('Felix M. Winter')
   await page.getByRole('button', { name: 'Name speichern' }).click()
-  await expect(page.getByText('Ihr Name ist gespeichert.')).toBeVisible()
+  await expect(page.getByText('Dein Name ist gespeichert.')).toBeVisible()
   await expect(page.getByRole('link', { name: /^Felix M\. Winter Gründer:in/ })).toBeVisible()
   await name.fill('Felix Winter')
   await page.getByRole('button', { name: 'Name speichern' }).click()
@@ -201,7 +201,7 @@ test('two-factor sign-in with an authenticator app and backup codes (I5)', async
   expect(await (await page.request.get('/api/me')).text()).toBe('')
   await page.getByLabel('Code aus der App').fill('123')
   await page.getByRole('button', { name: 'Bestätigen', exact: true }).click()
-  await expect(page.getByText('Bitte geben Sie die sechs Ziffern aus der App ein.')).toBeVisible()
+  await expect(page.getByText('Bitte gib die sechs Ziffern aus der App ein.')).toBeVisible()
   await page.getByLabel('Code aus der App').fill(totp(key))
   await page.getByRole('button', { name: 'Bestätigen', exact: true }).click()
   await page.waitForURL((url) => url.pathname === '/')
