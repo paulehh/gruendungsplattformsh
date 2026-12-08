@@ -8,16 +8,17 @@ Lebendes Dokument: am Ende jeder Session Status aktualisieren, Neues ergänzen.
 
 ## Reihenfolge der nächsten Sessions (Vorschlag)
 
-| Session | Ziel                                                                                | Wichtigste Stories          |
-| ------- | ----------------------------------------------------------------------------------- | --------------------------- |
-| 2       | ✅ **Business Model Canvas** – erst Versionen, dann Echtzeit                        | F1–F4, dazu Schulden T1, T2 |
-| 3       | ✅ **Schutzrechte** mit Fristen im Kalender                                         | E1–E4, B6 (iCal), T3        |
-| 4       | ✅ **KI-Ausbau:** semantische Suche, Streaming, Briefing, Digest, Pseudonymisierung | H6–H8, H10, D5, T5          |
-| 5       | ✅ **News zu Förderprogrammen**, **Mini-CRM der Teams**, Betreuungsphasen           | H9, C1–C3, B8, O4           |
-| 6       | ✅ **Preismodell und Finanzplanung**                                                | G1–G4                       |
-| 7       | ✅ **Datenexport, DSGVO-Auskunft, Löschkonzept, Sicherungen** (Import offen)        | J1, J3, J4, K2, K3, M3, T14 |
-| 8       | ✅ **Userverwaltung:** Passwort-Reset, 2FA, Org-Wechsel, Super-Admin (SSO offen)    | I4, I5, I7–I9, T9           |
-| 9       | **SSO** (OIDC, Hochschul-IdP über Broker) und **Härtung:** BITV-Prüfung, Monitoring | I6, I10, M1, M2, M4–M7, L4  |
+| Session | Ziel                                                                                                   | Wichtigste Stories          |
+| ------- | ------------------------------------------------------------------------------------------------------ | --------------------------- |
+| 2       | ✅ **Business Model Canvas** – erst Versionen, dann Echtzeit                                           | F1–F4, dazu Schulden T1, T2 |
+| 3       | ✅ **Schutzrechte** mit Fristen im Kalender                                                            | E1–E4, B6 (iCal), T3        |
+| 4       | ✅ **KI-Ausbau:** semantische Suche, Streaming, Briefing, Digest, Pseudonymisierung                    | H6–H8, H10, D5, T5          |
+| 5       | ✅ **News zu Förderprogrammen**, **Mini-CRM der Teams**, Betreuungsphasen                              | H9, C1–C3, B8, O4           |
+| 6       | ✅ **Preismodell und Finanzplanung**                                                                   | G1–G4                       |
+| 7       | ✅ **Datenexport, DSGVO-Auskunft, Löschkonzept, Sicherungen** (Import offen)                           | J1, J3, J4, K2, K3, M3, T14 |
+| 8       | ✅ **Userverwaltung:** Passwort-Reset, 2FA, Org-Wechsel, Super-Admin (SSO offen)                       | I4, I5, I7–I9, T9           |
+| 9       | **Erstes Feedback:** Darstellung, Erstanfrage, Duzen, Spickzettel, Dateilinks, geteilte Unterhaltungen | M12, B12, M13, D9, N1, H18  |
+| 10      | **SSO** (OIDC, Hochschul-IdP über Broker) und **Härtung:** BITV-Prüfung, Monitoring                    | I6, I10, M1, M2, M4–M7, L4  |
 
 Weiterhin offen: O1 (Modell-Lizenz) – vor dem produktiven Einsatz klären –, O14 (Umfang der
 Pseudonymisierung) und neu O15 (fachliche Prüfung der Finanzplanung). Entschieden: O3 (ADR 0015),
@@ -25,6 +26,11 @@ O4 (ADR 0018) und O13 (bleibt wie gebaut). Aus Session 5 verschoben: B5 (Persone
 und B7 (gespeicherte Tabellenansichten); aus Session 6 neu: G5–G8. Aus Session 7 offen: J2 (Import),
 der Organisations-Export (zweiter Teil von K3) und O9 (Fristen des Löschkonzepts bestätigen). Aus
 Session 8 verschoben: I6 (SSO); neu I10 (2FA-Pflicht je Organisation) und I11 (Organisation sperren).
+
+Erstes Feedback (Dezember 2026): MS Forms wird durch eine eigene Erstanfrage ersetzt (B12), die
+Plattform duzt (M13), Spickzettel (D9), Links zu Dateien (N1), geteilte Unterhaltungen (H18) und
+Darstellungsfehler (M12) kommen in Session 9; Kontakte der Beratung mit Weitergabe (B5, B13) danach.
+Dafür offen: O17–O21.
 
 ---
 
@@ -49,19 +55,22 @@ Session 8 verschoben: I6 (SSO); neu I10 (2FA-Pflicht je Organisation) und I11 (O
 
 ## B · CRM Beratungsteam
 
-| ID  | Story                                                                    | Akzeptanzkriterien                                                                     | Prio  | Status | Größe |
-| --- | ------------------------------------------------------------------------ | -------------------------------------------------------------------------------------- | ----- | ------ | ----- |
-| B1  | Als Berater:in sehe ich alle Teams als Tabelle.                          | Serverseitig sortier-, filter-, paginierbar; Spalten ein-/ausblendbar                  | Now   | ✅     | M     |
-| B2  | Als Berater:in sehe ich die Teams als Kanban nach Betreuungsphase.       | Drag & Drop; Alternative ohne Ziehen (Auswahl, Tastatur); Ansage der Änderung          | Now   | ✅     | M     |
-| B3  | Als Berater:in sehe ich auf der Teamseite alles zu einem Team.           | Reiter Übersicht, Reifegrad, Notizen, Termine, Aufgaben; Module ergänzen eigene Reiter | Now   | ✅     | M     |
-| B4  | Als Berater:in pflege ich Termine und sehe sie im Kalender.              | Monatsansicht und Liste; Team sieht nur freigegebene Termine                           | Now   | ✅     | M     |
-| B5  | Als Berater:in verwalte ich Personen und Hochschulen.                    | Eigene Listen; Personen ohne Konto; Zuordnung zu Teams                                 | Next  | ⬜     | M     |
-| B6  | Als Berater:in abonniere ich Termine und Fristen per iCal.               | Feed-URL mit Token; nur eigene Organisation                                            | Now   | ✅     | S     |
-| B7  | Als Berater:in speichere ich Tabellenansichten (Filter, Spalten).        | Je Person gespeichert; Standardansicht wählbar                                         | Next  | ⬜     | S     |
-| B8  | Als Admin konfiguriere ich die Betreuungsphasen.                         | Anlegen, umbenennen, sortieren; Teams behalten ihre Phase                              | Next  | ✅     | S     |
-| B9  | Als Berater:in plane ich aus einer Gesprächsanfrage direkt einen Termin. | Termin mit Bezug zur Anfrage; Status „terminiert“                                      | Next  | ⬜     | S     |
-| B10 | Als Berater:in sehe ich Wochen- und Tagesansicht im Kalender.            | Umschaltbar; Tastaturbedienung                                                         | Later | ⬜     | M     |
-| B11 | Als Berater:in ordne ich Gründer:innen nachträglich einem Team zu.       | Teamseite: hinzufügen, Rolle ändern, herausnehmen; nur aktive Gründer:innen; Protokoll | Next  | ✅     | S     |
+| ID  | Story                                                                    | Akzeptanzkriterien                                                                                                                             | Prio  | Status | Größe |
+| --- | ------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------- | ----- | ------ | ----- |
+| B1  | Als Berater:in sehe ich alle Teams als Tabelle.                          | Serverseitig sortier-, filter-, paginierbar; Spalten ein-/ausblendbar                                                                          | Now   | ✅     | M     |
+| B2  | Als Berater:in sehe ich die Teams als Kanban nach Betreuungsphase.       | Drag & Drop; Alternative ohne Ziehen (Auswahl, Tastatur); Ansage der Änderung                                                                  | Now   | ✅     | M     |
+| B3  | Als Berater:in sehe ich auf der Teamseite alles zu einem Team.           | Reiter Übersicht, Reifegrad, Notizen, Termine, Aufgaben; Module ergänzen eigene Reiter                                                         | Now   | ✅     | M     |
+| B4  | Als Berater:in pflege ich Termine und sehe sie im Kalender.              | Monatsansicht und Liste; Team sieht nur freigegebene Termine                                                                                   | Now   | ✅     | M     |
+| B5  | Als Berater:in verwalte ich Personen und Hochschulen.                    | Eigene Listen; Personen ohne Konto; Zuordnung zu Teams                                                                                         | Next  | ⬜     | M     |
+| B6  | Als Berater:in abonniere ich Termine und Fristen per iCal.               | Feed-URL mit Token; nur eigene Organisation                                                                                                    | Now   | ✅     | S     |
+| B7  | Als Berater:in speichere ich Tabellenansichten (Filter, Spalten).        | Je Person gespeichert; Standardansicht wählbar                                                                                                 | Next  | ⬜     | S     |
+| B8  | Als Admin konfiguriere ich die Betreuungsphasen.                         | Anlegen, umbenennen, sortieren; Teams behalten ihre Phase                                                                                      | Next  | ✅     | S     |
+| B9  | Als Berater:in plane ich aus einer Gesprächsanfrage direkt einen Termin. | Termin mit Bezug zur Anfrage; Status „terminiert“                                                                                              | Next  | ⬜     | S     |
+| B10 | Als Berater:in sehe ich Wochen- und Tagesansicht im Kalender.            | Umschaltbar; Tastaturbedienung                                                                                                                 | Later | ⬜     | M     |
+| B11 | Als Berater:in ordne ich Gründer:innen nachträglich einem Team zu.       | Teamseite: hinzufügen, Rolle ändern, herausnehmen; nur aktive Gründer:innen; Protokoll                                                         | Next  | ✅     | S     |
+| B12 | Als Interessent:in stelle ich ohne Konto eine Erstanfrage.               | Öffentliches Formular in Schritten (ersetzt MS Forms); landet in `/anfragen`; Rate-Limit, Honeypot, Einwilligung, Löschfrist; Fragen siehe O17 | Now   | ⬜     | M     |
+| B13 | Als Berater:in gebe ich einen Kontakt an ein Gründungsteam weiter.       | Kopie in den Kontakten des Teams (`leads`); Protokoll; setzt B5 voraus; Chat siehe O20                                                         | Next  | ⬜     | M     |
+| B14 | Als Berater:in gleiche ich Kontakte mit einem Adressbuch ab.             | CardDAV (z. B. Nextcloud Contacts), Open Source zuerst; über den abgesicherten Abrufer                                                         | Later | ⬜     | L     |
 
 ## C · Mini-CRM der Gründungsteams (Layer `leads`, aktiv seit Session 5)
 
@@ -76,16 +85,17 @@ Session 8 verschoben: I6 (SSO); neu I10 (2FA-Pflicht je Organisation) und I11 (O
 
 ## D · Wissensdatenbank
 
-| ID  | Story                                                                          | Akzeptanzkriterien                                                                          | Prio  | Status | Größe |
-| --- | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------- | ----- | ------ | ----- |
-| D1  | Als Berater:in lege ich Artikel, Vorlagen, Checklisten und Links an.           | Markdown; Kategorie, Schlagwörter, Status, Sichtbarkeit                                     | Now   | ✅     | M     |
-| D2  | Als Nutzer:in durchsuche ich die Wissensdatenbank.                             | Deutsche Volltextsuche mit Treffer-Auszug; Filter; Gründer:innen sehen nur Veröffentlichtes | Now   | ✅     | M     |
-| D3  | Als Berater:in verknüpfe ich Artikel mit Reifegrad-Stufen.                     | Dimension und Stufenbereich; Grundlage der KI-Vorschläge                                    | Now   | ✅     | S     |
-| D4  | Als Berater:in importiere ich Inhalte per JSON/CSV.                            | Vorschau mit Fehlerbericht; Aktualisierung über externe ID                                  | Now   | 🔶     | M     |
-| D5  | Als Nutzer:in finde ich Inhalte auch bei anderer Wortwahl (semantische Suche). | Embeddings in pgvector; Hybrid aus Volltext und Vektor; Modell austauschbar                 | Next  | ✅     | L     |
-| D6  | Als Berater:in importiere ich den Export der bestehenden Gründerplattform.     | Echtes Exportformat abbilden (noch unbekannt, siehe O5); Anhänge                            | Next  | ⬜     | M     |
-| D7  | Als Berater:in hänge ich Dateien an Artikel an.                                | Upload in den Dateispeicher; Virenprüfung klären                                            | Later | ⬜     | M     |
-| D8  | Als Berater:in sehe ich frühere Fassungen eines Artikels.                      | Versionen mit Wiederherstellen                                                              | Later | ⬜     | M     |
+| ID  | Story                                                                          | Akzeptanzkriterien                                                                                               | Prio  | Status | Größe |
+| --- | ------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------- | ----- | ------ | ----- |
+| D1  | Als Berater:in lege ich Artikel, Vorlagen, Checklisten und Links an.           | Markdown; Kategorie, Schlagwörter, Status, Sichtbarkeit                                                          | Now   | ✅     | M     |
+| D2  | Als Nutzer:in durchsuche ich die Wissensdatenbank.                             | Deutsche Volltextsuche mit Treffer-Auszug; Filter; Gründer:innen sehen nur Veröffentlichtes                      | Now   | ✅     | M     |
+| D3  | Als Berater:in verknüpfe ich Artikel mit Reifegrad-Stufen.                     | Dimension und Stufenbereich; Grundlage der KI-Vorschläge                                                         | Now   | ✅     | S     |
+| D4  | Als Berater:in importiere ich Inhalte per JSON/CSV.                            | Vorschau mit Fehlerbericht; Aktualisierung über externe ID                                                       | Now   | 🔶     | M     |
+| D5  | Als Nutzer:in finde ich Inhalte auch bei anderer Wortwahl (semantische Suche). | Embeddings in pgvector; Hybrid aus Volltext und Vektor; Modell austauschbar                                      | Next  | ✅     | L     |
+| D6  | Als Berater:in importiere ich den Export der bestehenden Gründerplattform.     | Echtes Exportformat abbilden (noch unbekannt, siehe O5); Anhänge                                                 | Next  | ⬜     | M     |
+| D7  | Als Berater:in hänge ich Dateien an Artikel an.                                | Upload in den Dateispeicher; Virenprüfung klären                                                                 | Later | ⬜     | M     |
+| D8  | Als Berater:in sehe ich frühere Fassungen eines Artikels.                      | Versionen mit Wiederherstellen                                                                                   | Later | ⬜     | M     |
+| D9  | Als Berater:in nutze ich einen Spickzettel (FAQ) des Beratungsteams.           | Kompaktes Format Frage/Antwort; nur Beratung; eigene Ansicht in der Wissensdatenbank; vom Assistenten auffindbar | Now   | ⬜     | S     |
 
 ## E · Gewerbliche Schutzrechte (Layer `ip`)
 
@@ -147,6 +157,7 @@ Session 8 verschoben: I6 (SSO); neu I10 (2FA-Pflicht je Organisation) und I11 (O
 | H15 | Als Gründer:in erhalte ich eine E-Mail, wenn die Beratung mir ein Förderprogramm weiterleitet. | Nur Titel-freier Hinweis mit Link; abbestellbar (mit E6)                                                                                                                                                                                     | Next  | ⬜     | S     |
 | H16 | Als Gründer:in frage ich den Assistenten nach den Programmen, die uns empfohlen wurden.        | Suchquelle `news` (`registerAiSearchSource`, Datenklasse `knowledge`): Beratung findet alle übernommenen, Teams nur die weitergeleiteten Meldungen mit laufender Frist; Quelle verlinkt. Offen: Hinweis des Beratungsteams (`team_internal`) | Next  | ✅     | S     |
 | H17 | Als Berater:in bekomme ich beim Weiterleiten passende Teams vorgeschlagen.                     | Nach Phase, Reifegrad und Stichworten; Vorschlag, keine Automatik                                                                                                                                                                            | Later | ⬜     | M     |
+| H18 | Als Team bzw. Beratung teile ich eine Unterhaltung mit dem Assistenten.                        | Freigabe für das eigene Team oder das Beratungsteam, nur lesend; nur im Kreis, der die verwendeten Daten ohnehin sehen darf; widerrufbar                                                                                                     | Now   | ⬜     | M     |
 
 ## I · Userverwaltung
 
@@ -206,19 +217,30 @@ Organisation ohne Anmeldung noch nicht bestimmbar ist (hängt an L3).
 
 ## M · Querschnitt: Sicherheit, Barrierefreiheit, Betrieb
 
-| ID  | Story                                                    | Akzeptanzkriterien                                                      | Prio  | Status | Größe |
-| --- | -------------------------------------------------------- | ----------------------------------------------------------------------- | ----- | ------ | ----- |
-| M1  | Externe BITV/WCAG-Prüfung mit Screenreader-Tests.        | Manuelle Prüfung der Kernabläufe (NVDA, VoiceOver); Befunde im Backlog  | Next  | ⬜     | M     |
-| M2  | Rate-Limits und Sitzungsdaten für mehrere App-Instanzen. | Zähler in PostgreSQL statt im Speicher                                  | Later | ⬜     | S     |
-| M3  | Löschkonzept und Aufbewahrungsfristen.                   | Je Tabelle Frist und Löschweg dokumentiert und umgesetzt                | Now   | ✅     | M     |
-| M4  | Monitoring und Fehlerberichte ohne Drittanbieter.        | Metrik-Endpunkt; Log-Auswertung selbst gehostet                         | Later | ⬜     | M     |
-| M5  | CI-Pipeline.                                             | `pnpm check`, Integrations- und E2E-Tests bei jedem Push                | Next  | ⬜     | S     |
-| M6  | Team-Ebene zusätzlich in der Datenbank absichern.        | RLS-Policies je Team als dritte Verteidigungslinie                      | Later | ⬜     | L     |
-| M7  | Englische Oberfläche.                                    | Zweite Sprachdatei je Layer; Sprachwahl                                 | Later | ⬜     | M     |
-| M8  | Echtzeit-Canvas über mehrere App-Instanzen.              | Gemeinsamer Kanal (PostgreSQL LISTEN/NOTIFY) oder Sticky Sessions       | Later | ⬜     | M     |
-| M9  | Nachrichten-Limit für WebSocket-Verbindungen.            | Begrenzung je Verbindung und Person; heute nur Größenlimit je Nachricht | Later | ⬜     | S     |
-| M10 | Virenprüfung hochgeladener Dateien.                      | ClamAV o. ä. on-premise vor dem Speichern; betrifft E3, A11, D7         | Next  | ⬜     | M     |
-| M11 | Übersicht der Hintergrundjobs für Betreiber.             | Letzte Läufe, Fehler, erneut ausführen; heute nur Logs                  | Later | ⬜     | S     |
+| ID  | Story                                                    | Akzeptanzkriterien                                                                              | Prio  | Status | Größe |
+| --- | -------------------------------------------------------- | ----------------------------------------------------------------------------------------------- | ----- | ------ | ----- |
+| M1  | Externe BITV/WCAG-Prüfung mit Screenreader-Tests.        | Manuelle Prüfung der Kernabläufe (NVDA, VoiceOver); Befunde im Backlog                          | Next  | ⬜     | M     |
+| M2  | Rate-Limits und Sitzungsdaten für mehrere App-Instanzen. | Zähler in PostgreSQL statt im Speicher                                                          | Later | ⬜     | S     |
+| M3  | Löschkonzept und Aufbewahrungsfristen.                   | Je Tabelle Frist und Löschweg dokumentiert und umgesetzt                                        | Now   | ✅     | M     |
+| M4  | Monitoring und Fehlerberichte ohne Drittanbieter.        | Metrik-Endpunkt; Log-Auswertung selbst gehostet                                                 | Later | ⬜     | M     |
+| M5  | CI-Pipeline.                                             | `pnpm check`, Integrations- und E2E-Tests bei jedem Push                                        | Next  | ⬜     | S     |
+| M6  | Team-Ebene zusätzlich in der Datenbank absichern.        | RLS-Policies je Team als dritte Verteidigungslinie                                              | Later | ⬜     | L     |
+| M7  | Englische Oberfläche.                                    | Zweite Sprachdatei je Layer; Sprachwahl                                                         | Later | ⬜     | M     |
+| M8  | Echtzeit-Canvas über mehrere App-Instanzen.              | Gemeinsamer Kanal (PostgreSQL LISTEN/NOTIFY) oder Sticky Sessions                               | Later | ⬜     | M     |
+| M9  | Nachrichten-Limit für WebSocket-Verbindungen.            | Begrenzung je Verbindung und Person; heute nur Größenlimit je Nachricht                         | Later | ⬜     | S     |
+| M10 | Virenprüfung hochgeladener Dateien.                      | ClamAV o. ä. on-premise vor dem Speichern; betrifft E3, A11, D7                                 | Next  | ⬜     | M     |
+| M11 | Übersicht der Hintergrundjobs für Betreiber.             | Letzte Läufe, Fehler, erneut ausführen; heute nur Logs                                          | Later | ⬜     | S     |
+| M12 | Darstellungsfehler aus dem ersten Feedback beheben.      | Überlaufende Texte, zu kleine Abstände; alle Seiten in Mobil-, Tablet- und Desktopbreite prüfen | Now   | ⬜     | M     |
+| M13 | Die Plattform duzt (auch der KI-Assistent).              | Alle Texte, E-Mails und Prompts; ADR und Konvention in `AGENTS.md`; Umfang siehe O18            | Now   | ⬜     | M     |
+
+---
+
+## N · Dateien und Ablagen
+
+| ID  | Story                                                                                                          | Akzeptanzkriterien                                                                                   | Prio  | Status | Größe |
+| --- | -------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- | ----- | ------ | ----- |
+| N1  | Als Nutzer:in verlinke ich Dateien (z. B. ein Gesprächsprotokoll in der Nextcloud) an Team, Aufgabe und Notiz. | Titel und `https:`-Link; öffnet im neuen Tab; die Plattform ruft nichts ab; Rechte wie das Objekt    | Now   | ⬜     | S     |
+| N2  | Als Organisation binde ich eine Nextcloud an.                                                                  | WebDAV mit OAuth; Dateiauswahl; Ordner je Team; nur serverseitig über den abgesicherten Abrufer; ADR | Later | ⬜     | L     |
 
 ---
 
@@ -265,3 +287,8 @@ Organisation ohne Anmeldung noch nicht bestimmbar ist (hängt an L3).
 | O14 | **Reicht die Pseudonymisierung für externe Modelle?**                                                                            | Ersetzt werden Namen der Mitglieder der Organisation, E-Mail-Adressen und Telefonnummern (ADR 0017). Namen ohne Konto, Firmen und Adressen gehen im Klartext hinaus, soweit die Datenklassen-Matrix sie durchlässt. Mit der Datenschutzbeauftragten klären, ob das genügt oder H13 nötig ist.    |
 | O15 | **Finanzplanung fachlich prüfen lassen.**                                                                                        | Kennzahlen (Kapitalbedarf, Finanzierungslücke, Gewinnschwelle), die vereinfachte Liquiditätsrechnung und die Vorgaben der Szenarien (80 %/110 %/3 Monate, 120 %/100 %) mit der Gründungsberatung oder einer Steuerberatung gegenlesen, bevor Teams die Zahlen für Bank oder Förderantrag nutzen. |
 | O16 | **Organisations-Export: Wofür genau?**                                                                                           | Datenpaket je Team, Listenexporte und Datenauskunft gibt es (Session 7). Ein Export der ganzen Organisation (K3) braucht ein Ziel: Umzug auf eine andere Plattform, Archiv beim Ende der Nutzung oder Prüfung? Davon hängen Format und Umfang ab.                                                |
+| O17 | **Fragen der Erstanfrage (B12).**                                                                                                | Ablauf und Fragen des bisherigen MS-Forms-Formulars werden gebraucht; dazu: wer bekommt die Anfrage, wie lange bleibt sie gespeichert?                                                                                                                                                           |
+| O18 | **Duzen überall?**                                                                                                               | Gilt das Du auch für Beratungsteam, Admins und E-Mails oder nur gegenüber Gründer:innen (M13)?                                                                                                                                                                                                   |
+| O19 | **Was fehlt beim Aufgabenmanagement?**                                                                                           | Aufgaben mit Frist, Zuständigkeit und Status für Teams gibt es. Offen: Übersicht überfälliger Aufgaben aller Teams, Erinnerung an Fristen, Unteraufgaben oder Fortschritt?                                                                                                                       |
+| O20 | **Braucht es einen Chat?**                                                                                                       | Kontakte weitergeben geht auch ohne Chat (B13). Ein Chat zwischen Beratung und Teams wäre ein eigenes, großes Modul.                                                                                                                                                                             |
+| O21 | **Wie weit soll die Dateianbindung gehen?**                                                                                      | Erst Links auf Dateien (N1), echte Nextcloud-Anbindung (N2) nur bei Bedarf.                                                                                                                                                                                                                      |
