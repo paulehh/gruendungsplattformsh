@@ -96,6 +96,7 @@ describe('digest e-mail', () => {
         upcoming: [],
       },
       link: 'https://gruendung.example/wochenueberblick',
+      locale: 'de',
     })
     expect(mail.subject).toBe('Wochenüberblick der Gründungsberatung')
     expect(mail.text).toContain('Guten Morgen Miriam,')
@@ -105,5 +106,19 @@ describe('digest e-mail', () => {
     expect(mail.text).toContain('https://gruendung.example/wochenueberblick')
     expect(mail.text).not.toContain('GeheimesTeam')
     expect(mail.text).not.toMatch(/\{\w+\}/)
+  })
+
+  it('is written in the language of the recipient (M7)', () => {
+    const mail = buildDigestMail({
+      to: 'sam@nordstadt.example',
+      recipientName: 'Sam',
+      organizationName: 'Gründungsberatung Nordstadt',
+      digest: { progress: [], standstill: [], requests: [], upcoming: [] },
+      link: 'https://gruendung.example/wochenueberblick',
+      locale: 'en',
+    })
+    expect(mail.text).toContain('Sam,')
+    expect(mail.text).toContain('Gründungsberatung Nordstadt')
+    expect(mail.text).not.toMatch(/Guten Morgen|Fortschritt|\{\w+\}/)
   })
 })

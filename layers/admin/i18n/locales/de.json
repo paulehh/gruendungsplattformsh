@@ -109,6 +109,8 @@
         "team": "Gründungsteam",
         "teamHint": "Gründer:innen sehen nur die Daten ihres eigenen Teams.",
         "noTeam": "Noch keinem Team zuordnen",
+        "locale": "Sprache",
+        "localeHint": "In dieser Sprache gehen die Einladung und später die E-Mails der Plattform an die Person. Sie kann die Sprache jederzeit selbst ändern.",
         "submit": "Einladung senden"
       },
       "created": {
@@ -155,7 +157,7 @@
     },
     "branding": {
       "title": "Erscheinungsbild",
-      "lead": "Logo, Primärfarbe und Rechtstexte deiner Organisation. Änderungen wirken sofort für alle Nutzer:innen deiner Organisation.",
+      "lead": "Logo, Standardsprache, Primärfarbe und Rechtstexte deiner Organisation. Änderungen wirken sofort für alle Nutzer:innen deiner Organisation.",
       "color": {
         "heading": "Primärfarbe",
         "text": "Die Primärfarbe wird für Schaltflächen, Links und Hervorhebungen verwendet.",
@@ -191,6 +193,13 @@
           "tooLarge": "Die Datei ist zu groß (höchstens 512 KB).",
           "invalidType": "Bitte wähle eine PNG-, JPEG- oder WebP-Datei."
         }
+      },
+      "language": {
+        "heading": "Standardsprache",
+        "text": "Gilt für alle, die keine eigene Sprache gewählt haben, und ist die Vorauswahl für neue Einladungen. Jede Person kann ihre Sprache selbst ändern. Inhalte wie Teamnamen, Notizen oder das Reifegrad-Modell werden nicht übersetzt.",
+        "label": "Standardsprache der Organisation",
+        "save": "Standardsprache speichern",
+        "saved": "Die Standardsprache ist gespeichert."
       },
       "legal": {
         "heading": "Rechtstexte",
@@ -267,6 +276,9 @@
           "updated": "Erscheinungsbild geändert",
           "logo_updated": "Logo geändert",
           "logo_removed": "Logo entfernt"
+        },
+        "organization": {
+          "locale_changed": "Standardsprache geändert"
         },
         "module": {
           "enabled": "Modul eingeschaltet",

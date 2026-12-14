@@ -182,6 +182,7 @@ describe('reminder mail', () => {
         { title: 'Verlängerung', dueDate: '2026-11-29', kind: 'trademark', daysLeft: 1 },
       ],
       link: 'https://plattform.example/schutzrechte/team-1',
+      locale: 'de',
     })
     expect(mail.to).toBe('lena@example.org')
     expect(mail.subject).toBe('Erinnerung: Fristen bei Schutzrechten von SolarSense')
@@ -189,5 +190,20 @@ describe('reminder mail', () => {
     expect(mail.text).toContain('– 05.12.2026: Prioritätsfrist (Patent), fällig in 7 Tagen')
     expect(mail.text).toContain('– 29.11.2026: Verlängerung (Marke), morgen fällig')
     expect(mail.text).toContain('https://plattform.example/schutzrechte/team-1')
+  })
+
+  it('is written in the language of the recipient (M7)', () => {
+    const mail = buildReminderMail({
+      to: 'sam@example.org',
+      recipientName: 'Sam Taylor',
+      teamName: 'SolarSense',
+      entries: [{ title: 'Prioritätsfrist', dueDate: '2026-12-05', kind: 'patent', daysLeft: 1 }],
+      link: 'https://plattform.example/schutzrechte/team-1',
+      locale: 'en',
+    })
+    expect(mail.text).toContain('Hello Sam Taylor,')
+    // Contents stay as entered; date and kind follow the language.
+    expect(mail.text).toContain('5 Dec 2026: Prioritätsfrist (Patent)')
+    expect(mail.text).not.toMatch(/Hallo|fällig|\{\w+\}/)
   })
 })

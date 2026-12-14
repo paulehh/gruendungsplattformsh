@@ -1,18 +1,20 @@
+import type { Locale } from '../../../core/shared/locale'
+import { LOCALE_TAGS, localized } from '../../../core/shared/locale'
 import { fill } from '../../../core/shared/text'
-import messages from '../../i18n/locales/de.json'
+import de from '../../i18n/locales/de.json'
+import en from '../../i18n/locales/en.json'
 import type { IpRightKind } from '../../shared/rights'
 
 /**
- * Plain-text reminder e-mail. The wording lives in the layer's de.json
- * (`ip.mail.reminder`), like every other text of the module; placeholders use
- * the vue-i18n syntax `{name}`.
+ * Plain-text reminder e-mail in the language of the recipient (M7). The
+ * wording lives in the layer's language files (`ip.mail.reminder`), like
+ * every other text of the module; placeholders use the vue-i18n syntax `{name}`.
  *
  * Deliberately left out: the title of the right and every note. Until an
  * application is published its subject is secret, and e-mails end up in
  * mailboxes outside the platform.
  */
-const texts = messages.ip.mail.reminder
-const kinds = messages.ip.kinds
+const messages = localized({ de, en })
 
 export interface ReminderMailEntry {
   title: string
@@ -21,15 +23,7 @@ export interface ReminderMailEntry {
   daysLeft: number
 }
 
-const dayFormat = new Intl.DateTimeFormat('de-DE', { dateStyle: 'medium', timeZone: 'UTC' })
-
 export { fill }
-
-function when(daysLeft: number): string {
-  if (daysLeft <= 0) return texts.today
-  if (daysLeft === 1) return texts.tomorrow
-  return fill(texts.inDays, { n: daysLeft })
-}
 
 export function buildReminderMail(input: {
   to: string
@@ -37,7 +31,20 @@ export function buildReminderMail(input: {
   teamName: string
   entries: ReminderMailEntry[]
   link: string
+  locale: Locale
 }): { to: string; subject: string; text: string } {
+  const texts = messages(input.locale).ip.mail.reminder
+  const kinds = messages(input.locale).ip.kinds
+  const dayFormat = new Intl.DateTimeFormat(LOCALE_TAGS[input.locale], {
+    dateStyle: 'medium',
+    timeZone: 'UTC',
+  })
+  const when = (daysLeft: number) =>
+    daysLeft <= 0
+      ? texts.today
+      : daysLeft === 1
+        ? texts.tomorrow
+        : fill(texts.inDays, { n: daysLeft })
   const lines = [
     fill(texts.greeting, { name: input.recipientName }),
     '',

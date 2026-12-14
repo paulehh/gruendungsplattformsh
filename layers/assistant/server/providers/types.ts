@@ -1,3 +1,4 @@
+import type { Locale } from '#layers/core/shared/locale'
 import type { ProviderInfo } from '../../shared/data-policy'
 
 export interface AiMessage {
@@ -36,6 +37,8 @@ export type MockHint =
 
 export interface AiRequest {
   system: string
+  /** Language of the answer (M7) – real models read it from `system`, the demo model from here. */
+  locale?: Locale
   messages: AiMessage[]
   maxTokens?: number
   hint?: MockHint

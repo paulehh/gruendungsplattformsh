@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { InvitationCreatedDto, InvitationDto, MemberDto } from '#layers/admin/shared/schemas'
+import type { Locale } from '#layers/core/shared/locale'
 import type { Role } from '#layers/core/shared/policy'
 import { ROLES } from '#layers/core/shared/policy'
 import type { TeamSummaryDto } from '#layers/core/shared/schemas'
@@ -11,6 +12,8 @@ const format = useFormat()
 const toast = useToast()
 const apiError = useApiError()
 const roleLabel = useRoleLabel()
+const { session } = useSession()
+const { options: languageOptions } = useLanguage()
 useHead({ title: () => t('admin.members.title') })
 
 const { data: members, refresh: refreshMembers } = await useFetch<MemberDto[]>(
@@ -92,7 +95,12 @@ function startRemoval(member: MemberDto) {
 // --- invitations ------------------------------------------------------------
 const dialogOpen = ref(false)
 const saving = ref(false)
-const form = reactive({ email: '', role: 'founder' as Role, teamId: '' })
+const defaultLocale = (): Locale => session.value?.organization.defaultLocale ?? 'de'
+const form = reactive({ email: '', role: 'founder' as Role, teamId: '', locale: defaultLocale() })
+const localeOptions = languageOptions.map((option) => ({
+  value: option.code,
+  label: option.name,
+}))
 const formError = ref<string | null>(null)
 const emailError = ref<string | null>(null)
 const created = ref<InvitationCreatedDto | null>(null)
@@ -107,7 +115,7 @@ const teamOptions = computed(() =>
 )
 
 async function openDialog() {
-  Object.assign(form, { email: '', role: 'founder', teamId: '' })
+  Object.assign(form, { email: '', role: 'founder', teamId: '', locale: defaultLocale() })
   formError.value = null
   emailError.value = null
   dialogOpen.value = true
@@ -129,6 +137,7 @@ async function invite() {
         email: form.email,
         role: form.role,
         teamId: form.role === 'founder' && form.teamId ? form.teamId : null,
+        locale: form.locale,
       },
     })
     dialogOpen.value = false
@@ -512,6 +521,13 @@ const stateVariant = {
         :hint="t('admin.invitations.dialog.teamHint')"
         :options="teamOptions"
         :placeholder="t('admin.invitations.dialog.noTeam')"
+      />
+      <UiSelect
+        v-model="form.locale"
+        :label="t('admin.invitations.dialog.locale')"
+        :hint="t('admin.invitations.dialog.localeHint')"
+        :options="localeOptions"
+        required
       />
     </form>
     <template #footer>

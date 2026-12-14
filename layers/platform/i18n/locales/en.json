@@ -42,6 +42,8 @@
       "slugHint": "Lower-case letters, digits and hyphens. Cannot be changed later.",
       "adminEmail": "E-mail address of the first administrator",
       "adminEmailHint": "They receive an invitation that is valid for seven days.",
+      "locale": "Default language",
+      "localeHint": "Language of the invitation and of everyone who doesn't choose their own. The organisation can change it later.",
       "submit": "Create",
       "created": "The organisation “{name}” has been created.",
       "errors": {

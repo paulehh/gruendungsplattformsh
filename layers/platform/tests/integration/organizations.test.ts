@@ -131,7 +131,12 @@ describe('managing organizations', () => {
     const created = await createOrganization(
       app.db,
       operator,
-      { name: `Gründungslabor ${run}`, slug: `labor-${run}`, adminEmail: mail('first-admin') },
+      {
+        name: `Gründungslabor ${run}`,
+        slug: `labor-${run}`,
+        adminEmail: mail('first-admin'),
+        defaultLocale: 'en',
+      },
       { appUrl: APP_URL },
     )
     orgId = created.organization.id
@@ -150,9 +155,17 @@ describe('managing organizations', () => {
       ],
     )
     expect(phases.length).toBeGreaterThan(2)
+    // Starting data in the organization's default language (M7).
+    expect(phases.find((phase) => phase.position === 0)?.name).toBe('First contact')
     expect(models).toHaveLength(1)
     expect(invitations).toHaveLength(1)
-    expect(invitations[0]).toMatchObject({ role: 'admin', email: mail('first-admin') })
+    // The first invitation speaks the organization's default language (M7).
+    expect(invitations[0]).toMatchObject({
+      role: 'admin',
+      email: mail('first-admin'),
+      locale: 'en',
+    })
+    expect(created.invitation.invitation.locale).toBe('en')
     expect(audit.map((entry) => entry.action).sort()).toEqual([
       'platform.admin.invited',
       'platform.organization.created',
@@ -167,7 +180,7 @@ describe('managing organizations', () => {
       createOrganization(
         app.db,
         operator,
-        { name: 'Doppelt', slug: 'nordstadt', adminEmail: mail('other') },
+        { name: 'Doppelt', slug: 'nordstadt', adminEmail: mail('other'), defaultLocale: 'de' },
         { appUrl: APP_URL },
       ),
     ).rejects.toMatchObject({ code: 'organization_slug_taken', status: 409 })

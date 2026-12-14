@@ -2,6 +2,7 @@
 import { LOGO_MAX_BYTES, LOGO_MIME_TYPES } from '#layers/admin/shared/images'
 import type { BrandingDto } from '#layers/admin/shared/schemas'
 import { checkPrimaryColor, isHexColor, MIN_TEXT_CONTRAST } from '#layers/core/shared/color'
+import type { Locale } from '#layers/core/shared/locale'
 import { DEFAULT_PRIMARY_COLOR } from '#layers/core/shared/theme'
 
 definePageMeta({ module: 'admin', access: 'admin.branding.manage' })
@@ -72,6 +73,29 @@ async function save() {
     saveError.value = apiError(error)
   } finally {
     saving.value = false
+  }
+}
+
+// --- default language (M7) --------------------------------------------------
+const { options: languageOptions } = useLanguage()
+const localeOptions = languageOptions.map((option) => ({ value: option.code, label: option.name }))
+const defaultLocale = ref<Locale>(session.value?.organization.defaultLocale ?? 'de')
+const savingLocale = ref(false)
+
+async function saveLocale() {
+  savingLocale.value = true
+  try {
+    await $fetch('/api/admin/branding/locale', {
+      method: 'PUT',
+      body: { locale: defaultLocale.value },
+    })
+    // Members without an own choice – possibly the admin – switch with the session.
+    await refreshSession()
+    toast.success(t('admin.branding.language.saved'))
+  } catch (error) {
+    toast.error(apiError(error))
+  } finally {
+    savingLocale.value = false
   }
 }
 
@@ -165,6 +189,25 @@ async function removeLogo() {
         <UiButton type="submit" variant="secondary" icon="upload" :loading="uploading">
           {{ t('admin.branding.logo.upload') }}
         </UiButton>
+      </div>
+    </form>
+  </UiCard>
+
+  <UiCard
+    :title="t('admin.branding.language.heading')"
+    :subline="t('admin.branding.language.text')"
+  >
+    <form class="ui-form" novalidate @submit.prevent="saveLocale">
+      <UiSelect
+        v-model="defaultLocale"
+        :label="t('admin.branding.language.label')"
+        :options="localeOptions"
+        required
+      />
+      <div>
+        <UiButton type="submit" :loading="savingLocale">{{
+          t('admin.branding.language.save')
+        }}</UiButton>
       </div>
     </form>
   </UiCard>

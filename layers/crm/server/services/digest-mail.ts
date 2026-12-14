@@ -1,14 +1,17 @@
+import type { Locale } from '../../../core/shared/locale'
+import { localized } from '../../../core/shared/locale'
 import { fill } from '../../../core/shared/text'
-import messages from '../../i18n/locales/de.json'
+import de from '../../i18n/locales/de.json'
+import en from '../../i18n/locales/en.json'
 import type { DigestDto } from '../../shared/digest'
 import { digestCounts } from '../../shared/digest'
 
-const texts = messages.crm.mail.digest
+const messages = localized({ de, en })
 
 /**
- * Plain-text e-mail of the weekly digest. Deliberately only numbers and a
- * link: team names, requests and notes stay in the platform – e-mails end
- * up in mailboxes outside of it.
+ * Plain-text e-mail of the weekly digest, in the language of the recipient
+ * (M7). Deliberately only numbers and a link: team names, requests and notes
+ * stay in the platform – e-mails end up in mailboxes outside of it.
  */
 export function buildDigestMail(input: {
   to: string
@@ -16,7 +19,9 @@ export function buildDigestMail(input: {
   organizationName: string
   digest: Pick<DigestDto, 'progress' | 'standstill' | 'requests' | 'upcoming'>
   link: string
+  locale: Locale
 }): { to: string; subject: string; text: string } {
+  const texts = messages(input.locale).crm.mail.digest
   const n = digestCounts(input.digest)
   const lines = [
     fill(texts.greeting, { name: input.recipientName }),

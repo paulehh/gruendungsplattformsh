@@ -4,6 +4,7 @@ import { withTenant } from '#layers/core/server/db/client'
 import type { Env } from '#layers/core/server/env'
 import type { RequestContext } from '#layers/core/server/services/context'
 import { DomainError } from '#layers/core/shared/errors'
+import type { Locale } from '#layers/core/shared/locale'
 import type {
   ContextItem,
   DataClass,
@@ -15,6 +16,7 @@ import { classesOf, filterContext, resolveMatrix, waivesConsent } from '../../sh
 import { createPseudonymizer, PSEUDONYM_NOTE } from '../../shared/pseudonym'
 import type { aiAuditStatus } from '../db/schema'
 import { aiAuditLog, aiDataPolicy, aiSettings, aiTeamConsent } from '../db/schema'
+import { answerLanguageNote } from '../prompts/language'
 import { createProvider, resolveProviderId } from '../providers'
 import type { AiMessage, AiProvider, AiRequest, AiResponse, MockHint } from '../providers/types'
 import { AiProviderError } from '../providers/types'
@@ -53,6 +55,12 @@ export interface AiRunInput {
    * without any released team data.
    */
   requires?: (allowed: ContextItem[]) => boolean
+  /**
+   * Language of the answer (M7). Default: the language of the person the
+   * call acts for (`ctx.locale`). Texts kept for a whole organization pass
+   * its default language instead.
+   */
+  locale?: Locale
 }
 
 export interface AiRunResult {
@@ -188,8 +196,10 @@ export async function runAi(
       }),
     )
 
+  const locale = input.locale ?? ctx.locale
   const request: AiRequest = {
-    system: pseudonymized ? input.prompt.text + PSEUDONYM_NOTE : input.prompt.text,
+    system: input.prompt.text + (pseudonymized ? PSEUDONYM_NOTE : '') + answerLanguageNote(locale),
+    locale,
     messages,
     maxTokens: input.maxTokens,
     hint: built.hint,

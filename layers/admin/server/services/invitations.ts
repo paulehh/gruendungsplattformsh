@@ -18,6 +18,8 @@ import {
   normalizeEmail,
 } from '../../../core/server/services/users'
 import { conflict, invalid, notFound } from '../../../core/shared/errors'
+import type { Locale } from '../../../core/shared/locale'
+import { resolveLocale } from '../../../core/shared/locale'
 import { passwordSchema } from '../../../core/shared/schemas'
 import { invitationExpiry, invitationState } from '../../shared/invitations'
 import type {
@@ -45,6 +47,7 @@ export function toInvitationDto(
     expiresAt: row.expiresAt.toISOString(),
     createdAt: row.createdAt.toISOString(),
     invitedByName: extra.invitedByName,
+    locale: resolveLocale(row.locale),
   }
 }
 
@@ -87,9 +90,19 @@ export async function insertInvitation(
     invitedBy: string
     appUrl: string
     now: Date
+    /** Language of the e-mail and the new account (M7); default: the organization's. */
+    locale?: Locale
   },
 ): Promise<{ row: InvitationRow; token: string; link: string }> {
   const email = normalizeEmail(input.email)
+  let locale = input.locale
+  if (!locale) {
+    const [org] = await db
+      .select({ defaultLocale: organization.defaultLocale })
+      .from(organization)
+      .where(eq(organization.id, input.organizationId))
+    locale = resolveLocale(org?.defaultLocale)
+  }
   const existingUser = await findUserByEmail(db, email)
   if (existingUser) {
     const [member] = await db
@@ -129,6 +142,7 @@ export async function insertInvitation(
       tokenHash: hash,
       expiresAt: invitationExpiry(input.now),
       invitedBy: input.invitedBy,
+      locale,
     })
     .returning()
   return { row: row!, token, link: `${input.appUrl.replace(/\/$/, '')}/einladung/${token}` }
@@ -165,6 +179,7 @@ export async function createInvitation(
     invitedBy: ctx.user.id,
     appUrl: options.appUrl,
     now,
+    locale: input.locale ?? ctx.organization.defaultLocale,
   })
 
   await recordAudit(db, {
@@ -341,6 +356,15 @@ export async function acceptInvitation(
         name,
         password: input.password,
       })
+      // A new account speaks the language of its invitation (M7) – stored only
+      // when it differs from the organization's default, which it follows otherwise.
+      const [org] = await tx
+        .select({ defaultLocale: organization.defaultLocale })
+        .from(organization)
+        .where(eq(organization.id, organizationId))
+      if (resolveLocale(row.locale) !== resolveLocale(org?.defaultLocale)) {
+        await tx.update(user).set({ locale: row.locale }).where(eq(user.id, account.id))
+      }
     }
 
     const [existing] = await tx

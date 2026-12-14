@@ -99,6 +99,7 @@ export async function runWeeklyDigest(options: DigestRunOptions): Promise<Digest
             organizationName,
             digest,
             link: `${options.appUrl}/wochenueberblick`,
+            locale: ctx.locale,
           }),
         )
         result.mails += 1

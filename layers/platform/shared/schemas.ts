@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { LOCALES } from '../../core/shared/locale'
 
 /** Short machine name of an organization: lower case letters, digits and hyphens. */
 export const SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
@@ -27,6 +28,8 @@ export const organizationCreateSchema = z.object({
   name: organizationNameSchema,
   slug: z.string().trim().min(2).max(48).regex(SLUG_PATTERN),
   adminEmail: emailSchema,
+  /** Default language of the organization and of the first invitation (M7). */
+  defaultLocale: z.enum(LOCALES).default('de'),
 })
 export type OrganizationCreateInput = z.infer<typeof organizationCreateSchema>
 

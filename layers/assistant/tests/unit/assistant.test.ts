@@ -239,6 +239,30 @@ describe('mock provider', () => {
     expect(response.text).toContain('Offene Anfrage besprechen: Finanzierung und Förderung')
   })
 
+  it('answers in the language of the request (M7)', async () => {
+    const chat = await provider.generate({
+      system: 's',
+      locale: 'en',
+      messages: [{ role: 'user', content: 'Question' }],
+      hint: {
+        kind: 'chat',
+        sources: [{ title: knowledge.title, excerpt: knowledge.text }],
+        teamFacts: [],
+      },
+    })
+    expect(chat.text).toContain('Here is what I found in the knowledge base:')
+    // Sources stay as they were written.
+    expect(chat.text).toContain('Kundeninterviews führen')
+    const briefing = await provider.generate({
+      system: 's',
+      locale: 'en',
+      messages: [{ role: 'user', content: 'x' }],
+      hint: { kind: 'briefing', items: [] },
+    })
+    expect(briefing.text).toContain('## Where the project stands')
+    expect(briefing.text).not.toContain('Stand des Vorhabens')
+  })
+
   it('says so when there are no sources', async () => {
     const response = await provider.generate({
       system: 's',

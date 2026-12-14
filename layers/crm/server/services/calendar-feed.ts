@@ -6,8 +6,11 @@ import { buildContext } from '../../../core/server/services/context'
 import { createToken, hashToken } from '../../../core/server/services/users'
 import type { ModuleDefinition } from '../../../core/shared/modules'
 import { user } from '../../../core/server/db/schema'
+import { localized } from '../../../core/shared/locale'
+import { fill } from '../../../core/shared/text'
 import { addDays, zonedDayKey } from '../../../core/shared/time'
-import messages from '../../i18n/locales/de.json'
+import de from '../../i18n/locales/de.json'
+import en from '../../i18n/locales/en.json'
 import type { CalendarFeedCreatedDto, CalendarFeedStatusDto } from '../../shared/schemas'
 import { crmCalendarFeed } from '../db/schema'
 import { listAppointments } from './appointments'
@@ -27,6 +30,7 @@ export const FEED_PAST_DAYS = 90
 export const FEED_FUTURE_DAYS = 400
 
 const SUBSCRIBE = 'crm.calendar.subscribe'
+const texts = localized({ de, en })
 
 export async function getFeedStatus(db: Tx, ctx: RequestContext): Promise<CalendarFeedStatusDto> {
   ctx.authorize(SUBSCRIBE, { userId: ctx.user.id })
@@ -200,7 +204,8 @@ export async function buildFeed(
     })),
   ]
   return buildCalendar({
-    name: messages.crm.feed.calendarName.replace('{organization}', ctx.organization.name),
+    // In the language of the feed's owner (M7).
+    name: fill(texts(ctx.locale).crm.feed.calendarName, { organization: ctx.organization.name }),
     events,
     now: options.now,
   })

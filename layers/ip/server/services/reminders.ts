@@ -3,11 +3,14 @@ import type { Database, Tx } from '../../../core/server/db/client'
 import { withTenant } from '../../../core/server/db/client'
 import {
   membership,
+  organization,
   organizationModule,
   team,
   teamMember,
   user,
 } from '../../../core/server/db/schema'
+import type { Locale } from '../../../core/shared/locale'
+import { resolveLocale } from '../../../core/shared/locale'
 import type { ModuleDefinition } from '../../../core/shared/modules'
 import { resolveEnabledModules } from '../../../core/shared/modules'
 import { addDays, daysBetween } from '../../../core/shared/time'
@@ -53,6 +56,7 @@ interface Recipient {
   name: string
   email: string
   teamId: string
+  locale: Locale
 }
 
 const MAX_REMINDER_DAYS = Math.max(...REMINDER_DAY_OPTIONS)
@@ -150,21 +154,30 @@ async function loadRecipients(
   teamIds: string[],
 ): Promise<Recipient[]> {
   const active = and(eq(membership.organizationId, organizationId), eq(membership.status, 'active'))
+  const [org] = await tx
+    .select({ defaultLocale: organization.defaultLocale })
+    .from(organization)
+    .where(eq(organization.id, organizationId))
+  const fields = { userId: user.id, name: user.name, email: user.email, locale: user.locale }
   const members = await tx
-    .select({ userId: user.id, name: user.name, email: user.email, teamId: teamMember.teamId })
+    .select({ ...fields, teamId: teamMember.teamId })
     .from(teamMember)
     .innerJoin(user, eq(user.id, teamMember.userId))
     .innerJoin(membership, and(eq(membership.userId, user.id), active))
     .where(inArray(teamMember.teamId, teamIds))
   const leads = await tx
-    .select({ userId: user.id, name: user.name, email: user.email, teamId: team.id })
+    .select({ ...fields, teamId: team.id })
     .from(team)
     .innerJoin(user, eq(user.id, team.leadAdvisorId))
     .innerJoin(membership, and(eq(membership.userId, user.id), active))
     .where(inArray(team.id, teamIds))
   const unique = new Map<string, Recipient>()
   for (const recipient of [...members, ...leads]) {
-    unique.set(`${recipient.teamId}:${recipient.userId}`, recipient)
+    unique.set(`${recipient.teamId}:${recipient.userId}`, {
+      ...recipient,
+      // Each mail in the language of its recipient (M7).
+      locale: resolveLocale(recipient.locale, org?.defaultLocale),
+    })
   }
   return [...unique.values()]
 }
@@ -224,6 +237,7 @@ export async function runDeadlineReminders(
           teamName: entries[0]!.teamName,
           entries: entries.map((entry) => entry.entry),
           link: `${options.appUrl}/schutzrechte/${teamId}`,
+          locale: recipient.locale,
         })
         try {
           await options.send(mail)

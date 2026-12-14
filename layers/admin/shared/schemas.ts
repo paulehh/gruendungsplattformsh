@@ -1,4 +1,6 @@
 import { z } from 'zod'
+import type { Locale } from '../../core/shared/locale'
+import { LOCALES } from '../../core/shared/locale'
 import type { Role } from '../../core/shared/policy'
 import { roleSchema } from '../../core/shared/schemas'
 import type { InvitationState } from './invitations'
@@ -23,6 +25,8 @@ export const invitationCreateSchema = z.object({
   role: roleSchema,
   /** Only for founders: the team they join when they accept. */
   teamId: z.uuid().nullable().default(null),
+  /** Language of the e-mail and the new account (M7); default: the organization's. */
+  locale: z.enum(LOCALES).optional(),
 })
 export type InvitationCreateInput = z.output<typeof invitationCreateSchema>
 
@@ -71,6 +75,8 @@ export interface InvitationDto {
   expiresAt: string
   createdAt: string
   invitedByName: string | null
+  /** Language of the invitation e-mail (M7). */
+  locale: Locale
 }
 
 export interface InvitationCreatedDto {

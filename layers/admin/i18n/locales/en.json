@@ -109,6 +109,8 @@
         "team": "Startup team",
         "teamHint": "Founders only see the data of their own team.",
         "noTeam": "Don't assign to a team yet",
+        "locale": "Language",
+        "localeHint": "The invitation and, later, the platform's e-mails reach the person in this language. They can change it themselves at any time.",
         "submit": "Send invitation"
       },
       "created": {
@@ -155,7 +157,7 @@
     },
     "branding": {
       "title": "Branding",
-      "lead": "Logo, primary colour and legal texts of your organisation. Changes take effect immediately for all users in your organisation.",
+      "lead": "Logo, default language, primary colour and legal texts of your organisation. Changes take effect immediately for all users in your organisation.",
       "color": {
         "heading": "Primary colour",
         "text": "The primary colour is used for buttons, links and highlights.",
@@ -191,6 +193,13 @@
           "tooLarge": "The file is too large (512 KB at most).",
           "invalidType": "Please choose a PNG, JPEG or WebP file."
         }
+      },
+      "language": {
+        "heading": "Default language",
+        "text": "Applies to everyone who hasn't chosen a language of their own and is the preset for new invitations. Everyone can change their language themselves. Contents such as team names, notes or the readiness model are not translated.",
+        "label": "Default language of the organisation",
+        "save": "Save default language",
+        "saved": "The default language has been saved."
       },
       "legal": {
         "heading": "Legal texts",
@@ -267,6 +276,9 @@
           "updated": "Branding changed",
           "logo_updated": "Logo changed",
           "logo_removed": "Logo removed"
+        },
+        "organization": {
+          "locale_changed": "Default language changed"
         },
         "module": {
           "enabled": "Module switched on",

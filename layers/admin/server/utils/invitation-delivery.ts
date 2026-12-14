@@ -20,6 +20,7 @@ export async function deliverInvitation(
         role: created.invitation.role,
         teamName: created.invitation.teamName,
         link: created.link,
+        locale: created.invitation.locale,
       }),
     )
     return Boolean(useEnv().SMTP_HOST)

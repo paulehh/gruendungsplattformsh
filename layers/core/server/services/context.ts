@@ -1,6 +1,6 @@
 import { and, asc, eq } from 'drizzle-orm'
 import type { Locale } from '../../shared/locale'
-import { isLocale } from '../../shared/locale'
+import { isLocale, resolveLocale } from '../../shared/locale'
 import type { ModuleDefinition } from '../../shared/modules'
 import { collectPermissions, resolveEnabledModules } from '../../shared/modules'
 import type { Actor, Policy, ResourceRef, Role, TeamScope } from '../../shared/policy'
@@ -127,7 +127,7 @@ export async function buildContext<A extends string = string>(
   return {
     user,
     organization: { ...loaded.org, defaultLocale },
-    locale: isLocale(ownLocale) ? ownLocale : defaultLocale,
+    locale: resolveLocale(ownLocale, defaultLocale),
     membershipId: active.id,
     actor,
     teams: loaded.teams,

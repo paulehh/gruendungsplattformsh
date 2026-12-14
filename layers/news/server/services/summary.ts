@@ -60,6 +60,8 @@ export async function summarizeNews(
     context,
     provider: options.provider,
     maxTokens: 300,
+    // The summary is kept for the whole advisory team: its default language (M7).
+    locale: ctx.organization.defaultLocale,
     requires: (allowed) => allowed.length > 0,
     build: (allowed) => ({
       messages: [

@@ -1,9 +1,10 @@
 import { eq } from 'drizzle-orm'
 import type { Tx } from '../../../core/server/db/client'
-import { organizationBranding } from '../../../core/server/db/schema'
+import { organization, organizationBranding } from '../../../core/server/db/schema'
 import type { RequestContext } from '../../../core/server/services/context'
 import { checkPrimaryColor, isHexColor } from '../../../core/shared/color'
 import { invalid } from '../../../core/shared/errors'
+import type { Locale } from '../../../core/shared/locale'
 import type { LogoMimeType } from '../../shared/images'
 import type { BrandingDto, BrandingUpdateInput } from '../../shared/schemas'
 import { recordAudit } from '../../../core/server/services/audit'
@@ -94,6 +95,32 @@ export async function updateBranding(
     meta: { changed },
   })
   return toDto(row)
+}
+
+/**
+ * Default language of the organization (M7): for members without an own
+ * choice and as the preset of new invitations. Contents are not translated.
+ */
+export async function updateDefaultLocale(
+  db: Tx,
+  ctx: RequestContext,
+  locale: Locale,
+): Promise<{ defaultLocale: Locale }> {
+  ctx.authorize('admin.branding.manage')
+  const organizationId = ctx.organization.id
+  await db
+    .update(organization)
+    .set({ defaultLocale: locale })
+    .where(eq(organization.id, organizationId))
+  await recordAudit(db, {
+    organizationId,
+    actorId: ctx.user.id,
+    action: 'admin.organization.locale_changed',
+    entityType: 'organization',
+    entityId: organizationId,
+    meta: { from: ctx.organization.defaultLocale, to: locale },
+  })
+  return { defaultLocale: locale }
 }
 
 /**

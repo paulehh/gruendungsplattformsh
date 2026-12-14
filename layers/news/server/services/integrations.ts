@@ -1,9 +1,14 @@
 import { and, eq, isNotNull, sql } from 'drizzle-orm'
 import type { CalendarSource } from '../../../crm/server/services/calendar-sources'
 import { fill } from '../../../core/shared/text'
-import messages from '../../i18n/locales/de.json'
+import { localized } from '../../../core/shared/locale'
+import de from '../../i18n/locales/de.json'
+import en from '../../i18n/locales/en.json'
 import { newsItem } from '../db/schema'
 import { listSharedDeadlines } from './shares'
+
+/** The iCal feed is read without the app: summaries in the language of its owner (M7). */
+const texts = localized({ de, en })
 
 /**
  * Deadlines of funding calls in the CRM calendar and the personal iCal feed.
@@ -33,7 +38,7 @@ export const newsCalendarSource: CalendarSource = {
         date: row.deadline!,
         title: row.title,
         labelKey: 'news.calendar.entry',
-        feedSummary: fill(messages.news.calendar.feedSummary, { title: row.title }),
+        feedSummary: fill(texts(ctx.locale).news.calendar.feedSummary, { title: row.title }),
         icon: 'newspaper',
         teamId: null,
         teamName: null,
@@ -49,7 +54,7 @@ export const newsCalendarSource: CalendarSource = {
       date: row.deadline,
       title: row.title,
       labelKey: 'news.calendar.entry',
-      feedSummary: fill(messages.news.calendar.feedSummaryTeam, {
+      feedSummary: fill(texts(ctx.locale).news.calendar.feedSummaryTeam, {
         title: row.title,
         team: row.teamName,
       }),

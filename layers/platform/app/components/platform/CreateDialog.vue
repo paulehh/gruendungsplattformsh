@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { Locale } from '#layers/core/shared/locale'
 import type { OrganizationCreatedDto } from '#layers/platform/shared/schemas'
 import { SLUG_PATTERN, slugify } from '#layers/platform/shared/schemas'
 
@@ -15,6 +16,9 @@ const slug = ref('')
 /** The slug follows the name until the operator edits it. */
 const slugTouched = ref(false)
 const adminEmail = ref('')
+const { options: languageOptions } = useLanguage()
+const localeOptions = languageOptions.map((option) => ({ value: option.code, label: option.name }))
+const defaultLocale = ref<Locale>('de')
 const submitted = ref(false)
 const busy = ref(false)
 const slugError = ref<string | null>(null)
@@ -25,6 +29,7 @@ watch(open, (isOpen) => {
   slug.value = ''
   slugTouched.value = false
   adminEmail.value = ''
+  defaultLocale.value = 'de'
   submitted.value = false
   slugError.value = null
 })
@@ -54,7 +59,12 @@ async function submit() {
   try {
     const result = await $fetch<OrganizationCreatedDto>('/api/platform/organizations', {
       method: 'POST',
-      body: { name: name.value, slug: slug.value, adminEmail: adminEmail.value },
+      body: {
+        name: name.value,
+        slug: slug.value,
+        adminEmail: adminEmail.value,
+        defaultLocale: defaultLocale.value,
+      },
     })
     toast.success(t('platform.createDialog.created', { name: result.organization.name }))
     open.value = false
@@ -97,6 +107,13 @@ async function submit() {
         :hint="t('platform.createDialog.adminEmailHint')"
         :error="errors.email"
         autocomplete="off"
+        required
+      />
+      <UiSelect
+        v-model="defaultLocale"
+        :label="t('platform.createDialog.locale')"
+        :hint="t('platform.createDialog.localeHint')"
+        :options="localeOptions"
         required
       />
     </form>

@@ -167,7 +167,12 @@ export async function createOrganization(
     try {
       ;[created] = await tx
         .insert(organization)
-        .values({ id: organizationId, slug: input.slug, name: input.name })
+        .values({
+          id: organizationId,
+          slug: input.slug,
+          name: input.name,
+          defaultLocale: input.defaultLocale,
+        })
         .returning()
     } catch (error) {
       if (isUniqueViolation(error)) throw conflict('organization_slug_taken')

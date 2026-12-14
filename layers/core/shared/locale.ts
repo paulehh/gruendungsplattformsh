@@ -22,6 +22,12 @@ export function isLocale(value: unknown): value is Locale {
   return typeof value === 'string' && (LOCALES as readonly string[]).includes(value)
 }
 
+/** A person's language: their own choice if valid, else the organization's default, else German. */
+export function resolveLocale(own: unknown, organizationDefault?: unknown): Locale {
+  if (isLocale(own)) return own
+  return isLocale(organizationDefault) ? organizationDefault : DEFAULT_LOCALE
+}
+
 /**
  * Picks the best supported language from an `Accept-Language` header or the
  * browser's `navigator.languages` (`en-US,en;q=0.9,de;q=0.8` → `en`).

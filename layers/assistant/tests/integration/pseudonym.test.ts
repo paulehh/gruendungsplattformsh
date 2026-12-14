@@ -117,6 +117,18 @@ describe('pseudonymization before external calls', () => {
     })
   })
 
+  it('asks for an answer in the language of the person (M7)', async () => {
+    const german = externalProvider()
+    await chat(app.db, advisor, env, question, { provider: german })
+    expect(german.requests[0]!.system).not.toContain('British English')
+    expect(german.requests[0]!.locale).toBe('de')
+
+    const english = externalProvider()
+    await chat(app.db, { ...advisor, locale: 'en' }, env, question, { provider: english })
+    expect(english.requests[0]!.system).toContain('Answer in British English')
+    expect(english.requests[0]!.locale).toBe('en')
+  })
+
   it('maps placeholders back while the answer streams', async () => {
     let streamed = ''
     const result = await chat(app.db, advisor, env, question, {

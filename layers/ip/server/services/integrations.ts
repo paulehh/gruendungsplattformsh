@@ -4,12 +4,16 @@ import type { DigestSource } from '../../../crm/server/services/digest'
 import type { DimensionHintSource } from '../../../readiness/server/services/dimension-hints'
 import { and, count, gte, max } from 'drizzle-orm'
 import { teamCondition } from '../../../core/server/services/teams'
+import { localized } from '../../../core/shared/locale'
 import { todayKey } from '../../../core/shared/time'
 import { ipRight } from '../db/schema'
-import messages from '../../i18n/locales/de.json'
+import de from '../../i18n/locales/de.json'
+import en from '../../i18n/locales/en.json'
 import { listDeadlinesInRange, listUpcomingDeadlines } from './deadlines'
 import { fill } from './reminder-mail'
 import { listTeamRights, teamStatusSummary } from './rights'
+
+const texts = localized({ de, en })
 
 /**
  * Where industrial property rights show up outside their own pages – each
@@ -30,7 +34,8 @@ export const ipCalendarSource: CalendarSource = {
       date: deadline.dueDate,
       title: deadline.title,
       labelKey: 'ip.calendar.entry',
-      feedSummary: fill(messages.ip.calendar.feedSummary, {
+      // The iCal feed is read without the app: in the language of its owner (M7).
+      feedSummary: fill(texts(ctx.locale).ip.calendar.feedSummary, {
         title: deadline.title,
         team: deadline.teamName,
       }),
@@ -75,8 +80,9 @@ export const ipDimensionHintSource: DimensionHintSource = {
   },
 }
 
-const kinds = messages.ip.kinds
-const statuses = messages.ip.statuses
+// The assistant's context stays German like its prompts; it answers in the person's language.
+const kinds = de.ip.kinds
+const statuses = de.ip.statuses
 
 /**
  * AI assistant: rights and deadlines as data class `ip_confidential` – only

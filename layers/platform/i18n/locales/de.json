@@ -42,6 +42,8 @@
       "slugHint": "Kleinbuchstaben, Ziffern und Bindestriche. Lässt sich später nicht ändern.",
       "adminEmail": "E-Mail-Adresse der ersten Administrator:in",
       "adminEmailHint": "Die Person erhält eine Einladung, die sieben Tage gilt.",
+      "locale": "Standardsprache",
+      "localeHint": "Sprache der Einladung und aller, die keine eigene Sprache wählen. Die Organisation kann sie später ändern.",
       "submit": "Anlegen",
       "created": "Die Organisation „{name}“ ist angelegt.",
       "errors": {

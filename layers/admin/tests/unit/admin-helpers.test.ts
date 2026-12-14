@@ -161,6 +161,7 @@ describe('invitation mail', () => {
     role: 'founder',
     teamName: 'SolarSense',
     link: 'http://localhost:3400/einladung/abc',
+    locale: 'de',
   })
 
   it('contains link, organization, role and validity in German plain text', () => {
@@ -169,5 +170,21 @@ describe('invitation mail', () => {
     expect(mail.text).toContain('http://localhost:3400/einladung/abc')
     expect(mail.text).toContain('Gründer:in im Team „SolarSense“')
     expect(mail.text).toContain('7 Tage')
+  })
+
+  it('is written in the language of the invitation (M7)', () => {
+    const english = buildInvitationMail({
+      to: 'new@example.org',
+      organizationName: 'Gründungszentrum Nordstadt',
+      inviterName: 'Katrin Albers',
+      role: 'founder',
+      teamName: 'SolarSense',
+      link: 'http://localhost:3400/einladung/abc',
+      locale: 'en',
+    })
+    expect(english.subject).toContain('Gründungszentrum Nordstadt')
+    expect(english.text).toContain('Founder')
+    expect(english.text).toContain('7 days')
+    expect(english.text).not.toMatch(/Gründer:in|Tage|\{\w+\}/)
   })
 })
