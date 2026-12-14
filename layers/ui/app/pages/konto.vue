@@ -15,6 +15,7 @@ const { data: account, refresh: refreshAccount } = await useFetch<AccountDto>('/
     <UiPageHeader :title="$t('ui.account.title')" :lead="$t('ui.account.lead')" />
     <template v-if="account">
       <AccountProfileCard :account="account" @saved="account = $event" />
+      <AccountLanguageCard />
       <UiCard
         :title="$t('ui.account.organizations.title')"
         :subline="

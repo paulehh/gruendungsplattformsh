@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { LOCALES } from './locale'
 import { ROLES } from './policy'
 
 /** Zod schemas shared by client forms and server handlers. */
@@ -52,6 +53,9 @@ export const passwordSchema = z.string().min(MIN_PASSWORD_LENGTH).max(MAX_PASSWO
 /** Own account (`/konto`): the display name is the only field a person edits there. */
 export const accountUpdateSchema = z.object({ name: z.string().trim().min(1).max(120) })
 export type AccountUpdateInput = z.output<typeof accountUpdateSchema>
+
+/** Language of the own account (M7). */
+export const accountLocaleSchema = z.object({ locale: z.enum(LOCALES) })
 
 export interface AccountDto {
   name: string

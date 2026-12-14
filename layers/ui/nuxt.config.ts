@@ -10,6 +10,9 @@ export default defineNuxtConfig({
     resolve('./app/assets/css/app.css'),
   ],
   i18n: {
-    locales: [{ code: 'de', file: 'de.json' }],
+    locales: [
+      { code: 'de', file: 'de.json' },
+      { code: 'en', file: 'en.json' },
+    ],
   },
 })

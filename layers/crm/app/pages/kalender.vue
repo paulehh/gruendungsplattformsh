@@ -30,22 +30,29 @@ const month = computed<string>({
   },
 })
 
-const monthFormat = new Intl.DateTimeFormat('de-DE', {
-  month: 'long',
-  year: 'numeric',
-  timeZone: 'UTC',
-})
-const dayFormat = new Intl.DateTimeFormat('de-DE', { dateStyle: 'full', timeZone: 'UTC' })
-const asDate = (day: string) => new Date(`${day}T00:00:00Z`)
-const monthLabel = computed(() => monthFormat.format(asDate(`${month.value}-01`)))
-// 1 January 2024 was a Monday.
-const weekdays = Array.from({ length: 7 }, (_, index) => {
-  const date = new Date(Date.UTC(2024, 0, 1 + index))
+// Month and weekday names in the language of the interface (M7).
+const formats = computed(() => {
+  const tag = format.tag()
   return {
-    long: new Intl.DateTimeFormat('de-DE', { weekday: 'long', timeZone: 'UTC' }).format(date),
-    short: new Intl.DateTimeFormat('de-DE', { weekday: 'short', timeZone: 'UTC' }).format(date),
+    month: new Intl.DateTimeFormat(tag, { month: 'long', year: 'numeric', timeZone: 'UTC' }),
+    day: new Intl.DateTimeFormat(tag, { dateStyle: 'full', timeZone: 'UTC' }),
+    weekdayLong: new Intl.DateTimeFormat(tag, { weekday: 'long', timeZone: 'UTC' }),
+    weekdayShort: new Intl.DateTimeFormat(tag, { weekday: 'short', timeZone: 'UTC' }),
   }
 })
+const dayFormat = { format: (date: Date) => formats.value.day.format(date) }
+const asDate = (day: string) => new Date(`${day}T00:00:00Z`)
+const monthLabel = computed(() => formats.value.month.format(asDate(`${month.value}-01`)))
+// 1 January 2024 was a Monday.
+const weekdays = computed(() =>
+  Array.from({ length: 7 }, (_, index) => {
+    const date = new Date(Date.UTC(2024, 0, 1 + index))
+    return {
+      long: formats.value.weekdayLong.format(date),
+      short: formats.value.weekdayShort.format(date),
+    }
+  }),
+)
 
 const weeks = computed(() => monthGrid(month.value))
 const { data: appointments, refresh } = await useFetch<AppointmentDto[]>('/api/crm/appointments', {

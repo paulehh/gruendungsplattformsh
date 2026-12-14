@@ -7,6 +7,9 @@ export default defineNuxtConfig({
   // Realtime canvas (server/api/canvas/boards/[id]/live.ts).
   nitro: { experimental: { websocket: true } },
   i18n: {
-    locales: [{ code: 'de', file: 'de.json' }],
+    locales: [
+      { code: 'de', file: 'de.json' },
+      { code: 'en', file: 'en.json' },
+    ],
   },
 })

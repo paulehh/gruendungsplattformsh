@@ -85,6 +85,7 @@ import corporateFare from '@material-symbols/svg-400/outlined/corporate_fare.svg
 import key from '@material-symbols/svg-400/outlined/key.svg?raw'
 import verifiedUser from '@material-symbols/svg-400/outlined/verified_user.svg?raw'
 import adminPanelSettings from '@material-symbols/svg-400/outlined/admin_panel_settings.svg?raw'
+import translate from '@material-symbols/svg-400/outlined/translate.svg?raw'
 
 export const icons = {
   home: home,
@@ -170,6 +171,7 @@ export const icons = {
   key: key,
   'verified-user': verifiedUser,
   'admin-panel-settings': adminPanelSettings,
+  translate: translate,
 } as const
 
 export type IconName = keyof typeof icons

@@ -1,10 +1,12 @@
-import { and, eq, sql } from 'drizzle-orm'
+import { and, asc, eq, sql } from 'drizzle-orm'
+import type { Locale } from '../../shared/locale'
+import { DEFAULT_LOCALE, isLocale } from '../../shared/locale'
 import type { Role } from '../../shared/policy'
 import type { AccountDto, AccountUpdateInput } from '../../shared/schemas'
 import type { OrganizationChoice } from '../../shared/session'
 import type { Database, Queryable, Tx } from '../db/client'
-import { withUser } from '../db/client'
-import { account, user } from '../db/schema'
+import { withTenant, withUser } from '../db/client'
+import { account, membership, organization, user } from '../db/schema'
 import type { RequestContext } from './context'
 
 /**
@@ -42,6 +44,44 @@ export async function updateAccount(
   ctx.authorize('core.account.manage')
   await db.update(user).set({ name: input.name }).where(eq(user.id, ctx.user.id))
   return getAccount(db, ctx)
+}
+
+/**
+ * Sets the language of the signed-in person's own account (M7) – interface,
+ * e-mails, assistant. Only ever called with the id from the session; also
+ * for platform operators without a membership.
+ */
+export async function saveOwnLocale(db: Queryable, userId: string, locale: Locale): Promise<void> {
+  await db.update(user).set({ locale }).where(eq(user.id, userId))
+}
+
+/**
+ * Language of a person outside a request (e-mails without an organization,
+ * e.g. the password reset): their own choice, else the default of the
+ * organization they joined first, else German.
+ */
+export async function localeOfUser(db: Database, userId: string): Promise<Locale> {
+  const found = await withUser(db, userId, async (tx) => ({
+    own: (await tx.select({ locale: user.locale }).from(user).where(eq(user.id, userId)))[0]
+      ?.locale,
+    first: (
+      await tx
+        .select({ organizationId: membership.organizationId })
+        .from(membership)
+        .where(and(eq(membership.userId, userId), eq(membership.status, 'active')))
+        .orderBy(asc(membership.createdAt))
+        .limit(1)
+    )[0]?.organizationId,
+  }))
+  if (isLocale(found.own)) return found.own
+  if (!found.first) return DEFAULT_LOCALE
+  const [org] = await withTenant(db, { organizationId: found.first, userId }, (tx) =>
+    tx
+      .select({ locale: organization.defaultLocale })
+      .from(organization)
+      .where(eq(organization.id, found.first!)),
+  )
+  return isLocale(org?.locale) ? org.locale : DEFAULT_LOCALE
 }
 
 /**

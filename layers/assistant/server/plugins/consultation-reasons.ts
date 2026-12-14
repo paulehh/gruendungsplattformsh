@@ -1,7 +1,11 @@
 import { registerConsultationReasons } from '#layers/crm/server/services/consultation-reasons'
-import messages from '../../i18n/locales/de.json'
+import de from '../../i18n/locales/de.json'
+import en from '../../i18n/locales/en.json'
 
 /** Names of the reasons the assistant gives its consultation requests (exports). */
 export default defineNitroPlugin(() =>
-  registerConsultationReasons(messages.crm.consultations.reasons),
+  registerConsultationReasons({
+    de: de.crm.consultations.reasons,
+    en: en.crm.consultations.reasons,
+  }),
 )

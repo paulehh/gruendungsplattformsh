@@ -10,6 +10,7 @@
       <NuxtLink to="/datenschutz" class="kern-link kern-link--no-visited-state">{{
         $t('ui.legal.privacy')
       }}</NuxtLink>
+      <ShellLanguageSwitcher />
     </footer>
     <UiToaster />
   </div>

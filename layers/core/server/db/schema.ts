@@ -1,6 +1,8 @@
 import { sql } from 'drizzle-orm'
+import type { AnyPgColumn } from 'drizzle-orm/pg-core'
 import {
   boolean,
+  check,
   date,
   index,
   integer,
@@ -21,23 +23,40 @@ import {
   timestamptz,
   updatedAt,
 } from './helpers'
+import { LOCALES } from '../../shared/locale'
+
+/** Only languages the interface knows (M7); `null` where the column is optional. */
+const localeCheck = (name: string, column: AnyPgColumn) =>
+  check(
+    name,
+    sql`${column} in (${sql.join(
+      LOCALES.map((locale) => sql.raw(`'${locale}'`)),
+      sql`, `,
+    )})`,
+  )
 
 // ---------------------------------------------------------------------------
 // Identity (Better Auth). Global tables without organization_id: a person can
 // be a member of several organizations. Field names follow Better Auth.
 // ---------------------------------------------------------------------------
 
-export const user = pgTable('user', {
-  id: id(),
-  name: text('name').notNull(),
-  email: text('email').notNull().unique(),
-  emailVerified: boolean('email_verified').notNull().default(false),
-  image: text('image'),
-  /** Two-factor sign-in (TOTP) is switched on (I5, Better Auth plugin). */
-  twoFactorEnabled: boolean('two_factor_enabled').notNull().default(false),
-  createdAt: createdAt(),
-  updatedAt: updatedAt(),
-})
+export const user = pgTable(
+  'user',
+  {
+    id: id(),
+    name: text('name').notNull(),
+    email: text('email').notNull().unique(),
+    emailVerified: boolean('email_verified').notNull().default(false),
+    image: text('image'),
+    /** Two-factor sign-in (TOTP) is switched on (I5, Better Auth plugin). */
+    twoFactorEnabled: boolean('two_factor_enabled').notNull().default(false),
+    /** Chosen language of the interface and e-mails (M7); `null` = the organization's default. */
+    locale: text('locale'),
+    createdAt: createdAt(),
+    updatedAt: updatedAt(),
+  },
+  (t) => [localeCheck('user_locale_check', t.locale)],
+)
 
 export const session = pgTable(
   'session',
@@ -149,10 +168,13 @@ export const organization = pgTable(
     id: id(),
     slug: text('slug').notNull().unique(),
     name: text('name').notNull(),
+    /** Language for members without an own choice and for invitations (M7). */
+    defaultLocale: text('default_locale').notNull().default('de'),
     createdAt: createdAt(),
     updatedAt: updatedAt(),
   },
   (t) => [
+    localeCheck('organization_default_locale_check', t.defaultLocale),
     pgPolicy('organization_tenant_isolation', {
       as: 'permissive',
       for: 'all',
@@ -247,10 +269,13 @@ export const invitation = pgTable(
     acceptedAt: timestamptz('accepted_at'),
     revokedAt: timestamptz('revoked_at'),
     invitedBy: uuid('invited_by').references(() => user.id, { onDelete: 'set null' }),
+    /** Language of the invitation e-mail and of the new account (M7). */
+    locale: text('locale').notNull().default('de'),
     createdAt: createdAt(),
   },
   (t) => [
     index('invitation_org_idx').on(t.organizationId),
+    localeCheck('invitation_locale_check', t.locale),
     tenantIsolation('invitation', t.organizationId),
     // Accepting an invitation happens before sign-in: whoever presents the
     // token may read exactly that one invitation (see withInvitationToken).

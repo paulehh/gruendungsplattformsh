@@ -34,6 +34,7 @@ const logoUrl = computed(() =>
       </span>
     </NuxtLink>
     <span class="gp-header__spacer" />
+    <ShellLanguageSwitcher />
     <div v-if="session" class="gp-header__user">
       <UiButton
         v-if="session.platformOperator"

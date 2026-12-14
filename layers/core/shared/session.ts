@@ -1,3 +1,4 @@
+import type { Locale } from './locale'
 import type { Role } from './policy'
 
 /** An organization the signed-in person can switch to. */
@@ -10,7 +11,9 @@ export interface OrganizationChoice {
 /** What the client knows about the signed-in user (GET /api/me). */
 export interface SessionData {
   user: { id: string; name: string; email: string }
-  organization: { id: string; slug: string; name: string }
+  organization: { id: string; slug: string; name: string; defaultLocale: Locale }
+  /** Language of the interface: the person's choice, else the organization's default (M7). */
+  locale: Locale
   role: Role
   teams: Array<{ id: string; name: string }>
   /** Every organization with an active membership – more than one offers switching (I7). */

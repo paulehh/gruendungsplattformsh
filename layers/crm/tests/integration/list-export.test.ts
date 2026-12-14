@@ -73,7 +73,7 @@ let suedAdvisor: RequestContext
 
 beforeAll(async () => {
   // As the assistant's Nitro plugin does at runtime.
-  registerConsultationReasons(assistantMessages.crm.consultations.reasons)
+  registerConsultationReasons({ de: assistantMessages.crm.consultations.reasons })
   nord = await loadFixture('nordstadt')
   sued = await loadFixture('suedhafen')
   advisor = await contextFor(nord, 'beratung')

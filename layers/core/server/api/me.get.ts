@@ -28,6 +28,7 @@ export default defineEventHandler(async (event): Promise<SessionData | null> => 
   return {
     user: ctx.user,
     organization: ctx.organization,
+    locale: ctx.locale,
     role: ctx.actor.role,
     teams: ctx.teams,
     organizations,

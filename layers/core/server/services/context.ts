@@ -1,4 +1,6 @@
 import { and, asc, eq } from 'drizzle-orm'
+import type { Locale } from '../../shared/locale'
+import { isLocale } from '../../shared/locale'
 import type { ModuleDefinition } from '../../shared/modules'
 import { collectPermissions, resolveEnabledModules } from '../../shared/modules'
 import type { Actor, Policy, ResourceRef, Role, TeamScope } from '../../shared/policy'
@@ -21,7 +23,13 @@ import {
  */
 export interface RequestContext<A extends string = string> {
   user: { id: string; name: string; email: string }
-  organization: { id: string; slug: string; name: string }
+  organization: { id: string; slug: string; name: string; defaultLocale: Locale }
+  /**
+   * Language of this person (M7): their own choice, otherwise the
+   * organization's default. Texts outside the browser (e-mails, calendar,
+   * exports) and the assistant's answers use it.
+   */
+  locale: Locale
   membershipId: string
   actor: Actor
   teams: Array<{ id: string; name: string }>
@@ -59,8 +67,8 @@ export async function buildContext<A extends string = string>(
   preferredOrganizationId?: string | null,
 ): Promise<RequestContext<A> | ContextFailure> {
   // Step 1: only the user is known. RLS lets a user read their own memberships.
-  const memberships = await withUser(db, user.id, (tx) =>
-    tx
+  const { memberships, ownLocale } = await withUser(db, user.id, async (tx) => ({
+    memberships: await tx
       .select({
         id: membership.id,
         organizationId: membership.organizationId,
@@ -69,7 +77,10 @@ export async function buildContext<A extends string = string>(
       .from(membership)
       .where(and(eq(membership.userId, user.id), eq(membership.status, 'active')))
       .orderBy(asc(membership.createdAt)),
-  )
+    ownLocale: (
+      await tx.select({ locale: userTable.locale }).from(userTable).where(eq(userTable.id, user.id))
+    )[0]?.locale,
+  }))
   const active =
     memberships.find((m) => m.organizationId === preferredOrganizationId) ?? memberships[0]
   if (!active) return 'no_membership'
@@ -78,7 +89,12 @@ export async function buildContext<A extends string = string>(
   const scope: TenantScope = { organizationId: active.organizationId, userId: user.id }
   const loaded = await withTenant(db, scope, async (tx) => {
     const [org] = await tx
-      .select({ id: organization.id, slug: organization.slug, name: organization.name })
+      .select({
+        id: organization.id,
+        slug: organization.slug,
+        name: organization.name,
+        defaultLocale: organization.defaultLocale,
+      })
       .from(organization)
       .where(eq(organization.id, active.organizationId))
     const teams = await tx
@@ -106,9 +122,12 @@ export async function buildContext<A extends string = string>(
   const policy = policyFor(modules) as Policy<A>
   const enabledModules = resolveEnabledModules(modules, loaded.flags)
 
+  const defaultLocale = isLocale(loaded.org.defaultLocale) ? loaded.org.defaultLocale : 'de'
+
   return {
     user,
-    organization: loaded.org,
+    organization: { ...loaded.org, defaultLocale },
+    locale: isLocale(ownLocale) ? ownLocale : defaultLocale,
     membershipId: active.id,
     actor,
     teams: loaded.teams,

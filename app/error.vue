@@ -4,6 +4,7 @@ import type { NuxtError } from '#app'
 const props = defineProps<{ error: NuxtError }>()
 const { t } = useI18n()
 useTheme()
+useHead({ htmlAttrs: { lang: useLanguage().tag } })
 
 const kind = computed(() =>
   props.error.statusCode === 403

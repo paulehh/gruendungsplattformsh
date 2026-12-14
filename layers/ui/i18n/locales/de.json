@@ -141,6 +141,13 @@
           "current": "Bitte gib dein aktuelles Passwort ein."
         }
       },
+      "language": {
+        "title": "Sprache",
+        "lead": "Gilt für die Oberfläche, E-Mails an dich und die Antworten des KI-Assistenten. Was deine Organisation eingibt, bleibt in der Sprache, in der es geschrieben wurde.",
+        "label": "Sprache der Plattform",
+        "save": "Sprache speichern",
+        "saved": "Die Sprache ist gespeichert."
+      },
       "organizations": {
         "title": "Organisationen",
         "lead": "Du gehörst mehreren Organisationen an. Daten, Rechte und Erscheinungsbild gelten je Organisation.",

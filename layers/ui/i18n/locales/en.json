@@ -141,6 +141,13 @@
           "current": "Please enter your current password."
         }
       },
+      "language": {
+        "title": "Language",
+        "lead": "Applies to the interface, e-mails to you and the answers of the AI assistant. Whatever your organisation enters stays in the language it was written in.",
+        "label": "Language of the platform",
+        "save": "Save language",
+        "saved": "Your language has been saved."
+      },
       "organizations": {
         "title": "Organisations",
         "lead": "You belong to several organisations. Data, permissions and branding apply per organisation.",

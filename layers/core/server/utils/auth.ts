@@ -4,6 +4,7 @@ import { twoFactor } from 'better-auth/plugins/two-factor'
 import { account, session, twoFactor as twoFactorTable, user, verification } from '../db/schema'
 import { MAX_PASSWORD_LENGTH, MIN_PASSWORD_LENGTH } from '../../shared/schemas'
 import { useEnv } from '../env'
+import { localeOfUser } from '../services/account'
 import { buildPasswordResetMail, PASSWORD_RESET_VALID_SECONDS } from '../services/auth-mail'
 
 function createAuth() {
@@ -49,7 +50,17 @@ function createAuth() {
       sendResetPassword: async ({ user: recipient, url }) => {
         // Not awaited: the answer must not take longer for existing addresses
         // than for unknown ones (no account enumeration via timing).
-        sendMail(buildPasswordResetMail({ to: recipient.email, name: recipient.name, link: url }))
+        localeOfUser(useDb(), recipient.id)
+          .then((locale) =>
+            sendMail(
+              buildPasswordResetMail({
+                to: recipient.email,
+                name: recipient.name,
+                link: url,
+                locale,
+              }),
+            ),
+          )
           .then(() => logger.info('auth.password_reset_requested', { userId: recipient.id }))
           .catch((error: unknown) =>
             logger.error('auth.password_reset_mail_failed', {

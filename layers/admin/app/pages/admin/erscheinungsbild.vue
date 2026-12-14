@@ -40,9 +40,9 @@ const pickerValue = computed({
     form.primaryColor = value
   },
 })
+const format = useFormat()
 const pickerId = useId()
-const ratio = (value: number) =>
-  value.toLocaleString('de-DE', { minimumFractionDigits: 1, maximumFractionDigits: 1 })
+const ratio = (value: number) => format.decimal(value)
 
 // --- save -------------------------------------------------------------------
 const saving = ref(false)

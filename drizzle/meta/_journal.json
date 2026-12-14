@@ -134,6 +134,13 @@
       "when": 1797280459128,
       "tag": "0018_platform_state",
       "breakpoints": true
+    },
+    {
+      "idx": 19,
+      "version": "7",
+      "when": 1797283449703,
+      "tag": "0019_locale",
+      "breakpoints": true
     }
   ]
 }

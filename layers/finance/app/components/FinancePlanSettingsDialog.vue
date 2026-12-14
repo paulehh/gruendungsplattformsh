@@ -35,10 +35,12 @@ watch(open, (isOpen) => {
   formError.value = null
 })
 
-const monthNames = new Intl.DateTimeFormat('de-DE', { month: 'long', timeZone: 'UTC' })
-const monthOptions = Array.from({ length: 12 }, (_, index) => {
-  const value = String(index + 1).padStart(2, '0')
-  return { value, label: monthNames.format(new Date(`2000-${value}-01T00:00:00Z`)) }
+const monthOptions = computed(() => {
+  const monthNames = new Intl.DateTimeFormat(format.tag(), { month: 'long', timeZone: 'UTC' })
+  return Array.from({ length: 12 }, (_, index) => {
+    const value = String(index + 1).padStart(2, '0')
+    return { value, label: monthNames.format(new Date(`2000-${value}-01T00:00:00Z`)) }
+  })
 })
 const yearOptions = computed(() => {
   const years = new Set<number>()

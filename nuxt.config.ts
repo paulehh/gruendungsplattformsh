@@ -21,7 +21,11 @@ export default defineNuxtConfig({
     defaultLocale: 'de',
     strategy: 'no_prefix',
     detectBrowserLanguage: false,
-    locales: [{ code: 'de', language: 'de-DE', name: 'Deutsch', file: 'de.json' }],
+    // Language per person (M7): plugins/locale.ts in the core layer decides.
+    locales: [
+      { code: 'de', language: 'de-DE', name: 'Deutsch', file: 'de.json' },
+      { code: 'en', language: 'en-GB', name: 'English', file: 'en.json' },
+    ],
   },
   eslint: { config: { stylistic: false } },
 })

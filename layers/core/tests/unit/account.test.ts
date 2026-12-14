@@ -9,6 +9,7 @@ describe('password reset mail', () => {
       to: 'lena@example.org',
       name: 'Lena Hoffmann',
       link: 'https://gruendung.example/api/auth/reset-password/abc?callbackURL=%2Fpasswort-neu',
+      locale: 'de',
     })
     expect(mail.to).toBe('lena@example.org')
     expect(mail.subject).toBe('Neues Passwort für die Gründungsplattform')
@@ -17,6 +18,18 @@ describe('password reset mail', () => {
       'https://gruendung.example/api/auth/reset-password/abc?callbackURL=%2Fpasswort-neu',
     )
     expect(mail.text).toContain('eine Stunde gültig')
+    expect(mail.text).not.toMatch(/\{\w+\}/)
+  })
+
+  it('is written in the language of the recipient (M7)', () => {
+    const mail = buildPasswordResetMail({
+      to: 'lena@example.org',
+      name: 'Lena Hoffmann',
+      link: 'https://gruendung.example/reset',
+      locale: 'en',
+    })
+    expect(mail.text).toContain('Hello Lena Hoffmann,')
+    expect(mail.text).not.toContain('Hallo')
     expect(mail.text).not.toMatch(/\{\w+\}/)
   })
 })
