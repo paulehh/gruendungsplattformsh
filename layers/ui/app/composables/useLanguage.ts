@@ -9,13 +9,22 @@ import { LOCALE_NAMES, LOCALE_TAGS, LOCALES } from '#layers/core/shared/locale'
 export function useLanguage() {
   const i18n = useI18n()
   const { session } = useSession()
+  // Source of truth of the plugin `gp:locale` (core) – set before switching.
+  const desired = useState<Locale>('gp:locale')
 
   const locale = computed(() => i18n.locale.value as Locale)
 
+  /** Shows the interface in a language without saving a choice (e.g. after the session changed). */
+  async function apply(next: Locale) {
+    desired.value = next
+    if (i18n.locale.value !== next) await i18n.setLocale(next)
+  }
+
+  /** The person's own choice: saved in the account (signed in) and the cookie. */
   async function change(next: Locale) {
     await $fetch('/api/account/locale', { method: 'PUT', body: { locale: next } })
     if (session.value) session.value = { ...session.value, locale: next }
-    await i18n.setLocale(next)
+    await apply(next)
   }
 
   return {
@@ -24,5 +33,6 @@ export function useLanguage() {
     tag: computed(() => LOCALE_TAGS[locale.value] ?? LOCALE_TAGS.de),
     options: LOCALES.map((code) => ({ code, name: LOCALE_NAMES[code], tag: LOCALE_TAGS[code] })),
     change,
+    apply,
   }
 }

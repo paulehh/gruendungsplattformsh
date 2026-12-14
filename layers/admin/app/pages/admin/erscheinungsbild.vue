@@ -77,7 +77,7 @@ async function save() {
 }
 
 // --- default language (M7) --------------------------------------------------
-const { options: languageOptions } = useLanguage()
+const { options: languageOptions, apply: applyLanguage } = useLanguage()
 const localeOptions = languageOptions.map((option) => ({ value: option.code, label: option.name }))
 const defaultLocale = ref<Locale>(session.value?.organization.defaultLocale ?? 'de')
 const savingLocale = ref(false)
@@ -90,7 +90,8 @@ async function saveLocale() {
       body: { locale: defaultLocale.value },
     })
     // Members without an own choice – possibly the admin – switch with the session.
-    await refreshSession()
+    const updated = await refreshSession()
+    if (updated) await applyLanguage(updated.locale)
     toast.success(t('admin.branding.language.saved'))
   } catch (error) {
     toast.error(apiError(error))
