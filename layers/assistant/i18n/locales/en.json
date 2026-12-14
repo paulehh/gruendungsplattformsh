@@ -1,0 +1,349 @@
+{
+  "assistant": {
+    "module": {
+      "name": "AI assistant",
+      "description": "Assistant based on the knowledge base – with data class approval, opt-in per team, audit log and handover to the advisory team"
+    },
+    "nav": {
+      "chat": "AI assistant",
+      "settings": "AI settings"
+    },
+    "chat": {
+      "title": "AI assistant",
+      "lead": "Ask about knowledge from the knowledge base. The assistant cites its sources and hands over to the advisory team when it reaches its limits.",
+      "usedClasses": "It may use the following for its answers:",
+      "externalHint": "Don't enter confidential information here – your messages are sent to the external service.",
+      "conversations": "Previous conversations",
+      "noConversations": "No conversations yet.",
+      "new": "New conversation",
+      "current": "Current conversation",
+      "team": "Relating to a startup team",
+      "teamHint": "The assistant then takes the team's status into account, as far as the team has shared this data.",
+      "noTeam": "No team – knowledge base only",
+      "log": "Conversation history",
+      "author": {
+        "user": "You",
+        "assistant": "Assistant"
+      },
+      "sources": "Sources",
+      "blocked": "Not used (data sharing or your organisation's settings):",
+      "input": "Your question",
+      "inputHint": "For example about customer interviews, funding programmes, IP rights or the next step for your project.",
+      "send": "Send",
+      "cancel": "Cancel answer",
+      "cancelled": "Answer cancelled.",
+      "refused": "The assistant didn't answer this question. Please rephrase it or contact your advisory team.",
+      "empty": {
+        "title": "How can I help?",
+        "text": "Ask a question or choose an example. Answers are based on your organisation's knowledge base."
+      },
+      "examples": {
+        "one": "How do I prepare customer interviews?",
+        "two": "Which forms of financing are available to us?",
+        "three": "What are we missing for the next level in IP rights?"
+      },
+      "embeddingExternal": "For searching the knowledge base, your question also goes to: {provider}.",
+      "pseudonymized": "Names and contact details from your organisation are replaced with placeholders beforehand.",
+      "newTab": "(opens in a new tab)",
+      "phase": {
+        "searching": "Searching for suitable sources …",
+        "thinking": "Thinking …",
+        "writing": "Writing …"
+      }
+    },
+    "share": {
+      "button": "Share",
+      "title": "Share conversation",
+      "lead": "Anyone who may read the conversation sees all questions and answers – including those added later. Only you can continue writing. You can withdraw the sharing at any time.",
+      "legend": "Share with",
+      "team": {
+        "label": "My team “{team}”",
+        "labelAdvisory": "The team “{team}”",
+        "hint": "All members of the team can read the conversation.",
+        "noTeam": "Not possible: the conversation isn't related to a startup team.",
+        "notShareable": "Not possible: an answer uses information the team isn't allowed to see – for example internal advisory notes."
+      },
+      "advisory": {
+        "label": "The advisory team",
+        "hint": "All advisors and admins in your organisation can read the conversation.",
+        "hintAdvisory": "All colleagues on your organisation's advisory team can read the conversation.",
+        "notShareable": "Not possible: an answer uses information the advisory team isn't allowed to see."
+      },
+      "limits": "While the conversation is shared, the assistant only uses information for new answers that all recipients are allowed to see.",
+      "saved": "The sharing is saved.",
+      "revoked": "The conversation is no longer shared.",
+      "shared": "shared",
+      "sharedWithMe": "Shared with you",
+      "noneSharedWithMe": "None yet. If someone shares a conversation with you or your team, it will appear here.",
+      "from": "from {name}",
+      "fromWithTeam": "from {name} · {team}",
+      "readOnly": {
+        "title": "Shared by {name}",
+        "text": "You can only read this conversation. {name} asks the questions; you'll see new answers when you open it again."
+      },
+      "status": {
+        "private": "Only visible to you.",
+        "sharedWith": "Shared with: {audiences}.",
+        "team": "Team “{team}”",
+        "advisory": "Advisory team",
+        "limited": "Here the assistant only uses information that everyone you share the conversation with is allowed to see."
+      },
+      "limitedAnswer": "The assistant left out some information because the conversation is shared."
+    },
+    "provider": {
+      "name": {
+        "mock": "Demo model (no AI)",
+        "local": "Own model (run locally)",
+        "mistral": "Mistral API",
+        "anthropic": "Claude API"
+      },
+      "internal": "runs in your own infrastructure",
+      "external": "external service",
+      "notice": {
+        "internal": "Answers come from: {provider}. No data leaves your organisation's infrastructure.",
+        "external": "Answers come from an external service: {provider}.",
+        "externalSearch": "Answers come from: {provider}. For searching the knowledge base, your question goes to an external service."
+      }
+    },
+    "dataClass": {
+      "knowledge": {
+        "name": "Knowledge base",
+        "hint": "Articles, templates and checklists of your organisation"
+      },
+      "team_internal": {
+        "name": "Team internals",
+        "hint": "Readiness assessments, rationales, a team's tasks"
+      },
+      "personal": {
+        "name": "Personal data",
+        "hint": "Names, contact details, meeting notes"
+      },
+      "financial": {
+        "name": "Financial data",
+        "hint": "Pricing models, financial planning, funding status"
+      },
+      "ip_confidential": {
+        "name": "IP rights and confidential material",
+        "hint": "Inventions, applications, contract contents"
+      }
+    },
+    "escalation": {
+      "title": "Handed over to your advisory team",
+      "created": "I've created a consultation request with a summary of your question. Your advisory team will get back to you.",
+      "alreadyInformed": "Your advisory team has already been informed about this.",
+      "reason": {
+        "explicit_request": "You'd like to speak to an advisor.",
+        "legal_tax": "I reach my limits with detailed legal and tax questions – these need a personal conversation.",
+        "ip_strategy": "Questions about IP strategy depend heavily on the individual case and belong in a personal conversation.",
+        "funding_decision": "You shouldn't make financing decisions based on an AI answer.",
+        "distress": "That sounds like a stressful situation. A personal conversation is the better setting for that.",
+        "dissatisfaction": "My answers don't seem to be helping you.",
+        "no_sources": "I can't find any suitable sources in the knowledge base for your questions."
+      }
+    },
+    "briefing": {
+      "tab": "AI briefing",
+      "lead": "The briefing summarises the team's status and suggests topics for the next conversation. External models only receive data the team has shared with the assistant. The briefing is not saved.",
+      "released": "Shared by the team:",
+      "notReleased": "Not shared:",
+      "waivesConsent": "The model runs in your organisation's infrastructure. For the advisory team's work it therefore also uses areas the team hasn't shared – as far as your organisation's data class approval allows.",
+      "waived": "Used without the team's approval (model in your own infrastructure):",
+      "none": "no areas",
+      "create": "Create briefing",
+      "again": "Create new briefing",
+      "cancel": "Cancel briefing",
+      "writing": "The briefing is being created …",
+      "done": "The briefing is ready.",
+      "result": "AI briefing",
+      "createdWith": "Created on {date} with: {provider}",
+      "check": "Check the details before the conversation – the model can be wrong.",
+      "cancelled": "The briefing was cancelled.",
+      "refused": "The model didn't create a briefing. Please prepare the conversation using the team page.",
+      "withheld": "Not used because the team hasn't shared them:",
+      "saveNote": "Save as note",
+      "noteSaved": "The briefing is saved as an internal note.",
+      "noteSavedShort": "Saved as note",
+      "noteHeader": "AI briefing from {date}",
+      "noData": {
+        "title": "No shared data",
+        "text": "There is no team data this model is allowed to receive. External models only receive team data with the team's approval – feel free to talk to the team about it; they set the sharing themselves in the AI assistant. Which data classes a model receives is set by your organisation in the AI settings."
+      },
+      "empty": {
+        "title": "No briefing yet",
+        "text": "Create a briefing before a conversation. It isn't saved – save it as an internal note if needed."
+      }
+    },
+    "consent": {
+      "title": "Your team's data sharing",
+      "text": "You decide which areas of your team the assistant may use for answers and recommendations. Without sharing, it only works with the knowledge base.",
+      "advisoryNote": "Your sharing always applies to models from external providers. If your organisation uses a model in its own infrastructure, the advisory team may also use it for its work with your team (for example preparing a conversation) without your approval. Every request is logged.",
+      "area": {
+        "readiness": {
+          "name": "Readiness assessments",
+          "hint": "Levels and rationales from your assessment rounds"
+        },
+        "tasks": {
+          "name": "Tasks and milestones",
+          "hint": "Titles and deadlines of your team's open tasks"
+        },
+        "ip": {
+          "name": "IP rights",
+          "hint": "Type, status and deadlines of your IP rights – confidential, external models only with approval by the organisation"
+        },
+        "advisory": {
+          "name": "Advisory sessions",
+          "hint": "Notes, consultation requests and appointments the advisory team keeps about your project – for example to prepare the next conversation"
+        }
+      }
+    },
+    "settings": {
+      "title": "AI settings",
+      "lead": "Set which model your organisation uses and which data classes it may receive. Every request is recorded in the audit log.",
+      "notConfigured": "not set up",
+      "provider": {
+        "title": "Model",
+        "text": "Credentials are stored exclusively in the server configuration. Models that aren't set up can't be selected.",
+        "label": "Model for your organisation",
+        "permitted": "Claude, Mistral and models in your own infrastructure are permitted. Before you use Claude or Mistral, your organisation concludes a data processing agreement with the provider and checks where the data is processed."
+      },
+      "matrix": {
+        "title": "Data class approval",
+        "text": "Which data may be sent to which model? Data that isn't approved is removed before sending.",
+        "caption": "Approval of data classes per model",
+        "dataClass": "Data class",
+        "allow": "Send {dataClass} to {provider}",
+        "consentNote": "The approval of the relevant startup team also applies: external models only receive team data if the team has approved the area itself. The advisory team may use models in your own infrastructure without this approval; the audit log records it."
+      },
+      "embedding": {
+        "title": "Semantic search",
+        "text": "Finds knowledge base articles even when they use different terms from the search or the question to the assistant. To do this, a model calculates a vector for each section.",
+        "label": "Method for semantic search",
+        "hint": "Claude doesn't offer its own embedding models. The chosen method receives the contents of the knowledge base and the search terms; the “Knowledge base” data class must be approved for this.",
+        "off": "Off – full-text search only",
+        "coverage": "{embedded} of {total} sections of the knowledge base are indexed.",
+        "inactive": "Semantic search is switched off. Searches only use the terms entered.",
+        "reindex": "Index now",
+        "queued": "Indexing has started. It continues in the background.",
+        "noJobs": "No background jobs run on this server; another instance handles the indexing."
+      },
+      "pseudonymize": {
+        "title": "Pseudonymisation",
+        "text": "Before every request to an external service, the platform replaces known names and contact details with placeholders.",
+        "label": "Replace names and contact details with placeholders before external requests",
+        "hint": "Applies to Claude, Mistral and semantic search via Mistral. The names of people in your organisation, e-mail addresses and phone numbers are replaced. The mapping stays on the platform; answers are translated back before they are displayed. Names the platform doesn't know, such as those of customers, are not detected."
+      }
+    },
+    "audit": {
+      "title": "AI audit log",
+      "text": "Who requested which model with which data classes, and when. The contents of questions and answers are not stored here.",
+      "time": "Time",
+      "user": "Person",
+      "purpose": "Purpose",
+      "provider": "Model",
+      "sent": "Data classes sent",
+      "withheld": "Withheld",
+      "records": "Records",
+      "tokens": "Tokens (in/out)",
+      "status": "Status",
+      "escalated": "Handover",
+      "purposes": {
+        "chat": "Chat",
+        "readiness_suggestions": "Readiness suggestions",
+        "knowledge_index": "Index knowledge base",
+        "search": "Semantic search",
+        "team_briefing": "Team briefing"
+      },
+      "statuses": {
+        "ok": "successful",
+        "error": "error",
+        "refused": "refused",
+        "cancelled": "cancelled"
+      },
+      "empty": {
+        "title": "No AI requests yet",
+        "text": "As soon as someone uses the assistant or generates AI suggestions, an entry appears here."
+      },
+      "pseudonymized": "pseudonymised",
+      "consentWaived": "without team approval"
+    },
+    "export": {
+      "conversations": {
+        "title": "Conversations with the AI assistant",
+        "team": "Startup team",
+        "startedAt": "Started on",
+        "lastActivity": "Last message on",
+        "messages": "Messages",
+        "sharedWith": "Shared with",
+        "audience": {
+          "team": "Startup team",
+          "advisory": "Advisory team"
+        },
+        "contents": "Contents",
+        "contentsValue": "Only viewable in the AI assistant – by you and by those you share the conversation with"
+      },
+      "requests": {
+        "title": "AI requests (log without contents)",
+        "createdAt": "Time",
+        "purpose": "Purpose",
+        "provider": "Model",
+        "external": "External service",
+        "dataClasses": "Data classes in context",
+        "blocked": "Withheld data classes",
+        "pseudonymized": "Pseudonymised",
+        "consentWaived": "Without the team's approval (own model)",
+        "status": "Result",
+        "inputTokens": "Input tokens",
+        "outputTokens": "Output tokens"
+      },
+      "consents": {
+        "title": "Data sharing for the AI assistant",
+        "titleChanged": "Data sharing for the AI assistant (changed)",
+        "team": "Startup team",
+        "area": "Area",
+        "allowed": "Approved",
+        "updatedBy": "Changed by",
+        "updatedAt": "Changed on"
+      }
+    }
+  },
+  "crm": {
+    "consultations": {
+      "reasons": {
+        "explicit_request": "Request for a conversation (via the assistant)",
+        "legal_tax": "Law and tax (via the assistant)",
+        "ip_strategy": "IP strategy (via the assistant)",
+        "funding_decision": "Financing decision (via the assistant)",
+        "distress": "Stressful situation (via the assistant)",
+        "dissatisfaction": "Assistant couldn't help",
+        "no_sources": "No sources in the knowledge base"
+      }
+    }
+  },
+  "audit": {
+    "actions": {
+      "assistant": {
+        "consent": {
+          "updated": "Team's AI data sharing changed"
+        },
+        "settings": {
+          "updated": "AI settings changed"
+        },
+        "conversation": {
+          "shared": "AI conversation shared",
+          "unshared": "Sharing of an AI conversation withdrawn"
+        }
+      }
+    }
+  },
+  "errors": {
+    "conversation_not_found": "The conversation was not found.",
+    "conversation_not_shareable": "The conversation can't be shared this way: an answer uses information the recipients aren't allowed to see.",
+    "ai_unavailable": "The AI model is currently unavailable. Please try again later.",
+    "ai_misconfigured": "The AI model is not set up correctly. Please inform the administrators.",
+    "ai_rate_limited": "The AI model is currently busy. Please try again in a minute.",
+    "ai_cancelled": "The request was cancelled.",
+    "ai_provider_not_configured": "This model is not set up in the server configuration.",
+    "ai_embedding_knowledge_blocked": "The method for semantic search needs the “Knowledge base” data class to be approved. Approve it or choose another method.",
+    "jobs_unavailable": "Background jobs aren't running on this server. Please try again later."
+  }
+}

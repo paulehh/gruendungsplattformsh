@@ -1,0 +1,112 @@
+{
+  "core": {
+    "module": {
+      "name": "Core",
+      "description": "Organisation, startup teams and tasks"
+    },
+    "nav": { "dashboard": "Home", "tasks": "Tasks" },
+    "roles": {
+      "admin": "Administrator",
+      "advisor": "Advisor",
+      "founder": "Founder"
+    },
+    "teamStatus": { "active": "Active", "paused": "Paused", "archived": "Archived" },
+    "tasks": {
+      "title": "Tasks",
+      "leadFounder": "Your team's tasks and milestones – assigned by the advisory team or created by you.",
+      "leadAdvisory": "All tasks of the supported teams, plus internal tasks of the advisory team.",
+      "open": "Open",
+      "done": "Done",
+      "create": "Create task",
+      "createTitle": "New task",
+      "fields": {
+        "title": "Title",
+        "description": "Description",
+        "team": "Startup team",
+        "noTeam": "No team (internal)",
+        "dueDate": "Due on",
+        "kind": "Type",
+        "audience": "Visibility",
+        "status": "Status"
+      },
+      "kind": { "task": "Task", "milestone": "Milestone", "consultation": "Consultation request" },
+      "audience": { "team": "Visible to the team", "advisors": "Advisory team only" },
+      "status": {
+        "open": "Open",
+        "in_progress": "In progress",
+        "done": "Done",
+        "cancelled": "Cancelled"
+      },
+      "source": {
+        "readiness_suggestion": "From readiness suggestion",
+        "assistant_escalation": "From the AI assistant",
+        "manual": "Manual"
+      },
+      "due": "Due: {date}",
+      "overdue": "Overdue since {date}",
+      "noDue": "No deadline",
+      "changeStatus": "Change status: {title}",
+      "deleteConfirm": "Really delete the task “{title}”?",
+      "showDone": "Show completed ({count})",
+      "filterTeam": "Filter by team",
+      "allTeams": "All teams",
+      "empty": {
+        "title": "No open tasks",
+        "founder": "Tasks appear, for example, when your advisory team approves suggestions from the readiness assessment. You can also create tasks for your team yourself.",
+        "advisory": "Create a task or turn suggestions from a readiness assessment into tasks."
+      },
+      "widget": {
+        "title": "Open tasks",
+        "all": "Show all tasks",
+        "empty": "There are no open tasks right now."
+      }
+    },
+    "mail": {
+      "passwordReset": {
+        "subject": "New password for the Startup Platform",
+        "greeting": "Hello {name},",
+        "intro": "you requested a new password for the Startup Platform. Use this link to set it:",
+        "validity": "The link is valid for one hour and can only be used once.",
+        "ignore": "If you didn't request this, you can ignore this e-mail – your password will stay the same."
+      }
+    }
+  },
+  "errors": {
+    "unknown": "Sorry, that didn't work. Please try again.",
+    "unauthenticated": "Your session has expired. Please sign in again.",
+    "forbidden": "You don't have permission to do that.",
+    "not_found": "The item was not found.",
+    "team_not_found": "The startup team was not found.",
+    "task_not_found": "The task was not found.",
+    "validation_failed": "Please check your input.",
+    "rate_limited": "Too many requests. Please wait a moment.",
+    "module_disabled": "This module is not enabled for your organisation.",
+    "csrf_rejected": "The request was rejected for security reasons.",
+    "no_membership": "Your account has no active access to an organisation.",
+    "team_not_archived": "Only archived teams can be deleted. Please archive the team first.",
+    "organization_not_found": "You are no longer a member of this organisation.",
+    "auth_unauthorized": "Your session has expired. Please sign in again.",
+    "auth_invalid_password": "The password is incorrect.",
+    "auth_invalid_email_or_password": "The e-mail address or password is incorrect.",
+    "auth_password_too_short": "The password must be at least 10 characters long.",
+    "auth_password_too_long": "The password must be no longer than 128 characters.",
+    "auth_invalid_token": "The link is invalid or has expired. Please request a new one.",
+    "auth_credential_account_not_found": "Your account has no password because you sign in through your university.",
+    "auth_session_expired": "For security, please sign in again and then try once more.",
+    "auth_invalid_code": "The code is incorrect. Please use the current code from the app.",
+    "auth_invalid_backup_code": "This backup code is incorrect or has already been used.",
+    "auth_account_temporarily_locked": "Too many incorrect codes. Please wait a few minutes and then sign in again.",
+    "auth_too_many_attempts_request_new_code": "Too many attempts. Please sign in again.",
+    "auth_totp_already_enabled": "Two-factor sign-in is already switched on.",
+    "auth_session_not_fresh": "For security, please sign in again and then try once more."
+  },
+  "audit": {
+    "actions": {
+      "core": {
+        "team": {
+          "deleted": "Startup team deleted"
+        }
+      }
+    }
+  }
+}

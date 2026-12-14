@@ -1,0 +1,303 @@
+{
+  "admin": {
+    "mail": {
+      "invitation": {
+        "subject": "Invitation to the Startup Platform – {organization}",
+        "greeting": "Hello,",
+        "intro": "{inviter} invites you to use the Startup Platform of “{organization}”.",
+        "role": "Your role: {role}",
+        "roleInTeam": "Your role: {role} in the team “{team}”",
+        "link": "Use this link to set up your access:",
+        "validity": "The link is valid for {days} days and can only be used once.",
+        "ignore": "If you weren't expecting this invitation, you can ignore this e-mail."
+      }
+    },
+    "module": {
+      "name": "Administration",
+      "description": "Users, branding, modules and audit log of the organisation"
+    },
+    "nav": {
+      "members": "Users",
+      "branding": "Branding",
+      "modules": "Modules",
+      "audit": "Audit log",
+      "phases": "Support phases"
+    },
+    "members": {
+      "title": "Users",
+      "lead": "Who has access to your organisation, and in which role? New people can only join by invitation.",
+      "invite": "Invite person",
+      "heading": "Members",
+      "caption": "Members of the organisation with role and status",
+      "columns": {
+        "name": "Name",
+        "email": "E-mail",
+        "role": "Role",
+        "status": "Status",
+        "teams": "Startup teams",
+        "joined": "Member since",
+        "actions": "Actions"
+      },
+      "you": "You",
+      "noTeams": "No team",
+      "status": {
+        "active": "Active",
+        "deactivated": "Deactivated"
+      },
+      "roleOf": "Role of {name}",
+      "deactivate": "Deactivate",
+      "reactivate": "Reactivate",
+      "confirmRole": "Really change the role of {name} to “{role}”?",
+      "confirmDeactivate": "Really deactivate {name}? They will no longer be able to sign in to this organisation. Their data is kept.",
+      "confirmReactivate": "Give {name} access again?",
+      "selfHint": "You can't change your own role or access – this way at least one administrator can always act.",
+      "roleChanged": "Role changed.",
+      "deactivated": "Access deactivated.",
+      "reactivated": "Access reactivated.",
+      "remove": "Remove",
+      "removed": "{name} has been removed from the organisation.",
+      "removedAccount": "{name} has been removed; the account is deleted.",
+      "removeDialog": {
+        "title": "Remove {name}",
+        "intro": "They will lose access to this organisation. This cannot be undone.",
+        "deleted": "This deletes their membership, team assignments, personal settings (calendar subscription, weekly overview) and conversations with the AI assistant in this organisation.",
+        "kept": "What they wrote (notes, assessments, tasks, comments …) is kept – without their name.",
+        "account": "If they don't belong to any other organisation, their account with name, e-mail address and password is deleted too.",
+        "access": "Does this person need a subject access request? Create it first – afterwards it is no longer possible.",
+        "accessLink": "Go to subject access request",
+        "confirm": "Enter the name to confirm",
+        "confirmHint": "Enter “{name}”.",
+        "mismatch": "The name doesn't match.",
+        "submit": "Remove permanently"
+      }
+    },
+    "invitations": {
+      "heading": "Open invitations",
+      "earlier": "Earlier invitations ({count})",
+      "caption": "Invitations with role, team and validity",
+      "columns": {
+        "email": "E-mail",
+        "role": "Role",
+        "team": "Startup team",
+        "state": "Status",
+        "expires": "Valid until",
+        "invitedBy": "Invited by",
+        "actions": "Actions"
+      },
+      "state": {
+        "pending": "Open",
+        "accepted": "Accepted",
+        "expired": "Expired",
+        "revoked": "Revoked"
+      },
+      "revoke": "Revoke",
+      "resend": "Send again",
+      "resent": "A new link has been sent to {email}; the old link is no longer valid.",
+      "resentNoMail": "New link created. The e-mail could not be sent – please pass the link on to {email} directly.",
+      "revokeFor": "Revoke invitation for {email}",
+      "confirmRevoke": "Really revoke the invitation for {email}? The link will stop working.",
+      "revoked": "Invitation revoked.",
+      "empty": {
+        "title": "No open invitations",
+        "text": "Invite colleagues from the advisory team or members of a startup team by e-mail. The invitation is valid for seven days."
+      },
+      "dialog": {
+        "title": "Invite person",
+        "email": "E-mail address",
+        "emailHint": "The invitation link will be sent to this address.",
+        "role": "Role",
+        "team": "Startup team",
+        "teamHint": "Founders only see the data of their own team.",
+        "noTeam": "Don't assign to a team yet",
+        "submit": "Send invitation"
+      },
+      "created": {
+        "title": "Invitation created",
+        "mailSent": "The invitation has been sent to {email} by e-mail.",
+        "mailNotSent": "The e-mail could not be sent, or sending is not set up. Please pass the link on to {email} directly.",
+        "linkLabel": "Invitation link",
+        "linkHint": "The link is only shown now and is valid for seven days.",
+        "copy": "Copy link",
+        "copied": "Link copied to the clipboard.",
+        "copyFailed": "Copying isn't possible. Please select and copy the link manually."
+      }
+    },
+    "accept": {
+      "title": "Accept invitation",
+      "lead": "{organization} invites you to the Startup Platform.",
+      "role": "Your role",
+      "email": "Your e-mail address",
+      "name": "First and last name",
+      "password": "Choose a password",
+      "passwordHint": "At least 10 characters.",
+      "passwordRepeat": "Repeat password",
+      "submit": "Set up access",
+      "existing": {
+        "title": "You already have an account",
+        "text": "An account already exists for this e-mail address. Accept the invitation and then sign in with your existing password.",
+        "submit": "Accept invitation"
+      },
+      "done": {
+        "title": "Invitation accepted",
+        "text": "You now belong to {organization}. Please sign in with your existing password.",
+        "login": "Go to sign-in"
+      },
+      "invalid": {
+        "title": "This invitation is no longer valid",
+        "text": "The link has expired, has already been used or was revoked. Please contact the person who invited you and ask for a new invitation.",
+        "login": "Go to sign-in"
+      },
+      "errors": {
+        "nameRequired": "Please enter your name.",
+        "passwordTooShort": "The password must be at least 10 characters long.",
+        "passwordMismatch": "The two passwords don't match."
+      }
+    },
+    "branding": {
+      "title": "Branding",
+      "lead": "Logo, primary colour and legal texts of your organisation. Changes take effect immediately for all users in your organisation.",
+      "color": {
+        "heading": "Primary colour",
+        "text": "The primary colour is used for buttons, links and highlights.",
+        "useDefault": "Use the platform's default colour",
+        "hex": "Colour value (hex)",
+        "hexHint": "Format #RRGGBB, for example #0b6b5c.",
+        "picker": "Colour picker",
+        "contrastOnWhite": "Contrast on a white background: {ratio} : 1 (at least {min} : 1 is required)",
+        "contrastOnColor": "Contrast of text on the colour: {ratio} : 1",
+        "passed": "Contrast sufficient",
+        "failed": "Contrast not sufficient",
+        "invalid": "Please enter a colour value in the format #RRGGBB.",
+        "tooLight": "This colour is too light: text and links would be hard to read on a white background. Please choose a darker shade.",
+        "previewHeading": "Preview",
+        "previewLabel": "Preview of a button and a link in the chosen colour",
+        "previewButton": "Button",
+        "previewLink": "Example link"
+      },
+      "logo": {
+        "heading": "Logo",
+        "text": "The logo appears at the top left of the header. Without a logo, the organisation's name is shown.",
+        "current": "Current logo of {organization}",
+        "none": "No logo has been added yet.",
+        "file": "Logo file",
+        "fileHint": "PNG, JPEG or WebP, 512 KB at most. Recommended: landscape format with a transparent background.",
+        "upload": "Upload logo",
+        "remove": "Remove logo",
+        "confirmRemove": "Really remove the logo?",
+        "uploaded": "Logo saved.",
+        "removed": "Logo removed.",
+        "errors": {
+          "missing": "Please choose a file.",
+          "tooLarge": "The file is too large (512 KB at most).",
+          "invalidType": "Please choose a PNG, JPEG or WebP file."
+        }
+      },
+      "legal": {
+        "heading": "Legal texts",
+        "text": "The legal notice and privacy policy are available to everyone via the footer. You can use Markdown (headings with ##, lists with -).",
+        "imprint": "Legal notice",
+        "privacy": "Privacy policy",
+        "preview": "Preview: {name}",
+        "previewEmpty": "No text yet."
+      },
+      "save": "Save changes",
+      "saved": "Branding saved."
+    },
+    "modules": {
+      "title": "Modules",
+      "lead": "Switch feature modules on or off for your organisation. Modules that are switched off disappear from the navigation; existing data is kept.",
+      "listLabel": "Platform modules",
+      "planned": "Coming soon",
+      "plannedSession": "Coming soon (session {session})",
+      "fixed": "Core module",
+      "fixedHint": "This module is part of the platform core and is always active.",
+      "enabled": "Module “{name}” switched on.",
+      "disabled": "Module “{name}” switched off."
+    },
+    "audit": {
+      "title": "Audit log",
+      "lead": "Security-relevant actions in your organisation: who changed what, and when? The log deliberately contains only references, not contents.",
+      "caption": "Log of security-relevant actions, newest first",
+      "columns": {
+        "time": "Time",
+        "actor": "Person",
+        "action": "Action",
+        "details": "Details"
+      },
+      "unknownActor": "Unknown or deleted",
+      "changedFields": {
+        "primaryColor": "Primary colour",
+        "imprint": "Legal notice",
+        "privacyPolicy": "Privacy policy"
+      },
+      "empty": {
+        "title": "No entries yet",
+        "text": "As soon as roles are changed, people are invited or settings are adjusted, the actions will appear here."
+      }
+    },
+    "phases": {
+      "title": "Support phases",
+      "lead": "The phases that startup teams in your organisation go through – the columns of the Kanban board in the CRM, from left to right. Renaming and reordering doesn't change which phase the teams are in.",
+      "name": "Name of phase {position}",
+      "unnamed": "Phase {position}",
+      "add": "Add phase",
+      "teams": "no teams in this phase | 1 team in this phase | {count} teams in this phase",
+      "inUse": "A phase can only be removed once no team is in it. Move the teams on the Kanban board first.",
+      "atLeastOne": "There must be at least one phase.",
+      "save": "Save phases",
+      "saved": "The support phases have been saved."
+    }
+  },
+  "audit": {
+    "actions": {
+      "admin": {
+        "member": {
+          "role_changed": "Role changed",
+          "deactivated": "Access deactivated",
+          "reactivated": "Access reactivated",
+          "removed": "Person removed"
+        },
+        "invitation": {
+          "created": "Invitation created",
+          "resent": "Invitation sent again",
+          "revoked": "Invitation revoked",
+          "accepted": "Invitation accepted"
+        },
+        "branding": {
+          "updated": "Branding changed",
+          "logo_updated": "Logo changed",
+          "logo_removed": "Logo removed"
+        },
+        "module": {
+          "enabled": "Module switched on",
+          "disabled": "Module switched off"
+        },
+        "phase": {
+          "updated": "Support phases changed"
+        }
+      }
+    }
+  },
+  "errors": {
+    "member_not_found": "The member was not found.",
+    "self_change": "You can't change your own role or access.",
+    "last_admin": "At least one active administrator must remain.",
+    "already_member": "This person is already a member of your organisation. You can assign them to a team on the team's page (“Add person”).",
+    "team_only_for_founders": "A startup team can only be assigned to founders.",
+    "invitation_not_found": "The invitation was not found.",
+    "invitation_already_accepted": "The invitation has already been accepted.",
+    "invitation_revoked": "The invitation was revoked. Please invite the person again.",
+    "invitation_invalid": "This invitation is no longer valid.",
+    "name_required": "Please enter your name.",
+    "password_too_short": "The password must be at least 10 characters long.",
+    "invalid_color": "Please enter a colour value in the format #RRGGBB.",
+    "low_contrast": "The colour doesn't contrast enough with white. Please choose a darker shade.",
+    "logo_missing": "Please choose a file.",
+    "logo_too_large": "The file is too large (512 KB at most).",
+    "logo_invalid_type": "Please choose a PNG, JPEG or WebP file.",
+    "module_not_found": "The module was not found.",
+    "module_not_toggleable": "This module is part of the core and can't be switched off.",
+    "team_phase_in_use": "There are still teams in one of the removed phases. Please move them to another phase first.",
+    "team_phase_invalid": "One of the phases no longer exists. Please reload the page."
+  }
+}

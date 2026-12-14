@@ -1,0 +1,200 @@
+{
+  "platform": {
+    "module": {
+      "name": "Platform operations",
+      "description": "Create, rename and delete organisations – for the operators of the platform."
+    },
+    "title": "Platform operations",
+    "backToOrganization": "Back to organisation",
+    "twoFactor": {
+      "title": "Please set up two-factor sign-in first",
+      "text": "Anyone who creates and deletes organisations signs in with a password and a code from an authenticator app. After that, you'll see the organisations here."
+    },
+    "organizations": {
+      "title": "Organisations",
+      "lead": "Each organisation is a separate tenant with strictly separated data. Here you only see counts – no contents and no people.",
+      "heading": "All organisations",
+      "create": "Create organisation",
+      "caption": "Organisations on the platform with number of people, teams and admins",
+      "name": "Organisation",
+      "slug": "Identifier: {slug}",
+      "createdAt": "Created on",
+      "members": "People",
+      "teams": "Teams",
+      "admins": "Admins",
+      "actions": "Actions",
+      "noAdmin": "No admin",
+      "invitationOpen": "Invitation open",
+      "rename": "Rename",
+      "inviteAdmin": "Invite admin",
+      "delete": "Delete",
+      "empty": {
+        "title": "No organisation yet",
+        "text": "Create the first organisation. Its first administrator receives an invitation by e-mail and sets up everything else."
+      }
+    },
+    "createDialog": {
+      "title": "Create organisation",
+      "intro": "The organisation starts with the default readiness model and the usual support phases. The first administrator adjusts everything else.",
+      "name": "Name of the organisation",
+      "nameHint": "For example “Startup Centre of Example University”.",
+      "slug": "Identifier",
+      "slugHint": "Lower-case letters, digits and hyphens. Cannot be changed later.",
+      "adminEmail": "E-mail address of the first administrator",
+      "adminEmailHint": "They receive an invitation that is valid for seven days.",
+      "submit": "Create",
+      "created": "The organisation “{name}” has been created.",
+      "errors": {
+        "name": "Please enter a name with at least two characters.",
+        "slug": "Please use only lower-case letters, digits and single hyphens (at least two characters).",
+        "email": "Please enter a valid e-mail address."
+      }
+    },
+    "renameDialog": {
+      "title": "Rename “{name}”",
+      "name": "New name",
+      "submit": "Save",
+      "renamed": "The organisation is now called “{name}”."
+    },
+    "inviteDialog": {
+      "title": "Invite admin for “{name}”",
+      "intro": "For example, when the last administrator has left. This doesn't make you a member, and you won't see any data of the organisation.",
+      "email": "E-mail address",
+      "submit": "Invite"
+    },
+    "invitation": {
+      "title": "Invitation created",
+      "mailSent": "The invitation has been sent to {email} by e-mail.",
+      "mailNotSent": "The e-mail could not be sent, or sending is not set up. Please pass the link on to {email} directly.",
+      "linkLabel": "Invitation link",
+      "linkHint": "The link is only shown now and is valid for seven days.",
+      "copy": "Copy link",
+      "copied": "Link copied to the clipboard.",
+      "copyFailed": "Copying isn't possible. Please select and copy the link manually."
+    },
+    "deleteDialog": {
+      "title": "Delete “{name}”",
+      "intro": "This cannot be undone.",
+      "data": "All data of the organisation is deleted: teams, assessments, notes, files and audit log.",
+      "accounts": "Accounts of people who don't belong to any other organisation are deleted as well.",
+      "backup": "The data remains in the backups until they expire.",
+      "confirm": "Name of the organisation to confirm",
+      "confirmHint": "Enter “{name}”.",
+      "mismatch": "The name doesn't match.",
+      "submit": "Delete permanently",
+      "deleted": "The organisation “{name}” has been deleted.",
+      "deletedAccounts": "The organisation “{name}” has been deleted, along with {count} accounts that have no other organisation."
+    },
+    "audit": {
+      "title": "Audit log",
+      "lead": "The last 50 platform operations actions. Each organisation also sees the entries that concern it in its own audit log.",
+      "caption": "Audit log of platform operations, newest entries first",
+      "when": "Time",
+      "action": "Action",
+      "organization": "Organisation",
+      "actor": "Person",
+      "deletedOrganization": "deleted organisation",
+      "server": "Server (command line)",
+      "empty": "No entries yet."
+    },
+    "export": {
+      "title": "Platform operations – actions in this organisation",
+      "action": "Action",
+      "createdAt": "Time"
+    },
+    "migration": {
+      "heading": "Move to another server",
+      "lead": "Moves the whole platform – all organisations, accounts with passwords and two-factor sign-in, settings, content and files. Nobody has to register again.",
+      "maintenance": {
+        "heading": "1. Maintenance mode",
+        "text": "In maintenance mode nobody except platform operations can change anything, and background jobs pause. This way nothing is lost after the download.",
+        "on": "Maintenance mode is on",
+        "onSince": "Maintenance mode has been on since {time}",
+        "off": "Maintenance mode is off",
+        "switchOn": "Switch on maintenance mode",
+        "switchOff": "Switch off maintenance mode",
+        "switchedOn": "Maintenance mode is switched on.",
+        "switchedOff": "Maintenance mode is switched off."
+      },
+      "export": {
+        "heading": "2. Download full backup",
+        "text": "Your browser downloads a single encrypted file. Note down the password – without it the file cannot be restored. The file contains all personal data on the platform: keep it safe and delete it after the move.",
+        "notInMaintenance": "Switch on maintenance mode first. Otherwise changes made after the download will be missing.",
+        "passphrase": "Password for the backup",
+        "passphraseHint": "At least {min} characters.",
+        "repeat": "Repeat password",
+        "tooShort": "The password needs at least {min} characters.",
+        "mismatch": "The passwords don't match.",
+        "download": "Download full backup",
+        "started": "The download is starting. Depending on the amount of data, this takes a moment."
+      },
+      "target": {
+        "heading": "3. Restore on the new server",
+        "step1": "In Dokploy, create the service as for a new installation – with the new domain and new APP_URL.",
+        "step2": "Copy BETTER_AUTH_SECRET unchanged from this server's environment. Otherwise two-factor sign-in will stop working.",
+        "step3": "Also set MIGRATION_IMPORT_TOKEN to a long one-time code (e.g. with openssl rand -hex 24) and deploy.",
+        "step4": "On the new server, open the page /umzug, choose the file and enter the one-time code and password.",
+        "step5": "Then sign in with your existing account. Remove MIGRATION_IMPORT_TOKEN again and set up the backup."
+      },
+      "import": {
+        "title": "Move: restore full backup",
+        "lead": "Restores the full backup of another server into this new installation. Afterwards you sign in with your existing account.",
+        "unavailableTitle": "A full backup can't be restored here",
+        "unavailableText": "This only works on a new, empty installation where the one-time code MIGRATION_IMPORT_TOKEN is set. This installation already has accounts or has no one-time code.",
+        "toLogin": "Go to sign-in",
+        "file": "Full backup file",
+        "fileHint": "The file with the extension .gpmig from platform operations on the old server.",
+        "fileMissing": "Please choose the file.",
+        "token": "One-time code",
+        "tokenHint": "The value of MIGRATION_IMPORT_TOKEN from this server's environment.",
+        "tokenMissing": "Please enter the one-time code.",
+        "passphrase": "Backup password",
+        "passphraseMissing": "Please enter the backup password.",
+        "submit": "Restore",
+        "running": "The backup is being restored. This can take a few minutes – please don't close the page.",
+        "doneTitle": "Move complete",
+        "doneText": "All data and {files} files have been restored. Now sign in with your existing account. Then remove MIGRATION_IMPORT_TOKEN from the environment."
+      }
+    }
+  },
+  "audit": {
+    "actions": {
+      "platform": {
+        "organization": {
+          "created": "Organisation created (platform operations)",
+          "renamed": "Organisation renamed (platform operations)",
+          "deleted": "Organisation deleted (platform operations)"
+        },
+        "admin": {
+          "invited": "Admin invited (platform operations)"
+        },
+        "operator": {
+          "granted": "Platform operations granted",
+          "revoked": "Platform operations revoked"
+        },
+        "maintenance": {
+          "on": "Maintenance mode switched on",
+          "off": "Maintenance mode switched off"
+        },
+        "exported": "Full backup downloaded",
+        "imported": "Full backup restored (move)"
+      }
+    }
+  },
+  "errors": {
+    "organization_slug_taken": "This identifier is already taken. Please choose another.",
+    "organization_name_mismatch": "The name doesn't match.",
+    "platform_two_factor_required": "Platform operations requires two-factor sign-in.",
+    "platform_organization_not_found": "The organisation was not found. It may have just been deleted.",
+    "maintenance": "The platform is currently being maintained or moved. Changes are briefly not possible – please try again later.",
+    "migration_passphrase_too_short": "The backup password is too short.",
+    "migration_passphrase_wrong": "The password doesn't match this backup.",
+    "migration_archive_invalid": "The file is not a valid full backup or has been altered.",
+    "migration_archive_truncated": "The file is incomplete. Please download the backup from the old server again.",
+    "migration_archive_unsupported": "This backup comes from a different version of the platform and can't be restored here.",
+    "migration_target_not_empty": "This installation already has accounts. A full backup can only be restored into an empty installation.",
+    "migration_database_failed": "The database could not be backed up or restored. Nothing was changed; the server logs give the reason.",
+    "migration_tools_missing": "The PostgreSQL tools (pg_dump, psql) are missing on the server.",
+    "migration_admin_url_missing": "DATABASE_ADMIN_URL is not set on the server."
+  }
+}

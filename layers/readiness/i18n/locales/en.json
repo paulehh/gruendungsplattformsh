@@ -1,0 +1,384 @@
+{
+  "readiness": {
+    "module": {
+      "name": "Readiness",
+      "description": "Readiness model with self-assessment and external assessment, comparison, history and suggestions for the next level"
+    },
+    "nav": {
+      "main": "Readiness",
+      "model": "Readiness model"
+    },
+    "dimension": "Dimension",
+    "levelN": "Level {n}",
+    "kind": {
+      "self": "Self-assessment",
+      "external": "External assessment"
+    },
+    "roundStatus": {
+      "open": "in progress",
+      "closed": "closed"
+    },
+    "assessmentStatus": {
+      "none": "not started",
+      "draft": "in progress",
+      "submitted": "submitted"
+    },
+    "fields": {
+      "rationale": "Rationale",
+      "evidence": "Evidence"
+    },
+    "deviation": {
+      "aligned": "Aligned",
+      "minor": "Gap of one level | Gap of {n} levels",
+      "major": "Significant gap: one level | Significant gap: {n} levels",
+      "onlySelf": "Self-assessment only",
+      "onlyExternal": "External assessment only",
+      "none": "Not assessed yet"
+    },
+    "direction": {
+      "self_higher": "The team rates itself higher.",
+      "external_higher": "The advisory team rates higher."
+    },
+    "status": {
+      "noRound": "No assessment round yet",
+      "title": {
+        "start_self": "Start self-assessment",
+        "continue_self": "Self-assessment not yet submitted",
+        "wait_for_external": "Self-assessment submitted",
+        "start_external": "Start external assessment",
+        "continue_external": "External assessment not yet submitted",
+        "wait_for_self": "External assessment submitted",
+        "start_new_round": "Round closed"
+      },
+      "text": {
+        "start_self": "Rate where your project stands in six dimensions, each with a short rationale. This takes about 20 minutes, and you can save a draft at any time.",
+        "continue_self": "Your draft is saved. Your advisory team only sees the self-assessment once you submit it.",
+        "wait_for_external": "Your advisory team is now adding its own assessment. You'll see the comparison here as soon as it's available.",
+        "start_external": "Start your assessment. The team's self-assessment is shown alongside as soon as the team has submitted it.",
+        "start_external_ready": "The team has submitted its self-assessment. Your external assessment is still outstanding – you'll see the self-assessment alongside while you rate.",
+        "continue_external": "Your draft is saved. The team only sees the external assessment once you submit it.",
+        "wait_for_self": "The team's self-assessment is still missing. As soon as it's submitted, the round closes automatically and the comparison becomes visible to both sides.",
+        "start_new_round": "The comparison is below. Once the project has developed further, start a new round – the history will then show the progress."
+      },
+      "action": {
+        "start_self": {
+          "self": "Start self-assessment"
+        },
+        "continue_self": {
+          "self": "Continue self-assessment"
+        },
+        "start_external": {
+          "external": "Start external assessment"
+        },
+        "continue_external": {
+          "external": "Continue external assessment"
+        },
+        "start_new_round": {
+          "self": "Start new self-assessment",
+          "external": "Start new external assessment"
+        }
+      },
+      "state": {
+        "none": "not started",
+        "draft": "in progress",
+        "draftProgress": "in progress – {done} of {total} dimensions assessed",
+        "submitted": "submitted on {date}"
+      },
+      "closeRound": "Close round without self-assessment",
+      "closeConfirm": "Close the round now? The team will then no longer be able to submit a self-assessment for this round.",
+      "closed": "The round is closed."
+    },
+    "team": {
+      "title": "Readiness: {team}",
+      "lead": "Model: {model}. Self-assessment and external assessment compared, suggestions for the next level and the history across assessment rounds.",
+      "round": "Assessment round",
+      "tabs": {
+        "label": "Views of the readiness assessment",
+        "comparison": "Comparison",
+        "suggestions": "Suggestions",
+        "history": "History"
+      },
+      "empty": {
+        "title": "No submitted assessment yet",
+        "team": "Once you've submitted your self-assessment, you'll see your readiness profile here – and the comparison after your advisory team has given its assessment.",
+        "advisory": "As soon as the team has submitted its self-assessment or you've submitted your external assessment, the profile and comparison appear here."
+      }
+    },
+    "comparison": {
+      "title": "Comparison: {round}",
+      "profile": "Profile",
+      "byDimension": "Dimension by dimension",
+      "radarTitle": "Readiness profile of {team}, {round}: self-assessment and external assessment per dimension on a scale from 1 to 9",
+      "selfAverage": "Average self-assessment:",
+      "externalAverage": "Average external assessment:",
+      "summary": "{major} significant gaps, {minor} minor gaps, {aligned} dimensions aligned",
+      "showRationales": "Show rationales: {dimension}",
+      "selfRationale": "Team's rationale",
+      "externalRationale": "Advisory team's rationale",
+      "showTable": "Show as table",
+      "tableCaption": "Self-assessment and external assessment per dimension",
+      "deviation": "Gap",
+      "majorTitle": "One dimension has a significant gap | {n} dimensions have a significant gap",
+      "majorText": "Gaps of two or more levels are a good reason to talk about at the next advisory session: which evidence is missing, which assumptions differ?",
+      "externalHidden": {
+        "title": "The external assessment is available",
+        "text": "It becomes visible once you've submitted your own self-assessment for this round – this keeps your assessment unbiased."
+      }
+    },
+    "history": {
+      "title": "History across assessment rounds",
+      "chartTitle": "Level per dimension",
+      "single": "The history starts with the second assessment round.",
+      "latest": "latest: self {self} · external {external}",
+      "axisHint": "Vertical: level 1 to 9. Horizontal: assessment rounds in chronological order (see table).",
+      "rounds": "Assessment rounds",
+      "number": "No.",
+      "started": "Started",
+      "status": "Status"
+    },
+    "suggestions": {
+      "title": "Suggestions for the next level",
+      "lead": "Concrete suggestions come from the criteria of the next level up. The advisory team reviews and approves them and assigns them to the team as tasks or milestones.",
+      "generateTitle": "Generate suggestions",
+      "generateText": "The basis is the external assessment of the chosen round – or the self-assessment if that isn't available yet. Existing suggestions are not created twice.",
+      "includeAi": "Add AI recommendations from the knowledge base",
+      "includeAiHint": "The assistant suggests suitable measures with sources. Which data it may use is governed by your organisation's AI settings.",
+      "needsAssessment": "No assessment has been submitted for this round yet.",
+      "generate": "Generate suggestions",
+      "generated": "{rule} suggestions from the criteria and {ai} AI recommendations created.",
+      "nothingNew": "There are no new suggestions – all criteria of the next levels are already covered.",
+      "aiFailed": "The AI recommendations could not be generated. The suggestions from the criteria were created anyway.",
+      "target": "Target: level {n}",
+      "source": {
+        "rule": "From the criteria",
+        "ai": "AI recommendation",
+        "manual": "From the advisory team"
+      },
+      "status": {
+        "proposed": "Suggestion",
+        "approved": "Approved",
+        "rejected": "Rejected",
+        "converted": "Assigned as task"
+      },
+      "sources": "Sources:",
+      "approve": "Approve",
+      "reject": "Reject",
+      "restore": "Suggest again",
+      "assign": "Assign as task",
+      "editTitle": "Edit suggestion",
+      "assignTitle": "Assign as task",
+      "assignText": "The task appears in the team's task list. The suggestion is then treated as approved.",
+      "fields": {
+        "title": "Title",
+        "description": "Description"
+      },
+      "done": {
+        "proposed": "The suggestion is open again.",
+        "approved": "The suggestion is approved for the team.",
+        "rejected": "The suggestion is rejected.",
+        "converted": "The task is assigned to the team."
+      },
+      "empty": {
+        "title": "No suggestions yet",
+        "advisory": "Generate suggestions from the criteria of the next level. You can then edit and approve them and assign them as tasks.",
+        "team": "Your advisory team reviews the suggestions for this round and approves them. Approved suggestions and assigned tasks then appear here."
+      }
+    },
+    "overview": {
+      "title": "Readiness",
+      "leadAdvisory": "Status of all supported teams. Teams waiting for your external assessment are at the top.",
+      "leadTeam": "The readiness of your startup projects.",
+      "caption": "Readiness per team: status of the current round and level per dimension",
+      "team": "Team",
+      "status": "Current round",
+      "average": "Avg",
+      "deviations": "Gaps",
+      "major": "one significant | {n} significant",
+      "hint": "The levels come from the external assessment of the latest round with a submitted assessment – or from the self-assessment if there isn't one.",
+      "state": {
+        "none": "No assessment yet",
+        "needsExternal": "External assessment pending",
+        "open": "Round in progress",
+        "closed": "Closed"
+      },
+      "empty": {
+        "title": "No teams yet",
+        "advisory": "Create a startup team under “Teams”. After that, the team and advisors can assess readiness.",
+        "team": "No startup team is assigned to your account yet. Please contact your advisory team."
+      }
+    },
+    "wizard": {
+      "title": {
+        "self": "Self-assessment",
+        "external": "External assessment"
+      },
+      "lead": "{team} · {round}. For each dimension, choose the level whose criteria are met and explain your assessment.",
+      "back": "Back to readiness view",
+      "steps": "Assessment steps",
+      "stepOf": "Step {step} of {total}",
+      "stepDone": "completed",
+      "stepOpen": "still open",
+      "summary": "Review and submit",
+      "summaryCaption": "Summary of your assessment per dimension",
+      "levelLegend": "Which level has been reached?",
+      "levelHint": "A level counts as reached when its criteria and those of all lower levels are met.",
+      "selfMarker": "Team's self-assessment",
+      "selfPanel": {
+        "title": "Team's self-assessment",
+        "missing": "The team hasn't submitted a self-assessment for this round yet."
+      },
+      "rationaleHint": {
+        "self": "What do you base this on? At least one sentence – the more specific, the more useful for the advisory session.",
+        "external": "What is your assessment based on? The team reads this rationale in the comparison."
+      },
+      "evidenceHint": "For example links, documents, figures or meeting notes.",
+      "yourLevel": {
+        "self": "Your assessment",
+        "external": "Your external assessment"
+      },
+      "saveAndNext": "Save and continue",
+      "saveAndLeave": "Save and continue later",
+      "leave": "Go to readiness view",
+      "draftSaved": "Your draft is saved.",
+      "missing": {
+        "level_missing": "Level missing",
+        "rationale_missing": "Rationale missing"
+      },
+      "incomplete": {
+        "title": "One dimension is not complete yet | {n} dimensions are not complete yet",
+        "text": "Each dimension needs a level and a rationale. The gaps are marked in the table."
+      },
+      "final": {
+        "title": "Ready to submit",
+        "self": "After you submit, you can no longer change the self-assessment. Your advisory team will then see it and add its own assessment.",
+        "external": "After you submit, you can no longer change the external assessment. The team sees it as soon as it has submitted its own self-assessment."
+      },
+      "submit": {
+        "self": "Submit self-assessment",
+        "external": "Submit external assessment"
+      },
+      "submitted": "The assessment has been submitted.",
+      "submittedClosed": "The assessment has been submitted. Both assessments are in – the comparison is now visible.",
+      "readOnly": {
+        "title": "This assessment has been submitted",
+        "text": "It can no longer be changed. For a new assessment, start a new assessment round once this round is closed."
+      }
+    },
+    "model": {
+      "title": "Readiness model",
+      "lead": "Dimensions, levels and criteria your organisation uses to assess startup projects. Changes apply immediately to all teams.",
+      "general": "General",
+      "structure": {
+        "title": "Texts can be adjusted, the structure stays",
+        "text": "You can change all names, descriptions and criteria. The number of dimensions and the nine levels stay as they are, so earlier assessments remain comparable."
+      },
+      "fields": {
+        "name": "Model name",
+        "description": "Description",
+        "dimensionName": "Dimension name",
+        "shortName": "Short name",
+        "shortNameHint": "Appears in charts and tables, 24 characters at most.",
+        "dimensionDescription": "Guiding question or description",
+        "levelTitle": "Level title",
+        "levelDescription": "Description",
+        "criteria": "Criteria",
+        "criteriaHint": "One criterion per line. The suggestions are generated from the criteria of the next level."
+      }
+    },
+    "tab": {
+      "open": "Go to readiness view",
+      "summary": "Levels per dimension",
+      "levels": "Self {self} · external {external}",
+      "major": "significant gap"
+    },
+    "widget": {
+      "open": "View readiness",
+      "average": "Avg level {value}",
+      "founder": {
+        "title": "Readiness of your project",
+        "none": "No self-assessment in this round yet – start with your assessment.",
+        "draft": "Your self-assessment has been started but not yet submitted.",
+        "waiting": "Self-assessment submitted. Your advisory team is adding its own assessment.",
+        "closed": "The last round is closed. Comparison and suggestions are ready."
+      },
+      "advisory": {
+        "title": "Readiness of the teams",
+        "waiting": "External assessment pending",
+        "nothingWaiting": "No team is currently waiting for your external assessment.",
+        "deviating": "Significant gaps in the last round",
+        "all": "Show all teams"
+      }
+    },
+    "export": {
+      "rounds": {
+        "title": "Assessment rounds",
+        "titleStarted": "Assessment rounds (started)",
+        "team": "Startup team",
+        "round": "Round",
+        "status": "Status",
+        "self": "Self-assessment",
+        "external": "External assessment",
+        "startedAt": "Started on",
+        "closedAt": "Closed on"
+      },
+      "ratings": {
+        "title": "Ratings per dimension",
+        "titleGiven": "Submitted ratings per dimension",
+        "team": "Startup team",
+        "round": "Round",
+        "kind": "Type",
+        "status": "Status",
+        "assessor": "Assessed by",
+        "submittedAt": "Submitted on",
+        "dimension": "Dimension",
+        "level": "Level",
+        "rationale": "Rationale",
+        "evidence": "Evidence"
+      },
+      "suggestions": {
+        "title": "Suggestions for the next level",
+        "titleAuthored": "Suggestions for the next level (created or edited)",
+        "team": "Startup team",
+        "dimension": "Dimension",
+        "targetLevel": "Target level",
+        "suggestionTitle": "Title",
+        "description": "Description",
+        "source": "Source",
+        "status": "Status",
+        "createdAt": "Created on"
+      }
+    }
+  },
+  "audit": {
+    "actions": {
+      "readiness": {
+        "model": {
+          "updated": "Readiness model changed"
+        }
+      }
+    }
+  },
+  "errors": {
+    "assessment_not_found": "The assessment was not found.",
+    "assessment_already_submitted": "This assessment has already been submitted for the current round.",
+    "assessment_not_editable": "This assessment can no longer be changed.",
+    "assessment_incomplete": "Please add a level and a rationale for every dimension.",
+    "round_not_found": "The assessment round was not found.",
+    "round_without_assessment": "A round without a submitted assessment cannot be closed.",
+    "no_assessment_submitted": "No assessment has been submitted for this round yet.",
+    "suggestion_not_found": "The suggestion was not found.",
+    "suggestion_already_converted": "This suggestion has already been assigned as a task.",
+    "suggestion_rejected": "Rejected suggestions can't be assigned.",
+    "readiness_model_missing": "No readiness model has been set up for your organisation yet.",
+    "readiness_model_structure": "The structure of the model (dimensions, levels) can't be changed here.",
+    "unknown_dimension": "Unknown dimension."
+  },
+  "crm": {
+    "digest": {
+      "kinds": {
+        "readiness_assessments": "one readiness assessment submitted | {n} readiness assessments submitted",
+        "readiness_rounds": "one assessment round closed | {n} assessment rounds closed"
+      }
+    }
+  }
+}

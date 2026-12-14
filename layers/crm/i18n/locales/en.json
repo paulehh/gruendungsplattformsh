@@ -1,0 +1,476 @@
+{
+  "crm": {
+    "module": {
+      "name": "Advisory CRM",
+      "description": "Startup teams as table and Kanban board, notes, appointments and consultation requests"
+    },
+    "nav": {
+      "teams": "Startup teams",
+      "calendar": "Calendar",
+      "consultations": "Consultation requests",
+      "digest": "Weekly overview"
+    },
+    "teams": {
+      "title": "Startup teams",
+      "lead": "All startup teams supported in your organisation – as a table to filter and sort, or as a Kanban board by support phase.",
+      "views": {
+        "label": "View",
+        "table": "Table",
+        "kanban": "Kanban board"
+      },
+      "create": "Create team",
+      "createTitle": "New startup team",
+      "editTitle": "Edit team",
+      "created": "Team created.",
+      "fields": {
+        "name": "Name",
+        "tagline": "Short description",
+        "taglineHint": "One sentence: what does the project do?",
+        "description": "Description",
+        "university": "University",
+        "noUniversity": "Not specified",
+        "phase": "Support phase",
+        "firstPhase": "First phase (default)",
+        "noPhase": "No phase",
+        "leadAdvisor": "Supported by",
+        "noAdvisor": "Not assigned yet",
+        "foundedOn": "Founded on",
+        "status": "Status"
+      },
+      "errors": {
+        "nameRequired": "Please enter a name for the team."
+      },
+      "columns": {
+        "name": "Team",
+        "phase": "Phase",
+        "university": "University",
+        "leadAdvisor": "Advisor",
+        "status": "Status",
+        "memberCount": "Members",
+        "openTaskCount": "Open tasks",
+        "createdAt": "Created on"
+      },
+      "table": {
+        "caption": "Startup teams, sortable via the column headings",
+        "search": "Search",
+        "searchPlaceholder": "Name or short description",
+        "filterPhase": "Phase",
+        "allPhases": "All phases",
+        "filterStatus": "Status",
+        "allStatuses": "All statuses",
+        "resetFilters": "Reset filters",
+        "configureColumns": "Show and hide columns",
+        "sortBy": "Sort by {column}",
+        "sortedAsc": "sorted ascending",
+        "sortedDesc": "sorted descending",
+        "none": "–",
+        "emptyFiltered": {
+          "title": "No teams found",
+          "text": "No startup team matches your filters. Adjust the search or reset the filters."
+        },
+        "empty": {
+          "title": "No startup teams yet",
+          "text": "Create the first startup team. After that you can plan appointments, keep notes and assign tasks."
+        }
+      },
+      "kanban": {
+        "label": "Kanban board by support phase",
+        "hint": "Drag a team to another phase or use the “Change phase” selection on the card. With the keyboard: activate the “Move” button, move with the arrow keys, drop with Enter or Space, cancel with Escape.",
+        "count": "no teams | 1 team | {count} teams",
+        "unassigned": "No phase",
+        "emptyColumn": "No team in this phase",
+        "changePhase": "Change phase: {name}",
+        "openTasks": "no open tasks | 1 open task | {count} open tasks",
+        "moved": "{name} is now in the phase “{phase}”.",
+        "empty": {
+          "title": "No support phases yet",
+          "text": "Your organisation needs support phases for the Kanban board. Please contact the administrators."
+        }
+      }
+    },
+    "team": {
+      "back": "All startup teams",
+      "edit": "Edit team",
+      "tabsLabel": "Team sections",
+      "tabs": {
+        "overview": "Overview",
+        "notes": "Notes",
+        "appointments": "Appointments"
+      },
+      "overview": {
+        "about": "About the project",
+        "noDescription": "No description yet. You can add one via “Edit team”.",
+        "facts": "Key facts",
+        "createdAt": "In the CRM since",
+        "members": "Members",
+        "noMembers": {
+          "title": "No members yet",
+          "text": "Add founders from your organisation via “Add person”. Anyone who doesn't have an account yet is invited in user management."
+        }
+      },
+      "members": {
+        "add": "Add person",
+        "addTitle": "Add person to team",
+        "editTitle": "Change role in team",
+        "person": "Founder",
+        "personHint": "Active founders in your organisation who don't belong to this team yet.",
+        "placeholder": "Please choose",
+        "option": "{name} ({email})",
+        "optionWithTeams": "{name} ({email}) – already in: {teams}",
+        "choose": "Please choose a person.",
+        "access": "They will then see all data of this team that is shared with founders.",
+        "noCandidates": {
+          "title": "No more founders",
+          "text": "All active founders in your organisation already belong to this team. Admins invite new people in user management."
+        },
+        "position": "Role in team",
+        "positionHint": "For example “Managing director” or “Technology”.",
+        "added": "{name} is now part of the team.",
+        "editPosition": "Change role",
+        "remove": "Remove from team",
+        "confirmRemove": "Remove {name} from the team {team}? They will no longer see the team's data. What they wrote is kept.",
+        "removed": "{name} is no longer part of the team."
+      },
+      "notes": {
+        "hint": "Notes are internal: only the advisory team can read them. Founders never see them.",
+        "hintTitle": "For the advisory team only",
+        "new": "New note",
+        "add": "Save note",
+        "required": "Please write a note first.",
+        "by": "{name} on {date}",
+        "unknownAuthor": "Former member",
+        "delete": "Delete note from {date}",
+        "deleteConfirm": "Really delete this note?",
+        "listLabel": "Previous notes",
+        "empty": {
+          "title": "No notes yet",
+          "text": "Record observations and agreements from advisory sessions here."
+        }
+      }
+    },
+    "appointments": {
+      "create": "Create appointment",
+      "createTitle": "New appointment",
+      "editTitle": "Edit appointment",
+      "detailTitle": "Appointment",
+      "saved": "Appointment saved.",
+      "edit": "Edit: {title}",
+      "show": "Details: {title}",
+      "delete": "Delete appointment",
+      "deleteConfirm": "Really delete the appointment “{title}”?",
+      "fields": {
+        "title": "Title",
+        "kind": "Type",
+        "team": "Startup team",
+        "noTeam": "No team (internal appointment)",
+        "startsAt": "Start",
+        "endsAt": "End",
+        "timeHint": "Times are in Central European Time.",
+        "location": "Location",
+        "description": "Description",
+        "visibleToTeam": "Visible to the team",
+        "visibleHint": "If unchecked, only the advisory team sees this appointment.",
+        "when": "Time"
+      },
+      "kind": {
+        "consultation": "Advisory session",
+        "deadline": "Deadline",
+        "event": "Event"
+      },
+      "internal": "Advisory team only",
+      "noTeam": "Internal",
+      "until": "until",
+      "upcoming": "Upcoming appointments",
+      "past": "Past appointments ({count})",
+      "errors": {
+        "titleRequired": "Please enter a title.",
+        "startRequired": "Please enter the start.",
+        "endBeforeStart": "The end must be after the start."
+      },
+      "empty": {
+        "title": "No upcoming appointments",
+        "advisory": "Plan the next advisory session or add a deadline.",
+        "founder": "As soon as your advisory team adds an appointment for your team, it appears here."
+      },
+      "widget": {
+        "title": "Next appointments",
+        "all": "Go to calendar",
+        "empty": "There are no appointments coming up."
+      }
+    },
+    "calendar": {
+      "title": "Calendar",
+      "leadAdvisory": "Advisory sessions, deadlines and events of all startup teams – plus the deadlines of their IP rights.",
+      "leadFounder": "Your team's appointments and deadlines: what the advisory team has added, plus the deadlines of your IP rights.",
+      "navLabel": "Change month",
+      "previous": "Previous month",
+      "next": "Next month",
+      "today": "Today",
+      "caption": "Appointments in {month}",
+      "todayMarker": "today",
+      "agenda": "All appointments in {month}",
+      "agendaEmpty": {
+        "title": "No appointments this month",
+        "advisory": "Create an appointment or change the month.",
+        "founder": "Nothing is scheduled for your team this month. Change the month or request a conversation."
+      },
+      "entries": "Deadlines from IP rights and other areas in {month}",
+      "entryDone": "done",
+      "entriesEmpty": "There are no other deadlines this month."
+    },
+    "consultations": {
+      "title": "Consultation requests",
+      "lead": "Requests from startup teams for a personal conversation – made directly or passed on by the AI assistant when it reaches its limits.",
+      "filter": "Show",
+      "filters": {
+        "pending": "Open and scheduled",
+        "all": "All requests"
+      },
+      "status": {
+        "open": "Open",
+        "scheduled": "Scheduled",
+        "done": "Done",
+        "dismissed": "Dismissed"
+      },
+      "source": {
+        "assistant": "Passed on by the AI assistant",
+        "manual": "Requested directly"
+      },
+      "reasons": {
+        "general": "General advice",
+        "business_model": "Business model",
+        "funding": "Financing and funding",
+        "legal": "Law and tax",
+        "ip": "IP rights",
+        "team": "Team and organisation",
+        "other": "Other"
+      },
+      "requestedBy": "Requested by {name} on {date}",
+      "requestedAt": "Requested on {date}",
+      "resolvedAt": "Closed on {date}",
+      "changeStatus": "Change status: request from {team}",
+      "statusChanged": "Status changed.",
+      "empty": {
+        "title": "No open consultation requests",
+        "text": "When a team requests a conversation or the AI assistant passes on a question, the request appears here and also as a task for the advisory team.",
+        "allTitle": "No consultation requests yet"
+      },
+      "widget": {
+        "title": "Open consultation requests",
+        "all": "Show all requests",
+        "empty": "There are no open requests right now."
+      },
+      "request": {
+        "title": "Personal conversation",
+        "text": "Stuck, or want to discuss something in person? Your advisory team will get back to you.",
+        "action": "Request conversation",
+        "dialogTitle": "Request a conversation",
+        "team": "For which team?",
+        "topic": "What is it about?",
+        "summary": "Your request",
+        "summaryHint": "Briefly describe what you need support with. The request goes to your advisory team.",
+        "summaryRequired": "Please describe your request.",
+        "submit": "Send request",
+        "sent": "Your request has been sent to the advisory team.",
+        "pending": "Your open requests"
+      }
+    },
+    "feed": {
+      "title": "Subscribe to calendar",
+      "lead": "With a personal link, your calendar app – such as Outlook, Thunderbird or your smartphone's calendar – shows your appointments and deadlines. The link contains only what you are allowed to see here: title, time and location, no descriptions.",
+      "privacy": "Anyone who knows it can see these appointments. If you subscribe to it in an online calendar, its provider processes the data.",
+      "inactive": "You don't have a calendar link yet.",
+      "active": "Your calendar link is active, created on {date}.",
+      "lastUsed": "Last accessed on {date}.",
+      "neverUsed": "Not accessed yet.",
+      "create": "Create calendar link",
+      "renew": "Create new link",
+      "renewHint": "A new link replaces the previous one; subscriptions using the old link will no longer receive data.",
+      "revoke": "Delete calendar link",
+      "created": "Calendar link created.",
+      "revoked": "Calendar link deleted. Subscriptions using this link will no longer receive data.",
+      "url": "Your calendar link",
+      "urlHint": "Only shown now. Add it in your calendar app as a subscribed calendar or calendar from the internet.",
+      "copy": "Copy link",
+      "copied": "Link copied.",
+      "copyFailed": "Copying isn't possible. Select the link and copy it yourself.",
+      "calendarName": "{organization} – Startup Platform",
+      "privacyTitle": "Treat the link like a password."
+    },
+    "digest": {
+      "title": "Weekly overview",
+      "lead": "What has happened with your startup teams over the last seven days, where things are stuck and what's coming up.",
+      "period": "Period: {since} to today ({today})",
+      "progress": {
+        "title": "Progress",
+        "empty": "No progress was recorded in the last seven days. Completed tasks, notes, conversations and closed assessments appear here."
+      },
+      "standstill": {
+        "title": "No activity for three weeks",
+        "empty": "All active teams were active in the last three weeks.",
+        "since": "last activity on {date} ({days} days ago)",
+        "never": "no activity recorded so far"
+      },
+      "requests": {
+        "title": "Open consultation requests",
+        "empty": "There are no open consultation requests.",
+        "line": "{reason}, {status} – for {days} days",
+        "lineToday": "{reason}, {status} – since today",
+        "open": "Handle all requests"
+      },
+      "upcoming": {
+        "title": "Appointments and deadlines in the next 14 days",
+        "empty": "There are no appointments or deadlines in the next 14 days.",
+        "appointment": "Appointment",
+        "deadline": "Deadline"
+      },
+      "kinds": {
+        "tasks_done": "one task completed | {n} tasks completed",
+        "notes": "one advisory note | {n} advisory notes",
+        "consultations_held": "one advisory session | {n} advisory sessions"
+      },
+      "mail": {
+        "title": "By e-mail",
+        "label": "Receive the weekly overview by e-mail every Monday",
+        "hint": "The e-mail only contains numbers and links to this page – no team names or contents.",
+        "on": "You will now receive the weekly overview by e-mail on Mondays.",
+        "off": "You will no longer receive the weekly overview by e-mail."
+      }
+    },
+    "mail": {
+      "digest": {
+        "subject": "Weekly overview of startup advising",
+        "greeting": "Good morning {name},",
+        "intro": "here is the weekly overview for {organization}:",
+        "progress": "Teams with progress: {n}",
+        "standstill": "Teams with no activity for three weeks: {n}",
+        "requests": "Open consultation requests: {n}",
+        "upcoming": "Appointments and deadlines in the next 14 days: {n}",
+        "details": "You'll find the details on the Startup Platform:",
+        "footer": "You receive this e-mail because you belong to the advisory team. You can unsubscribe on the “Weekly overview” page."
+      }
+    },
+    "export": {
+      "notesAuthored": {
+        "title": "Advisory team notes (written)",
+        "team": "Startup team",
+        "body": "Note",
+        "createdAt": "Written on"
+      },
+      "notesAbout": {
+        "title": "Advisory team notes about your teams",
+        "team": "Startup team",
+        "author": "Written by",
+        "body": "Note",
+        "createdAt": "Written on"
+      },
+      "notes": {
+        "title": "Advisory team notes (internal)",
+        "author": "Written by",
+        "body": "Note",
+        "createdAt": "Written on"
+      },
+      "appointments": {
+        "title": "Appointments",
+        "titleAuthored": "Appointments (created)",
+        "team": "Startup team",
+        "appointmentTitle": "Title",
+        "kind": "Type",
+        "startsAt": "Start",
+        "endsAt": "End",
+        "location": "Location",
+        "description": "Description",
+        "visibleToTeam": "Visible to the team"
+      },
+      "consultations": {
+        "title": "Consultation requests",
+        "team": "Startup team",
+        "requestedBy": "Requested by",
+        "reason": "Topic",
+        "summary": "Request",
+        "source": "Source",
+        "status": "Status",
+        "createdAt": "Requested on",
+        "resolvedAt": "Closed on"
+      },
+      "calendarFeed": {
+        "title": "Calendar subscription",
+        "createdAt": "Created on",
+        "lastUsedAt": "Last accessed on"
+      },
+      "digestDeliveries": {
+        "title": "Weekly overview by e-mail (sent)",
+        "week": "Week starting",
+        "createdAt": "Sent on"
+      },
+      "digestOptOut": {
+        "title": "Weekly overview unsubscribed",
+        "createdAt": "Unsubscribed on"
+      }
+    },
+    "listExport": {
+      "button": "Export",
+      "teams": {
+        "dialogTitle": "Export teams",
+        "hint": "The file contains all teams that match the search and filters – not just the page shown – in the chosen sort order.",
+        "title": "Startup teams",
+        "name": "Team",
+        "tagline": "Short description",
+        "phase": "Phase",
+        "university": "University",
+        "leadAdvisor": "Advisor",
+        "status": "Status",
+        "memberCount": "Members",
+        "openTaskCount": "Open tasks",
+        "createdAt": "Created on"
+      },
+      "appointments": {
+        "dialogTitle": "Export appointments",
+        "hint": "The file contains the appointments and deadlines in {month} that you are allowed to see. Entries from other modules (e.g. IP rights deadlines) are not included.",
+        "title": "Appointments"
+      },
+      "consultations": {
+        "dialogTitle": "Export consultation requests",
+        "hint": "The file contains all requests for the chosen filter “{filter}”.",
+        "title": "Consultation requests"
+      }
+    },
+    "teamDelete": {
+      "button": "Delete team",
+      "title": "Delete team permanently",
+      "warning": "This cannot be undone",
+      "text": "This deletes {team} with all data from all modules – tasks, assessments, canvas, IP rights with documents, financial planning, contacts, notes, appointments and requests.",
+      "export": "If you still need the data, first download the team's data package under “Data export”.",
+      "confirmLabel": "Enter the team's name to confirm",
+      "mismatch": "The name doesn't match “{team}”.",
+      "confirm": "Delete permanently",
+      "deleted": "{team} has been deleted with all its data."
+    }
+  },
+  "errors": {
+    "phase_not_found": "The support phase was not found.",
+    "university_not_found": "The university was not found.",
+    "advisor_not_found": "The selected person doesn't belong to the advisory team.",
+    "note_not_found": "The note was not found.",
+    "appointment_not_found": "The appointment was not found.",
+    "consultation_not_found": "The consultation request was not found.",
+    "end_before_start": "The end must be after the start.",
+    "founder_not_found": "The selected person is not one of the active founders in your organisation.",
+    "already_team_member": "This person already belongs to the team.",
+    "team_member_not_found": "This person doesn't belong to the team."
+  },
+  "audit": {
+    "actions": {
+      "crm": {
+        "calendar_feed": {
+          "created": "Calendar link created",
+          "revoked": "Calendar link deleted"
+        },
+        "team_member": {
+          "added": "Person assigned to a team",
+          "removed": "Person removed from a team"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,298 @@
+{
+  "ui": {
+    "loading": "Loading …",
+    "form": {
+      "optional": "optional"
+    },
+    "dialog": {
+      "close": "Close"
+    },
+    "actions": {
+      "save": "Save",
+      "cancel": "Cancel",
+      "delete": "Delete",
+      "edit": "Edit",
+      "create": "Create",
+      "back": "Back",
+      "next": "Next",
+      "close": "Close",
+      "open": "Open",
+      "search": "Search",
+      "reset": "Reset"
+    },
+    "saved": "Saved.",
+    "deleted": "Deleted.",
+    "kanban": {
+      "move": "Move {name}",
+      "change": "Change column: {name}",
+      "grabbed": "{name} picked up. Use the arrow keys to move, Enter or Space to drop, Escape to cancel.",
+      "position": "{name}: {column}, position {position} of {total}.",
+      "dropped": "{name} dropped in {column}, position {position} of {total}.",
+      "cancelled": "Move cancelled. {name} is back in its original position.",
+      "edge": "You can't go any further in this direction.",
+      "moved": "{name} is now in “{column}”.",
+      "moveFailed": "The move didn't work, so the card was put back."
+    },
+    "listEditor": {
+      "up": "Move up: {name}",
+      "down": "Move down: {name}",
+      "remove": "Remove: {name}",
+      "moved": "{name}: position {position} of {total}.",
+      "required": "Please enter a name.",
+      "duplicate": "This name is already in the list."
+    },
+    "pagination": {
+      "label": "Page navigation",
+      "range": "{from}–{to} of {total}",
+      "page": "Page {page} of {pageCount}",
+      "previous": "Back",
+      "next": "Next"
+    },
+    "shell": {
+      "platform": "Startup Platform",
+      "skip": "Skip to content",
+      "mainNav": "Main navigation",
+      "menu": "Menu",
+      "signOut": "Sign out",
+      "platformOperation": "Platform operations"
+    },
+    "nav": {
+      "sections": {
+        "work": "Work",
+        "knowledge": "Knowledge & assistance",
+        "admin": "Administration",
+        "planned": "Coming soon"
+      }
+    },
+    "legal": {
+      "imprint": "Legal notice",
+      "privacy": "Privacy policy",
+      "backHome": "Back to home page",
+      "backLogin": "Go to sign-in",
+      "missing": {
+        "title": "No text yet",
+        "text": "The operators of this platform haven't added a text here yet. Administrators can maintain it under “Administration → Branding”."
+      }
+    },
+    "login": {
+      "title": "Sign in",
+      "lead": "Sign in with your e-mail address and password. Access is granted by invitation.",
+      "email": "E-mail address",
+      "password": "Password",
+      "submit": "Sign in",
+      "forgot": "Forgot your password?",
+      "passwordChanged": {
+        "title": "New password saved",
+        "text": "Please sign in with your new password. All previous sessions have been ended."
+      },
+      "errors": {
+        "credentials": {
+          "title": "Sign-in failed",
+          "text": "The e-mail address or password is incorrect. Please check your input."
+        },
+        "rate_limited": {
+          "title": "Too many attempts",
+          "text": "Please wait a minute and then try again."
+        },
+        "no_membership": {
+          "title": "No active access",
+          "text": "Your account doesn't belong to any organisation or has been deactivated. Please contact your advisory team."
+        },
+        "rejected": {
+          "title": "Sign-in not possible",
+          "text": "The server rejected the sign-in. Please reload the page and try again. If the problem persists, contact the platform operations team."
+        }
+      },
+      "demo": {
+        "title": "Demo accounts",
+        "text": "Only visible in demo mode. One click fills in the credentials.",
+        "use": "Use"
+      }
+    },
+    "account": {
+      "title": "My account",
+      "lead": "Your details, your password and the security of your sign-in.",
+      "link": "My account",
+      "profile": {
+        "title": "Your details",
+        "lead": "This is how you appear to others on the platform.",
+        "name": "Name",
+        "email": "E-mail address",
+        "emailHint": "Your organisation's administrators can change your address.",
+        "save": "Save name",
+        "saved": "Your name has been saved.",
+        "errors": {
+          "name": "Please enter your name."
+        }
+      },
+      "password": {
+        "title": "Password",
+        "lead": "Change your password if you suspect someone else knows it.",
+        "current": "Current password",
+        "submit": "Change password",
+        "changed": "Your password has been changed.",
+        "signOutOthers": "Sign out on all other devices",
+        "signOutOthersHint": "Recommended. This session stays signed in.",
+        "none": {
+          "title": "No password set",
+          "text": "You sign in through your university. Your university manages your password."
+        },
+        "errors": {
+          "current": "Please enter your current password."
+        }
+      },
+      "organizations": {
+        "title": "Organisations",
+        "lead": "You belong to several organisations. Data, permissions and branding apply per organisation.",
+        "leadSingle": "Your organisation and your role in it.",
+        "current": "Current",
+        "switch": "Switch",
+        "headerSwitch": "Switch organisation",
+        "dialogTitle": "Switch organisation",
+        "dialogText": "Choose which organisation you want to work in. The page will reload afterwards."
+      },
+      "sessions": {
+        "title": "Signed-in devices",
+        "text": "Did you forget to sign out on someone else's device? End all sessions except this one.",
+        "revoke": "Sign out other devices",
+        "revoked": "All other sessions have been ended."
+      }
+    },
+    "twoFactor": {
+      "signIn": {
+        "title": "Confirm sign-in",
+        "lead": "Your account is protected by two-factor sign-in. Enter the code from your authenticator app.",
+        "leadBackup": "Enter one of your backup codes. Each code only works once.",
+        "code": "Code from the app",
+        "codeHint": "Six digits; the code changes every 30 seconds.",
+        "backup": "Backup code",
+        "backupHint": "For example abcde-12345 – exactly as you noted it down.",
+        "trust": "Trust this device for 30 days",
+        "trustHint": "Only on your own device. After that, sign-in here will only ask for your password.",
+        "submit": "Confirm",
+        "useBackup": "Use a backup code instead",
+        "useApp": "Use the code from the app instead",
+        "expired": {
+          "title": "Please sign in again",
+          "text": "You have ten minutes after entering your password to confirm. That time has run out."
+        },
+        "errors": {
+          "format": "Please enter the six digits from the app.",
+          "backupRequired": "Please enter a backup code."
+        }
+      },
+      "account": {
+        "title": "Two-factor sign-in",
+        "lead": "In addition to your password, sign-in asks for a code from an app on your smartphone.",
+        "on": "Switched on",
+        "off": "Switched off",
+        "onText": "Your sign-in is protected by an authenticator app.",
+        "offText": "Anyone who knows your password can sign in. We recommend two-factor sign-in.",
+        "setUp": "Set up",
+        "newCodes": "Generate new backup codes",
+        "disable": "Switch off",
+        "next": "Next",
+        "confirm": "Confirm code",
+        "enabled": "Two-factor sign-in is switched on.",
+        "disabled": "Two-factor sign-in is switched off.",
+        "passwordFor": {
+          "enable": "Please confirm your password first.",
+          "disable": "To switch it off, please confirm your password.",
+          "codes": "New codes replace all previous ones. Please confirm your password."
+        },
+        "scan1": "Open an authenticator app, for example FreeOTP, Aegis, Google or Microsoft Authenticator.",
+        "scan2": "Scan the QR code or enter the key by hand.",
+        "scan3": "Enter the code the app shows.",
+        "qrLabel": "QR code for setting up the authenticator app. You'll find the same key as text next to it.",
+        "manual": "Key to enter by hand:",
+        "codesTitle": "Keep your backup codes safe",
+        "codesText": "You can sign in with these codes when you don't have your smartphone to hand. Each code works once. They are only shown now.",
+        "codesList": "Backup codes",
+        "codesFileTitle": "Backup codes for the Startup Platform – each code works once.",
+        "download": "Save as text file",
+        "done": "Done",
+        "sso": {
+          "title": "Your university manages sign-in",
+          "text": "You sign in through your university. Two-factor sign-in is set up there by your university."
+        }
+      }
+    },
+    "passwordForgot": {
+      "title": "Forgot your password",
+      "lead": "Enter the e-mail address of your account. You'll receive a link to set a new password.",
+      "submit": "Request link",
+      "back": "Back to sign-in",
+      "sent": {
+        "title": "E-mail is on its way",
+        "text": "If an account exists for {email}, we've sent a link. It is valid for one hour. Please also check your spam folder."
+      },
+      "errors": {
+        "email": "Please enter a valid e-mail address."
+      }
+    },
+    "passwordReset": {
+      "title": "Set a new password",
+      "lead": "Choose a new password. You'll then sign in with it; all previous sessions will be ended.",
+      "password": "New password",
+      "passwordRepeat": "Repeat new password",
+      "hint": "At least {n} characters.",
+      "submit": "Save password",
+      "invalid": {
+        "title": "The link is no longer valid",
+        "text": "Reset links are valid for one hour and can only be used once. Please request a new one.",
+        "again": "Request new link"
+      },
+      "errors": {
+        "tooShort": "The password must be at least {n} characters long.",
+        "mismatch": "The two passwords don't match."
+      }
+    },
+    "planned": {
+      "title": "This module is coming soon",
+      "session": "The data model and navigation are already in place; the features are planned for development session {session}.",
+      "later": "The data model and navigation are already in place; the features will follow in a later stage.",
+      "features": "What's planned"
+    },
+    "dashboard": {
+      "greeting": "Hello {name}",
+      "leadFounder": "See where your startup project stands and what comes next.",
+      "leadAdvisory": "Your overview of the supported startup teams and open items.",
+      "empty": {
+        "title": "Nothing to do yet",
+        "text": "As soon as a startup team is assigned to your account, your next steps will appear here. Please contact your advisory team."
+      }
+    },
+    "error": {
+      "home": "Go to home page",
+      "forbidden": {
+        "title": "No access",
+        "text": "You don't have permission to view this page. If you need access, contact your organisation's administrators."
+      },
+      "notFound": {
+        "title": "Page not found",
+        "text": "This page doesn't exist (any more) or the module is not enabled for your organisation."
+      },
+      "generic": {
+        "title": "Something went wrong",
+        "text": "The page could not be loaded. Please try again."
+      }
+    },
+    "chart": {
+      "keyboardHint": "Use the left and right arrow keys to show the values for individual points in time."
+    },
+    "export": {
+      "format": "Format",
+      "formats": {
+        "xlsx": "Excel workbook (XLSX)",
+        "csv": "CSV (semicolon, UTF-8)",
+        "json": "JSON (machine-readable)"
+      },
+      "count": "Entries: {count}",
+      "tooLargeTitle": "Too many entries for one file",
+      "tooLarge": "The list has more than {limit} entries. Please narrow the filters to export it.",
+      "empty": "The list is empty. The file will contain only the column headings.",
+      "download": "Download",
+      "started": "The file is being downloaded."
+    }
+  }
+}
