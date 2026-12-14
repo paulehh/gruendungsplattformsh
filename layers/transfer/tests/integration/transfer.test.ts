@@ -238,6 +238,34 @@ describe('subject access', () => {
       audit.rows.some((row: { action: string }) => row.action === 'Datenauskunft erstellt'),
     ).toBe(true)
   })
+
+  it('is written in the language of the admin who creates it', async () => {
+    const english: RequestContext = { ...admin, locale: 'en' }
+    const lena = nord.users.team!.id
+    // The second access names the logged first one.
+    await as(english, (db) => createSubjectAccess(db, english, lena))
+    const file = await as(english, (db) => createSubjectAccess(db, english, lena))
+    expect(file.fileName).toMatch(/^subject-access-lena-hoffmann-\d{4}-\d{2}-\d{2}\.zip$/)
+    const files = readZip(file.body)
+    expect(files.get('README.txt')).toContain('Subject access request under Art. 15 GDPR')
+    const tables = JSON.parse(files.get('data.json')!).tables as Array<{
+      id: string
+      title: string
+      columns: Array<{ key: string; label: string }>
+      rows: Array<Record<string, unknown>>
+    }>
+    const table = (id: string) => tables.find((entry) => entry.id === id)!
+    expect(table('core.account').title).toBe('Account')
+    expect(table('core.account').columns[1]).toMatchObject({
+      key: 'email',
+      label: 'E-mail address',
+    })
+    expect(
+      table('core.audit_log').rows.some((row) => row.action === 'Subject access request created'),
+    ).toBe(true)
+    // Contents of the organization stay as they are.
+    expect(JSON.stringify(table('crm.notes_about_teams').rows)).toContain('Erstgespräch')
+  })
 })
 
 describe('team package', () => {
@@ -285,6 +313,21 @@ describe('team package', () => {
     const withoutLeads = { ...advisor, isModuleEnabled: (id: string) => id !== 'leads' }
     const preview = await as(advisor, (db) => previewTeamPackage(db, withoutLeads, solarsense))
     expect(preview.tables.some((table) => table.id.startsWith('leads.'))).toBe(false)
+  })
+
+  it('is written in the language of the person who downloads it', async () => {
+    const english: RequestContext = { ...founder, locale: 'en' }
+    const solarsense = nord.teamIds.SolarSense!
+    const preview = await as(english, (db) => previewTeamPackage(db, english, solarsense))
+    expect(preview.tables.find((table) => table.id === 'core.team')?.title).toBe('Startup team')
+    const file = await as(english, (db) => createTeamPackage(db, english, solarsense))
+    expect(file.fileName).toMatch(/^data-package-solarsense-/)
+    const files = readZip(file.body)
+    expect(files.get('README.txt')).toContain('Data package: SolarSense')
+    const team = JSON.parse(files.get('data.json')!).tables.find(
+      (entry: { id: string }) => entry.id === 'core.team',
+    )
+    expect(team.rows[0]).toMatchObject({ name: 'SolarSense', status: 'Active' })
   })
 
   it('logs the download', async () => {

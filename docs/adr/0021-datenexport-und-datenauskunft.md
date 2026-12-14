@@ -39,7 +39,7 @@ Modulen; jedes kennt nur seine eigenen Tabellen und Rechte. Zu entscheiden war:
   Spalte von keiner Quelle abgedeckt ist.
 - **Team-Paket (J4)** für Gründer:innen (eigenes Team) und das Beratungsteam (jedes Team); jede Quelle
   prüft ihre Rechte selbst, interne Notizen bleiben für Gründer:innen draußen, abgeschaltete Module
-  fehlen. Dateien der Module (z. B. die Finanzplanung als XLSX) liegen unter `dateien/`.
+  fehlen. Dateien der Module (z. B. die Finanzplanung als XLSX) liegen unter `dateien/` (englisch `files/`, ADR 0028).
 - **Ein Paketformat:** ZIP mit `LIESMICH.txt`, `daten.xlsx` (Übersicht und ein Blatt je Bereich),
   `daten.json` (Format `gruendungsplattform.export`, Version 1, maschinenlesbar nach Art. 20) und einer
   CSV je Bereich. Listenexporte (J1) sind eine einzelne Datei (XLSX, CSV oder JSON) mit denselben

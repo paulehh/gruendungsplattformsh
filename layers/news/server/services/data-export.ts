@@ -3,19 +3,21 @@ import { asc, eq, or } from 'drizzle-orm'
 import { alias } from 'drizzle-orm/pg-core'
 import type { Tx } from '../../../core/server/db/client'
 import { team, user } from '../../../core/server/db/schema'
+import { localized } from '../../../core/shared/locale'
 import { assertSubjectAccess } from '../../../transfer/server/services/sources'
-import messages from '../../i18n/locales/de.json'
+import de from '../../i18n/locales/de.json'
+import en from '../../i18n/locales/en.json'
 import { newsItem, newsShare, newsSource } from '../db/schema'
 
 /**
  * News in the subject access and the team package (ADR 0021): sources and
  * items a person entered or curated, items they forwarded; for a team the
- * funding hints it received.
+ * funding hints it received. Texts in the language of the caller (M7).
  */
-const n = messages.news
-const text = n.export
+const messages = localized({ de, en })
+type Texts = ReturnType<typeof messages>['news']
 
-const shareColumns = (withTeam: boolean): ExportTable['columns'] => {
+const shareColumns = (text: Texts['export'], withTeam: boolean): ExportTable['columns'] => {
   const t = text.shares
   return [
     ...(withTeam ? [{ key: 'team', label: t.team }] : []),
@@ -54,7 +56,7 @@ async function shares(db: Tx, where: ReturnType<typeof eq>) {
 export const newsExportSource: ExportSource = {
   id: 'news',
   moduleId: 'news',
-  auditLabels: messages.audit.actions,
+  auditLabels: { de: de.audit.actions, en: en.audit.actions },
   subjectColumns: [
     'news_source.created_by',
     'news_item.curated_by',
@@ -73,6 +75,8 @@ export const newsExportSource: ExportSource = {
       .from(newsItem)
       .where(or(eq(newsItem.createdBy, subject.userId), eq(newsItem.curatedBy, subject.userId)))
       .orderBy(asc(newsItem.createdAt), asc(newsItem.id))
+    const n = messages(ctx.locale).news
+    const text = n.export
     const s = text.sources
     const i = text.items
     return {
@@ -125,7 +129,7 @@ export const newsExportSource: ExportSource = {
         {
           id: 'news.shares',
           title: text.shares.titleShared,
-          columns: shareColumns(true).filter((column) => column.key !== 'sharedBy'),
+          columns: shareColumns(text, true).filter((column) => column.key !== 'sharedBy'),
           rows: await shares(db, eq(newsShare.sharedBy, subject.userId)),
         },
       ],
@@ -133,12 +137,13 @@ export const newsExportSource: ExportSource = {
   },
   async team(db, ctx, teamId) {
     if (!ctx.can('news.share.read', { teamId })) return { tables: [] }
+    const text = messages(ctx.locale).news.export
     return {
       tables: [
         {
           id: 'news.shares',
           title: text.shares.title,
-          columns: shareColumns(false),
+          columns: shareColumns(text, false),
           rows: await shares(db, eq(newsShare.teamId, teamId)),
         },
       ],

@@ -5,18 +5,24 @@ import type { Cell, Sheet } from '../../../core/server/services/xlsx'
 import { createXlsx, serialDate, sheetName } from '../../../core/server/services/xlsx'
 import type { ZipEntry } from '../../../core/server/services/zip'
 import { createZip } from '../../../core/server/services/zip'
+import type { Locale } from '../../../core/shared/locale'
+import { DEFAULT_LOCALE, LOCALE_TAGS, localized } from '../../../core/shared/locale'
 import { fileSlug, fill } from '../../../core/shared/text'
 import { toZonedInput, zonedDayKey } from '../../../core/shared/time'
-import messages from '../../i18n/locales/de.json'
+import de from '../../i18n/locales/de.json'
+import en from '../../i18n/locales/en.json'
 import type { ExportColumn, ExportPart, ExportTable, ExportValue } from './sources'
 
 /**
  * Builds the download of a subject access or a team package: one ZIP with a
  * plain text explanation, a workbook (overview plus one sheet per table), the
  * same data as JSON (machine readable, Art. 20 GDPR) and one CSV per table.
- * Texts come from de.json; nothing is rendered as HTML.
+ * Texts and file names in the language of the caller (M7); CSV files keep
+ * the German format (semicolon, decimal comma) in every language, as the
+ * readme says. Nothing is rendered as HTML.
  */
-const texts = messages.transfer.package
+const messages = localized({ de, en })
+const packageTexts = (locale: Locale) => messages(locale).transfer.package
 
 export const PACKAGE_FORMAT = 'gruendungsplattform.export'
 export const PACKAGE_VERSION = 1
@@ -29,6 +35,8 @@ export interface PackageInput {
   /** Who created the package. */
   createdBy: { id: string; name: string }
   createdAt: Date
+  /** Language of the person who creates the package (`ctx.locale`). */
+  locale: Locale
   part: ExportPart
   /** Optional extra text files, e.g. the organization's privacy policy. */
   documents?: Array<{ path: string; text: string }>
@@ -46,12 +54,38 @@ export function germanDateTime(iso: string): string {
   return `${germanDay(local.slice(0, 10))} ${local.slice(11, 16)}`
 }
 
+const dayFormats = new Map<Locale, Intl.DateTimeFormat>()
+
+/**
+ * ISO timestamp → `29.11.2026 14:03` (German) or `29/11/2026 14:03`
+ * (English) in Europe/Berlin – for the texts of a package, not for CSV.
+ */
+export function localDateTime(iso: string, locale: Locale): string {
+  let format = dayFormats.get(locale)
+  if (!format) {
+    format = new Intl.DateTimeFormat(LOCALE_TAGS[locale], {
+      day: '2-digit',
+      month: '2-digit',
+      year: 'numeric',
+      timeZone: 'UTC',
+    })
+    dayFormats.set(locale, format)
+  }
+  const local = toZonedInput(iso)
+  return `${format.format(new Date(`${local.slice(0, 10)}T00:00:00Z`))} ${local.slice(11, 16)}`
+}
+
 const isEmpty = (value: ExportValue | undefined): value is null | undefined =>
   value === null || value === undefined || value === ''
 
 /** A value for the workbook (typed cells, so the spreadsheet can sort and sum). */
-export function xlsxCell(value: ExportValue | undefined, column: ExportColumn): Cell {
+export function xlsxCell(
+  value: ExportValue | undefined,
+  column: ExportColumn,
+  locale: Locale = DEFAULT_LOCALE,
+): Cell {
   if (isEmpty(value)) return null
+  const texts = packageTexts(locale)
   switch (column.type) {
     case 'money':
       return typeof value === 'number' ? { value: value / 100, style: 'money' } : String(value)
@@ -70,9 +104,17 @@ export function xlsxCell(value: ExportValue | undefined, column: ExportColumn): 
   }
 }
 
-/** A value for CSV (German number and date format, protected against formulas). */
-export function csvCell(value: ExportValue | undefined, column: ExportColumn): string {
+/**
+ * A value for CSV (German number and date format in every language,
+ * protected against formulas; yes/no in the caller's language).
+ */
+export function csvCell(
+  value: ExportValue | undefined,
+  column: ExportColumn,
+  locale: Locale = DEFAULT_LOCALE,
+): string {
   if (isEmpty(value)) return ''
+  const texts = packageTexts(locale)
   switch (column.type) {
     case 'money':
       return typeof value === 'number' ? csvAmount(value) : csvText(String(value))
@@ -99,7 +141,11 @@ export function jsonValue(value: ExportValue | undefined, column: ExportColumn):
 const COLUMN_WIDTH = { money: 14, date: 12, datetime: 17, boolean: 8, number: 10 } as const
 
 /** One sheet for a table: bold header row, frozen, typed cells. */
-export function tableSheet(table: ExportTable, name: string): Sheet {
+export function tableSheet(
+  table: ExportTable,
+  name: string,
+  locale: Locale = DEFAULT_LOCALE,
+): Sheet {
   return {
     name,
     freeze: { rows: 1, columns: 0 },
@@ -108,7 +154,9 @@ export function tableSheet(table: ExportTable, name: string): Sheet {
     ),
     rows: [
       table.columns.map((column): Cell => ({ value: column.label, style: 'bold' })),
-      ...table.rows.map((row) => table.columns.map((column) => xlsxCell(row[column.key], column))),
+      ...table.rows.map((row) =>
+        table.columns.map((column) => xlsxCell(row[column.key], column, locale)),
+      ),
     ],
   }
 }
@@ -141,6 +189,7 @@ function uniqueIds(tables: ExportTable[]): string[] {
 }
 
 function readme(input: PackageInput, created: string): string {
+  const texts = packageTexts(input.locale)
   const intro = input.kind === 'subject' ? texts.readme.subject : texts.readme.team
   const params = {
     name: input.about.name,
@@ -182,6 +231,7 @@ function readme(input: PackageInput, created: string): string {
 }
 
 function overviewSheet(input: PackageInput, created: string): Sheet {
+  const texts = packageTexts(input.locale)
   const rows: Cell[][] = [
     [
       {
@@ -211,7 +261,8 @@ function overviewSheet(input: PackageInput, created: string): Sheet {
 
 /** The ZIP file of a subject access or a team package. */
 export function buildPackage(input: PackageInput): DownloadFile {
-  const created = germanDateTime(input.createdAt.toISOString())
+  const texts = packageTexts(input.locale)
+  const created = localDateTime(input.createdAt.toISOString(), input.locale)
   const tables = input.part.tables
   const ids = uniqueIds(tables)
   const filled = tables
@@ -225,7 +276,7 @@ export function buildPackage(input: PackageInput): DownloadFile {
   )
   const workbook = createXlsx([
     overview,
-    ...filled.map((entry, index) => tableSheet(entry.table, names[index]!)),
+    ...filled.map((entry, index) => tableSheet(entry.table, names[index]!, input.locale)),
   ])
 
   const json = {
@@ -261,13 +312,13 @@ export function buildPackage(input: PackageInput): DownloadFile {
       data: createCsv([
         entry.table.columns.map((column) => csvText(column.label)),
         ...entry.table.rows.map((row) =>
-          entry.table.columns.map((column) => csvCell(row[column.key], column)),
+          entry.table.columns.map((column) => csvCell(row[column.key], column, input.locale)),
         ),
       ]),
     })),
     ...(input.documents ?? []).map((doc) => ({ name: doc.path, data: `\ufeff${doc.text}` })),
     ...(input.part.attachments ?? []).map((file) => ({
-      name: `dateien/${file.path}`,
+      name: `${texts.files.attachments}/${file.path}`,
       data: file.data,
     })),
   ]

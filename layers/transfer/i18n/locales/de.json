@@ -66,7 +66,8 @@
         "json": "daten.json",
         "subjectPrefix": "datenauskunft",
         "teamPrefix": "datenpaket",
-        "privacyPolicy": "datenschutzerklaerung.md"
+        "privacyPolicy": "datenschutzerklaerung.md",
+        "attachments": "dateien"
       },
       "overview": {
         "sheet": "Übersicht",

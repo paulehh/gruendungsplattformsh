@@ -1,5 +1,7 @@
 import type { Tx } from '../../../core/server/db/client'
 import type { RequestContext } from '../../../core/server/services/context'
+import type { Locale } from '../../../core/shared/locale'
+import { DEFAULT_LOCALE } from '../../../core/shared/locale'
 import { ForbiddenError } from '../../../core/shared/policy'
 
 /**
@@ -10,7 +12,9 @@ import { ForbiddenError } from '../../../core/shared/policy'
  *
  * Sources run inside the caller's tenant transaction and check rights
  * themselves: `subject` calls `assertSubjectAccess(ctx)`, `team` returns only
- * what `ctx` may read for that team.
+ * what `ctx` may read for that team. Titles, column labels and coded values
+ * are written in the language of the person who asks (`ctx.locale`, M7);
+ * what people entered (names, notes, titles) stays as it is.
  */
 
 export type ExportValue = string | number | boolean | null
@@ -23,7 +27,7 @@ export type ExportColumnType = 'text' | 'number' | 'money' | 'date' | 'datetime'
 
 export interface ExportColumn {
   key: string
-  /** Column title (German, from the module's de.json). */
+  /** Column title in the language of the caller (`ctx.locale`, from the module's language files). */
   label: string
   type?: ExportColumnType
 }
@@ -31,7 +35,7 @@ export interface ExportColumn {
 export interface ExportTable {
   /** Stable id `<module>.<entity>` – also the file name in the package. */
   id: string
-  /** Title of the table (German, from the module's de.json). */
+  /** Title of the table in the language of the caller (`ctx.locale`). */
   title: string
   columns: ExportColumn[]
   rows: Array<Record<string, ExportValue>>
@@ -58,7 +62,7 @@ export interface ExportSubject {
   teamIds: string[]
 }
 
-/** Nested labels like `audit.actions` in a de.json: `{ crm: { calendar_feed: { created: '…' } } }`. */
+/** Nested labels like `audit.actions` in a language file: `{ crm: { calendar_feed: { created: '…' } } }`. */
 export interface AuditLabels {
   [key: string]: string | AuditLabels
 }
@@ -69,9 +73,10 @@ export interface ExportSource {
   moduleId: string
   /**
    * Labels of the audit action codes the module writes (`audit.actions` of
-   * its de.json), so the subject access can name every logged action.
+   * its language files, one set per language), so the subject access can
+   * name every logged action in the language of the caller.
    */
-  auditLabels?: AuditLabels
+  auditLabels?: Record<Locale, AuditLabels>
   /**
    * Columns referencing a person that this source discloses in a subject
    * access, as `<table>.<column>`. A unit test checks that every foreign key
@@ -150,12 +155,16 @@ function mergeLabels(target: AuditLabels, source: AuditLabels): AuditLabels {
   return target
 }
 
-/** Audit labels of all registered sources, merged. */
-export function listAuditLabels(): AuditLabels {
-  return listExportSources().reduce<AuditLabels>(
-    (all, source) => (source.auditLabels ? mergeLabels(all, source.auditLabels) : all),
-    {},
-  )
+/**
+ * Audit labels of all registered sources in one language, merged; a label
+ * missing in that language falls back to German.
+ */
+export function listAuditLabels(locale: Locale): AuditLabels {
+  return listExportSources().reduce<AuditLabels>((all, source) => {
+    if (!source.auditLabels) return all
+    const merged = mergeLabels(all, source.auditLabels[DEFAULT_LOCALE])
+    return locale === DEFAULT_LOCALE ? merged : mergeLabels(merged, source.auditLabels[locale])
+  }, {})
 }
 
 /** For tests: start from an empty registry. */

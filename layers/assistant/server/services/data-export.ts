@@ -3,8 +3,11 @@ import { asc, count, eq, inArray } from 'drizzle-orm'
 import { alias } from 'drizzle-orm/pg-core'
 import type { Tx } from '../../../core/server/db/client'
 import { team, user } from '../../../core/server/db/schema'
+import type { Locale } from '../../../core/shared/locale'
+import { localized } from '../../../core/shared/locale'
 import { assertSubjectAccess, labelOf } from '../../../transfer/server/services/sources'
-import messages from '../../i18n/locales/de.json'
+import de from '../../i18n/locales/de.json'
+import en from '../../i18n/locales/en.json'
 import { CONSENT_AREAS, SHARE_AUDIENCES } from '../../shared/data-policy'
 import {
   aiAuditLog,
@@ -20,15 +23,20 @@ import {
  * private even towards admins, who create the access; the person reads them in
  * the assistant –, the audit log of their AI requests (no contents) and
  * consent changes; for a team its consent. Never conversations in a team package.
+ * Texts in the language of the caller (M7).
  */
-const a = messages.assistant
-const text = a.export
-const dataClassName = (code: string) =>
-  labelOf(Object.fromEntries(Object.entries(a.dataClass).map(([key, v]) => [key, v.name])), code)
-const areaName = (code: string) =>
-  labelOf(Object.fromEntries(Object.entries(a.consent.area).map(([key, v]) => [key, v.name])), code)
+const messages = localized({ de, en })
 
-async function subjectTables(db: Tx, userId: string): Promise<ExportTable[]> {
+const nameOf = (entries: Record<string, { name: string }>) => {
+  const names = Object.fromEntries(Object.entries(entries).map(([key, v]) => [key, v.name]))
+  return (code: string) => labelOf(names, code)
+}
+
+async function subjectTables(db: Tx, userId: string, locale: Locale): Promise<ExportTable[]> {
+  const a = messages(locale).assistant
+  const text = a.export
+  const dataClassName = nameOf(a.dataClass)
+  const areaName = nameOf(a.consent.area)
   const conversations = await db
     .select({
       id: aiConversation.id,
@@ -153,11 +161,11 @@ async function subjectTables(db: Tx, userId: string): Promise<ExportTable[]> {
 export const assistantExportSource: ExportSource = {
   id: 'assistant',
   moduleId: 'assistant',
-  auditLabels: messages.audit.actions,
+  auditLabels: { de: de.audit.actions, en: en.audit.actions },
   subjectColumns: ['ai_conversation.user_id', 'ai_audit_log.user_id', 'ai_team_consent.updated_by'],
   async subject(db, ctx, subject) {
     assertSubjectAccess(ctx)
-    return { tables: await subjectTables(db, subject.userId) }
+    return { tables: await subjectTables(db, subject.userId, ctx.locale) }
   },
   async team(db, ctx, teamId) {
     if (!ctx.can('assistant.consent.read', { teamId })) return { tables: [] }
@@ -168,7 +176,9 @@ export const assistantExportSource: ExportSource = {
       .leftJoin(editor, eq(editor.id, aiTeamConsent.updatedBy))
       .where(eq(aiTeamConsent.teamId, teamId))
     const stored = new Map(rows.map((row) => [row.consent.area, row]))
-    const c = text.consents
+    const a = messages(ctx.locale).assistant
+    const areaName = nameOf(a.consent.area)
+    const c = a.export.consents
     return {
       tables: [
         {

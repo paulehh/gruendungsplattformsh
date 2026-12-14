@@ -4,19 +4,24 @@ import type { SQL } from 'drizzle-orm'
 import { alias } from 'drizzle-orm/pg-core'
 import type { Tx } from '../../../core/server/db/client'
 import { team, user } from '../../../core/server/db/schema'
+import type { Locale } from '../../../core/shared/locale'
+import { localized } from '../../../core/shared/locale'
 import { assertSubjectAccess } from '../../../transfer/server/services/sources'
-import messages from '../../i18n/locales/de.json'
+import de from '../../i18n/locales/de.json'
+import en from '../../i18n/locales/en.json'
 import { leadsActivity, leadsContact, leadsStage } from '../db/schema'
 
 /**
  * The founding teams' contacts in the subject access and the team package
  * (ADR 0021). Contacts are personal data of third parties: the subject
  * access only lists what a person entered, the team package everything.
+ * Texts in the language of the caller (M7).
  */
-const l = messages.leads
-const text = l.export
+const messages = localized({ de, en })
+type Texts = ReturnType<typeof messages>['leads']
 
-async function contactRows(db: Tx, where: SQL) {
+async function contactRows(db: Tx, where: SQL, locale: Locale) {
+  const l = messages(locale).leads
   const creator = alias(user, 'creator')
   const rows = await db
     .select({
@@ -48,7 +53,8 @@ async function contactRows(db: Tx, where: SQL) {
   }))
 }
 
-async function activityRows(db: Tx, where: SQL) {
+async function activityRows(db: Tx, where: SQL, locale: Locale) {
+  const l = messages(locale).leads
   const creator = alias(user, 'creator')
   const rows = await db
     .select({
@@ -73,7 +79,11 @@ async function activityRows(db: Tx, where: SQL) {
   }))
 }
 
-const contactColumns = (withTeam: boolean, full: boolean): ExportTable['columns'] => {
+const contactColumns = (
+  text: Texts['export'],
+  withTeam: boolean,
+  full: boolean,
+): ExportTable['columns'] => {
   const t = text.contacts
   return [
     ...(withTeam ? [{ key: 'team', label: t.team }] : []),
@@ -100,7 +110,11 @@ const contactColumns = (withTeam: boolean, full: boolean): ExportTable['columns'
   ]
 }
 
-const activityColumns = (withTeam: boolean, full: boolean): ExportTable['columns'] => {
+const activityColumns = (
+  text: Texts['export'],
+  withTeam: boolean,
+  full: boolean,
+): ExportTable['columns'] => {
   const t = text.activities
   return [
     ...(withTeam ? [{ key: 'team', label: t.team }] : []),
@@ -118,20 +132,21 @@ export const leadsExportSource: ExportSource = {
   subjectColumns: ['leads_contact.created_by', 'leads_activity.created_by'],
   async subject(db, ctx, subject) {
     assertSubjectAccess(ctx)
+    const text = messages(ctx.locale).leads.export
     return {
       tables: [
         {
           id: 'leads.contacts',
           title: text.contacts.titleCreated,
           // The contacts' own details belong to them, not to the person asking.
-          columns: contactColumns(true, false),
-          rows: await contactRows(db, eq(leadsContact.createdBy, subject.userId)),
+          columns: contactColumns(text, true, false),
+          rows: await contactRows(db, eq(leadsContact.createdBy, subject.userId), ctx.locale),
         },
         {
           id: 'leads.activities',
           title: text.activities.titleCreated,
-          columns: activityColumns(true, false),
-          rows: await activityRows(db, eq(leadsActivity.createdBy, subject.userId)),
+          columns: activityColumns(text, true, false),
+          rows: await activityRows(db, eq(leadsActivity.createdBy, subject.userId), ctx.locale),
         },
       ],
     }
@@ -143,6 +158,7 @@ export const leadsExportSource: ExportSource = {
       .from(leadsStage)
       .where(eq(leadsStage.teamId, teamId))
       .orderBy(asc(leadsStage.position), asc(leadsStage.id))
+    const text = messages(ctx.locale).leads.export
     return {
       tables: [
         {
@@ -157,14 +173,14 @@ export const leadsExportSource: ExportSource = {
         {
           id: 'leads.contacts',
           title: text.contacts.title,
-          columns: contactColumns(false, true),
-          rows: await contactRows(db, eq(leadsContact.teamId, teamId)),
+          columns: contactColumns(text, false, true),
+          rows: await contactRows(db, eq(leadsContact.teamId, teamId), ctx.locale),
         },
         {
           id: 'leads.activities',
           title: text.activities.title,
-          columns: activityColumns(false, true),
-          rows: await activityRows(db, eq(leadsActivity.teamId, teamId)),
+          columns: activityColumns(text, false, true),
+          rows: await activityRows(db, eq(leadsActivity.teamId, teamId), ctx.locale),
         },
       ],
     }

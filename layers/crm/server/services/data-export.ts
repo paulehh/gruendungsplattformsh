@@ -3,8 +3,11 @@ import { asc, eq, inArray } from 'drizzle-orm'
 import { alias } from 'drizzle-orm/pg-core'
 import type { Tx } from '../../../core/server/db/client'
 import { team, user } from '../../../core/server/db/schema'
+import type { Locale } from '../../../core/shared/locale'
+import { localized } from '../../../core/shared/locale'
 import { assertSubjectAccess } from '../../../transfer/server/services/sources'
-import messages from '../../i18n/locales/de.json'
+import de from '../../i18n/locales/de.json'
+import en from '../../i18n/locales/en.json'
 import {
   crmAppointment,
   crmCalendarFeed,
@@ -20,12 +23,14 @@ import { listNotes } from './notes'
 
 /**
  * What the CRM contributes to the subject access and the team package
- * (ADR 0021). Registered by `server/plugins/data-export.ts`.
+ * (ADR 0021). Registered by `server/plugins/data-export.ts`. Texts in the
+ * language of the caller (M7).
  */
-const text = messages.crm.export
-const kinds = messages.crm.appointments.kind
-const statuses = messages.crm.consultations.status
-const sources = messages.crm.consultations.source
+const messages = localized({ de, en })
+
+type AppointmentKind = keyof typeof de.crm.appointments.kind
+type ConsultationSource = keyof typeof de.crm.consultations.source
+type ConsultationStatus = keyof typeof de.crm.consultations.status
 
 const iso = (value: Date | null) => value?.toISOString() ?? null
 
@@ -35,7 +40,7 @@ export function appointmentTable(
   rows: Array<{
     teamName: string | null
     title: string
-    kind: keyof typeof kinds
+    kind: AppointmentKind
     startsAt: string
     endsAt: string | null
     location: string
@@ -43,8 +48,10 @@ export function appointmentTable(
     visibleToTeam: boolean
   }>,
   withTeam: boolean,
+  locale: Locale,
 ): ExportTable {
-  const t = text.appointments
+  const crm = messages(locale).crm
+  const t = crm.export.appointments
   return {
     id,
     title,
@@ -61,7 +68,7 @@ export function appointmentTable(
     rows: rows.map((row) => ({
       team: row.teamName,
       title: row.title,
-      kind: kinds[row.kind],
+      kind: crm.appointments.kind[row.kind],
       startsAt: row.startsAt,
       endsAt: row.endsAt,
       location: row.location,
@@ -78,13 +85,15 @@ export function consultationTable(
     requestedByName: string | null
     reason: string
     summary: string
-    source: keyof typeof sources
-    status: keyof typeof statuses
+    source: ConsultationSource
+    status: ConsultationStatus
     createdAt: string
     resolvedAt: string | null
   }>,
+  locale: Locale,
 ): ExportTable {
-  const t = text.consultations
+  const crm = messages(locale).crm
+  const t = crm.export.consultations
   return {
     id: 'crm.consultations',
     title,
@@ -101,17 +110,23 @@ export function consultationTable(
     rows: rows.map((row) => ({
       team: row.teamName,
       requestedBy: row.requestedByName,
-      reason: consultationReasonLabel(row.reason),
+      reason: consultationReasonLabel(row.reason, locale),
       summary: row.summary,
-      source: sources[row.source],
-      status: statuses[row.status],
+      source: crm.consultations.source[row.source],
+      status: crm.consultations.status[row.status],
       createdAt: row.createdAt,
       resolvedAt: row.resolvedAt,
     })),
   }
 }
 
-async function subjectTables(db: Tx, userId: string, teamIds: string[]): Promise<ExportTable[]> {
+async function subjectTables(
+  db: Tx,
+  userId: string,
+  teamIds: string[],
+  locale: Locale,
+): Promise<ExportTable[]> {
+  const text = messages(locale).crm.export
   const author = alias(user, 'author')
   const authored = await db
     .select({ note: crmNote, teamName: team.name })
@@ -198,6 +213,7 @@ async function subjectTables(db: Tx, userId: string, teamIds: string[]): Promise
         endsAt: iso(appointment.endsAt),
       })),
       true,
+      locale,
     ),
     consultationTable(
       text.consultations.title,
@@ -208,6 +224,7 @@ async function subjectTables(db: Tx, userId: string, teamIds: string[]): Promise
         createdAt: request.createdAt.toISOString(),
         resolvedAt: iso(request.resolvedAt),
       })),
+      locale,
     ),
     {
       id: 'crm.calendar_feed',
@@ -243,7 +260,7 @@ async function subjectTables(db: Tx, userId: string, teamIds: string[]): Promise
 export const crmExportSource: ExportSource = {
   id: 'crm',
   moduleId: 'crm',
-  auditLabels: messages.audit.actions,
+  auditLabels: { de: de.audit.actions, en: en.audit.actions },
   subjectColumns: [
     'crm_note.author_id',
     'crm_appointment.created_by',
@@ -254,20 +271,31 @@ export const crmExportSource: ExportSource = {
   ],
   async subject(db, ctx, subject) {
     assertSubjectAccess(ctx)
-    return { tables: await subjectTables(db, subject.userId, subject.teamIds) }
+    return { tables: await subjectTables(db, subject.userId, subject.teamIds, ctx.locale) }
   },
   async team(db, ctx, teamId) {
+    const text = messages(ctx.locale).crm.export
     const tables: ExportTable[] = []
     if (ctx.can('crm.appointment.read', { teamId })) {
       // Founders get only the appointments released for their team.
       const appointments = await listAppointments(db, ctx, { teamId, limit: 100_000 })
       tables.push(
-        appointmentTable('crm.appointments', text.appointments.title, appointments, false),
+        appointmentTable(
+          'crm.appointments',
+          text.appointments.title,
+          appointments,
+          false,
+          ctx.locale,
+        ),
       )
     }
     if (ctx.can('crm.consultation.read', { teamId })) {
       tables.push(
-        consultationTable(text.consultations.title, await listConsultations(db, ctx, { teamId })),
+        consultationTable(
+          text.consultations.title,
+          await listConsultations(db, ctx, { teamId }),
+          ctx.locale,
+        ),
       )
     }
     if (ctx.can('crm.note.read', { teamId })) {

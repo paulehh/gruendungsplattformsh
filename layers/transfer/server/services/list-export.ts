@@ -6,6 +6,8 @@ import type { DownloadFile } from '../../../core/server/services/download'
 import { JSON_MIME } from '../../../core/server/services/download'
 import { createXlsx, sheetName, XLSX_MIME } from '../../../core/server/services/xlsx'
 import { invalid } from '../../../core/shared/errors'
+import type { Locale } from '../../../core/shared/locale'
+import { DEFAULT_LOCALE } from '../../../core/shared/locale'
 import { fileSlug } from '../../../core/shared/text'
 import { zonedDayKey } from '../../../core/shared/time'
 import type { ListExportFormat } from '../../shared/schemas'
@@ -16,8 +18,9 @@ import type { ExportTable } from './sources'
 /**
  * List exports (J1): one list of a module – with the filters of its page – as
  * XLSX, CSV or JSON. The module loads the rows with its own rights checks and
- * describes them as an `ExportTable`; this service writes the file and logs
- * the export. Built on request and not stored (ADR 0021).
+ * describes them as an `ExportTable` in the caller's language; this service
+ * writes the file and logs the export. Built on request and not stored
+ * (ADR 0021).
  */
 
 export { LIST_EXPORT_LIMIT }
@@ -34,13 +37,16 @@ export function buildListFile(
   format: ListExportFormat,
   createdAt: Date,
   filters: ListFilters = {},
+  locale: Locale = DEFAULT_LOCALE,
 ): DownloadFile {
   const base = `${fileSlug(table.title, 'liste')}-${zonedDayKey(createdAt)}`
   if (format === 'csv') {
     return {
       body: createCsv([
         table.columns.map((column) => csvText(column.label)),
-        ...table.rows.map((row) => table.columns.map((column) => csvCell(row[column.key], column))),
+        ...table.rows.map((row) =>
+          table.columns.map((column) => csvCell(row[column.key], column, locale)),
+        ),
       ]),
       mime: CSV_MIME,
       fileName: `${base}.csv`,
@@ -74,7 +80,7 @@ export function buildListFile(
     }
   }
   return {
-    body: createXlsx([tableSheet(table, sheetName(table.title))]),
+    body: createXlsx([tableSheet(table, sheetName(table.title), locale)]),
     mime: XLSX_MIME,
     fileName: `${base}.xlsx`,
   }
@@ -94,7 +100,7 @@ export async function exportList(
   if (table.rows.length > LIST_EXPORT_LIMIT) {
     throw invalid('export_too_large', { limit: LIST_EXPORT_LIMIT })
   }
-  const file = buildListFile(table, format, now, filters)
+  const file = buildListFile(table, format, now, filters, ctx.locale)
   await recordAudit(db, {
     organizationId: ctx.organization.id,
     actorId: ctx.user.id,

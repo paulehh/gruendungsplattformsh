@@ -51,6 +51,18 @@ describe('list file', () => {
     expect(json.rows[1]).toEqual({ name: '+MediTrack', members: 2, createdAt: null })
   })
 
+  it('writes yes and no in the caller’s language', () => {
+    const flags: ExportTable = {
+      id: 'crm.appointments',
+      title: 'Appointments',
+      columns: [{ key: 'visible', label: 'Visible to the team', type: 'boolean' }],
+      rows: [{ visible: true }, { visible: false }],
+    }
+    const file = buildListFile(flags, 'csv', now, {}, 'en')
+    expect(file.fileName).toBe('appointments-2026-11-29.csv')
+    expect(file.body.toString()).toBe('\ufeffVisible to the team\r\nyes\r\nno\r\n')
+  })
+
   it('writes one sheet named after the list', () => {
     const file = buildListFile(table, 'xlsx', now)
     expect(file.fileName).toBe('gruendungsteams-2026-11-29.xlsx')

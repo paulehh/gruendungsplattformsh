@@ -3,8 +3,12 @@ import type { Tx } from '../../../core/server/db/client'
 import type { RequestContext } from '../../../core/server/services/context'
 import type { DownloadFile } from '../../../core/server/services/download'
 import { exportList, LIST_EXPORT_FETCH } from '../../../transfer/server/services/list-export'
-import coreMessages from '../../../core/i18n/locales/de.json'
-import messages from '../../i18n/locales/de.json'
+import coreDe from '../../../core/i18n/locales/de.json'
+import coreEn from '../../../core/i18n/locales/en.json'
+import type { Locale } from '../../../core/shared/locale'
+import { localized } from '../../../core/shared/locale'
+import de from '../../i18n/locales/de.json'
+import en from '../../i18n/locales/en.json'
 import type {
   AppointmentExportQuery,
   ConsultationExportQuery,
@@ -20,13 +24,14 @@ import { selectTeamTableRows } from './teams'
  * List exports of the CRM (J1): the team table, the appointments of the
  * calendar and the consultation requests, each with the filters of its page
  * and only with what the caller may read. Files and audit entry come from
- * `transfer` (ADR 0021).
+ * `transfer` (ADR 0021). Titles and columns in the language of the caller (M7).
  */
-const text = messages.crm.listExport
-const teamStatus = coreMessages.core.teamStatus
+const messages = localized({ de, en })
+const coreMessages = localized({ de: coreDe, en: coreEn })
 
-export function teamListTable(rows: CrmTeamRow[]): ExportTable {
-  const t = text.teams
+export function teamListTable(rows: CrmTeamRow[], locale: Locale): ExportTable {
+  const t = messages(locale).crm.listExport.teams
+  const teamStatus = coreMessages(locale).core.teamStatus
   return {
     id: 'crm.teams',
     title: t.title,
@@ -63,7 +68,7 @@ export async function exportTeamList(
   ctx.authorize('crm.board.read')
   const rows = await selectTeamTableRows(db, query, { limit: LIST_EXPORT_FETCH, offset: 0 })
   return exportList(db, ctx, {
-    table: teamListTable(rows),
+    table: teamListTable(rows, ctx.locale),
     format: query.format,
     // The search term is free text: the audit trail only notes that there was one.
     filters: {
@@ -89,7 +94,13 @@ export async function exportAppointmentList(
     limit: LIST_EXPORT_FETCH,
   })
   return exportList(db, ctx, {
-    table: appointmentTable('crm.appointments', text.appointments.title, appointments, true),
+    table: appointmentTable(
+      'crm.appointments',
+      messages(ctx.locale).crm.listExport.appointments.title,
+      appointments,
+      true,
+      ctx.locale,
+    ),
     format: query.format,
     filters: { from: query.from, to: query.to, teamId: query.teamId },
   })
@@ -106,7 +117,11 @@ export async function exportConsultationList(
     teamId: query.teamId,
   })
   return exportList(db, ctx, {
-    table: consultationTable(text.consultations.title, requests),
+    table: consultationTable(
+      messages(ctx.locale).crm.listExport.consultations.title,
+      requests,
+      ctx.locale,
+    ),
     format: query.format,
     filters: { status: query.status, pending: query.pending === 'true', teamId: query.teamId },
   })

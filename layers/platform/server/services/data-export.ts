@@ -1,7 +1,9 @@
 import { and, asc, eq } from 'drizzle-orm'
 import type { ExportSource } from '../../../transfer/server/services/sources'
+import { localized } from '../../../core/shared/locale'
 import { assertSubjectAccess, labelOf } from '../../../transfer/server/services/sources'
-import messages from '../../i18n/locales/de.json'
+import de from '../../i18n/locales/de.json'
+import en from '../../i18n/locales/en.json'
 import { platformAuditLog } from '../db/schema'
 
 /**
@@ -9,14 +11,15 @@ import { platformAuditLog } from '../db/schema'
  * organization's admins see what a person did as platform operator IN THIS
  * organization – never actions concerning other organizations. Whether the
  * person operates the platform at all (`platform_operator`) is no data of
- * the organization; the operators answer that from the database.
+ * the organization; the operators answer that from the database. Texts in
+ * the language of the caller (M7).
  */
-const text = messages.platform.export
+const messages = localized({ de, en })
 
 export const platformExportSource: ExportSource = {
   id: 'platform',
   moduleId: 'platform',
-  auditLabels: messages.audit.actions,
+  auditLabels: { de: de.audit.actions, en: en.audit.actions },
   subjectColumns: ['platform_operator.user_id', 'platform_audit_log.actor_id'],
   async subject(db, ctx, subject) {
     assertSubjectAccess(ctx)
@@ -30,6 +33,8 @@ export const platformExportSource: ExportSource = {
         ),
       )
       .orderBy(asc(platformAuditLog.createdAt), asc(platformAuditLog.id))
+    const texts = messages(ctx.locale)
+    const text = texts.platform.export
     return {
       tables: [
         {
@@ -40,7 +45,7 @@ export const platformExportSource: ExportSource = {
             { key: 'createdAt', label: text.createdAt, type: 'datetime' },
           ],
           rows: rows.map((row) => ({
-            action: labelOf(messages.audit.actions, row.action),
+            action: labelOf(texts.audit.actions, row.action),
             createdAt: row.createdAt.toISOString(),
           })),
         },

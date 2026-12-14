@@ -52,6 +52,7 @@ export async function createTeamPackage(
     organization: { id: ctx.organization.id, name: ctx.organization.name },
     createdBy: { id: ctx.user.id, name: ctx.user.name },
     createdAt: now,
+    locale: ctx.locale,
     part,
   })
   await recordAudit(db, {

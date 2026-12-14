@@ -4,10 +4,13 @@ import { createCsv, CSV_MIME, csvAmount, csvText } from '../../../core/server/se
 import type { DownloadFile } from '../../../core/server/services/download'
 import type { Cell, Sheet } from '../../../core/server/services/xlsx'
 import { createXlsx, XLSX_MIME } from '../../../core/server/services/xlsx'
+import type { Locale } from '../../../core/shared/locale'
+import { DEFAULT_LOCALE, LOCALE_TAGS, localized } from '../../../core/shared/locale'
 import { fileSlug as slug, fill } from '../../../core/shared/text'
-import messages from '../../i18n/locales/de.json'
+import de from '../../i18n/locales/de.json'
+import en from '../../i18n/locales/en.json'
 import { describeLine } from '../../shared/describe'
-import { financeFormat } from '../../shared/format'
+import { financeFormatFor } from '../../shared/format'
 import type { LineKind, PlanProjection, PlanYear, ScenarioKey } from '../../shared/plan'
 import {
   LINE_KINDS,
@@ -24,10 +27,12 @@ import type { exportQuerySchema, FinanceTeamDto } from '../../shared/schemas'
  * Export of a team's finances (G4): a workbook with an overview, one sheet
  * per scenario with the monthly values, the yearly sums, the lines with
  * their calculation and the price models – or one scenario as CSV. Built
- * from the same projection as the browser; texts come from de.json.
+ * from the same projection as the browser; texts and formats in the
+ * language of the person exporting (M7). CSV keeps the German number format
+ * (semicolon, decimal comma) in every language.
  */
-const texts = messages.finance.export
-const finance = messages.finance
+const messages = localized({ de, en })
+type FinanceTexts = ReturnType<typeof messages>['finance']
 
 const money = (cents: number, bold = false): Cell => ({
   value: cents / 100,
@@ -36,18 +41,30 @@ const money = (cents: number, bold = false): Cell => ({
 const bold = (value: string): Cell => ({ value, style: 'bold' })
 const percent = (bp: number): Cell => ({ value: bp / 10_000, style: 'percent' })
 
-const scenarioName = (key: ScenarioKey) => finance.scenarios.names[key]
-const kindsPlural = finance.kindsPlural as Record<LineKind, string>
-const kinds = finance.kinds as Record<LineKind, string>
+const kindsPlural = (finance: FinanceTexts) => finance.kindsPlural as Record<LineKind, string>
+const kinds = (finance: FinanceTexts) => finance.kinds as Record<LineKind, string>
 
-function describeTranslate(key: string, params: Record<string, string | number> = {}): string {
-  const value = key
-    .split('.')
-    .reduce<unknown>(
-      (node, part) => (node as Record<string, unknown> | undefined)?.[part],
-      finance.lines.describe,
-    )
-  return typeof value === 'string' ? fill(value, params) : key
+/** `translate` for `describeLine`: keys below `finance.lines.describe`. */
+const describeTranslate =
+  (finance: FinanceTexts) =>
+  (key: string, params: Record<string, string | number> = {}): string => {
+    const value = key
+      .split('.')
+      .reduce<unknown>(
+        (node, part) => (node as Record<string, unknown> | undefined)?.[part],
+        finance.lines.describe,
+      )
+    return typeof value === 'string' ? fill(value, params) : key
+  }
+
+/** `2027-03-15` → "15.03.2027" (German) or "15/03/2027" (English). */
+function formatDay(day: string, locale: Locale): string {
+  return new Intl.DateTimeFormat(LOCALE_TAGS[locale], {
+    day: '2-digit',
+    month: '2-digit',
+    year: 'numeric',
+    timeZone: 'UTC',
+  }).format(new Date(`${day}T00:00:00Z`))
 }
 
 /** File name part from a team name: lowercase ASCII, umlauts spelled out. */
@@ -59,16 +76,28 @@ interface ExportContext {
   data: FinanceTeamDto
   scenarios: Record<ScenarioKey, PlanProjection>
   exportedOn: string
+  locale: Locale
+  /** Texts of the finance module in the language of the export. */
+  finance: FinanceTexts
 }
 
-function context(data: FinanceTeamDto, exportedOn: string): ExportContext {
+function context(data: FinanceTeamDto, exportedOn: string, locale: Locale): ExportContext {
   const input = projectionInput(data)
   if (!input) throw new Error('Export needs a plan')
-  return { data, scenarios: projectScenarios(input), exportedOn }
+  return {
+    data,
+    scenarios: projectScenarios(input),
+    exportedOn,
+    locale,
+    finance: messages(locale).finance,
+  }
 }
 
 /** Rows of one scenario: lines per kind with sums, then result, cash flow and balance. */
-function monthlyRows(projection: PlanProjection): {
+function monthlyRows(
+  projection: PlanProjection,
+  finance: FinanceTexts,
+): {
   header: string[]
   rows: Array<{ label: string; kind: string; values: number[]; total: number | null; sum: boolean }>
 } {
@@ -86,7 +115,7 @@ function monthlyRows(projection: PlanProjection): {
     for (const line of lines) {
       rows.push({
         label: line.label,
-        kind: kinds[kind],
+        kind: kinds(finance)[kind],
         values: line.values,
         total: line.total,
         sum: false,
@@ -94,7 +123,7 @@ function monthlyRows(projection: PlanProjection): {
     }
     const totals = projection.totals[kind]
     rows.push({
-      label: fill(finance.plan.groupSum, { group: kindsPlural[kind] }),
+      label: fill(finance.plan.groupSum, { group: kindsPlural(finance)[kind] }),
       kind: '',
       values: totals,
       total: sum(totals),
@@ -123,8 +152,10 @@ function monthlyRows(projection: PlanProjection): {
   }
 }
 
-function overviewSheet({ data, scenarios, exportedOn }: ExportContext): Sheet {
+function overviewSheet({ data, scenarios, exportedOn, locale, finance }: ExportContext): Sheet {
   const plan = data.plan!
+  const texts = finance.export
+  const scenarioName = (key: ScenarioKey) => finance.scenarios.names[key]
   const header: Cell[] = [
     bold(texts.figure),
     ...SCENARIO_KEYS.map((key) => bold(scenarioName(key))),
@@ -141,7 +172,7 @@ function overviewSheet({ data, scenarios, exportedOn }: ExportContext): Sheet {
     columnWidths: [42, 20, 20, 20],
     rows: [
       [{ value: fill(texts.title, { team: data.team.name }), style: 'heading' }],
-      [texts.exportedOn, exportedOn.split('-').reverse().join('.')],
+      [texts.exportedOn, formatDay(exportedOn, locale)],
       [texts.start, monthLabel(plan.startMonth)],
       [texts.horizon, fill(texts.horizonMonths, { months: plan.months })],
       [texts.opening, money(plan.openingBalanceCents)],
@@ -167,10 +198,10 @@ function overviewSheet({ data, scenarios, exportedOn }: ExportContext): Sheet {
   }
 }
 
-function scenarioSheet(key: ScenarioKey, projection: PlanProjection): Sheet {
-  const { header, rows } = monthlyRows(projection)
+function scenarioSheet(key: ScenarioKey, projection: PlanProjection, finance: FinanceTexts): Sheet {
+  const { header, rows } = monthlyRows(projection, finance)
   return {
-    name: scenarioName(key),
+    name: finance.scenarios.names[key],
     freeze: { rows: 1, columns: 2 },
     columnWidths: [40, 14, ...projection.months.map(() => 13), 15],
     rows: [
@@ -185,7 +216,8 @@ function scenarioSheet(key: ScenarioKey, projection: PlanProjection): Sheet {
   }
 }
 
-function yearsSheet({ scenarios }: ExportContext): Sheet {
+function yearsSheet({ scenarios, finance }: ExportContext): Sheet {
+  const texts = finance.export
   const keys: Array<keyof PlanYear> = [
     'revenue',
     'cost',
@@ -198,7 +230,7 @@ function yearsSheet({ scenarios }: ExportContext): Sheet {
   const rows: Cell[][] = []
   for (const key of SCENARIO_KEYS) {
     const projection = scenarios[key]
-    rows.push([{ value: scenarioName(key), style: 'heading' }])
+    rows.push([{ value: finance.scenarios.names[key], style: 'heading' }])
     rows.push([
       bold(texts.figure),
       ...projection.years.map((year) =>
@@ -218,10 +250,12 @@ function yearsSheet({ scenarios }: ExportContext): Sheet {
   return { name: texts.sheets.years, columnWidths: [30, 26, 26, 26, 26, 26], rows }
 }
 
-function linesSheet({ data, scenarios }: ExportContext): Sheet {
+function linesSheet({ data, scenarios, locale, finance }: ExportContext): Sheet {
   const months = scenarios.base.months
+  const translate = describeTranslate(finance)
+  const fmt = financeFormatFor(LOCALE_TAGS[locale])
   return {
-    name: texts.sheets.lines,
+    name: finance.export.sheets.lines,
     freeze: { rows: 1, columns: 0 },
     columnWidths: [16, 40, 60, 60],
     rows: [
@@ -232,16 +266,17 @@ function linesSheet({ data, scenarios }: ExportContext): Sheet {
         bold(finance.lines.fields.note),
       ],
       ...data.lines.map((line) => [
-        kinds[line.kind],
+        kinds(finance)[line.kind],
         line.label,
-        describeLine(line, months, data.priceModels, describeTranslate, financeFormat),
+        describeLine(line, months, data.priceModels, translate, fmt),
         line.note,
       ]),
     ],
   }
 }
 
-function pricesSheet({ data }: ExportContext): Sheet {
+function pricesSheet({ data, finance }: ExportContext): Sheet {
+  const texts = finance.export
   const f = finance.prices.figures
   const rows: Cell[][] = [
     [
@@ -296,11 +331,15 @@ function pricesSheet({ data }: ExportContext): Sheet {
   }
 }
 
-export function buildWorkbook(data: FinanceTeamDto, exportedOn: string): ExportFile {
-  const ctx = context(data, exportedOn)
+export function buildWorkbook(
+  data: FinanceTeamDto,
+  exportedOn: string,
+  locale: Locale = DEFAULT_LOCALE,
+): ExportFile {
+  const ctx = context(data, exportedOn, locale)
   const sheets: Sheet[] = [
     overviewSheet(ctx),
-    ...SCENARIO_KEYS.map((key) => scenarioSheet(key, ctx.scenarios[key])),
+    ...SCENARIO_KEYS.map((key) => scenarioSheet(key, ctx.scenarios[key], ctx.finance)),
     yearsSheet(ctx),
     linesSheet(ctx),
   ]
@@ -308,7 +347,7 @@ export function buildWorkbook(data: FinanceTeamDto, exportedOn: string): ExportF
   return {
     body: createXlsx(sheets),
     mime: XLSX_MIME,
-    fileName: `${texts.filePrefix}-${fileSlug(data.team.name)}-${exportedOn}.xlsx`,
+    fileName: `${ctx.finance.export.filePrefix}-${fileSlug(data.team.name)}-${exportedOn}.xlsx`,
   }
 }
 
@@ -319,9 +358,11 @@ export function buildCsv(
   data: FinanceTeamDto,
   scenario: ScenarioKey,
   exportedOn: string,
+  locale: Locale = DEFAULT_LOCALE,
 ): ExportFile {
-  const ctx = context(data, exportedOn)
-  const { header, rows } = monthlyRows(ctx.scenarios[scenario])
+  const ctx = context(data, exportedOn, locale)
+  const { finance } = ctx
+  const { header, rows } = monthlyRows(ctx.scenarios[scenario], finance)
   const lines = [
     header.map(csvText),
     ...rows.map((row) => [
@@ -334,7 +375,7 @@ export function buildCsv(
   return {
     body: createCsv(lines),
     mime: CSV_MIME,
-    fileName: `${texts.filePrefix}-${fileSlug(data.team.name)}-${fileSlug(scenarioName(scenario))}-${exportedOn}.csv`,
+    fileName: `${finance.export.filePrefix}-${fileSlug(data.team.name)}-${fileSlug(finance.scenarios.names[scenario])}-${exportedOn}.csv`,
   }
 }
 
@@ -343,9 +384,10 @@ export function exportFile(
   data: FinanceTeamDto,
   query: z.output<typeof exportQuerySchema>,
   exportedOn: string,
+  locale: Locale = DEFAULT_LOCALE,
 ): ExportFile {
   if (!data.plan) throw conflict('finance_plan_missing_export')
   return query.format === 'csv'
-    ? buildCsv(data, query.scenario, exportedOn)
-    : buildWorkbook(data, exportedOn)
+    ? buildCsv(data, query.scenario, exportedOn, locale)
+    : buildWorkbook(data, exportedOn, locale)
 }

@@ -3,23 +3,26 @@ import { asc, eq } from 'drizzle-orm'
 import type { SQL } from 'drizzle-orm'
 import type { Tx } from '../../../core/server/db/client'
 import { team, user } from '../../../core/server/db/schema'
+import type { Locale } from '../../../core/shared/locale'
+import { localized } from '../../../core/shared/locale'
 import { assertSubjectAccess } from '../../../transfer/server/services/sources'
-import messages from '../../i18n/locales/de.json'
+import de from '../../i18n/locales/de.json'
+import en from '../../i18n/locales/en.json'
 import { ipDeadline, ipDocument, ipRight } from '../db/schema'
 
 /**
  * Industrial property rights in the subject access and the team package
  * (ADR 0021): rights, deadlines and the details of documents. The documents
  * themselves are not packed – they can be large and are downloaded one by
- * one on the right's page.
+ * one on the right's page. Texts in the language of the caller (M7).
  */
-const ip = messages.ip
-const text = ip.export
+const messages = localized({ de, en })
+type Texts = ReturnType<typeof messages>['ip']
 
 /** "1250.00" → 125000 cents. */
 const cents = (value: string | null) => (value === null ? null : Math.round(Number(value) * 100))
 
-const rightColumns = (withTeam: boolean): ExportTable['columns'] => {
+const rightColumns = (text: Texts['export'], withTeam: boolean): ExportTable['columns'] => {
   const t = text.rights
   return [
     ...(withTeam ? [{ key: 'team', label: t.team }] : []),
@@ -40,7 +43,7 @@ const rightColumns = (withTeam: boolean): ExportTable['columns'] => {
   ]
 }
 
-const deadlineColumns = (withTeam: boolean): ExportTable['columns'] => {
+const deadlineColumns = (text: Texts['export'], withTeam: boolean): ExportTable['columns'] => {
   const t = text.deadlines
   return [
     ...(withTeam ? [{ key: 'team', label: t.team }] : []),
@@ -54,7 +57,7 @@ const deadlineColumns = (withTeam: boolean): ExportTable['columns'] => {
   ]
 }
 
-const documentColumns = (withTeam: boolean): ExportTable['columns'] => {
+const documentColumns = (text: Texts['export'], withTeam: boolean): ExportTable['columns'] => {
   const t = text.documents
   return [
     ...(withTeam ? [{ key: 'team', label: t.team }] : []),
@@ -101,12 +104,14 @@ function tables(
   loaded: Awaited<ReturnType<typeof load>>,
   titles: { rights: string; deadlines: string; documents: string },
   withTeam: boolean,
+  locale: Locale,
 ): ExportTable[] {
+  const ip = messages(locale).ip
   return [
     {
       id: 'ip.rights',
       title: titles.rights,
-      columns: rightColumns(withTeam),
+      columns: rightColumns(ip.export, withTeam),
       rows: loaded.rightRows.map(({ right, teamName }) => ({
         team: teamName,
         title: right.title,
@@ -128,7 +133,7 @@ function tables(
     {
       id: 'ip.deadlines',
       title: titles.deadlines,
-      columns: deadlineColumns(withTeam),
+      columns: deadlineColumns(ip.export, withTeam),
       rows: loaded.deadlineRows.map(({ deadline, rightTitle, teamName }) => ({
         team: teamName,
         right: rightTitle,
@@ -143,7 +148,7 @@ function tables(
     {
       id: 'ip.documents',
       title: titles.documents,
-      columns: documentColumns(withTeam),
+      columns: documentColumns(ip.export, withTeam),
       rows: loaded.documentRows.map(({ document, rightTitle, teamName, uploadedByName }) => ({
         team: teamName,
         right: rightTitle,
@@ -169,6 +174,7 @@ export const ipExportSource: ExportSource = {
       eq(ipDeadline.createdBy, subject.userId),
       eq(ipDocument.uploadedBy, subject.userId),
     )
+    const text = messages(ctx.locale).ip.export
     return {
       tables: tables(
         loaded,
@@ -178,6 +184,7 @@ export const ipExportSource: ExportSource = {
           documents: text.documents.titleUploaded,
         },
         true,
+        ctx.locale,
       ),
     }
   },
@@ -189,6 +196,7 @@ export const ipExportSource: ExportSource = {
       eq(ipRight.teamId, teamId),
       eq(ipRight.teamId, teamId),
     )
+    const text = messages(ctx.locale).ip.export
     return {
       tables: tables(
         loaded,
@@ -198,6 +206,7 @@ export const ipExportSource: ExportSource = {
           documents: text.documents.title,
         },
         false,
+        ctx.locale,
       ),
     }
   },

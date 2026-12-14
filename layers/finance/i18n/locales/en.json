@@ -391,6 +391,7 @@
       "format": "Format"
     },
     "dataExport": {
+      "folder": "finance",
       "priceModels": {
         "title": "Calculations",
         "titleCreated": "Calculations (created)",

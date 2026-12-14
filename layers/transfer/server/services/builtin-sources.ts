@@ -13,8 +13,12 @@ import {
   user,
 } from '../../../core/server/db/schema'
 import { getTeam } from '../../../core/server/services/teams'
-import coreMessages from '../../../core/i18n/locales/de.json'
-import messages from '../../i18n/locales/de.json'
+import coreDe from '../../../core/i18n/locales/de.json'
+import coreEn from '../../../core/i18n/locales/en.json'
+import type { Locale } from '../../../core/shared/locale'
+import { localized } from '../../../core/shared/locale'
+import de from '../../i18n/locales/de.json'
+import en from '../../i18n/locales/en.json'
 import type { AuditLabels, ExportSource, ExportTable } from './sources'
 import { assertSubjectAccess, labelOf, listAuditLabels, registerExportSource } from './sources'
 
@@ -22,18 +26,19 @@ import { assertSubjectAccess, labelOf, listAuditLabels, registerExportSource } f
  * Export sources for the core tables (account, organization access, teams,
  * tasks, invitations, audit trail). The core cannot depend on this module,
  * so transfer registers them itself – like the assistant does for its
- * builtin context sources.
+ * builtin context sources. Texts in the language of the caller (M7).
  */
-const text = messages.transfer.sources
-const core = coreMessages.core
+const messages = localized({ de, en })
+const coreMessages = localized({ de: coreDe, en: coreEn })
+
+type SourceTexts = ReturnType<typeof messages>['transfer']['sources']
 
 const iso = (value: Date | null) => value?.toISOString() ?? null
 
-function invitationStatus(row: {
-  acceptedAt: Date | null
-  revokedAt: Date | null
-  expiresAt: Date
-}): string {
+function invitationStatus(
+  text: SourceTexts,
+  row: { acceptedAt: Date | null; revokedAt: Date | null; expiresAt: Date },
+): string {
   const statuses = text.invitations.statuses
   if (row.acceptedAt) return statuses.accepted
   if (row.revokedAt) return statuses.revoked
@@ -46,7 +51,10 @@ async function subjectTables(
   organizationId: string,
   subject: { userId: string; email: string },
   auditLabels: AuditLabels,
+  locale: Locale,
 ): Promise<ExportTable[]> {
+  const text = messages(locale).transfer.sources
+  const core = coreMessages(locale).core
   const [person] = await db.select().from(user).where(eq(user.id, subject.userId))
   const logins = await db
     .select({ providerId: account.providerId, createdAt: account.createdAt })
@@ -232,7 +240,7 @@ async function subjectTables(
             ? text.invitations.relations.received
             : text.invitations.relations.sent,
         role: core.roles[row.role],
-        status: invitationStatus(row),
+        status: invitationStatus(text, row),
         createdAt: iso(row.createdAt),
         expiresAt: iso(row.expiresAt),
       })),
@@ -257,7 +265,13 @@ async function subjectTables(
   ]
 }
 
-async function teamTables(db: Tx, teamId: string, isFounder: boolean): Promise<ExportTable[]> {
+async function teamTables(
+  db: Tx,
+  teamId: string,
+  isFounder: boolean,
+  locale: Locale,
+): Promise<ExportTable[]> {
+  const core = coreMessages(locale).core
   const assignee = alias(user, 'assignee')
   const tasks = await db
     .select({ task, assigneeName: assignee.name })
@@ -271,7 +285,7 @@ async function teamTables(db: Tx, teamId: string, isFounder: boolean): Promise<E
       ),
     )
     .orderBy(asc(task.createdAt), asc(task.id))
-  const t = text.teamTasks
+  const t = messages(locale).transfer.sources.teamTasks
   return [
     {
       id: 'core.tasks',
@@ -304,7 +318,10 @@ export const coreExportSource: ExportSource = {
   id: 'core',
   moduleId: 'core',
   // The subject access and team package entries are written by this module.
-  auditLabels: { ...coreMessages.audit.actions, ...messages.audit.actions },
+  auditLabels: {
+    de: { ...coreDe.audit.actions, ...de.audit.actions },
+    en: { ...coreEn.audit.actions, ...en.audit.actions },
+  },
   subjectColumns: [
     'session.user_id',
     'account.user_id',
@@ -320,12 +337,20 @@ export const coreExportSource: ExportSource = {
   async subject(db, ctx, subject) {
     assertSubjectAccess(ctx)
     return {
-      tables: await subjectTables(db, ctx.organization.id, subject, listAuditLabels()),
+      tables: await subjectTables(
+        db,
+        ctx.organization.id,
+        subject,
+        listAuditLabels(ctx.locale),
+        ctx.locale,
+      ),
     }
   },
   async team(db, ctx, teamId) {
     // getTeam checks `core.team.read` (404 unknown, 403 other team).
     const found = await getTeam(db, ctx, teamId)
+    const text = messages(ctx.locale).transfer.sources
+    const core = coreMessages(ctx.locale).core
     const t = text.team
     const m = text.members
     const tables: ExportTable[] = [
@@ -381,7 +406,7 @@ export const coreExportSource: ExportSource = {
       rows: members.map((row) => ({ ...row, since: iso(row.since) })),
     })
     if (ctx.can('core.task.read', { teamId })) {
-      tables.push(...(await teamTables(db, teamId, ctx.actor.role === 'founder')))
+      tables.push(...(await teamTables(db, teamId, ctx.actor.role === 'founder', ctx.locale)))
     }
     return { tables }
   },

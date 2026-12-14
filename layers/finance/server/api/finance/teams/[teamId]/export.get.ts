@@ -14,6 +14,6 @@ export default defineContextHandler(
     const teamId = uuidParam(event, 'teamId')
     const query = parseQuery(event, exportQuerySchema)
     const data = await withTenant(ctx.scope, (db) => getTeamFinance(db, ctx, teamId))
-    return sendDownload(event, exportFile(data, query, todayKey()))
+    return sendDownload(event, exportFile(data, query, todayKey(), ctx.locale))
   },
 )

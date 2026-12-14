@@ -3,8 +3,8 @@ import type { LineSource } from './plan'
 /**
  * Human description of how a line's monthly values come about, e.g.
  * "1.500,00 € monatlich, ab Feb. 2027, +3 % pro Jahr". Shared by the
- * browser (vue-i18n) and the export (texts from de.json): the caller passes
- * a `translate` function for keys below `finance.lines.describe`.
+ * browser (vue-i18n) and the export (texts from the language files): the
+ * caller passes a `translate` function for keys below `finance.lines.describe`.
  */
 export type Translate = (key: string, params?: Record<string, string | number>) => string
 

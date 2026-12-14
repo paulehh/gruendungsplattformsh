@@ -2,8 +2,11 @@ import type { ExportSource, ExportTable } from '../../../transfer/server/service
 import { asc, eq, inArray, or } from 'drizzle-orm'
 import type { Tx } from '../../../core/server/db/client'
 import { team } from '../../../core/server/db/schema'
+import type { Locale } from '../../../core/shared/locale'
+import { localized } from '../../../core/shared/locale'
 import { assertSubjectAccess } from '../../../transfer/server/services/sources'
-import messages from '../../i18n/locales/de.json'
+import de from '../../i18n/locales/de.json'
+import en from '../../i18n/locales/en.json'
 import type { AssessmentDto, RoundDto, SuggestionDto } from '../../shared/types'
 import {
   readinessAssessment,
@@ -18,14 +21,16 @@ import { listSuggestions } from './suggestions'
 /**
  * What the readiness module contributes to the subject access and the team
  * package (ADR 0021): rounds, ratings per dimension and suggestions. The
- * team package uses the same visibility rules as the comparison page.
+ * team package uses the same visibility rules as the comparison page. Texts
+ * in the language of the caller (M7); the model's dimension names are
+ * contents of the organization and stay as they are.
  */
-const r = messages.readiness
-const text = r.export
+const messages = localized({ de, en })
+type Texts = ReturnType<typeof messages>['readiness']
 
 const iso = (value: Date | null) => value?.toISOString() ?? null
 
-const roundColumns = (withTeam: boolean): ExportTable['columns'] => [
+const roundColumns = (text: Texts['export'], withTeam: boolean): ExportTable['columns'] => [
   ...(withTeam ? [{ key: 'team', label: text.rounds.team }] : []),
   { key: 'round', label: text.rounds.round },
   { key: 'status', label: text.rounds.status },
@@ -33,7 +38,7 @@ const roundColumns = (withTeam: boolean): ExportTable['columns'] => [
   { key: 'closedAt', label: text.rounds.closedAt, type: 'datetime' as const },
 ]
 
-const ratingColumns = (withTeam: boolean): ExportTable['columns'] => [
+const ratingColumns = (text: Texts['export'], withTeam: boolean): ExportTable['columns'] => [
   ...(withTeam ? [{ key: 'team', label: text.ratings.team }] : []),
   { key: 'round', label: text.ratings.round },
   { key: 'kind', label: text.ratings.kind },
@@ -46,7 +51,7 @@ const ratingColumns = (withTeam: boolean): ExportTable['columns'] => [
   { key: 'evidence', label: text.ratings.evidence },
 ]
 
-const suggestionColumns = (withTeam: boolean): ExportTable['columns'] => [
+const suggestionColumns = (text: Texts['export'], withTeam: boolean): ExportTable['columns'] => [
   ...(withTeam ? [{ key: 'team', label: text.suggestions.team }] : []),
   { key: 'dimension', label: text.suggestions.dimension },
   { key: 'targetLevel', label: text.suggestions.targetLevel, type: 'number' as const },
@@ -57,7 +62,9 @@ const suggestionColumns = (withTeam: boolean): ExportTable['columns'] => [
   { key: 'createdAt', label: text.suggestions.createdAt, type: 'datetime' as const },
 ]
 
-async function subjectTables(db: Tx, userId: string): Promise<ExportTable[]> {
+async function subjectTables(db: Tx, userId: string, locale: Locale): Promise<ExportTable[]> {
+  const r = messages(locale).readiness
+  const text = r.export
   const started = await db
     .select({ round: readinessRound, teamName: team.name })
     .from(readinessRound)
@@ -100,7 +107,7 @@ async function subjectTables(db: Tx, userId: string): Promise<ExportTable[]> {
     {
       id: 'readiness.rounds',
       title: text.rounds.titleStarted,
-      columns: roundColumns(true),
+      columns: roundColumns(text, true),
       rows: started.map(({ round, teamName }) => ({
         team: teamName,
         round: round.title,
@@ -112,7 +119,7 @@ async function subjectTables(db: Tx, userId: string): Promise<ExportTable[]> {
     {
       id: 'readiness.ratings',
       title: text.ratings.titleGiven,
-      columns: ratingColumns(true).filter((column) => column.key !== 'assessor'),
+      columns: ratingColumns(text, true).filter((column) => column.key !== 'assessor'),
       rows: ratings.map((row) => ({
         team: row.teamName,
         round: row.roundTitle,
@@ -128,7 +135,7 @@ async function subjectTables(db: Tx, userId: string): Promise<ExportTable[]> {
     {
       id: 'readiness.suggestions',
       title: text.suggestions.titleAuthored,
-      columns: suggestionColumns(true),
+      columns: suggestionColumns(text, true),
       rows: suggestions.map(({ suggestion, teamName, dimension }) => ({
         team: teamName,
         dimension,
@@ -143,11 +150,11 @@ async function subjectTables(db: Tx, userId: string): Promise<ExportTable[]> {
   ]
 }
 
-function assessmentStatus(assessment: AssessmentDto | null): string {
+function assessmentStatus(r: Texts, assessment: AssessmentDto | null): string {
   return r.assessmentStatus[assessment?.status ?? 'none']
 }
 
-function teamRatingRows(rounds: RoundDto[], dimensionName: Map<string, string>) {
+function teamRatingRows(r: Texts, rounds: RoundDto[], dimensionName: Map<string, string>) {
   return rounds.flatMap((round) =>
     [round.self, round.external]
       // Only what the comparison page would show the caller.
@@ -168,7 +175,11 @@ function teamRatingRows(rounds: RoundDto[], dimensionName: Map<string, string>) 
   )
 }
 
-function teamSuggestionRows(suggestions: SuggestionDto[], dimensionName: Map<string, string>) {
+function teamSuggestionRows(
+  r: Texts,
+  suggestions: SuggestionDto[],
+  dimensionName: Map<string, string>,
+) {
   return suggestions.map((suggestion) => ({
     dimension: dimensionName.get(suggestion.dimensionId) ?? null,
     targetLevel: suggestion.targetLevel,
@@ -193,7 +204,7 @@ async function dimensionNames(db: Tx, ids: string[]): Promise<Map<string, string
 export const readinessExportSource: ExportSource = {
   id: 'readiness',
   moduleId: 'readiness',
-  auditLabels: messages.audit.actions,
+  auditLabels: { de: de.audit.actions, en: en.audit.actions },
   subjectColumns: [
     'readiness_round.started_by',
     'readiness_assessment.assessor_id',
@@ -202,9 +213,11 @@ export const readinessExportSource: ExportSource = {
   ],
   async subject(db, ctx, subject) {
     assertSubjectAccess(ctx)
-    return { tables: await subjectTables(db, subject.userId) }
+    return { tables: await subjectTables(db, subject.userId, ctx.locale) }
   },
   async team(db, ctx, teamId) {
+    const r = messages(ctx.locale).readiness
+    const text = r.export
     const tables: ExportTable[] = []
     if (ctx.can('readiness.status.read', { teamId })) {
       const readiness = await getTeamReadiness(db, ctx, teamId)
@@ -224,7 +237,7 @@ export const readinessExportSource: ExportSource = {
           id: 'readiness.rounds',
           title: text.rounds.title,
           columns: [
-            ...roundColumns(false),
+            ...roundColumns(text, false),
             { key: 'self', label: text.rounds.self },
             { key: 'external', label: text.rounds.external },
           ],
@@ -233,21 +246,21 @@ export const readinessExportSource: ExportSource = {
             status: r.roundStatus[round.status],
             startedAt: round.startedAt,
             closedAt: round.closedAt,
-            self: assessmentStatus(round.self),
-            external: assessmentStatus(round.external),
+            self: assessmentStatus(r, round.self),
+            external: assessmentStatus(r, round.external),
           })),
         },
         {
           id: 'readiness.ratings',
           title: text.ratings.title,
-          columns: ratingColumns(false),
-          rows: teamRatingRows([...readiness.rounds].reverse(), names),
+          columns: ratingColumns(text, false),
+          rows: teamRatingRows(r, [...readiness.rounds].reverse(), names),
         },
         {
           id: 'readiness.suggestions',
           title: text.suggestions.title,
-          columns: suggestionColumns(false),
-          rows: teamSuggestionRows(suggestions, names),
+          columns: suggestionColumns(text, false),
+          rows: teamSuggestionRows(r, suggestions, names),
         },
       )
     }

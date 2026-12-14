@@ -1,16 +1,17 @@
 import type { ExportSource } from '../../../transfer/server/services/sources'
 import { asc, eq, or } from 'drizzle-orm'
+import { localized } from '../../../core/shared/locale'
 import { assertSubjectAccess } from '../../../transfer/server/services/sources'
-import messages from '../../i18n/locales/de.json'
+import de from '../../i18n/locales/de.json'
+import en from '../../i18n/locales/en.json'
 import { knowledgeArticle } from '../db/schema'
 
 /**
  * Knowledge base in the subject access (ADR 0021): the articles a person
  * created or last edited. Articles belong to the organization, not to a
- * team, so there is no team part.
+ * team, so there is no team part. Texts in the language of the caller (M7).
  */
-const k = messages.knowledge
-const text = k.export.articles
+const messages = localized({ de, en })
 
 export const knowledgeExportSource: ExportSource = {
   id: 'knowledge',
@@ -28,6 +29,8 @@ export const knowledgeExportSource: ExportSource = {
         ),
       )
       .orderBy(asc(knowledgeArticle.createdAt), asc(knowledgeArticle.id))
+    const k = messages(ctx.locale).knowledge
+    const text = k.export.articles
     return {
       tables: [
         {

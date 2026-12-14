@@ -136,6 +136,35 @@ describe('export', () => {
     expect(workbook).not.toContain('Preise')
   })
 
+  it('writes the workbook and the CSV in the language of the caller', () => {
+    const file = buildWorkbook(fixture(), '2027-03-15', 'en')
+    expect(file.fileName).toBe('financial-planning-cafe-uebermut-gmbh-2027-03-15.xlsx')
+    const files = readZip(file.body)
+    const names = [...files.get('xl/workbook.xml')!.matchAll(/<sheet name="([^"]+)"/g)].map(
+      (match) => match[1],
+    )
+    expect(names.slice(0, 2)).toEqual(['Overview', 'Base'])
+    const overview = files.get('xl/worksheets/sheet1.xml')!
+    expect(overview).toContain('Financial planning Café Übermut GmbH')
+    expect(overview).toContain('15/03/2027')
+    // Line descriptions use English texts and number formats.
+    expect(files.get('xl/worksheets/sheet6.xml')).toContain('€500.00 monthly')
+
+    const csv = buildCsv(fixture(), 'cautious', '2027-03-15', 'en')
+    expect(csv.fileName).toBe('financial-planning-cafe-uebermut-gmbh-cautious-2027-03-15.csv')
+    const rows = csv.body.toString('utf8').slice(1).split('\r\n')
+    expect(rows[0]!.split(';').slice(0, 2)).toEqual(['Line item', 'Type'])
+    // Amounts keep the German CSV format (semicolon, decimal comma) in every language.
+    expect(rows[1]!.split(';').slice(0, 6)).toEqual([
+      'Frühstück',
+      'Revenue',
+      '0,00',
+      '0,00',
+      '0,00',
+      '1200,00',
+    ])
+  })
+
   it('builds one scenario as CSV with BOM, semicolons and CRLF', () => {
     const file = buildCsv(fixture(), 'cautious', '2027-03-15')
     expect(file.fileName).toBe('finanzplanung-cafe-uebermut-gmbh-vorsichtig-2027-03-15.csv')

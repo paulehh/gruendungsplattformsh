@@ -1,5 +1,6 @@
 import type { ExportSource } from '../../../transfer/server/services/sources'
-import messages from '../../i18n/locales/de.json'
+import de from '../../i18n/locales/de.json'
+import en from '../../i18n/locales/en.json'
 
 /**
  * Administration has no tables of its own (members, invitations and branding
@@ -10,5 +11,5 @@ export const adminExportSource: ExportSource = {
   id: 'admin',
   moduleId: 'admin',
   subjectColumns: [],
-  auditLabels: messages.audit.actions,
+  auditLabels: { de: de.audit.actions, en: en.audit.actions },
 }

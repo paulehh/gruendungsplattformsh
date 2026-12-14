@@ -6,6 +6,7 @@ import {
   germanDateTime,
   germanDay,
   jsonValue,
+  localDateTime,
   PACKAGE_FORMAT,
   summarize,
   uniqueSheetNames,
@@ -47,6 +48,7 @@ const input = {
   organization: { id: 'o1', name: 'Gründungszentrum Nord' },
   createdBy: { id: 'u2', name: 'Admin Nord' },
   createdAt: new Date('2026-11-29T09:15:00.000Z'),
+  locale: 'de' as const,
   part,
   documents: [{ path: 'datenschutzerklaerung.md', text: '# Datenschutz' }],
 }
@@ -56,6 +58,11 @@ describe('values', () => {
     expect(germanDay('2027-01-15')).toBe('15.01.2027')
     expect(germanDateTime('2026-07-01T10:30:00.000Z')).toBe('01.07.2026 12:30')
     expect(germanDateTime('2026-12-01T10:30:00.000Z')).toBe('01.12.2026 11:30')
+  })
+
+  it('writes the dates of the package texts in the caller’s language', () => {
+    expect(localDateTime('2026-07-01T10:30:00.000Z', 'de')).toBe('01.07.2026 12:30')
+    expect(localDateTime('2026-07-01T10:30:00.000Z', 'en')).toBe('01/07/2026 12:30')
   })
 
   it('types cells for the workbook', () => {
@@ -78,6 +85,13 @@ describe('values', () => {
     expect(csvCell(1.5, { key: 'a', label: 'a', type: 'number' })).toBe('1,5')
     expect(csvCell(false, { key: 'a', label: 'a', type: 'boolean' })).toBe('nein')
     expect(csvCell(undefined, { key: 'a', label: 'a' })).toBe('')
+  })
+
+  it('writes yes and no in the caller’s language, numbers and dates in CSV stay German', () => {
+    expect(xlsxCell(true, { key: 'a', label: 'a', type: 'boolean' }, 'en')).toBe('yes')
+    expect(csvCell(false, { key: 'a', label: 'a', type: 'boolean' }, 'en')).toBe('no')
+    expect(csvCell(-5, { key: 'a', label: 'a', type: 'money' }, 'en')).toBe('-0,05')
+    expect(csvCell('2027-01-15', { key: 'a', label: 'a', type: 'date' }, 'en')).toBe('15.01.2027')
   })
 
   it('writes amounts in euros to JSON', () => {
@@ -168,6 +182,31 @@ describe('package', () => {
     expect(readme).toContain('Datenpaket: SolarSense')
     expect(readme).toContain('Nicht enthalten')
     expect(readme).not.toContain('Art. 15 Abs. 1')
+  })
+
+  it('names files and writes texts in English for an English caller', () => {
+    const file = buildPackage({ ...input, locale: 'en' })
+    expect(file.fileName).toBe('subject-access-lea-mueller-2026-11-29.zip')
+    const files = readZip(file.body)
+    expect([...files.keys()].slice(0, 3)).toEqual(['README.txt', 'data.xlsx', 'data.json'])
+    const readme = files.get('README.txt')!
+    expect(readme.startsWith('\ufeffSubject access request under Art. 15 GDPR\r\n')).toBe(true)
+    expect(readme).toContain('Created on: 29/11/2026 10:15 by Admin Nord')
+    // Titles come from the sources (already in the caller's language), contents stay.
+    expect(readme).toContain('- Konto: 1')
+    expect(files.get('csv/core.account.csv')).toContain(';yes;01.07.2026 12:30')
+    expect(files.has('files/finanzen/plan.xlsx')).toBe(true)
+    const workbook = readZip(readZipRaw(file.body).get('data.xlsx')!)
+    expect(workbook.get('xl/workbook.xml')).toContain('name="Overview"')
+
+    const team = buildPackage({
+      ...input,
+      locale: 'en',
+      kind: 'team',
+      about: { id: 't1', name: 'SolarSense' },
+    })
+    expect(team.fileName).toBe('data-package-solarsense-2026-11-29.zip')
+    expect(readZip(team.body).get('README.txt')).toContain('Data package: SolarSense')
   })
 
   it('summarizes the number of entries per table', () => {

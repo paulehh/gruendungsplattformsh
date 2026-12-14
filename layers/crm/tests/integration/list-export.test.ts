@@ -62,6 +62,8 @@ const as = <T>(ctx: RequestContext, fn: (tx: Tx) => Promise<T>) => withTenant(ap
 
 interface ListJson {
   list: string
+  title: string
+  columns: Array<{ key: string; label: string }>
   filters: Record<string, unknown>
   rows: Array<Record<string, unknown>>
 }
@@ -110,6 +112,25 @@ describe('team list', () => {
     const rows = json(file).rows
     expect(rows.map((row) => row.name)).toEqual(['SolarSense'])
     expect(rows[0]!.status).toBe('Aktiv')
+  })
+
+  it('names list, columns and coded values in the language of the caller', async () => {
+    const english: RequestContext = { ...advisor, locale: 'en' }
+    const file = await as(english, (db) =>
+      exportTeamList(db, english, { ...teamQuery, q: 'solar', status: 'active' }),
+    )
+    expect(file.fileName).toMatch(/^startup-teams-\d{4}-\d{2}-\d{2}\.json$/)
+    const list = json(file)
+    expect(list.title).toBe('Startup teams')
+    expect(list.columns.find((column) => column.key === 'openTaskCount')?.label).toBe('Open tasks')
+    expect(list.rows[0]).toMatchObject({ name: 'SolarSense', status: 'Active' })
+
+    const csv = await as(english, (db) =>
+      exportTeamList(db, english, { ...teamQuery, format: 'csv' }),
+    )
+    expect(csv.body.toString().split('\r\n')[0]).toBe(
+      '\ufeffTeam;Short description;Phase;University;Advisor;Status;Members;Open tasks;Created on',
+    )
   })
 
   it('stays inside the organization and is for the advisory team only', async () => {
@@ -183,5 +204,16 @@ describe('consultation requests', () => {
       expect.objectContaining({ team: 'MediTrack', reason: 'Recht und Steuern' }),
     )
     expect(rows.some((row) => row.reason === 'legal')).toBe(false)
+  })
+
+  it('names the topic in the language of the caller', async () => {
+    const english: RequestContext = { ...advisor, locale: 'en' }
+    const list = json(
+      await as(english, (db) => exportConsultationList(db, english, { format: 'json' })),
+    )
+    expect(list.title).toBe('Consultation requests')
+    expect(list.rows).toContainEqual(
+      expect.objectContaining({ team: 'MediTrack', reason: 'Law and tax' }),
+    )
   })
 })

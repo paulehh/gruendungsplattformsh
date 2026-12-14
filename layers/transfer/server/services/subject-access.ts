@@ -5,7 +5,9 @@ import { recordAudit } from '../../../core/server/services/audit'
 import type { RequestContext } from '../../../core/server/services/context'
 import type { DownloadFile } from '../../../core/server/services/download'
 import { notFound } from '../../../core/shared/errors'
-import messages from '../../i18n/locales/de.json'
+import { localized } from '../../../core/shared/locale'
+import de from '../../i18n/locales/de.json'
+import en from '../../i18n/locales/en.json'
 import type { PackageSummaryDto, SubjectOptionDto } from '../../shared/schemas'
 import { buildPackage, summarize } from './package'
 import type { ExportSubject } from './sources'
@@ -15,8 +17,10 @@ import { assertSubjectAccess, collectSubject } from './sources'
  * Subject access (Art. 15 GDPR, J3): everything stored about one person of
  * the organization, from every module, as one package. Admins only; every
  * package is logged in the audit trail. Nothing is stored – the package is
- * built on request and goes straight to the browser.
+ * built on request and goes straight to the browser – in the language of
+ * the admin who creates it (M7).
  */
+const messages = localized({ de, en })
 
 /** Everyone with access to the organization, active or deactivated. */
 export async function listSubjects(db: Tx, ctx: RequestContext): Promise<SubjectOptionDto[]> {
@@ -90,9 +94,15 @@ export async function createSubjectAccess(
     organization: { id: ctx.organization.id, name: ctx.organization.name },
     createdBy: { id: ctx.user.id, name: ctx.user.name },
     createdAt: now,
+    locale: ctx.locale,
     part,
     documents: branding?.privacyPolicy.trim()
-      ? [{ path: messages.transfer.package.files.privacyPolicy, text: branding.privacyPolicy }]
+      ? [
+          {
+            path: messages(ctx.locale).transfer.package.files.privacyPolicy,
+            text: branding.privacyPolicy,
+          },
+        ]
       : [],
   })
   await recordAudit(db, {

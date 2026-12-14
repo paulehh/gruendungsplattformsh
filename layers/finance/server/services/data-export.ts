@@ -1,9 +1,11 @@
 import type { ExportSource } from '../../../transfer/server/services/sources'
 import { asc, eq } from 'drizzle-orm'
 import { team } from '../../../core/server/db/schema'
+import { localized } from '../../../core/shared/locale'
 import { todayKey } from '../../../core/shared/time'
 import { assertSubjectAccess } from '../../../transfer/server/services/sources'
-import messages from '../../i18n/locales/de.json'
+import de from '../../i18n/locales/de.json'
+import en from '../../i18n/locales/en.json'
 import { calculatePrice } from '../../shared/pricing'
 import { financePlan, financePriceModel } from '../db/schema'
 import { buildWorkbook } from './export'
@@ -12,10 +14,10 @@ import { getTeamFinance } from './plan'
 /**
  * Finances in the subject access and the team package (ADR 0021). The team
  * package lists price models and lines and adds the full workbook of the
- * plan (all scenarios, monthly values) as a file.
+ * plan (all scenarios, monthly values) as a file. Texts in the language of
+ * the caller (M7).
  */
-const f = messages.finance
-const text = f.dataExport
+const messages = localized({ de, en })
 
 export const financeExportSource: ExportSource = {
   id: 'finance',
@@ -35,6 +37,7 @@ export const financeExportSource: ExportSource = {
       .innerJoin(team, eq(team.id, financePlan.teamId))
       .where(eq(financePlan.updatedBy, subject.userId))
       .orderBy(asc(team.name), asc(financePlan.id))
+    const text = messages(ctx.locale).finance.dataExport
     const p = text.priceModels
     return {
       tables: [
@@ -70,9 +73,10 @@ export const financeExportSource: ExportSource = {
   async team(db, ctx, teamId) {
     if (!ctx.can('finance.plan.read', { teamId })) return { tables: [] }
     const data = await getTeamFinance(db, ctx, teamId)
-    const p = text.priceModels
-    const l = text.lines
-    const workbook = data.plan ? buildWorkbook(data, todayKey()) : null
+    const f = messages(ctx.locale).finance
+    const p = f.dataExport.priceModels
+    const l = f.dataExport.lines
+    const workbook = data.plan ? buildWorkbook(data, todayKey(), ctx.locale) : null
     return {
       tables: [
         {
@@ -110,7 +114,9 @@ export const financeExportSource: ExportSource = {
           })),
         },
       ],
-      attachments: workbook ? [{ path: `finanzen/${workbook.fileName}`, data: workbook.body }] : [],
+      attachments: workbook
+        ? [{ path: `${f.dataExport.folder}/${workbook.fileName}`, data: workbook.body }]
+        : [],
     }
   },
 }
