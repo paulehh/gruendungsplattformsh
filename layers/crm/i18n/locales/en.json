@@ -341,7 +341,7 @@
       "digest": {
         "subject": "Weekly overview of startup advising",
         "greeting": "Good morning {name},",
-        "intro": "here is the weekly overview for {organization}:",
+        "intro": "Here is the weekly overview for {organization}:",
         "progress": "Teams with progress: {n}",
         "standstill": "Teams with no activity for three weeks: {n}",
         "requests": "Open consultation requests: {n}",

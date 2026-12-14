@@ -1,0 +1,305 @@
+{
+  "ip": {
+    "module": {
+      "name": "IP rights",
+      "description": "Patents, utility models, trademarks and designs of a startup project – with status, deadlines, costs and documents."
+    },
+    "nav": "IP rights",
+    "title": "Industrial property rights",
+    "kinds": {
+      "patent": "Patent",
+      "utility_model": "Utility model",
+      "trademark": "Trademark",
+      "design": "Registered design"
+    },
+    "statuses": {
+      "idea": "Idea",
+      "in_preparation": "In preparation",
+      "filed": "Filed",
+      "published": "Published",
+      "granted": "Granted or registered",
+      "rejected": "Rejected",
+      "withdrawn": "Withdrawn",
+      "lapsed": "Lapsed"
+    },
+    "deadlineStates": {
+      "done": "Done",
+      "overdue": "Overdue",
+      "due_soon": "Due soon",
+      "upcoming": "Planned"
+    },
+    "overview": {
+      "leadAdvisory": "IP rights of all teams in your organisation with the next deadlines.",
+      "leadTeam": "Choose a team to see its IP rights.",
+      "filters": "Filter IP rights",
+      "team": "Team",
+      "allTeams": "All teams",
+      "kind": "Type",
+      "allKinds": "All types",
+      "status": "Status",
+      "allStatuses": "All statuses",
+      "search": "Title or file number",
+      "apply": "Filter",
+      "reset": "Reset filters",
+      "caption": "IP rights of all teams",
+      "count": "No IP rights | One IP right | {n} IP rights",
+      "upcoming": "Deadlines in the next 90 days",
+      "teams": "Your teams",
+      "empty": {
+        "title": "No IP rights recorded yet",
+        "advisory": "As soon as teams record patents, utility models, trademarks or designs, they appear here. You can also record one yourself: open the IP rights of a team.",
+        "filtered": "No IP rights match the filters. Reset the filters or choose different ones.",
+        "team": "You are not assigned to a team yet. Contact your startup advisory service."
+      }
+    },
+    "columns": {
+      "team": "Team",
+      "title": "Title",
+      "kind": "Type",
+      "status": "Status",
+      "applicationNumber": "File number",
+      "nextDeadline": "Next deadline",
+      "documents": "Documents"
+    },
+    "noDeadline": "No open deadline",
+    "team": {
+      "lead": "Patents, utility models, trademarks and designs of {team} – with deadlines and documents.",
+      "create": "Record IP right",
+      "caption": "IP rights of {team}",
+      "back": "All IP rights",
+      "upcoming": "Next deadlines",
+      "noUpcoming": "No deadlines are due in the next 90 days.",
+      "empty": {
+        "title": "No IP rights recorded yet",
+        "text": "Record patents, utility models, trademarks and designs here – including ideas you would like to protect. This keeps deadlines, costs and documents in view.",
+        "readonly": "The team has not recorded any IP rights yet.",
+        "warning": "Important: do not publish an invention or a design before it has been filed – otherwise it can no longer be protected."
+      }
+    },
+    "create": {
+      "title": "Record IP right",
+      "kind": "Type of IP right",
+      "name": "Title",
+      "nameHint": "For example the title of the invention or the trademark",
+      "status": "Status",
+      "submit": "Record",
+      "created": "IP right recorded.",
+      "nameRequired": "Please enter a title."
+    },
+    "detail": {
+      "back": "Back to the IP rights of {team}",
+      "lead": "{kind} of {team} · {status}",
+      "confidential": "Only your team and the advisory team can see these details. The AI assistant only uses them if the team has shared the “IP rights” area and the organisation has approved the chosen model for confidential IP data.",
+      "sections": {
+        "data": "Master data",
+        "deadlines": "Deadlines",
+        "documents": "Documents",
+        "fto": "Freedom to operate",
+        "delete": "Delete IP right"
+      },
+      "fields": {
+        "applicant": "Applicant",
+        "applicantHint": "Person or organisation that files or holds the IP right",
+        "office": "Office or region",
+        "officeHint": "For example DPMA, EPO, EUIPO or WIPO (PCT)",
+        "applicationNumber": "File number",
+        "filingDate": "Filing date",
+        "priorityDate": "Priority date",
+        "priorityDateHint": "Only if an earlier application is claimed",
+        "publicationDate": "Publication",
+        "grantDate": "Grant or registration",
+        "costsTotal": "Costs so far in euros",
+        "costsTotalHint": "Official fees and law firm costs combined",
+        "notes": "Notes"
+      },
+      "summary": {
+        "applicationNumber": "File number",
+        "applicant": "Applicant",
+        "office": "Office or region",
+        "filingDate": "Filing date",
+        "priorityDate": "Priority date",
+        "publicationDate": "Publication",
+        "grantDate": "Grant",
+        "costsTotal": "Costs so far",
+        "notes": "Notes",
+        "empty": "–"
+      },
+      "save": "Save master data",
+      "saved": "Saved.",
+      "fto": {
+        "lead": "Record which third-party IP rights could affect your project, how you assess the risk and what to do next.",
+        "field": "Freedom to operate notes",
+        "save": "Save notes",
+        "empty": "No freedom to operate notes yet."
+      },
+      "delete": {
+        "text": "Deletes the IP right with all its deadlines and documents. This cannot be undone.",
+        "button": "Delete IP right",
+        "dialogTitle": "Delete IP right?",
+        "dialogText": "“{title}” will be deleted with all its deadlines and documents.",
+        "confirm": "Delete permanently",
+        "deleted": "IP right deleted."
+      },
+      "confidentialTitle": "Confidential"
+    },
+    "deadlines": {
+      "listLabel": "Deadlines",
+      "empty": "No deadlines yet. Add a deadline or adopt one of the typical deadlines.",
+      "add": "Add deadline",
+      "addTitle": "Add deadline",
+      "editTitle": "Edit deadline",
+      "name": "Deadline title",
+      "dueDate": "Due on",
+      "note": "Note",
+      "reminders": "E-mail reminder",
+      "remindersHint": "To the members of the team and the responsible advisor, in the morning of the respective day",
+      "reminderOption": "on the day of the deadline | one day before | {n} days before",
+      "reminderSummary": "Reminder: {days}",
+      "noReminder": "No reminder",
+      "save": "Save deadline",
+      "created": "Deadline added.",
+      "saved": "Deadline saved.",
+      "deleted": "Deadline deleted.",
+      "markDone": "Done",
+      "doneSaved": "Deadline marked as done.",
+      "reopened": "Deadline reopened.",
+      "edit": "Edit",
+      "editLabel": "Edit: deadline {title}",
+      "delete": "Delete",
+      "deleteLabel": "Delete: deadline {title}",
+      "relative": "today | tomorrow | in {n} days",
+      "overdueBy": "overdue for one day | overdue for {n} days",
+      "doneOn": "done on {date}",
+      "nameRequired": "Please enter a title.",
+      "dueRequired": "Please enter the date on which the deadline expires.",
+      "deleteConfirm": "Delete the deadline “{title}”?"
+    },
+    "suggestions": {
+      "title": "Typical deadlines",
+      "lead": "Calculated from the filing and priority dates. Check every deadline with your patent attorneys – there are exceptions, extensions and different rules for each office.",
+      "none": "Enter the filing date in the master data to get typical deadlines suggested.",
+      "allTaken": "All typical deadlines have been added.",
+      "take": "Adopt",
+      "takeLabel": "Adopt: {title}",
+      "codes": {
+        "priority_period": "Priority deadline for subsequent applications",
+        "pct_national_phase": "Entry into the national or regional phase (PCT)",
+        "examination_request": "Request for examination at the DPMA at the latest",
+        "renewal": "Renewal or maintenance"
+      },
+      "basis": {
+        "filing": "from the filing date",
+        "priority": "from the priority date"
+      }
+    },
+    "documents": {
+      "lead": "PDF, images (PNG, JPEG) and office documents up to 20 MB, at most 50 per IP right.",
+      "listLabel": "Documents",
+      "file": "File",
+      "upload": "Upload",
+      "uploading": "Uploading …",
+      "uploaded": "Document uploaded.",
+      "empty": "No documents yet – for example application documents, official notices or search reports.",
+      "meta": "{size} · {date}",
+      "metaBy": "{size} · {date} · {name}",
+      "download": "Download",
+      "downloadLabel": "Download: {name}",
+      "delete": "Delete",
+      "deleteLabel": "Delete: document {name}",
+      "deleted": "Document deleted.",
+      "deleteConfirm": "Delete the document “{name}”?"
+    },
+    "tab": {
+      "summary": "No IP rights yet | One IP right | {n} IP rights",
+      "open": "To the IP rights",
+      "empty": "The team has not recorded any IP rights yet."
+    },
+    "widget": {
+      "title": "Next IP deadlines",
+      "empty": "No IP right deadlines are due in the next 90 days.",
+      "all": "All IP rights"
+    },
+    "readinessHint": {
+      "summary": "IP rights: none recorded | IP rights: one recorded, {active} of them filed or granted | IP rights: {n} recorded, {active} of them filed or granted",
+      "nextDeadline": "Next deadline on {date}: {title}",
+      "link": "View IP rights"
+    },
+    "calendar": {
+      "entry": "Deadline: {title}",
+      "feedSummary": "Deadline: {title} ({team})"
+    },
+    "mail": {
+      "reminder": {
+        "subject": "Reminder: IP right deadlines of {team}",
+        "greeting": "Hello {name},",
+        "intro": "The following industrial property right deadlines are due for the team “{team}”:",
+        "line": "– {date}: {title} ({kind}), {when}",
+        "today": "due today",
+        "tomorrow": "due tomorrow",
+        "inDays": "due in {n} days",
+        "details": "You can find details and documents on the Startup Platform:",
+        "footer": "You are receiving this e-mail as a member of the team or as the responsible advisor. You decide when to be reminded for each deadline."
+      }
+    },
+    "export": {
+      "rights": {
+        "title": "IP rights",
+        "titleCreated": "IP rights (created)",
+        "team": "Startup team",
+        "rightTitle": "Title",
+        "kind": "Type",
+        "status": "Status",
+        "applicant": "Applicant",
+        "office": "Office",
+        "applicationNumber": "File number",
+        "filingDate": "Filing date",
+        "priorityDate": "Priority date",
+        "publicationDate": "Publication",
+        "grantDate": "Grant",
+        "costsTotal": "Costs so far",
+        "notes": "Notes",
+        "ftoNotes": "FTO notes",
+        "createdAt": "Created on"
+      },
+      "deadlines": {
+        "title": "IP right deadlines",
+        "titleCreated": "IP right deadlines (created)",
+        "team": "Startup team",
+        "right": "IP right",
+        "deadlineTitle": "Deadline",
+        "dueDate": "Due on",
+        "note": "Note",
+        "reminderDays": "Reminder (days before)",
+        "done": "Done",
+        "doneAt": "Done on"
+      },
+      "documents": {
+        "title": "IP right documents (details only, without file)",
+        "titleUploaded": "IP right documents (uploaded, without file)",
+        "team": "Startup team",
+        "right": "IP right",
+        "name": "File name",
+        "mime": "File type",
+        "sizeBytes": "Size in bytes",
+        "uploadedBy": "Uploaded by",
+        "uploadedAt": "Uploaded on"
+      }
+    }
+  },
+  "errors": {
+    "ip_right_not_found": "The IP right was not found.",
+    "ip_deadline_not_found": "The deadline was not found.",
+    "ip_document_not_found": "The document was not found.",
+    "ip_document_missing": "Please choose a file.",
+    "ip_document_too_large": "The file is larger than 20 MB.",
+    "ip_document_invalid_type": "This file type is not supported. PDF, PNG, JPEG and office documents are allowed.",
+    "ip_document_limit_reached": "50 documents are already stored. Delete documents you no longer need."
+  },
+  "crm": {
+    "digest": {
+      "kinds": {
+        "ip_rights": "one IP right recorded | {n} IP rights recorded"
+      }
+    }
+  }
+}

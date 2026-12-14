@@ -1,17 +1,19 @@
 /**
  * `pnpm i18n:check` – part of `pnpm check`. Verifies that every translation
- * key used in the code exists, every thrown error code has a text and every
- * text compiles with vue-i18n. `--unused` additionally lists keys that no
+ * key used in the code exists, every thrown error code has a text, every
+ * text compiles with vue-i18n and every language file matches the German one. `--unused` additionally lists keys that no
  * code refers to (informational: keys built at runtime are not detectable).
  */
-import { readdirSync, readFileSync, statSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { join, relative } from 'node:path'
 import type { MessageFile, SourceFile } from './lib/i18n-check'
-import { checkI18n } from './lib/i18n-check'
+import { checkI18n, compareLocales } from './lib/i18n-check'
 
 const root = process.cwd()
 const SOURCE_DIRS = ['app', 'layers']
 const SKIP_DIRS = new Set(['node_modules', 'tests', '.nuxt', '.output'])
+/** Languages besides German; each layer needs a complete file per language (M7). */
+const TRANSLATIONS = ['en']
 
 function walk(dir: string, out: string[] = []): string[] {
   for (const entry of readdirSync(dir)) {
@@ -36,6 +38,17 @@ const messages: MessageFile[] = files
   }))
 
 const result = checkI18n(sources, messages)
+for (const base of messages) {
+  for (const locale of TRANSLATIONS) {
+    const path = base.path.replace(/de\.json$/, `${locale}.json`)
+    if (!existsSync(join(root, path))) {
+      result.errors.push(`${path}: missing (every layer needs one file per language)`)
+      continue
+    }
+    const translation = { path, messages: JSON.parse(readFileSync(join(root, path), 'utf8')) }
+    result.errors.push(...compareLocales(base, translation))
+  }
+}
 
 if (process.argv.includes('--unused')) {
   for (const key of result.unused) console.log(`unused: ${key}`)

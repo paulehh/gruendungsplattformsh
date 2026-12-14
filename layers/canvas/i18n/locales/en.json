@@ -1,0 +1,262 @@
+{
+  "canvas": {
+    "module": {
+      "name": "Business Model Canvas",
+      "description": "Develop the business model together: several people work on the canvas at the same time, versions capture interim states, and the advisory team comments on individual blocks."
+    },
+    "nav": "Business Model Canvas",
+    "title": "Business Model Canvas",
+    "attribution": "Template: Business Model Canvas by Strategyzer AG (strategyzer.com), licence CC BY-SA 3.0.",
+    "fields": {
+      "key_partners": {
+        "title": "Key partners",
+        "hint": "Who do you work with? Which partners and suppliers do you need?"
+      },
+      "key_activities": {
+        "title": "Key activities",
+        "hint": "What do you need to be especially good at for your offer to work?"
+      },
+      "key_resources": {
+        "title": "Key resources",
+        "hint": "Which assets do you need: knowledge, technology, people, capital, rights?"
+      },
+      "value_propositions": {
+        "title": "Value propositions",
+        "hint": "Which problem do you solve? What benefit do your customers get?"
+      },
+      "customer_relationships": {
+        "title": "Customer relationships",
+        "hint": "How do you win, support and keep your customers?"
+      },
+      "channels": {
+        "title": "Channels",
+        "hint": "How do customers hear about you, and how do they receive your offer?"
+      },
+      "customer_segments": {
+        "title": "Customer segments",
+        "hint": "Who do you create value for? Who are your most important customers?"
+      },
+      "cost_structure": {
+        "title": "Cost structure",
+        "hint": "Which costs arise? Which resources and activities are the most expensive?"
+      },
+      "revenue_streams": {
+        "title": "Revenue streams",
+        "hint": "What do your customers pay for, how much and in what way?"
+      }
+    },
+    "overview": {
+      "leadAdvisory": "The business models of the supported teams. Open a canvas to read it and comment on individual blocks.",
+      "leadTeam": "Your team's business model at a glance.",
+      "caption": "Business Model Canvas of the startup teams",
+      "team": "Startup team",
+      "phase": "Phase",
+      "filled": "Filled blocks",
+      "filledValue": "{n} of 9",
+      "notes": "Notes",
+      "openComments": "Open comments",
+      "updatedAt": "Last changed",
+      "notCreated": "Not created yet",
+      "empty": {
+        "title": "No startup teams",
+        "advisory": "As soon as startup teams have been created, their canvases appear here.",
+        "team": "You do not belong to a startup team yet. Contact your advisory team."
+      }
+    },
+    "board": {
+      "label": "Business Model Canvas of {team}",
+      "back": "To the overview",
+      "lastSaved": "Last saved on {date} by {name}",
+      "lastSavedUnknown": "Last saved on {date}",
+      "neverSaved": "No entries yet",
+      "readOnly": "Only the team itself can edit. You can comment on individual blocks; the team sees your comments right at the block.",
+      "empty": {
+        "title": "No Business Model Canvas yet",
+        "team": "In the canvas you describe your business model on one page: nine blocks from customer segments to cost structure. Create it and start with the block you know most about.",
+        "advisory": "The team has not created a canvas yet. Once it has, you can read and comment on it here.",
+        "create": "Create canvas"
+      },
+      "created": "Canvas created.",
+      "readOnlyTitle": "Advisory team view"
+    },
+    "field": {
+      "empty": "No notes yet.",
+      "add": "Add note",
+      "addTo": "to {field}",
+      "newNote": "New note in {field}",
+      "newNoteHint": "Enter saves, Shift + Enter starts a new line.",
+      "save": "Add",
+      "cancel": "Done",
+      "full": "This block is full (at most {n} notes).",
+      "notesLabel": "Notes in {field}",
+      "count": "no notes | one note | {n} notes"
+    },
+    "note": {
+      "edit": "Edit note: {text}",
+      "dialogTitle": "Edit note",
+      "text": "Text",
+      "field": "Block",
+      "position": "Position in block",
+      "positionOption": "{n} of {total}",
+      "save": "Save",
+      "delete": "Delete note",
+      "deleteConfirm": "Really delete this note?",
+      "required": "Please enter some text.",
+      "dragHint": "You can drag notes to another block with the mouse. Without dragging: edit the note and choose the block or position.",
+      "added": "Note added to {field}.",
+      "saved": "Note saved.",
+      "moved": "Note moved to {field}, position {position}.",
+      "deleted": "Note deleted."
+    },
+    "tab": {
+      "label": "Business Model Canvas",
+      "open": "Open canvas",
+      "summary": "{filled} of 9 blocks filled, {notes}",
+      "empty": "The team has not created a canvas yet."
+    },
+    "versions": {
+      "title": "Versions",
+      "open": "Versions",
+      "back": "To the canvas",
+      "lead": "Saved interim states of the Business Model Canvas of {team}. Compare two versions or restore an earlier one.",
+      "save": "Save version",
+      "name": "Version name",
+      "nameHint": "For example “After the customer interviews”.",
+      "nameRequired": "Please enter a name.",
+      "defaultName": "State of {date}",
+      "saved": "Version “{name}” saved.",
+      "listHeading": "Saved versions",
+      "caption": "Saved versions, newest first",
+      "columns": {
+        "name": "Name",
+        "createdAt": "Saved",
+        "notes": "Notes",
+        "actions": "Actions"
+      },
+      "createdBy": "by {name}",
+      "beforeRestore": "Before restoring “{name}”",
+      "auto": "Backed up automatically",
+      "compare": "Compare",
+      "compareLabel": "Compare version “{name}” of {date} with the current state",
+      "restore": "Restore",
+      "restoreLabel": "Restore version “{name}” of {date}",
+      "restoreConfirm": "Restore version “{name}”? The current state is saved automatically as a version first.",
+      "restored": "Version restored. The previous state has been saved as a version.",
+      "empty": {
+        "title": "No versions yet",
+        "team": "Save a version in the canvas to capture an interim state – for example before a workshop or after customer interviews.",
+        "advisory": "The team has not saved a version yet."
+      },
+      "comparison": {
+        "heading": "Comparison",
+        "from": "Older version",
+        "to": "Newer version",
+        "current": "Current state",
+        "showUnchanged": "Show unchanged notes",
+        "summary": "{added} new, {removed} removed, {changed} changed, {moved} moved",
+        "same": "The two versions are identical.",
+        "sameSelection": "Choose two different versions.",
+        "fieldUnchanged": "No changes.",
+        "fieldEmpty": "Empty.",
+        "kind": {
+          "added": "New",
+          "removed": "Removed",
+          "changed": "Changed",
+          "moved": "Moved",
+          "unchanged": "Unchanged"
+        },
+        "previousText": "Before: {text}",
+        "previousField": "Before in {field}"
+      }
+    },
+    "comments": {
+      "button": "Comments",
+      "buttonOpen": "Comments: {n} open",
+      "add": "Comment",
+      "context": "on {field}",
+      "dialogTitle": "Comments on {field}",
+      "listLabel": "Comments on {field}",
+      "new": "New comment",
+      "newHint": "The team sees your comment straight away and can mark it as resolved.",
+      "submit": "Save comment",
+      "required": "Please enter a comment.",
+      "saved": "Comment saved.",
+      "by": "{name} on {date}",
+      "unknownAuthor": "Unknown person",
+      "open": "Open",
+      "resolved": "Resolved",
+      "resolvedBy": "Resolved on {date} by {name}",
+      "resolvedAt": "Resolved on {date}",
+      "resolve": "Mark as resolved",
+      "reopen": "Reopen",
+      "resolvedToast": "Comment marked as resolved.",
+      "reopenedToast": "Comment reopened.",
+      "delete": "Delete",
+      "deleteConfirm": "Really delete this comment?",
+      "deleted": "Comment deleted.",
+      "empty": "There are no comments on this block yet.",
+      "emptyAdvisory": "There are no comments on this block yet. Your comment will appear for the team right at the block."
+    },
+    "live": {
+      "connecting": "Establishing live connection …",
+      "online": "Live connected: changes are saved automatically and are visible to everyone immediately.",
+      "onlineReadOnly": "Live connected: the team's changes appear here immediately.",
+      "offline": "Live connection lost. Changes are still saved individually; the connection is being restored.",
+      "unavailable": "No live connection possible. Please reload the page or sign in again.",
+      "people": "Also open by {names}",
+      "rejected": "A change could not be applied. The canvas shows the saved state again.",
+      "restored": "An earlier version of the canvas was restored."
+    },
+    "export": {
+      "notes": {
+        "title": "Business Model Canvas",
+        "field": "Block",
+        "position": "No.",
+        "text": "Note"
+      },
+      "board": {
+        "title": "Business Model Canvas (last edited)",
+        "team": "Startup team",
+        "updatedAt": "Last changed on"
+      },
+      "versions": {
+        "title": "Canvas versions",
+        "titleCreated": "Canvas versions (saved)",
+        "team": "Startup team",
+        "name": "Name",
+        "source": "Type",
+        "noteCount": "Notes",
+        "createdBy": "Saved by",
+        "createdAt": "Saved on",
+        "sources": {
+          "manual": "saved manually",
+          "before_restore": "before a restore"
+        }
+      },
+      "comments": {
+        "title": "Canvas comments",
+        "titleAuthored": "Canvas comments (written or resolved)",
+        "team": "Startup team",
+        "field": "Block",
+        "body": "Comment",
+        "author": "Written by",
+        "createdAt": "Written on",
+        "resolvedAt": "Resolved on",
+        "resolvedBy": "Resolved by",
+        "relation": "Relation",
+        "relations": {
+          "author": "written",
+          "resolver": "marked as resolved",
+          "both": "written and marked as resolved"
+        }
+      }
+    }
+  },
+  "errors": {
+    "canvas_not_found": "The canvas was not found.",
+    "canvas_field_full": "This block is full. Combine notes or delete one.",
+    "canvas_invalid_document": "The change was rejected because it would corrupt the canvas.",
+    "canvas_version_not_found": "The version was not found.",
+    "canvas_comment_not_found": "The comment was not found."
+  }
+}

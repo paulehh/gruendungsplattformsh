@@ -1,0 +1,226 @@
+{
+  "leads": {
+    "module": {
+      "name": "Contacts",
+      "description": "The small CRM for startup teams: potential customers, partners and investors with stage and next step."
+    },
+    "nav": "Contacts",
+    "teamTab": "Contacts",
+    "title": "Contacts and pipeline",
+    "kinds": {
+      "customer": "Customer",
+      "partner": "Partner",
+      "investor": "Investor",
+      "other": "Other"
+    },
+    "kindsPlural": {
+      "customer": "Customers",
+      "partner": "Partners",
+      "investor": "Investors",
+      "other": "Others"
+    },
+    "activityKinds": {
+      "call": "Phone call",
+      "meeting": "Meeting",
+      "email": "E-mail",
+      "note": "Note"
+    },
+    "overview": {
+      "lead": "Choose the team whose contacts you want to maintain.",
+      "leadAdvisory": "You can see a team's contacts on its team page in the “Contacts” tab. Only the team itself can edit them.",
+      "teams": "Your teams",
+      "allTeams": "Teams",
+      "empty": {
+        "title": "No team yet",
+        "text": "As soon as you are a member of a startup team, you maintain its contacts here."
+      }
+    },
+    "team": {
+      "lead": "Potential customers, partners and investors of {team} – with their pipeline stage and next step.",
+      "leadReadOnly": "Contacts and pipeline of {team}. You can only view them; the team can edit them.",
+      "back": "To the team page",
+      "views": {
+        "label": "View",
+        "list": "List",
+        "board": "Kanban"
+      },
+      "create": "Add contact",
+      "editStages": "Edit pipeline",
+      "setupStages": "Set up pipeline",
+      "summary": "no contacts | 1 contact | {count} contacts",
+      "privacy": "This contains personal data of third parties. Record only what you need to reach out, and delete contacts you no longer work with."
+    },
+    "list": {
+      "caption": "Contacts of {team}",
+      "filters": "Filter contacts",
+      "search": "Search by name, organisation or role",
+      "kind": "Type",
+      "allKinds": "All types",
+      "stage": "Stage",
+      "allStages": "All stages",
+      "noStage": "Not in the pipeline",
+      "sort": "Sort by",
+      "sorts": {
+        "name": "Name",
+        "nextStep": "Next step",
+        "updated": "Last edited"
+      },
+      "reset": "Reset filters",
+      "columns": {
+        "name": "Name",
+        "company": "Organisation",
+        "kind": "Type",
+        "stage": "Stage",
+        "nextStep": "Next step",
+        "lastActivity": "Last activity"
+      },
+      "due": "due {date}",
+      "overdue": "overdue since {date}",
+      "none": "–",
+      "empty": {
+        "title": "No contacts yet",
+        "text": "Add people you talk to about your project: potential customers, partners or investors. With a stage and next step you keep track of everything.",
+        "readOnly": "The team has not recorded any contacts yet."
+      },
+      "noMatch": {
+        "title": "No results",
+        "text": "No contact matches the filters. Change the search or reset the filters."
+      }
+    },
+    "board": {
+      "label": "Pipeline Kanban",
+      "hint": "Drag a contact to another stage or use the “Change stage” selection on the card. With the keyboard: activate the “Move” button, move with the arrow keys, drop with Enter or Space, cancel with Escape.",
+      "count": "no contacts | 1 contact | {count} contacts",
+      "unassigned": "Not in the pipeline",
+      "emptyColumn": "No contact in this stage",
+      "changeStage": "Change stage: {name}",
+      "moved": "{name} is now in the stage “{stage}”.",
+      "empty": {
+        "title": "No pipeline yet",
+        "text": "Decide which stages a contact goes through – for example from first contact to closing. Suggestions are ready for you.",
+        "readOnly": "The team has not defined any stages for its pipeline yet."
+      }
+    },
+    "stages": {
+      "title": "Edit pipeline",
+      "lead": "The stages form the columns of the Kanban board, from left to right. At most {max} stages.",
+      "name": "Name of stage {position}",
+      "add": "Add stage",
+      "removeHint": "no contacts | One contact leaves the pipeline when you save. | {count} contacts leave the pipeline when you save.",
+      "unnamed": "Stage {position}",
+      "nameRequired": "Please give the stage a name.",
+      "duplicate": "Another stage already has this name.",
+      "empty": "Without stages there is no Kanban board; the contacts stay in the list.",
+      "saved": "The pipeline has been saved.",
+      "save": "Save pipeline",
+      "defaults": {
+        "research": "Research",
+        "contacted": "First contact",
+        "talking": "In discussion",
+        "offer": "Offer",
+        "won": "Won",
+        "lost": "Not interested"
+      }
+    },
+    "contact": {
+      "createTitle": "Add contact",
+      "editTitle": "Edit contact",
+      "created": "The contact “{name}” has been added.",
+      "saved": "The contact has been saved.",
+      "deleted": "The contact “{name}” has been deleted.",
+      "edit": "Edit",
+      "delete": "Delete",
+      "deleteTitle": "Delete contact?",
+      "deleteText": "“{name}” will be deleted with all activities. This cannot be undone.",
+      "back": "To the contacts",
+      "fields": {
+        "name": "Name",
+        "company": "Organisation",
+        "role": "Role",
+        "roleHint": "For example “Head of purchasing” or “Business angel”.",
+        "kind": "Type",
+        "stage": "Stage",
+        "noStage": "Not in the pipeline",
+        "email": "E-mail address",
+        "phone": "Phone",
+        "nextStep": "Next step",
+        "nextStepHint": "What is coming up next? For example “Send offer”.",
+        "nextStepOn": "Next step due on",
+        "notes": "Notes"
+      },
+      "details": "Details",
+      "nextStep": "Next step",
+      "noNextStep": "No next step planned.",
+      "notes": "Notes",
+      "noNotes": "No notes.",
+      "nameRequired": "Please enter a name.",
+      "emailInvalid": "Please enter a valid e-mail address, for example name{'@'}company.example.",
+      "phoneInvalid": "Please use only digits, spaces and + ( ) / . -",
+      "createdOn": "Added on {date}"
+    },
+    "activities": {
+      "title": "Activities",
+      "kind": "Type",
+      "body": "What happened?",
+      "happenedOn": "Date",
+      "save": "Save activity",
+      "saved": "The activity has been saved.",
+      "deleted": "The activity has been deleted.",
+      "delete": "Delete",
+      "deleteLabel": "Delete: {kind} of {date}",
+      "by": "{date} · {name}",
+      "bodyRequired": "Please briefly describe what happened.",
+      "empty": "No activities yet. Record conversations, meetings and e-mails here."
+    },
+    "tab": {
+      "open": "Open contacts",
+      "stages": "Pipeline",
+      "noStages": "The team has not set up a pipeline yet.",
+      "stagesCaption": "Contacts per stage",
+      "stage": "Stage",
+      "contacts": "Contacts",
+      "upcoming": "Next steps (14 days)",
+      "noUpcoming": "No next step is due in the next 14 days.",
+      "upcomingCaption": "Next steps for the contacts of {team}"
+    },
+    "export": {
+      "stages": {
+        "title": "Pipeline stages",
+        "name": "Stage",
+        "position": "Order"
+      },
+      "contacts": {
+        "title": "Contacts",
+        "titleCreated": "Contacts (created)",
+        "team": "Startup team",
+        "name": "Name",
+        "company": "Company",
+        "role": "Position",
+        "email": "E-mail address",
+        "phone": "Phone",
+        "kind": "Type",
+        "stage": "Stage",
+        "notes": "Notes",
+        "nextStep": "Next step",
+        "nextStepOn": "Next step on",
+        "createdBy": "Created by",
+        "createdAt": "Created on"
+      },
+      "activities": {
+        "title": "Contact activities",
+        "titleCreated": "Contact activities (recorded)",
+        "team": "Startup team",
+        "contact": "Contact",
+        "kind": "Type",
+        "body": "Content",
+        "happenedOn": "Date",
+        "createdBy": "Recorded by"
+      }
+    }
+  },
+  "errors": {
+    "leads_contact_not_found": "The contact was not found.",
+    "leads_activity_not_found": "The activity was not found.",
+    "leads_stage_invalid": "This stage does not belong to the team's pipeline. Please reload the page."
+  }
+}

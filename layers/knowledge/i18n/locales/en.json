@@ -1,0 +1,274 @@
+{
+  "knowledge": {
+    "module": {
+      "name": "Knowledge base",
+      "description": "Articles, templates, checklists and links – searchable and linked to readiness levels"
+    },
+    "nav": {
+      "articles": "Knowledge base"
+    },
+    "title": "Knowledge base",
+    "leadFounder": "Articles, templates and checklists from your advisory team – matched to the levels of your readiness assessment.",
+    "leadAdvisory": "Maintain content for your startup teams. Published articles are also the knowledge source of the AI assistant.",
+    "actions": {
+      "create": "Create article",
+      "import": "Import",
+      "categories": "Categories",
+      "edit": "Edit",
+      "delete": "Delete",
+      "openLink": "Open link",
+      "newTab": "(opens in a new tab)",
+      "backToList": "To the knowledge base",
+      "backToArticle": "Back to article"
+    },
+    "search": {
+      "label": "Search term",
+      "placeholder": "e.g. customer interviews, funding, patent",
+      "category": "Category",
+      "allCategories": "All categories",
+      "uncategorized": "No category",
+      "type": "Type",
+      "allTypes": "All types",
+      "status": "Status",
+      "allStatuses": "All statuses",
+      "submit": "Search",
+      "reset": "Reset filters",
+      "formLabel": "Search the knowledge base",
+      "results": "No results | 1 result | {count} results",
+      "resultsFor": "No results for “{query}” | 1 result for “{query}” | {count} results for “{query}”",
+      "tagFilter": "Tag: {tag}",
+      "removeTag": "Remove tag filter",
+      "semantic": {
+        "used": "The search looked for the terms and for similar meaning.",
+        "external": "Your search terms were sent to an external service for this.",
+        "meaningOnly": "Found through similar meaning – the article uses different words."
+      }
+    },
+    "empty": {
+      "noArticles": {
+        "title": "No articles yet",
+        "founder": "Your advisory team has not published any content yet. Feel free to ask them directly – or check back later.",
+        "advisory": "Create the first article or import existing content, for example from the previous founder platform."
+      },
+      "noResults": {
+        "title": "No results",
+        "text": "Nothing was found for your search. Try a different or shorter term, or reset the filters."
+      }
+    },
+    "type": {
+      "article": "Article",
+      "template": "Template",
+      "checklist": "Checklist",
+      "link": "Link"
+    },
+    "status": {
+      "draft": "Draft",
+      "published": "Published"
+    },
+    "audience": {
+      "all": "Everyone (startup teams and advisory team)",
+      "advisors": "Advisory team only",
+      "advisorsBadge": "Advisory team only"
+    },
+    "source": {
+      "manual": "Created manually",
+      "import": "Imported"
+    },
+    "dimensions": {
+      "customer": "Customer",
+      "technology": "Technology",
+      "business_model": "Business model",
+      "ip": "IP rights",
+      "team": "Team",
+      "funding": "Funding"
+    },
+    "links": {
+      "title": "Helps with these readiness levels",
+      "badge": "{dimension} · level {min}–{max}",
+      "badgeSingle": "{dimension} · level {min}",
+      "none": "This article is not linked to any readiness level."
+    },
+    "article": {
+      "updated": "Last changed",
+      "category": "Category",
+      "tags": "Tags",
+      "source": "Origin",
+      "externalId": "External ID",
+      "emptyBody": "This article has no text yet.",
+      "draftNotice": {
+        "title": "Draft",
+        "text": "This article has not been published yet and is not visible to startup teams."
+      },
+      "advisorsNotice": {
+        "title": "Advisory team only",
+        "text": "Startup teams cannot see this article – the AI assistant does not use it in answers to startup teams either."
+      },
+      "deleteConfirm": "Really delete the article “{title}”? This cannot be undone.",
+      "deleted": "The article was deleted."
+    },
+    "form": {
+      "createTitle": "Create article",
+      "editTitle": "Edit article",
+      "createLead": "New content starts as a draft. Depending on the audience, startup teams can also see published articles.",
+      "title": "Title",
+      "category": "Category",
+      "noCategory": "No category",
+      "type": "Type",
+      "summary": "Short description",
+      "summaryHint": "One or two sentences. Shown in the results list and given high weight in search.",
+      "url": "Link (URL)",
+      "urlHint": "Full address starting with https://. Required for the type “Link”.",
+      "body": "Text",
+      "bodyHint": "Markdown is supported: # heading, **bold**, lists with - and links as [text](https://…).",
+      "bodyTabs": "Edit text or view preview",
+      "write": "Write",
+      "preview": "Preview",
+      "previewEmpty": "There is no text to preview yet.",
+      "tags": "Tags",
+      "tagsHint": "Separate several tags with commas.",
+      "status": "Status",
+      "audience": "Audience",
+      "audienceHint": "“Advisory team only” suits internal guides.",
+      "linksLegend": "Link to readiness levels",
+      "linksHint": "Answers the question “What helps me reach level X in dimension Y?”. Linked articles appear in the suggestions for the next level.",
+      "dimension": "Dimension",
+      "levelMin": "From level",
+      "levelMax": "To level",
+      "addLink": "Add link",
+      "removeLink": "Remove link {index}",
+      "linkGroup": "Link {index}",
+      "noLinks": "No links yet.",
+      "errors": {
+        "titleRequired": "Please enter a title.",
+        "urlRequired": "Please enter an address for the type “Link”.",
+        "urlInvalid": "Please enter a full address starting with http:// or https://.",
+        "levelRange": "“From level” must not be higher than “To level”."
+      }
+    },
+    "categories": {
+      "title": "Categories",
+      "lead": "Categories organise the knowledge base. The order here determines the order in the filter.",
+      "name": "Name",
+      "description": "Description",
+      "articleCount": "No articles | 1 article | {count} articles",
+      "create": "Create category",
+      "createTitle": "New category",
+      "editTitle": "Edit category",
+      "moveUp": "Move {name} up",
+      "moveDown": "Move {name} down",
+      "editAction": "Edit {name}",
+      "deleteAction": "Delete {name}",
+      "deleteConfirm": "Really delete the category “{name}”?",
+      "listLabel": "Categories in their order",
+      "moved": "Order changed.",
+      "empty": {
+        "title": "No categories yet",
+        "text": "Create categories such as “Funding & grants” or “Legal & IP rights” so that startup teams find content faster."
+      },
+      "nameRequired": "Please enter a name."
+    },
+    "import": {
+      "title": "Import articles",
+      "lead": "Bring in existing content as a JSON or CSV file, for example an export from the previous founder platform. Check first, then import.",
+      "format": "Format",
+      "formatJson": "JSON",
+      "formatCsv": "CSV (separator semicolon, comma or tab)",
+      "file": "Choose file",
+      "fileHint": "The file is only read in your browser and pasted below. Maximum 2 MB.",
+      "fileTooLarge": "The file is larger than 2 MB. Please split the import.",
+      "content": "Content",
+      "contentHint": "Alternatively, you can paste the content directly here.",
+      "defaultStatus": "Status of imported articles",
+      "defaultStatusHint": "Applies to rows without their own status. Existing articles keep their status.",
+      "check": "Check (preview)",
+      "run": "No valid article | Import 1 article | Import {count} articles",
+      "contentRequired": "Please choose a file or paste content.",
+      "help": {
+        "title": "Which fields are read?",
+        "intro": "Only the title is required. Column names can be German or English; unknown columns are ignored.",
+        "fields": {
+          "title": "title / Titel – required",
+          "summary": "summary / Zusammenfassung – short description",
+          "body": "body / Inhalt – text in Markdown",
+          "category": "category / Kategorie – created if needed",
+          "tags": "tags / Schlagworte – separated by commas or {'|'}",
+          "type": "type / Typ – article, template, checklist or link (German names also work)",
+          "url": "url / Link – full address",
+          "externalId": "externalId / ID – existing articles with the same ID are updated",
+          "dimension": "dimensionKey / Dimension plus levelMin / levelMax (level from / level to) – link to readiness levels"
+        }
+      },
+      "preview": {
+        "title": "Preview",
+        "caption": "Check result per row",
+        "summary": "{create} new, {update} updated, {skip} skipped",
+        "row": "Row",
+        "articleTitle": "Title",
+        "category": "Category",
+        "categoryNew": "new",
+        "externalId": "External ID",
+        "action": "Action",
+        "notes": "Notes",
+        "noTitle": "(no title)",
+        "ok": "OK"
+      },
+      "action": {
+        "create": "Create new",
+        "update": "Update",
+        "skip": "Skip"
+      },
+      "done": {
+        "title": "Import complete",
+        "text": "{created} created, {updated} updated, {skipped} skipped."
+      },
+      "fileErrors": {
+        "invalid_json": "The file does not contain valid JSON.",
+        "not_a_list": "No list of articles was found in the JSON.",
+        "no_rows": "The file contains no articles.",
+        "missing_title_column": "A “title” or “Titel” column is missing.",
+        "too_many_rows": "The file contains more than 500 articles. Please split the import.",
+        "unterminated_quote": "A quoted text field was not closed."
+      },
+      "errors": {
+        "title_required": "Title is missing",
+        "title_too_long": "Title is too long (maximum 200 characters)",
+        "summary_too_long": "Short description is too long (maximum 500 characters)",
+        "body_too_long": "Text is too long",
+        "invalid_type": "Unknown type",
+        "invalid_url": "Link is not a valid http(s) address",
+        "url_required": "The address is missing for the type “Link”",
+        "invalid_status": "Unknown status",
+        "invalid_audience": "Unknown audience",
+        "invalid_tags": "Too many or too long tags",
+        "invalid_dimension": "Invalid dimension key",
+        "invalid_level": "Levels must be between 1 and 9 (from ≤ to)",
+        "level_without_dimension": "Level given without a dimension",
+        "duplicate_external_id": "External ID appears more than once in the file"
+      }
+    },
+    "export": {
+      "articles": {
+        "title": "Contributions to the knowledge base (created or edited)",
+        "articleTitle": "Title",
+        "type": "Type",
+        "status": "Status",
+        "relation": "Relation",
+        "createdAt": "Created on",
+        "updatedAt": "Last changed on",
+        "relations": {
+          "creator": "created",
+          "editor": "last edited",
+          "both": "created and last edited"
+        }
+      }
+    }
+  },
+  "errors": {
+    "article_not_found": "The article was not found.",
+    "category_not_found": "The category was not found.",
+    "category_not_empty": "The category still contains articles. Move them to another category first.",
+    "category_exists": "A category with this name already exists.",
+    "url_required": "An address is required for the type “Link”.",
+    "embedding_invalid": "The model returned invalid vectors."
+  }
+}

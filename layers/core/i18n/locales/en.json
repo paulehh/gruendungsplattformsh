@@ -65,7 +65,7 @@
       "passwordReset": {
         "subject": "New password for the Startup Platform",
         "greeting": "Hello {name},",
-        "intro": "you requested a new password for the Startup Platform. Use this link to set it:",
+        "intro": "You requested a new password for the Startup Platform. Use this link to set it:",
         "validity": "The link is valid for one hour and can only be used once.",
         "ignore": "If you didn't request this, you can ignore this e-mail – your password will stay the same."
       }

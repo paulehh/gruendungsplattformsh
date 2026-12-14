@@ -1,0 +1,434 @@
+{
+  "finance": {
+    "module": {
+      "name": "Finance",
+      "description": "Calculate prices and plan your finances over three to five years – with scenarios and export."
+    },
+    "nav": "Finance",
+    "teamTab": "Finance",
+    "title": "Pricing and financial planning",
+    "overview": {
+      "lead": "Calculate your prices and plan revenue, costs and liquidity for your project.",
+      "leadAdvisory": "You can also see a team's financial planning on its team page in the “Finance” tab.",
+      "teams": "Your teams",
+      "allTeams": "All teams",
+      "empty": {
+        "title": "No team yet",
+        "text": "As soon as you belong to a startup team, you plan its prices and finances here."
+      }
+    },
+    "team": {
+      "lead": "Calculate the prices of {team} and plan revenue, costs and liquidity for three to five years.",
+      "leadReadOnly": "Pricing and financial planning of {team}. Only the team itself can edit.",
+      "back": "Back to the team page"
+    },
+    "views": {
+      "label": "Areas of financial planning",
+      "planung": "Plan",
+      "szenarien": "Scenarios",
+      "preise": "Prices"
+    },
+    "errors": {
+      "amount": "Please enter an amount in euros, e.g. 1,250.50.",
+      "amountPositive": "Please enter an amount in euros from 0, e.g. 1,250.50.",
+      "percent": "Please enter a percentage, e.g. 35 or 12.5."
+    },
+    "prices": {
+      "intro": "What does one unit cost, and at what price do you sell it? Record your assumptions so the calculation stays traceable.",
+      "create": "Calculate price",
+      "createTitle": "Calculate price",
+      "editTitle": "Edit calculation",
+      "created": "The calculation “{name}” has been created.",
+      "saved": "The calculation “{name}” has been saved.",
+      "deleted": "The calculation “{name}” has been deleted.",
+      "deleteConfirm": "Really delete the calculation “{name}”?",
+      "editLabel": "Edit: calculation {name}",
+      "deleteLabel": "Delete: calculation {name}",
+      "perUnit": "per {unit}",
+      "result": "Result",
+      "costsCaption": "Variable costs per unit: {name}",
+      "costPerUnit": "Amount per unit",
+      "fixedCosts": "Fixed costs per month for the break-even point: {amount}",
+      "assumptions": "Assumptions",
+      "noAssumptions": "No assumptions recorded yet.",
+      "usedBy": "not used in the plan | Used in one line item of the plan. | Used in {count} line items of the plan.",
+      "addCost": "Add cost item",
+      "removeCost": "Remove cost item {n}",
+      "empty": {
+        "title": "No calculation yet",
+        "text": "Calculate the price of a product or service: variable costs per unit, markup or margin, VAT and the quantity at which your fixed costs are covered.",
+        "readOnly": "The team has not calculated a price yet."
+      },
+      "methods": {
+        "markup": "Markup on costs",
+        "margin": "Margin on the net price",
+        "price": "Set the price yourself"
+      },
+      "methodHints": {
+        "markup": "Net price = cost per unit plus markup. A 40% markup on €50 gives €70.",
+        "margin": "The share of the net price left after variable costs. A 30% margin on €50 of costs gives €71.43.",
+        "price": "For example a market price. You see which margin and markup result from it."
+      },
+      "methodSummary": {
+        "markup": "Markup of {rate} on costs",
+        "margin": "Margin of {rate} on the net price",
+        "price": "Price set manually"
+      },
+      "vat": {
+        "0": "0% (tax-exempt or small business scheme)",
+        "700": "7% (reduced rate)",
+        "1900": "19% (standard rate)"
+      },
+      "fields": {
+        "name": "Product or service",
+        "nameHint": "For example “Sensor kit for balcony solar systems”.",
+        "unit": "Unit",
+        "unitHint": "What one unit is, e.g. “kit” or “licence per month”.",
+        "costs": "Variable costs per unit",
+        "costsHint": "Costs incurred with every unit sold, e.g. materials, production, shipping, payment fees. Net amounts in euros.",
+        "costGroup": "Cost item {n}",
+        "costLabel": "Label",
+        "costAmount": "Amount in euros",
+        "method": "How is the price determined?",
+        "markup": "Markup in percent",
+        "margin": "Margin in percent",
+        "price": "Net price per unit in euros",
+        "vat": "VAT",
+        "vatHint": "For the gross price that private customers pay. The financial planning works with net amounts.",
+        "fixedCosts": "Fixed costs per month in euros",
+        "fixedCostsHint": "Rent, salaries, software … – for the quantity at which the product breaks even.",
+        "assumptions": "Assumptions",
+        "assumptionsHint": "One assumption per line, e.g. competitor prices or supplier quotes (at most {max})."
+      },
+      "figures": {
+        "unitCost": "Cost per unit",
+        "netPrice": "Net price",
+        "vat": "VAT ({rate})",
+        "grossPrice": "Gross price",
+        "contribution": "Contribution margin per unit",
+        "margin": "Margin on the net price",
+        "markup": "Markup on costs",
+        "breakEven": "Break-even point",
+        "breakEvenUnits": "no units per month | 1 unit per month | {units} units per month",
+        "breakEvenNever": "not reachable – the price does not cover the costs",
+        "breakEvenNoFixed": "Fixed costs not specified",
+        "belowCost": "The price does not cover the variable costs: every unit sold makes a loss."
+      },
+      "errors": {
+        "name": "Please say what you are calculating.",
+        "costLabel": "Please name the cost item.",
+        "marginTooHigh": "A margin must be below 100%."
+      }
+    },
+    "tab": {
+      "lead": "The team's pricing and financial planning at a glance.",
+      "open": "Open financial planning",
+      "prices": "Calculated prices",
+      "pricesCaption": "Calculated prices of {team}",
+      "empty": {
+        "title": "No financial planning yet",
+        "text": "The team has not calculated any prices or started financial planning."
+      },
+      "plan": "Financial planning (base scenario)",
+      "planMeta": "From {start} over {months} months, no line items yet. | From {start} over {months} months, one line item. | From {start} over {months} months, {count} line items."
+    },
+    "kinds": {
+      "revenue": "Revenue",
+      "cost": "Costs",
+      "investment": "Investment",
+      "funding": "Funding"
+    },
+    "kindsPlural": {
+      "revenue": "Revenue",
+      "cost": "Costs",
+      "investment": "Investments",
+      "funding": "Funding"
+    },
+    "totals": {
+      "revenue": "Revenue",
+      "cost": "Costs",
+      "result": "Result",
+      "investment": "Investments",
+      "funding": "Funding",
+      "cashflow": "Cash flow",
+      "endBalance": "Balance at year end",
+      "balance": "Balance at month end"
+    },
+    "kpis": {
+      "title": "Key figures",
+      "revenue": "Revenue over the planning period",
+      "result": "Result over the planning period",
+      "breakEven": "Break-even from",
+      "breakEvenNone": "not within the planning period",
+      "capitalNeed": "Capital requirement before funding",
+      "minBalance": "Lowest balance ({month})",
+      "endBalance": "Balance at the end",
+      "fundingGap": "Funding gap: {amount} is missing in {month}.",
+      "fundingGapHint": "The balance turns negative. Plan additional funding, postpone expenses or reduce costs – and talk to your advisor.",
+      "noGap": "With the opening balance and planned funding, the balance stays positive in every month."
+    },
+    "plan": {
+      "start": "Start planning",
+      "created": "The financial planning has been created.",
+      "settings": "Period and opening balance",
+      "settingsTitle": "Period and opening balance",
+      "settingsSaved": "Period and opening balance have been saved.",
+      "summaryLine": "Planning from {start} over {years} years, opening balance {opening}.",
+      "updated": "Last changed by {name} on {date}.",
+      "horizonYears": "{years} years",
+      "yearN": "Year {n}",
+      "years": "Annual overview",
+      "yearsCaption": "Annual overview of the financial planning of {team}",
+      "months": "Monthly values",
+      "monthYear": "Plan year",
+      "monthCaption": "Monthly values of {team}, {year}",
+      "position": "Line item",
+      "yearTotal": "Total",
+      "groupSum": "Total {group}",
+      "summary": "Result and liquidity",
+      "noTotal": "no total",
+      "simplified": "The planning works with net amounts without VAT, income taxes and depreciation; payments fall in the planned month. For a bank or funding application, check the figures with your advisor.",
+      "empty": {
+        "title": "No financial planning yet",
+        "text": "Decide from when and for how many years you plan and what money you start with. After that you record revenue, costs, investments and funding.",
+        "readOnly": "The team has not started financial planning yet."
+      },
+      "fields": {
+        "start": "Start of planning",
+        "startHint": "The first month you plan for – e.g. the month of founding.",
+        "month": "Month",
+        "year": "Year",
+        "horizon": "Planning period",
+        "horizonHint": "Line items after the end of a shortened period stay saved but are not counted.",
+        "opening": "Opening balance in euros",
+        "openingHint": "Money in the account at the start, e.g. savings or contributions from the founders."
+      },
+      "simplifiedTitle": "Simplified planning"
+    },
+    "lines": {
+      "title": "Line items",
+      "intro": "Each line item describes how its monthly values arise: a constant amount, a one-off payment, quantity times price from a calculation, or monthly values entered individually.",
+      "caption": "{kind} of {team} with totals per plan year",
+      "calculation": "Calculation",
+      "actions": "Actions",
+      "createTitle": "Add line item",
+      "editTitle": "Edit line item",
+      "created": "The line item “{label}” has been added.",
+      "saved": "The line item “{label}” has been saved.",
+      "deleted": "The line item “{label}” has been deleted.",
+      "deleteConfirm": "Really delete the line item “{label}”?",
+      "editLabel": "Edit: line item {label}",
+      "moveUp": "Move up: {label}",
+      "moveDown": "Move down: {label}",
+      "movedUp": "“{label}” is now higher up.",
+      "movedDown": "“{label}” is now lower down.",
+      "preview": "Totals per plan year",
+      "previewIncomplete": "The preview appears as soon as all details are readable.",
+      "add": {
+        "revenue": "Add revenue",
+        "cost": "Add costs",
+        "investment": "Add investment",
+        "funding": "Add funding"
+      },
+      "none": {
+        "revenue": "No revenue planned yet – e.g. sales of a calculated product.",
+        "cost": "No costs planned yet – e.g. staff, rent, marketing, materials.",
+        "investment": "No investments planned yet – e.g. equipment, tools, software development.",
+        "funding": "No funding planned yet – e.g. equity, grants, loans."
+      },
+      "types": {
+        "recurring": "Constant amount",
+        "once": "One-off payment",
+        "units": "Quantity × price from a calculation",
+        "manual": "Enter monthly values individually"
+      },
+      "intervals": {
+        "1": "monthly",
+        "3": "quarterly",
+        "12": "annually"
+      },
+      "growthPer": {
+        "month": "per month",
+        "year": "per year"
+      },
+      "labelHints": {
+        "revenue": "For example “Sensor kit sales” or “Consulting contracts”.",
+        "cost": "For example “Staff”, “Rent” or “Marketing”.",
+        "investment": "For example “Measuring equipment” or “Tooling for the housings”.",
+        "funding": "For example “Startup grant”, “Loan” or “Business angel”."
+      },
+      "fields": {
+        "kind": "Type",
+        "kindFixed": "Type: {kind}",
+        "label": "Label",
+        "type": "How do the amounts arise?",
+        "typeHintNoModels": "For “Quantity × price”, first calculate a price in the “Prices” area.",
+        "amount": "Amount in euros",
+        "amountRecurring": "Amount per payment in euros",
+        "amountFundingHint": "Enter loan repayments as a negative amount, e.g. -500.",
+        "interval": "Frequency",
+        "month": "Month",
+        "priceModel": "Calculation",
+        "priceModelRevenue": "Revenue = quantity × net price of the calculation.",
+        "priceModelCost": "Costs = quantity × variable costs per unit of the calculation.",
+        "units": "Quantity per month ({unit})",
+        "from": "From",
+        "to": "Until",
+        "toEnd": "until the end of the planning",
+        "growth": "Increase in percent",
+        "growthHint": "For example 5 for 5% more per period, -10 for a decrease.",
+        "growthPer": "Period of the increase",
+        "manual": "Monthly values in euros",
+        "manualHint": "Empty fields count as 0. Choose the plan year you want to edit.",
+        "manualYear": "Plan year",
+        "note": "Note",
+        "noteHint": "For example the source or assumption behind the figure."
+      },
+      "describe": {
+        "recurring": {
+          "1": "{amount} monthly",
+          "3": "{amount} quarterly",
+          "12": "{amount} annually"
+        },
+        "once": "one-off {amount} in {month}",
+        "manual": "Monthly values entered individually",
+        "units": "{units} × {model} per month",
+        "unitFallback": "units",
+        "from": "from {from}",
+        "fromTo": "{from} to {to}",
+        "growth": {
+          "month": "{rate} per month",
+          "year": "{rate} per year"
+        }
+      },
+      "errors": {
+        "label": "Please name the line item.",
+        "growth": "Please enter an increase between -50 and 100 percent.",
+        "to": "The end is before the start.",
+        "priceModel": "Please choose a calculation.",
+        "units": "Please enter a whole number from 0."
+      }
+    },
+    "scenarios": {
+      "intro": "How robust is your plan? The two scenarios change the base plan: less or more revenue, higher or lower costs and a later market entry. Investments and funding stay the same.",
+      "names": {
+        "base": "Base",
+        "cautious": "Cautious",
+        "optimistic": "Optimistic"
+      },
+      "name": "Scenario",
+      "params": "Scenario assumptions",
+      "paramsCaption": "Scenario assumptions relative to the base plan",
+      "edit": "Adjust scenarios",
+      "editTitle": "Adjust scenarios",
+      "editIntro": "Specify how the cautious and the optimistic scenario differ from the base plan.",
+      "saved": "The scenarios have been saved.",
+      "months": "no delay | 1 month | {n} months",
+      "chartTitle": "Balance at month end compared",
+      "chartHint": "Hover over the chart or use the arrow keys to see the values for a month.",
+      "chartRange": "Balance at month end from {from} to {to}.",
+      "chartSummary": "{name}: lowest balance {min} in {month}, {end} at the end.",
+      "legend": "Legend",
+      "showTable": "Show as table",
+      "tableCaption": "Balance at month end per scenario",
+      "month": "Month",
+      "compare": "Key figures compared",
+      "compareCaption": "Key figures of the three scenarios of {team}",
+      "figure": "Key figure",
+      "revenueYear": "Revenue year {n}",
+      "resultYear": "Result year {n}",
+      "minBalance": "Lowest balance",
+      "fundingGap": "Funding gap",
+      "noGap": "none",
+      "empty": {
+        "title": "No plan to compare yet",
+        "text": "As soon as there is a financial plan, you compare the base with a cautious and an optimistic scenario here."
+      },
+      "fields": {
+        "revenue": "Revenue and sales in percent of the base",
+        "revenueHint": "For example 80 for 20% less. Quantity-dependent costs change in the same proportion.",
+        "revenueShort": "Revenue and sales",
+        "cost": "Costs in percent of the base",
+        "costHint": "For example 110 for 10% higher costs.",
+        "costShort": "Costs",
+        "delay": "Delay of market entry in months",
+        "delayHint": "By how many months all revenue shifts (0 to 24).",
+        "delayShort": "Delay"
+      },
+      "errors": {
+        "percent": "Please enter a percentage between 0 and 300.",
+        "delay": "Please enter a whole number from 0 to 24."
+      }
+    },
+    "export": {
+      "button": "Export",
+      "xlsx": "As Excel file (XLSX)",
+      "csv": "As CSV file (one scenario)",
+      "label": "Export financial planning",
+      "hint": "The Excel file contains all three scenarios, the annual overview, the line items with their calculation and the prices. The CSV file contains the monthly values of one scenario.",
+      "scenario": "Scenario for the CSV file",
+      "download": "Download",
+      "filePrefix": "financial-planning",
+      "title": "Financial planning {team}",
+      "exportedOn": "Exported on",
+      "start": "Start",
+      "horizon": "Period",
+      "horizonMonths": "{months} months",
+      "opening": "Opening balance",
+      "note": "Simplified planning: net amounts without VAT, income taxes and depreciation; payments fall in the planned month.",
+      "figure": "Key figure",
+      "minBalanceMonth": "Month of the lowest balance",
+      "vatRate": "VAT rate",
+      "fixedCosts": "Fixed costs per month",
+      "breakEvenUnits": "Break-even point (units per month)",
+      "costItems": "Variable costs per unit",
+      "sheets": {
+        "overview": "Overview",
+        "years": "Years",
+        "lines": "Line items",
+        "prices": "Prices"
+      },
+      "format": "Format"
+    },
+    "dataExport": {
+      "priceModels": {
+        "title": "Calculations",
+        "titleCreated": "Calculations (created)",
+        "team": "Startup team",
+        "name": "Product or service",
+        "unit": "Unit",
+        "method": "Method",
+        "netPrice": "Net price per unit",
+        "assumptions": "Assumptions",
+        "createdAt": "Created on",
+        "updatedAt": "Last changed on"
+      },
+      "plan": {
+        "title": "Financial planning (last edited)",
+        "team": "Startup team",
+        "updatedAt": "Last changed on"
+      },
+      "lines": {
+        "title": "Financial planning line items",
+        "kind": "Type",
+        "label": "Label",
+        "description": "Calculation",
+        "note": "Note"
+      }
+    }
+  },
+  "errors": {
+    "finance_price_model_not_found": "The calculation was not found.",
+    "finance_price_model_limit": "A team can create at most 30 calculations.",
+    "finance_price_model_in_use": "The calculation is used in the financial planning. First change or delete the line items that use it.",
+    "finance_price_model_invalid": "This calculation does not belong to the team. Please reload the page.",
+    "finance_margin_too_high": "A margin must be below 100%.",
+    "finance_price_required": "Please enter a net price.",
+    "finance_line_not_found": "The line item was not found.",
+    "finance_line_invalid": "The details of the line item do not fit together. Please check type, calculation and price calculation.",
+    "finance_line_limit": "A plan can have at most 100 line items.",
+    "finance_month_outside_plan": "The month is outside the planning period.",
+    "finance_plan_missing": "Please set the start and period of the planning first.",
+    "finance_plan_missing_export": "There is no financial planning to export yet."
+  }
+}

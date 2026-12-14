@@ -1,0 +1,58 @@
+{
+  "backup": {
+    "module": {
+      "name": "Backups",
+      "description": "Status and history of the daily backup of the database and files."
+    },
+    "nav": "Backups",
+    "title": "Backups",
+    "lead": "The platform backs up the database and files of all organisations every day. Here you can see whether the latest backup succeeded.",
+    "state": {
+      "ok": {
+        "title": "The backup is up to date",
+        "text": "Last successful backup: {date}."
+      },
+      "stale": {
+        "title": "The latest backup is more than a day old",
+        "text": "Last successful backup: {date}. Please contact the platform operations team."
+      },
+      "staleNever": "There is no successful backup yet. Please contact the platform operations team.",
+      "failed": {
+        "title": "The latest backup failed",
+        "text": "Please contact the platform operations team. Last successful backup: {date}.",
+        "never": "Please contact the platform operations team. There is no successful backup yet."
+      }
+    },
+    "empty": {
+      "title": "No backup yet",
+      "text": "As soon as the operations team has set up the daily backup (“pnpm backup” as a schedule), its runs appear here. Until then, the data is not backed up."
+    },
+    "about": {
+      "title": "How backups work",
+      "schedule": "Daily, outside the platform: the operations team runs the backup as a schedule on the server. A backup covers all organisations on the platform.",
+      "encryption": "Encryption: {value}",
+      "keep": "Retention: {days} days, after which backups are deleted.",
+      "restore": "The operations team handles restoring; it always restores the whole platform. You can download individual data of your organisation via “Data export” and “Subject access request”."
+    },
+    "encrypted": "yes (AES-256)",
+    "notEncrypted": "no",
+    "runs": {
+      "title": "Latest runs",
+      "caption": "The latest backups, newest first",
+      "startedAt": "Started",
+      "status": "Status",
+      "duration": "Duration",
+      "database": "Database",
+      "files": "Files",
+      "encrypted": "Encrypted",
+      "none": "–",
+      "minutes": "{count} min",
+      "seconds": "{count} s"
+    },
+    "status": {
+      "running": "Running",
+      "ok": "Successful",
+      "failed": "Failed"
+    }
+  }
+}

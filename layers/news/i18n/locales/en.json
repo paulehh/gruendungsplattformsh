@@ -1,0 +1,285 @@
+{
+  "news": {
+    "module": {
+      "name": "News",
+      "description": "New funding programmes, competitions and deadlines from configurable sources – summarised, curated and ready to forward to teams."
+    },
+    "nav": "News",
+    "title": "News and funding programmes",
+    "lead": "New news items from your sources: review, adopt or dismiss them and forward suitable programmes to startup teams.",
+    "newTab": "(opens in a new tab)",
+    "deadline": "Deadline: {date}",
+    "team": {
+      "title": "Funding tips for your team",
+      "lead": "Funding programmes, competitions and calls that your advisory team has selected for your project.",
+      "empty": {
+        "title": "No funding tips yet",
+        "text": "As soon as your advisory team finds a suitable programme for your project, it appears here. Feel free to ask about funding options in your next conversation."
+      }
+    },
+    "shared": {
+      "byOn": "Forwarded by {name} on {date}",
+      "on": "Forwarded on {date}",
+      "note": "Note from the advisor:",
+      "remove": "Withdraw"
+    },
+    "item": {
+      "manual": "Added manually",
+      "published": "published on {date}",
+      "summary": "Summary:",
+      "excerpt": "Excerpt from the source:",
+      "noText": "The source provides no text. Open the news item or have it summarised.",
+      "sharedWith": "Forwarded to:"
+    },
+    "actions": {
+      "add": "Add news item",
+      "curate": "Adopt",
+      "share": "Forward",
+      "summarize": "Summarise",
+      "edit": "Edit",
+      "dismiss": "Dismiss",
+      "restore": "Restore",
+      "delete": "Delete"
+    },
+    "tabs": {
+      "label": "News items by status",
+      "new": "New ({n})",
+      "curated": "Adopted ({n})",
+      "dismissed": "Dismissed ({n})",
+      "heading": {
+        "new": "New news items",
+        "curated": "Adopted news items",
+        "dismissed": "Dismissed news items"
+      }
+    },
+    "filters": {
+      "label": "Filter news items",
+      "search": "Search in title and text",
+      "source": "Source",
+      "allSources": "All sources",
+      "reset": "Reset filters"
+    },
+    "count": {
+      "new": "No new news items | One new news item | {n} new news items",
+      "curated": "No adopted news items | One adopted news item | {n} adopted news items",
+      "dismissed": "No dismissed news items | One dismissed news item | {n} dismissed news items"
+    },
+    "empty": {
+      "new": {
+        "title": "No new news items",
+        "text": "New news items from your sources appear here as soon as the platform has fetched them. You can also add a news item yourself."
+      },
+      "curated": {
+        "title": "Nothing adopted yet",
+        "text": "Adopt suitable news items from “New” – after that you can forward them to startup teams. Deadlines of adopted news items appear in the calendar."
+      },
+      "dismissed": {
+        "title": "Nothing dismissed",
+        "text": "Dismissed news items end up here. You can restore or delete them."
+      },
+      "filtered": "No news item matches the filters. Change the filters or reset them."
+    },
+    "noSources": {
+      "title": "No sources yet",
+      "text": "Under “Manage sources”, add feeds or web pages that the platform fetches regularly."
+    },
+    "statusChanged": {
+      "new": "“{title}” is back under “New”.",
+      "curated": "“{title}” has been adopted.",
+      "dismissed": "“{title}” has been dismissed."
+    },
+    "summarized": "The summary for “{title}” is ready. Please review it before you forward it.",
+    "deleted": "“{title}” has been deleted.",
+    "confirmDelete": {
+      "title": "Delete news item?",
+      "text": "“{title}” will be deleted permanently – including for the teams it was forwarded to."
+    },
+    "form": {
+      "addTitle": "Add news item",
+      "editTitle": "Edit news item",
+      "addLead": "For programmes that none of your sources provides. The news item is adopted straight away and can be forwarded.",
+      "title": "Title",
+      "titleRequired": "Please enter a title.",
+      "url": "Address of the news item",
+      "urlHint": "The page that describes the programme, e.g. https://…",
+      "urlInvalid": "Please enter a web address starting with https:// or http://.",
+      "summary": "Summary",
+      "summaryHint": "What is funded, for whom and until when? Startup teams see this text.",
+      "deadline": "Deadline",
+      "deadlineHint": "Suggested from the text when fetched – please check.",
+      "save": "Save",
+      "saved": "The news item has been saved.",
+      "created": "The news item has been added and adopted."
+    },
+    "share": {
+      "title": "Forward to teams",
+      "lead": "Forward “{title}” to startup teams. The teams see the title, link, summary, deadline and your note.",
+      "current": "Already forwarded to",
+      "teams": "Teams",
+      "teamsHint": "Choose one or more teams.",
+      "teamsRequired": "Please choose at least one team.",
+      "allTeams": "The news item has already been forwarded to all active teams.",
+      "note": "Note for the teams",
+      "noteHint": "Optional, e.g. why the programme fits.",
+      "submit": "Forward",
+      "done": "Forwarded to one team. | Forwarded to one team. | Forwarded to {n} teams.",
+      "removed": "Withdrawn from {team}."
+    },
+    "fetch": {
+      "now": "Fetch now",
+      "queued": "The fetch has started. New news items appear within a few minutes.",
+      "waiting": "A fetch is already waiting – it will collect all sources."
+    },
+    "sources": {
+      "title": "Sources",
+      "lead": "Feeds and web pages from which the platform collects new funding programmes, competitions and calls.",
+      "back": "Back to news",
+      "manage": "Manage sources",
+      "add": "Add source",
+      "addTitle": "Add source",
+      "editTitle": "Edit source",
+      "name": "Name",
+      "nameRequired": "Please enter a name.",
+      "kind": "Type",
+      "kinds": {
+        "rss": "Feed (RSS or Atom)",
+        "web": "Web page without a feed"
+      },
+      "url": "Address",
+      "urlHint": {
+        "rss": "Address of the feed, usually ending in “.xml”, “/feed” or “/rss”.",
+        "web": "A page with a list of calls. On the first fetch the platform remembers all links; every link added later becomes a news item."
+      },
+      "urlInvalid": "Please enter a web address starting with https://.",
+      "linkFilter": "Only links with this text in the address",
+      "linkFilterHint": "Optional, e.g. “/calls/” – narrows it down to one area of the page.",
+      "filterShort": "Filter: {filter}",
+      "active": "Fetch regularly",
+      "activeHint": "Three times a day and with “Fetch now”. Paused sources keep their news items.",
+      "save": "Save",
+      "saved": "The source has been saved.",
+      "created": "The source has been created. The first fetch runs in the background.",
+      "deleted": "The source “{name}” has been deleted.",
+      "privacy": {
+        "title": "How sources are fetched",
+        "text": "Only the platform's server fetches the sources – your browser never connects to them. Title, link, a short excerpt and the summary are stored, never the full text. Addresses on the internal network are blocked."
+      },
+      "empty": {
+        "title": "No sources yet",
+        "text": "Add feeds from funding databases, ministries or competitions. New news items then appear under “News”.",
+        "readOnly": "The advisory team creates sources."
+      },
+      "caption": "News sources",
+      "state": "Status",
+      "isActive": "active",
+      "isPaused": "paused",
+      "lastFetch": "Last fetch",
+      "never": "not fetched yet",
+      "statusOk": "successful",
+      "items": "News items",
+      "actions": "Actions",
+      "edit": "Edit",
+      "delete": "Delete",
+      "confirmDelete": {
+        "title": "Delete source?",
+        "text": "“{name}” will no longer be fetched. New and dismissed news items from the source are deleted; adopted ones are kept."
+      }
+    },
+    "teamTab": {
+      "label": "Funding tips",
+      "lead": "Funding programmes and competitions that the advisory team has forwarded to this team. The team sees the same list.",
+      "empty": {
+        "title": "No funding tips yet",
+        "text": "Forward suitable news items from News to this team."
+      },
+      "toNews": "To the adopted news items"
+    },
+    "widget": {
+      "title": "Funding tips for you",
+      "empty": "Your advisory team has not selected any funding programmes for you yet.",
+      "all": "All funding tips"
+    },
+    "calendar": {
+      "entry": "Deadline: {title}",
+      "feedSummary": "Funding programme deadline: {title}",
+      "feedSummaryTeam": "Funding programme deadline ({team}): {title}"
+    },
+    "export": {
+      "sources": {
+        "title": "News sources (created)",
+        "name": "Name",
+        "url": "Address",
+        "kind": "Type",
+        "createdAt": "Created on"
+      },
+      "items": {
+        "title": "News items (added or curated)",
+        "itemTitle": "Title",
+        "url": "Link",
+        "status": "Status",
+        "deadline": "Deadline",
+        "relation": "Relation",
+        "createdAt": "Added on",
+        "statuses": {
+          "new": "new",
+          "curated": "adopted",
+          "dismissed": "dismissed"
+        },
+        "relations": {
+          "creator": "added manually",
+          "curator": "curated",
+          "both": "added and curated"
+        }
+      },
+      "shares": {
+        "title": "Funding tips",
+        "titleShared": "Funding tips (forwarded)",
+        "team": "Startup team",
+        "itemTitle": "News item",
+        "url": "Link",
+        "summary": "Summary",
+        "deadline": "Deadline",
+        "note": "Note from the advisory team",
+        "sharedBy": "Forwarded by",
+        "sharedAt": "Forwarded on"
+      }
+    }
+  },
+  "assistant": {
+    "audit": {
+      "purposes": {
+        "news_summary": "Summarise news"
+      }
+    }
+  },
+  "audit": {
+    "actions": {
+      "news": {
+        "source": {
+          "created": "News source created",
+          "updated": "News source changed",
+          "deleted": "News source deleted"
+        }
+      }
+    }
+  },
+  "errors": {
+    "news_source_not_found": "The source was not found.",
+    "news_source_exists": "This address has already been added as a source.",
+    "news_item_not_found": "The news item was not found.",
+    "news_item_exists": "A news item with this address already exists.",
+    "news_share_not_found": "The forwarding was not found.",
+    "news_feed_invalid": "The address does not provide a readable feed (RSS or Atom).",
+    "news_fetch_disabled": "Fetching sources is switched off on this server.",
+    "news_fetch_invalid_url": "The address is not allowed – sources must be reachable via https://.",
+    "news_fetch_blocked": "The address is on the internal network and is blocked.",
+    "news_fetch_timeout": "The source did not respond in time.",
+    "news_fetch_too_large": "The response from the source is too large.",
+    "news_fetch_type": "The source does not provide text but a different file type.",
+    "news_fetch_status": "The source responded with an error.",
+    "news_fetch_redirects": "The source redirects too many times.",
+    "news_fetch_failed": "The source could not be reached.",
+    "news_summary_no_text": "This news item has no text that the model could summarise.",
+    "news_summary_unavailable": "The model did not produce a summary. Check in the AI settings whether it may receive the knowledge base."
+  }
+}

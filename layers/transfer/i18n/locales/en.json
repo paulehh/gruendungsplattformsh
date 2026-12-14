@@ -1,0 +1,269 @@
+{
+  "transfer": {
+    "module": {
+      "name": "Data export and access",
+      "description": "Team data packages and subject access requests under Art. 15 GDPR."
+    },
+    "nav": {
+      "export": "Data export",
+      "subjectAccess": "Subject access request"
+    },
+    "export": {
+      "title": "Data export",
+      "leadFounder": "Download all the data of your startup project as one package – for archiving, funding applications or taking with you.",
+      "leadAdvisory": "Download the data package of a startup team. It contains everything you are allowed to see about this team.",
+      "team": "Startup team",
+      "download": "Download data package",
+      "downloadTeam": "Download data package: {team}",
+      "started": "The data package for {team} is being downloaded.",
+      "contents": {
+        "title": "What the package contains",
+        "items": {
+          "1": "README.txt with an overview of all areas",
+          "2": "data.xlsx – all data as tables, one sheet per area",
+          "3": "data.json – the same data in machine-readable form",
+          "4": "csv folder – each area as a CSV file",
+          "5": "files folder – for example the financial planning as a workbook"
+        },
+        "notIncluded": "Not included are IP right documents (download them individually under “IP rights”) and personal conversations with the AI assistant."
+      },
+      "empty": {
+        "title": "No startup team",
+        "text": "A data package is available for startup teams. As soon as you belong to a team or support one, you can download it here."
+      }
+    },
+    "subjectAccess": {
+      "title": "Subject access request",
+      "lead": "Create the response to a request under Art. 15 GDPR for a person in your organisation: all data stored about them from all modules as one package – including from modules that are switched off.",
+      "person": "Person",
+      "choose": "Please choose",
+      "deactivated": "{name} (deactivated)",
+      "preview": {
+        "title": "Data included for {name}",
+        "caption": "Areas of the response with number of entries",
+        "area": "Area",
+        "count": "Entries",
+        "total": "{n} entries in total in {areas} areas."
+      },
+      "review": {
+        "title": "Check before release",
+        "text": "The response also contains internal notes of the advisory team about the person's teams. Before releasing it, check whether the rights and freedoms of other people stand in the way (Art. 15(4) GDPR) and redact those passages if necessary."
+      },
+      "download": "Download response",
+      "started": "The response for {name} is being downloaded. The action is recorded in the audit log.",
+      "empty": {
+        "title": "No person selected yet",
+        "text": "Choose the person who requested access above. You will then see which data the package contains."
+      },
+      "outOfScope": "People without an account – such as contacts in the teams' mini CRM – are not covered by this response. The startup teams respond for them."
+    },
+    "package": {
+      "yes": "yes",
+      "no": "no",
+      "files": {
+        "readme": "README.txt",
+        "workbook": "data.xlsx",
+        "json": "data.json",
+        "subjectPrefix": "subject-access",
+        "teamPrefix": "data-package",
+        "privacyPolicy": "privacy-policy.md"
+      },
+      "overview": {
+        "sheet": "Overview",
+        "subject": "Subject access request under Art. 15 GDPR",
+        "team": "Data package of a startup team",
+        "about": "Concerns",
+        "email": "E-mail address",
+        "organization": "Organisation",
+        "createdAt": "Created on",
+        "createdBy": "Created by",
+        "table": "Area",
+        "count": "Entries"
+      },
+      "readme": {
+        "subject": {
+          "title": "Subject access request under Art. 15 GDPR",
+          "meta": {
+            "1": "Person: {name} ({email})",
+            "2": "Organisation: {organization}",
+            "3": "Created on: {date} by {creator}"
+          },
+          "text": "This package contains all the data stored about you on the Startup Platform of {organization} – from all modules, including those that are currently switched off."
+        },
+        "team": {
+          "title": "Data package: {name}",
+          "meta": {
+            "1": "Organisation: {organization}",
+            "2": "Created on: {date} by {creator}"
+          },
+          "text": "This package contains the data of the startup team {name} that {creator} was allowed to see when downloading."
+        },
+        "filesTitle": "Files in this package",
+        "files": {
+          "1": "data.xlsx: all data as tables, an overview first, then one sheet per area",
+          "2": "data.json: the same data in machine-readable form (amounts in euros, times in UTC)",
+          "3": "csv: each area with entries as a CSV file (semicolon, decimal comma)"
+        },
+        "attachments": "files: further files, for example the financial planning as a workbook",
+        "tablesTitle": "Areas included (number of entries)",
+        "tableLine": "{title}: {n}",
+        "article15Title": "Information under Art. 15(1) GDPR",
+        "article15": {
+          "1": "Purposes: advising and supporting startup projects, managing access, evidencing security-relevant events.",
+          "2": "Categories of data: see “Areas included”.",
+          "3": "Recipients: your organisation runs the platform itself or uses a host in Germany; data is not passed on to other parties. Data goes to providers of AI models only if your organisation has switched on an external model; names and contact details are replaced beforehand. Every request to a model is listed in the “AI requests” area.",
+          "4": "Retention: how long which data is kept is governed by the platform's deletion policy; details are given in your organisation's privacy policy.",
+          "5": "Source: the data comes from you, from your startup team and from the advisory team.",
+          "6": "Your rights: rectification (Art. 16), erasure (Art. 17), restriction of processing (Art. 18), data portability (Art. 20), objection (Art. 21) and the right to lodge a complaint with a supervisory authority (Art. 77 GDPR).",
+          "7": "There is no automated decision-making within the meaning of Art. 22 GDPR.",
+          "8": "Your conversations with the AI assistant are private as long as you do not share them – including from the admins who create this response. The response therefore only states the number, times and who you share a conversation with; you can see the content yourself in the AI assistant."
+        },
+        "review": "If you have questions about this response, contact your organisation.",
+        "notIncludedTitle": "Not included",
+        "notIncluded": {
+          "1": "IP right documents: download them individually under “IP rights”.",
+          "2": "Personal conversations with the AI assistant: they belong to the person concerned, not to the team."
+        }
+      }
+    },
+    "sources": {
+      "account": {
+        "title": "Account",
+        "name": "Name",
+        "email": "E-mail address",
+        "emailVerified": "E-mail verified",
+        "twoFactorEnabled": "Two-factor sign-in switched on",
+        "createdAt": "Created on"
+      },
+      "logins": {
+        "title": "Sign-in methods",
+        "provider": "Method",
+        "createdAt": "Set up on",
+        "providers": {
+          "credential": "E-mail and password"
+        }
+      },
+      "sessions": {
+        "title": "Signed-in devices (sessions)",
+        "createdAt": "Signed in on",
+        "expiresAt": "Valid until",
+        "ipAddress": "IP address",
+        "userAgent": "Browser"
+      },
+      "membership": {
+        "title": "Access to the organisation",
+        "role": "Role",
+        "status": "Status",
+        "createdAt": "Since",
+        "statuses": {
+          "active": "active",
+          "deactivated": "deactivated"
+        }
+      },
+      "teams": {
+        "title": "Membership of startup teams",
+        "team": "Startup team",
+        "position": "Role in the team",
+        "since": "Member since"
+      },
+      "leadAdvisor": {
+        "title": "Responsible advisor for teams",
+        "team": "Startup team",
+        "status": "Team status"
+      },
+      "tasks": {
+        "title": "Tasks (assigned or created)",
+        "team": "Startup team",
+        "taskTitle": "Title",
+        "description": "Description",
+        "kind": "Type",
+        "status": "Status",
+        "dueDate": "Due on",
+        "relation": "Relation",
+        "createdAt": "Created on",
+        "relations": {
+          "assignee": "assigned",
+          "creator": "created",
+          "both": "created and assigned"
+        }
+      },
+      "invitations": {
+        "title": "Invitations",
+        "relation": "Relation",
+        "role": "Role",
+        "createdAt": "Created on",
+        "expiresAt": "Valid until",
+        "status": "Status",
+        "relations": {
+          "received": "to this person",
+          "sent": "sent by this person"
+        },
+        "statuses": {
+          "accepted": "accepted",
+          "revoked": "revoked",
+          "expired": "expired",
+          "open": "open"
+        }
+      },
+      "audit": {
+        "title": "Audit log of security-relevant events",
+        "createdAt": "Time",
+        "action": "Event",
+        "relation": "Relation",
+        "relations": {
+          "actor": "carried out by this person",
+          "subject": "concerns this person"
+        }
+      },
+      "team": {
+        "title": "Startup team",
+        "name": "Name",
+        "tagline": "Short description",
+        "description": "Description",
+        "university": "University",
+        "phase": "Support phase",
+        "status": "Status",
+        "foundedOn": "Founded on",
+        "leadAdvisor": "Responsible advisor",
+        "createdAt": "Created on"
+      },
+      "members": {
+        "title": "Team members",
+        "name": "Name",
+        "email": "E-mail address",
+        "position": "Role in the team",
+        "since": "Member since"
+      },
+      "teamTasks": {
+        "title": "Tasks and milestones",
+        "taskTitle": "Title",
+        "description": "Description",
+        "kind": "Type",
+        "status": "Status",
+        "dueDate": "Due on",
+        "assignee": "Assigned to",
+        "completedAt": "Completed on",
+        "createdAt": "Created on"
+      }
+    }
+  },
+  "errors": {
+    "subject_not_found": "The person was not found in your organisation.",
+    "export_too_large": "The list has too many entries for one file. Please narrow the filters."
+  },
+  "audit": {
+    "actions": {
+      "transfer": {
+        "subject_access": {
+          "created": "Subject access request created"
+        },
+        "team_export": {
+          "created": "Team data package downloaded"
+        },
+        "list": {
+          "exported": "List exported"
+        }
+      }
+    }
+  }
+}

@@ -191,7 +191,7 @@
           "summary": "summary / Zusammenfassung – Kurzbeschreibung",
           "body": "body / Inhalt – Text in Markdown",
           "category": "category / Kategorie – wird bei Bedarf neu angelegt",
-          "tags": "tags / Schlagworte – mit Komma oder | getrennt",
+          "tags": "tags / Schlagworte – mit Komma oder {'|'} getrennt",
           "type": "type / Typ – Artikel, Vorlage, Checkliste oder Link",
           "url": "url / Link – vollständige Adresse",
           "externalId": "externalId / ID – vorhandene Artikel mit derselben ID werden aktualisiert",
