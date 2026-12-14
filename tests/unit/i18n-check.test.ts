@@ -1,9 +1,12 @@
 import { describe, expect, it } from 'vitest'
 import {
   checkI18n,
+  compareLocales,
   compileError,
   extractUsages,
   patternToRegExp,
+  placeholdersOf,
+  pluralForms,
 } from '../../scripts/lib/i18n-check'
 
 const messages = [
@@ -111,5 +114,63 @@ describe('checkI18n', () => {
     expect(result.errors).toHaveLength(2)
     expect(result.errors[0]).toContain('"demo.title" is already defined')
     expect(result.errors[1]).toContain('"demo.mail" does not compile')
+  })
+})
+
+describe('placeholdersOf and pluralForms', () => {
+  it('finds named placeholders and linked messages, not escaped literals', () => {
+    expect(placeholdersOf("Hallo {name}, {count} neu – info{'@'}example.org @:demo.title")).toEqual(
+      ['@:demo.title', '{count}', '{name}'],
+    )
+    expect(pluralForms('Keine | Ein Eintrag | {n} Einträge')).toBe(3)
+    expect(pluralForms("A {'|'} B")).toBe(1)
+  })
+})
+
+describe('compareLocales', () => {
+  const base = messages[0]!
+  const en = (demo: Record<string, unknown>) => ({
+    path: 'layers/demo/i18n/locales/en.json',
+    messages: { demo, errors: { demo_not_found: 'Not found.' } },
+  })
+  const complete = {
+    title: 'Title',
+    greeting: 'Hello {name}',
+    type: { article: 'Article', link: 'Link' },
+    features: { 1: 'One', 2: 'Two' },
+  }
+
+  it('accepts a complete translation', () => {
+    expect(compareLocales(base, en(complete))).toEqual([])
+  })
+
+  it('reports missing, extra and empty keys, other placeholders and texts that do not compile', () => {
+    const errors = compareLocales(
+      base,
+      en({
+        ...complete,
+        title: '',
+        greeting: 'Hello {user}',
+        type: { article: 'Article' },
+        features: { 1: 'one@example.org', 2: 'Two' },
+        extra: 'Extra',
+      }),
+    )
+    expect(errors).toEqual([
+      'layers/demo/i18n/locales/en.json: "demo.title" must be a non-empty string',
+      'layers/demo/i18n/locales/en.json: "demo.greeting" has placeholders [{user}], expected [{name}]',
+      'layers/demo/i18n/locales/en.json: missing translation "demo.type.link"',
+      expect.stringContaining('"demo.features.1" does not compile'),
+      'layers/demo/i18n/locales/en.json: "demo.extra" is not in layers/demo/i18n/locales/de.json',
+    ])
+  })
+
+  it('reports a different number of plural forms', () => {
+    const plural = { path: base.path, messages: { demo: { n: 'Ein Eintrag | {n} Einträge' } } }
+    const errors = compareLocales(plural, {
+      path: 'en.json',
+      messages: { demo: { n: '{n} entries' } },
+    })
+    expect(errors).toEqual(['en.json: "demo.n" has 1 plural form(s), expected 2'])
   })
 })

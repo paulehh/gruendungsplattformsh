@@ -4,7 +4,8 @@ import { baseCompile } from '@intlify/message-compiler'
  * Static check of the translation keys: every key the code uses must exist
  * in one of the `layers/<id>/i18n/locales/de.json` files, every error code a
  * service throws needs an `errors.<code>` text, and every text must compile
- * with vue-i18n (`@`, `{`, `}` and `|` are special characters).
+ * with vue-i18n (`@`, `{`, `}` and `|` are special characters). Every other
+ * language file of a layer (`en.json`) must match its de.json (M7).
  *
  * Pure functions – the CLI in scripts/check-i18n.ts reads the files.
  */
@@ -106,6 +107,61 @@ export function compileError(message: string): string | null {
     },
   })
   return failure
+}
+
+/** Placeholders (`{name}`, `{0}`) and linked messages (`@:key`) of a text, sorted. */
+export function placeholdersOf(message: string): string[] {
+  const found = new Set<string>()
+  // Literals like `{'@'}` are escapes, not placeholders.
+  for (const match of message.matchAll(/\{\s*([\w.]+)\s*\}/g)) found.add(`{${match[1]}}`)
+  for (const match of message.matchAll(/@(?:\.\w+)?:\(?([\w.-]+)\)?/g)) found.add(`@:${match[1]}`)
+  return [...found].sort()
+}
+
+/** Number of plural forms (`a | b | c` → 3); `|` inside `{'|'}` does not count. */
+export function pluralForms(message: string): number {
+  return message.replace(/\{'[^']*'\}/g, '').split('|').length
+}
+
+/**
+ * Compares a translation (e.g. en.json) with the German base file of the same
+ * layer: same keys, the same placeholders and plural forms in every text, and
+ * every text compiles. German is the reference – the code is checked against it.
+ */
+export function compareLocales(base: MessageFile, translation: MessageFile): string[] {
+  const errors: string[] = []
+  const baseKeys = flattenMessages(base.messages)
+  const translated = flattenMessages(translation.messages)
+  for (const [key, value] of baseKeys) {
+    if (!translated.has(key)) {
+      errors.push(`${translation.path}: missing translation "${key}"`)
+      continue
+    }
+    const text = translated.get(key)
+    if (typeof text !== 'string' || (text.trim() === '' && String(value).trim() !== '')) {
+      errors.push(`${translation.path}: "${key}" must be a non-empty string`)
+      continue
+    }
+    const failure = compileError(text)
+    if (failure) errors.push(`${translation.path}: "${key}" does not compile (${failure}): ${text}`)
+    if (typeof value !== 'string') continue
+    const expected = placeholdersOf(value).join(' ')
+    const actual = placeholdersOf(text).join(' ')
+    if (expected !== actual) {
+      errors.push(
+        `${translation.path}: "${key}" has placeholders [${actual}], expected [${expected}]`,
+      )
+    }
+    if (pluralForms(value) !== pluralForms(text)) {
+      errors.push(
+        `${translation.path}: "${key}" has ${pluralForms(text)} plural form(s), expected ${pluralForms(value)}`,
+      )
+    }
+  }
+  for (const key of translated.keys()) {
+    if (!baseKeys.has(key)) errors.push(`${translation.path}: "${key}" is not in ${base.path}`)
+  }
+  return errors
 }
 
 export function checkI18n(sources: SourceFile[], messageFiles: MessageFile[]): CheckResult {
