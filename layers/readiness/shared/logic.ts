@@ -1,3 +1,4 @@
+import { fill } from '../../core/shared/text'
 import type {
   AssessmentDto,
   ModelDimensionDto,
@@ -219,11 +220,14 @@ export interface SuggestionDraft {
 /**
  * Rule-based suggestions: every criterion of the NEXT level of a dimension is
  * a concrete thing to work on. Dimensions without a level or already at the
- * top produce nothing.
+ * top produce nothing. The description follows `descriptionTemplate`
+ * (`readiness.suggestions.ruleDescription` in the organization's default
+ * language) with the placeholders dimension, level, title and description.
  */
 export function ruleBasedSuggestions(
   model: ModelDto,
   levels: readonly EffectiveLevel[],
+  descriptionTemplate: string,
 ): SuggestionDraft[] {
   const levelByDimension = new Map(levels.map((entry) => [entry.dimensionId, entry.level]))
   const drafts: SuggestionDraft[] = []
@@ -238,7 +242,12 @@ export function ruleBasedSuggestions(
         targetLevel: next.level,
         source: 'rule',
         title: criterion,
-        description: `${dimension.name}: Kriterium für Stufe ${next.level} „${next.title}“. ${next.description}`,
+        description: fill(descriptionTemplate, {
+          dimension: dimension.name,
+          level: next.level,
+          title: next.title,
+          description: next.description,
+        }),
       })
     }
   }

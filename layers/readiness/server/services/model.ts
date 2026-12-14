@@ -1,13 +1,20 @@
 import { and, asc, eq, inArray } from 'drizzle-orm'
 import type { Queryable, Tx } from '#layers/core/server/db/client'
 import type { RequestContext } from '#layers/core/server/services/context'
+import { organizationLocale } from '#layers/core/server/services/organization-setup'
 import { invalid, notFound } from '#layers/core/shared/errors'
+import { DEFAULT_LOCALE, type Locale } from '#layers/core/shared/locale'
 import type { DefaultDimension } from '../../shared/default-model'
 import {
   DEFAULT_DIMENSIONS,
   DEFAULT_MODEL_DESCRIPTION,
   DEFAULT_MODEL_NAME,
 } from '../../shared/default-model'
+import {
+  DEFAULT_DIMENSIONS_EN,
+  DEFAULT_MODEL_DESCRIPTION_EN,
+  DEFAULT_MODEL_NAME_EN,
+} from '../../shared/default-model-en'
 import type { ModelDto, ModelUpdateInput } from '../../shared/types'
 import { readinessDimension, readinessLevel, readinessModel } from '../db/schema'
 
@@ -72,21 +79,42 @@ export async function requireActiveModel(db: Queryable, organizationId: string):
   return model
 }
 
-/** Gives an organization its own copy of the default model (seed, new organizations). */
+/** The default model in each language; the structure is the same (unit test). */
+export const DEFAULT_MODELS: Record<
+  Locale,
+  { name: string; description: string; dimensions: DefaultDimension[] }
+> = {
+  de: {
+    name: DEFAULT_MODEL_NAME,
+    description: DEFAULT_MODEL_DESCRIPTION,
+    dimensions: DEFAULT_DIMENSIONS,
+  },
+  en: {
+    name: DEFAULT_MODEL_NAME_EN,
+    description: DEFAULT_MODEL_DESCRIPTION_EN,
+    dimensions: DEFAULT_DIMENSIONS_EN,
+  },
+}
+
+/**
+ * Gives an organization its own copy of the default model (seed, new
+ * organizations), in the default language of the organization (M16).
+ */
 export async function createDefaultModel(
   db: Queryable,
   organizationId: string,
-  options: { name?: string; dimensions?: DefaultDimension[] } = {},
+  options: { name?: string; dimensions?: DefaultDimension[]; locale?: Locale } = {},
 ): Promise<string> {
+  const defaults = DEFAULT_MODELS[options.locale ?? DEFAULT_LOCALE]
   const [model] = await db
     .insert(readinessModel)
     .values({
       organizationId,
-      name: options.name ?? DEFAULT_MODEL_NAME,
-      description: DEFAULT_MODEL_DESCRIPTION,
+      name: options.name ?? defaults.name,
+      description: defaults.description,
     })
     .returning({ id: readinessModel.id })
-  for (const [position, dimension] of (options.dimensions ?? DEFAULT_DIMENSIONS).entries()) {
+  for (const [position, dimension] of (options.dimensions ?? defaults.dimensions).entries()) {
     const [created] = await db
       .insert(readinessDimension)
       .values({
@@ -111,6 +139,13 @@ export async function createDefaultModel(
     )
   }
   return model!.id
+}
+
+/** Setup step of a new organization: the default model in its default language. */
+export async function setupDefaultModel(db: Tx, organizationId: string): Promise<void> {
+  await createDefaultModel(db, organizationId, {
+    locale: await organizationLocale(db, organizationId),
+  })
 }
 
 /**

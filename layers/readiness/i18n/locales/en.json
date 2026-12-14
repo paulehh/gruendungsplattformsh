@@ -149,6 +149,7 @@
       "nothingNew": "There are no new suggestions – all criteria of the next levels are already covered.",
       "aiFailed": "The AI recommendations could not be generated. The suggestions from the criteria were created anyway.",
       "target": "Target: level {n}",
+      "ruleDescription": "{dimension}: criterion for level {level} ‘{title}’. {description}",
       "source": {
         "rule": "From the criteria",
         "ai": "AI recommendation",

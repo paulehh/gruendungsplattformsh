@@ -21,7 +21,7 @@ import { isPlatformOperator } from '../../../core/server/services/platform-opera
 import { createUserWithPassword } from '../../../core/server/services/users'
 import { DomainError } from '../../../core/shared/errors'
 import { readinessModel } from '../../../readiness/server/db/schema'
-import { createDefaultModel } from '../../../readiness/server/services/model'
+import { setupDefaultModel } from '../../../readiness/server/services/model'
 import { platformAuditLog } from '../../server/db/schema'
 import { listPlatformAudit } from '../../server/services/audit'
 import type { PlatformActor } from '../../server/services/organizations'
@@ -54,9 +54,7 @@ const createdOrganizations: string[] = []
 beforeAll(async () => {
   clearOrganizationSetup()
   registerOrganizationSetup('core.defaults', setupCoreDefaults)
-  registerOrganizationSetup('readiness.model', async (db, organizationId) => {
-    await createDefaultModel(db, organizationId)
-  })
+  registerOrganizationSetup('readiness.model', setupDefaultModel)
   operatorId = (
     await createUserWithPassword(owner.db, {
       email: mail('operator'),
@@ -158,6 +156,7 @@ describe('managing organizations', () => {
     // Starting data in the organization's default language (M7).
     expect(phases.find((phase) => phase.position === 0)?.name).toBe('First contact')
     expect(models).toHaveLength(1)
+    expect(models[0]?.name).toBe('Innovation readiness (default model)')
     expect(invitations).toHaveLength(1)
     // The first invitation speaks the organization's default language (M7).
     expect(invitations[0]).toMatchObject({

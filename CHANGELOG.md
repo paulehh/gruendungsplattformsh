@@ -17,6 +17,9 @@ Versionierung nach [SemVer](https://semver.org/lang/de/).
   KI-Assistent antwortet in der Sprache der Person (auch das Demo-Modell). Inhalte der
   Organisationen werden nicht übersetzt. `pnpm i18n:check` verlangt je Layer eine `en.json` mit
   denselben Schlüsseln, Platzhaltern und Pluralformen wie die `de.json`.
+- **Englische Startdaten** (M16): Eine Organisation mit Standardsprache Englisch startet mit
+  englischem Readiness-Standardmodell und englischen Betreuungsphasen; Vorschläge fürs nächste Level
+  (aus den Kriterien und von der KI) entstehen in der Standardsprache der Organisation.
 - **Umzug auf einen anderen Server** (M14, ADR 0027): Unter `/plattform` schalten Betreiber:innen
   den Wartungsmodus ein (nur der Plattformbetrieb ändert noch etwas, Jobs pausieren) und laden eine
   verschlüsselte Komplettsicherung herunter – Datenbank mit allen Konten, Einstellungen und Inhalten

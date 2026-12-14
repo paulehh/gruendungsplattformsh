@@ -149,6 +149,7 @@
       "nothingNew": "Es gibt keine neuen Vorschläge – alle Kriterien der nächsten Stufen sind bereits erfasst.",
       "aiFailed": "Die KI-Empfehlungen konnten nicht erzeugt werden. Die Vorschläge aus den Kriterien wurden trotzdem angelegt.",
       "target": "Ziel: Stufe {n}",
+      "ruleDescription": "{dimension}: Kriterium für Stufe {level} „{title}“. {description}",
       "source": {
         "rule": "Aus den Kriterien",
         "ai": "KI-Empfehlung",

@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'vitest'
+import de from '../../i18n/locales/de.json'
+import en from '../../i18n/locales/en.json'
 import { DEFAULT_DIMENSIONS } from '../../shared/default-model'
 import {
   buildHistory,
@@ -242,16 +244,25 @@ describe('authoritative levels', () => {
 describe('rule-based suggestions for the next level', () => {
   it('turns every criterion of the next level into a suggestion', () => {
     const levels = effectiveLevels(dims, assessment('self', [3, 9, null, 1, 8, 5]), null)
-    const drafts = ruleBasedSuggestions(model, levels)
+    const drafts = ruleBasedSuggestions(model, levels, de.readiness.suggestions.ruleDescription)
     const customer = drafts.filter((draft) => draft.dimensionId === 'dim-customer')
     expect(customer.map((draft) => draft.title)).toEqual(DEFAULT_DIMENSIONS[0]!.levels[3]!.criteria)
     expect(customer.every((draft) => draft.targetLevel === 4 && draft.source === 'rule')).toBe(true)
     expect(customer[0]!.description).toContain('Stufe 4')
   })
 
+  it('describes the suggestion in the language of the template (M16)', () => {
+    const levels = effectiveLevels(dims, assessment('self', [3, 9, null, 1, 8, 5]), null)
+    const [first] = ruleBasedSuggestions(model, levels, en.readiness.suggestions.ruleDescription)
+    const next = DEFAULT_DIMENSIONS[0]!.levels[3]!
+    expect(first!.description).toBe(
+      `Kund:innen und Markt: criterion for level 4 ‘${next.title}’. ${next.description}`,
+    )
+  })
+
   it('produces nothing for the top level and for unrated dimensions', () => {
     const levels = effectiveLevels(dims, assessment('self', [3, 9, null, 1, 8, 5]), null)
-    const drafts = ruleBasedSuggestions(model, levels)
+    const drafts = ruleBasedSuggestions(model, levels, de.readiness.suggestions.ruleDescription)
     expect(drafts.some((draft) => draft.dimensionId === 'dim-technology')).toBe(false)
     expect(drafts.some((draft) => draft.dimensionId === 'dim-business_model')).toBe(false)
     expect(drafts.every((draft) => draft.targetLevel <= MAX_LEVEL)).toBe(true)

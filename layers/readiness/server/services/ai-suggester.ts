@@ -80,6 +80,8 @@ export function createAiSuggester(
     const result = await runAi(db, ctx, env, {
       purpose: 'readiness_suggestions',
       prompt: nextLevelSuggestionsPrompt,
+      // Stored suggestions are shared content: default language of the organization.
+      locale: ctx.organization.defaultLocale,
       context,
       provider: options.provider,
       maxTokens: 3000,

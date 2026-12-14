@@ -17,7 +17,7 @@ fürs nächste Level. Im Code neutral „Readiness-Modell“.
 
 | Bereich                                                                                       | Wo                                                                                                             |
 | --------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
-| Standardmodell 6 × 9 (eigene Texte)                                                           | `shared/default-model.ts`                                                                                      |
+| Standardmodell 6 × 9 (eigene Texte), deutsch und englisch (M16)                               | `shared/default-model.ts`, `shared/default-model-en.ts`                                                        |
 | Reine Logik: Vergleich, Abweichung, Sichtbarkeit, Verlauf, Regel-Vorschläge, nächster Schritt | `shared/logic.ts`                                                                                              |
 | KI-Vertrag und Prüfung der Modellausgabe                                                      | `shared/ai.ts`, `shared/ai-output.ts`                                                                          |
 | Schema                                                                                        | `server/db/schema.ts` (Modell, Dimension, Stufe, Runde, Bewertung, Einstufung, Vorschlag)                      |

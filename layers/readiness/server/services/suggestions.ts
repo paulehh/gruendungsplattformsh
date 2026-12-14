@@ -5,7 +5,10 @@ import type { RequestContext } from '#layers/core/server/services/context'
 import { createTask } from '#layers/core/server/services/tasks'
 import { requireTeamAccess } from '#layers/core/server/services/teams'
 import { conflict, notFound } from '#layers/core/shared/errors'
+import { localized } from '#layers/core/shared/locale'
 import type { z } from 'zod'
+import de from '../../i18n/locales/de.json'
+import en from '../../i18n/locales/en.json'
 import type { AiSuggestionRequest, AiSuggestionResult } from '../../shared/ai'
 import type { SuggestionDraft } from '../../shared/logic'
 import {
@@ -26,6 +29,8 @@ import { requireActiveModel } from './model'
 import { getRoundForAdvisory } from './rounds'
 
 type SuggestionRow = typeof readinessSuggestion.$inferSelect
+
+const messages = localized({ de, en })
 
 function toDto(row: SuggestionRow): SuggestionDto {
   return {
@@ -140,7 +145,12 @@ export async function prepareSuggestions(
   return {
     roundId,
     teamId: round.teamId,
-    ruleDrafts: ruleBasedSuggestions(model, levels).filter(
+    // Suggestions are shared content of the organization: its default language.
+    ruleDrafts: ruleBasedSuggestions(
+      model,
+      levels,
+      messages(ctx.organization.defaultLocale).readiness.suggestions.ruleDescription,
+    ).filter(
       (draft) =>
         !existingKeys.has(suggestionKey(draft.dimensionId, draft.targetLevel, draft.title)),
     ),

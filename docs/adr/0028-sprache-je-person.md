@@ -36,8 +36,11 @@ und Formate waren fest auf `de-DE` gestellt. Zu entscheiden war, wer die Sprache
   geschrieben wurde. Es gibt keine maschinelle Übersetzung.
 - **KI:** Prompts und Kontext bleiben deutsch. `runAi` hängt bei Englisch einen Hinweis an den
   System-Prompt an („Answer in British English …“); Standard ist die Sprache der Person, für die der
-  Aufruf läuft. Was die ganze Organisation sieht (Zusammenfassungen von Förder-News), entsteht in der
-  Standardsprache. Das Demo-Modell antwortet in beiden Sprachen.
+  Aufruf läuft. Was die ganze Organisation sieht (Zusammenfassungen von Förder-News, Vorschläge fürs
+  nächste Level), entsteht in der Standardsprache. Das Demo-Modell antwortet in beiden Sprachen.
+- **Startdaten:** Eine neue Organisation bekommt Betreuungsphasen und Readiness-Standardmodell in
+  ihrer Standardsprache beim Anlegen (M16); regelbasierte Vorschläge beschreibt der Server in der
+  Standardsprache. Wechselt die Standardsprache später, bleiben diese Inhalte, wie sie sind.
 
 ## Konsequenzen
 
@@ -45,7 +48,7 @@ und Formate waren fest auf `de-DE` gestellt. Zu entscheiden war, wer die Sprache
   Anlegen gleich mit, nach dem Glossar „Englische Begriffe“ in `docs/domain.md`.
 - Eine dritte Sprache heißt: Code in `LOCALES`, eine Datei je Layer, Spalten-Prüfungen
   (`CHECK … in (…)`) per Migration erweitern.
-- Startdaten einer neuen Organisation (Readiness-Standardmodell, Betreuungsphasen) und regelbasierte
-  Vorschläge sind zunächst nur deutsch; eine englische Fassung ist eine eigene Story.
+- Das Readiness-Standardmodell gibt es zweimal (`default-model.ts`, `default-model-en.ts`); ein
+  Unit-Test hält Schlüssel, Stufen und Kriterienzahl gleich. Änderungen am Modell gehören in beide.
 - Die Entwickler- und Betriebsdoku (`docs/`, READMEs, ADRs) bleibt deutsch; `docs/permissions.md`
   und `docs/retention.md` werden weiter aus den deutschen Texten erzeugt.
