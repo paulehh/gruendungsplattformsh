@@ -45,7 +45,9 @@ Jedes Fachmodul ist ein eigener Nuxt-Layer, damit neue Module ohne Eingriff in d
   `registerAiContextSource` an und halten ihre Prompts in `server/prompts/`. `runAi` streamt mit
   `onText`, bricht mit `signal` ab und fragt mit `requires(allowed)` gar nicht erst, wenn nach dem
   Policy-Filter nichts Brauchbares übrig ist. Vor externen Anbietern pseudonymisiert es Namen und
-  Kontaktdaten (ADR 0017) – Module tun dafür nichts. Gestreamte Endpunkte antworten mit
+  Kontaktdaten (ADR 0017) – Module tun dafür nichts. Prompts bleiben deutsch; die Antwortsprache
+  hängt `runAi` an (Standard `ctx.locale`, für Inhalte der ganzen Organisation `locale:
+ctx.organization.defaultLocale` übergeben, ADR 0028). Gestreamte Endpunkte antworten mit
   `sendAiStream` (Server-Sent Events `start`/`delta`/`done`/`error`, Vorbild
   `layers/assistant/server/api/assistant/teams/[id]/briefing.post.ts`). Zulässig sind nur Claude, Mistral
   und lokale Modelle (ADR 0015).
@@ -99,7 +101,7 @@ Jedes Fachmodul ist ein eigener Nuxt-Layer, damit neue Module ohne Eingriff in d
 app/                    App-Shell (app.vue, error.vue)
 layers/<modul>/
   module.ts             Moduldefinition (isomorph! keine Server-Imports)
-  nuxt.config.ts        i18n-Registrierung des Layers
+  nuxt.config.ts        i18n-Registrierung des Layers (de, en)
   package.json          Workspace-Paket @gp/<modul>
   README.md             Zweck, Datenmodell, offene Punkte
   shared/               Reine Logik, Zod-Schemas, DTO-Typen (Client + Server, explizite Imports)
@@ -109,7 +111,7 @@ layers/<modul>/
   server/api/           Dünne Handler: validieren → Service aufrufen
   server/utils/         Nitro-Auto-Imports (nur was Nitro braucht)
   app/pages|components|composables/
-  i18n/locales/de.json  Alle UI-Texte des Moduls
+  i18n/locales/de.json  Alle UI-Texte des Moduls (en.json: dieselben Schlüssel auf Englisch)
   tests/unit|integration/
 drizzle/                Migrationen (eine Historie für alle Layer)
 scripts/                db-migrate, db-seed, db-reset, backup, …
@@ -140,7 +142,7 @@ permissions, nav, teamTabs?, dashboard? })`. Rechte heißen `<id>.<entität>.<ve
 4. `shared/schemas.ts`: Zod-Schemas und DTO-Typen. `server/services/*.ts`: Fachlogik mit
    `(db: Tx, ctx: RequestContext, …)`. `server/api/**`: `defineApiHandler({ module: '<id>', access }, …)`.
 5. Seiten unter `app/pages/` mit `definePageMeta({ module: '<id>', access: '<id>.x.read' })`.
-   Texte in `i18n/locales/de.json` unter dem Schlüssel `<id>`.
+   Texte in `i18n/locales/de.json` und `en.json` unter dem Schlüssel `<id>`.
 6. Tests: `tests/unit/` für Logik, `tests/integration/` für Rechte und Mandantentrennung, dazu
    mindestens ein Browser-Test in `e2e/tests/` für jede neue Oberfläche (auf `html[data-hydrated]`
    warten, Elemente über Rolle und Beschriftung ansprechen, `expectNoAxeViolations` aufrufen;
@@ -159,7 +161,8 @@ Der Kern (`layers/core`, `layers/ui`) wird dafür **nicht** angefasst.
 
 ## 6. Konventionen
 
-**Sprache:** UI Deutsch, gendergerecht mit Doppelpunkt („Gründer:innen“). Die Plattform **duzt**
+**Sprache:** UI Deutsch und Englisch, Sprache je Person (ADR 0028); Deutsch ist die Referenz,
+gendergerecht mit Doppelpunkt („Gründer:innen“). Die Plattform **duzt**
 alle Rollen, auch in E-Mails und KI-Prompts – kleingeschrieben („du“, „dein“), Einzahl, E-Mails mit
 „Hallo {name},“ (ADR 0025). Code,
 Bezeichner und Code-Kommentare Englisch. Doku Deutsch. URL-Pfade sind UI → Deutsch, kebab-case, ohne
@@ -204,12 +207,17 @@ wird im Client über `errors.<code>` übersetzt (`useApiError()`). Keine Nutzert
 Logs strukturiert über `logger` – nur IDs und Codes, **keine personenbezogenen Daten** (auch keine
 E-Mail-Adressen).
 
-**i18n:** Kein fest verdrahteter UI-Text in Komponenten; alles über `$t()`/`useI18n()`. Datums- und
-Zahlenformate über `useFormat()`. Bezeichnungen für Protokoll-Aktionen liegen unter
+**i18n (ADR 0028):** Kein fest verdrahteter UI-Text in Komponenten; alles über `$t()`/`useI18n()`.
+Jeder Text steht in `de.json` **und** `en.json` des Layers (britisches Englisch, „you“, Glossar
+„Englische Begriffe“ in `docs/domain.md`); `pnpm i18n:check` vergleicht Schlüssel, Platzhalter und
+Pluralformen. Datums- und Zahlenformate über `useFormat()` (eigene `Intl`-Formate mit
+`useFormat().tag()`, nie fest `de-DE`). Inhalte der Organisationen werden nie übersetzt. Bezeichnungen für Protokoll-Aktionen liegen unter
 `audit.actions.<code>`; ein Layer darf Schlüssel eines anderen ergänzen, wenn dieser sie als
 Erweiterungspunkt vorsieht (z. B. Gründe von Gesprächsanfragen). In Texten sind `@`, `{`, `}` und `|`
-Sonderzeichen von vue-i18n. Texte außerhalb des Browsers (E-Mails, iCal) liest der Server aus der
-`de.json` des Layers und füllt Platzhalter mit `fill()` aus `layers/core/shared/text.ts` (Vorbild
+Sonderzeichen von vue-i18n. Texte außerhalb des Browsers (E-Mails, iCal, Exporte) liest der Server
+aus beiden Sprachdateien des Layers (`localized({ de, en })` aus `layers/core/shared/locale.ts`) in
+der Sprache der Empfänger:in (`ctx.locale`; in Jobs `buildContextForUser` oder `resolveLocale`) und
+füllt Platzhalter mit `fill()` aus `layers/core/shared/text.ts` (Vorbild
 `layers/crm/server/services/digest-mail.ts`).
 
 **Validierung (Zod 4):** Für Teilmengen mit festen Schlüsseln `z.partialRecord(z.enum(…), …)` verwenden –
@@ -289,6 +297,6 @@ Dev-Server und im Produktions-Build mit; `JOBS_ENABLED=false` schaltet sie ab.
 - [ ] Rechteprüfung serverseitig vorhanden; RLS-Policy für neue Tabellen; `docs/permissions.md` aktuell.
 - [ ] Neue Tabellen haben eine Löschregel (`docs/retention.md` aktuell), neue Personenbezüge eine
       Exportquelle.
-- [ ] UI-Texte in `de.json`, Leerzustände vorhanden, Tastaturbedienung geprüft, axe ohne Verstöße.
+- [ ] UI-Texte in `de.json` und `en.json`, Leerzustände vorhanden, Tastaturbedienung geprüft, axe ohne Verstöße.
 - [ ] Keine neuen externen Requests, keine Inline-Styles, keine Secrets im Code.
 - [ ] `BACKLOG.md`, `CHANGELOG.md`, Session-Protokoll und ggf. ADR/`docs/domain.md` aktualisiert.

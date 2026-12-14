@@ -7,6 +7,16 @@ Versionierung nach [SemVer](https://semver.org/lang/de/).
 
 ### Hinzugefügt
 
+- **Englische Oberfläche** (M7, ADR 0028): Jede Person wählt ihre Sprache in der Kopfzeile oder
+  unter „Mein Konto“ (Deutsch oder britisches Englisch); ohne eigene Wahl gilt die neue
+  **Standardsprache der Organisation** (Admins unter „Erscheinungsbild“, Plattformbetrieb beim
+  Anlegen). Vor der Anmeldung zählt die Browsersprache, der Schalter auf der Anmeldeseite bleibt per
+  Cookie erhalten. Datum, Zahlen, Beträge und Kalender formatieren sich passend. Einladungen haben
+  eine Sprache; E-Mails (Passwort, Einladung, Fristen-Erinnerung, Wochenüberblick), iCal-Abo,
+  Datenauskunft, Team-Paket und Listenexporte kommen in der Sprache der Empfänger:in. Der
+  KI-Assistent antwortet in der Sprache der Person (auch das Demo-Modell). Inhalte der
+  Organisationen werden nicht übersetzt. `pnpm i18n:check` verlangt je Layer eine `en.json` mit
+  denselben Schlüsseln, Platzhaltern und Pluralformen wie die `de.json`.
 - **Umzug auf einen anderen Server** (M14, ADR 0027): Unter `/plattform` schalten Betreiber:innen
   den Wartungsmodus ein (nur der Plattformbetrieb ändert noch etwas, Jobs pausieren) und laden eine
   verschlüsselte Komplettsicherung herunter – Datenbank mit allen Konten, Einstellungen und Inhalten
@@ -50,6 +60,8 @@ Versionierung nach [SemVer](https://semver.org/lang/de/).
 
 ### Behoben
 
+- Hinweis „tags / Schlagworte – mit Komma oder | getrennt“ beim Import der Wissensdatenbank: Der
+  senkrechte Strich teilte den Text in Pluralformen, angezeigt wurde nur der Anfang.
 - **Darstellung auf schmalen Bildschirmen** (M12, aus einem automatischen Durchlauf über alle Seiten,
   Rollen und Breiten 360/768/1280 px):
   - Breite Tabellen machten die ganze Seite breiter, statt in ihrem Rahmen zu scrollen. Ursache waren

@@ -32,3 +32,4 @@ Neue ADRs fortlaufend nummerieren; überholte Entscheidungen nicht löschen, son
 | [0025](0025-die-plattform-duzt.md)                             | Die Plattform duzt – überall                                                            | angenommen                          |
 | [0026](0026-geteilte-unterhaltungen-mit-dem-assistenten.md)    | Geteilte Unterhaltungen mit dem Assistenten: Freigabe am Objekt, Sichtbarkeit je Angabe | angenommen                          |
 | [0027](0027-umzug-per-komplettsicherung.md)                    | Umzug auf einen anderen Server per Komplettsicherung in der Oberfläche                  | angenommen                          |
+| [0028](0028-sprache-je-person.md)                              | Sprache je Person – Deutsch als Referenz, Inhalte unübersetzt                           | angenommen                          |
