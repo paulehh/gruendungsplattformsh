@@ -139,9 +139,10 @@ Daten über die Datenauskunft (J3, `/admin/datenauskunft`).
 
 ## Plattformbetrieb (Super-Admin)
 
-| Tabelle              | Zweck                                                                                            | Gelöscht                            | Hinweis                                                                           |
-| -------------------- | ------------------------------------------------------------------------------------------------ | ----------------------------------- | --------------------------------------------------------------------------------- |
-| `platform_audit_log` | Protokoll des Plattformbetriebs: Organisationen angelegt, umbenannt, gelöscht, Admins eingeladen | **automatisch 3 Jahre nach Anlage** | Bleibt nach dem Löschen einer Organisation erhalten (nur Kennungen und Anzahlen). |
+| Tabelle              | Zweck                                                                                            | Gelöscht                            | Hinweis                                                                            |
+| -------------------- | ------------------------------------------------------------------------------------------------ | ----------------------------------- | ---------------------------------------------------------------------------------- |
+| `platform_state`     | Zustand der ganzen Plattform: Wartungsmodus an oder aus (Umzug)                                  | mit dem übergeordneten Eintrag      | Genau eine Zeile für die ganze Plattform, ohne Personenbezug; sie bleibt bestehen. |
+| `platform_audit_log` | Protokoll des Plattformbetriebs: Organisationen angelegt, umbenannt, gelöscht, Admins eingeladen | **automatisch 3 Jahre nach Anlage** | Bleibt nach dem Löschen einer Organisation erhalten (nur Kennungen und Anzahlen).  |
 
 ## Reifegrad (Readiness-Modell)
 

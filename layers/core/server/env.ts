@@ -94,6 +94,16 @@ const schema = z.object({
         .filter(Boolean),
     ),
 
+  /**
+   * Moving to another server (M14): one-time code that allows restoring a
+   * complete backup on /umzug – only while the installation is still empty.
+   * Unset: no import possible. Remove it after the move.
+   */
+  MIGRATION_IMPORT_TOKEN: z.preprocess(
+    (value) => (typeof value === 'string' && value.trim() !== '' ? value.trim() : undefined),
+    z.string().min(16, 'MIGRATION_IMPORT_TOKEN must be at least 16 characters').optional(),
+  ),
+
   AUTH_RATE_LIMIT_MAX: z.coerce.number().int().positive().default(10),
   AI_RATE_LIMIT_MAX: z.coerce.number().int().positive().default(20),
 })

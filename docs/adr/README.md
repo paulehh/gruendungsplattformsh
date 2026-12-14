@@ -31,3 +31,4 @@ Neue ADRs fortlaufend nummerieren; überholte Entscheidungen nicht löschen, son
 | [0024](0024-plattformbetrieb-ohne-mitgliedschaft.md)           | Plattformbetrieb (Super-Admin) ohne Mitgliedschaft und ohne Einblick in Inhalte         | angenommen                          |
 | [0025](0025-die-plattform-duzt.md)                             | Die Plattform duzt – überall                                                            | angenommen                          |
 | [0026](0026-geteilte-unterhaltungen-mit-dem-assistenten.md)    | Geteilte Unterhaltungen mit dem Assistenten: Freigabe am Objekt, Sichtbarkeit je Angabe | angenommen                          |
+| [0027](0027-umzug-per-komplettsicherung.md)                    | Umzug auf einen anderen Server per Komplettsicherung in der Oberfläche                  | angenommen                          |

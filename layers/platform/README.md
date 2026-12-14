@@ -29,6 +29,10 @@ löschen Organisationen mit allen Daten. Entscheidung und Begründung: ADR 0024.
 - **Löschen:** Bestätigung durch Eingabe des Namens; Kaskade über `organization_id`, danach die
   Dateien (`deleteOrganizationFiles`, alle Schlüssel mit der Organisations-ID als Präfix) und die
   Konten von Personen ohne andere Organisation (wie I9). Betreiber:innen behalten ihr Konto.
+- **Umzug (M14, ADR 0027):** Wartungsmodus (`middleware/maintenance.ts` sperrt schreibende Aufrufe,
+  Jobs pausieren) und verschlüsselte Komplettsicherung als Download (`export.post.ts`, Format in
+  `services/migration-archive.ts`). Auf dem neuen Server spielt `/umzug` sie ein
+  (`import.put.ts`, nur ohne Konten und mit `MIGRATION_IMPORT_TOKEN`). Ablauf in `docs/betrieb.md`.
 
 ## Datenmodell
 
@@ -36,6 +40,7 @@ löschen Organisationen mit allen Daten. Entscheidung und Begründung: ADR 0024.
 | -------------------- | --------------------------------------------------------------------------- |
 | `platform_operator`  | (Kern) Wer die Plattform betreibt                                           |
 | `platform_audit_log` | Protokoll des Plattformbetriebs, plattformweit, ohne RLS (wie `backup_run`) |
+| `platform_state`     | Eine Zeile: Wartungsmodus an/aus (Umzug), ohne RLS                          |
 
 ## Offene Punkte
 

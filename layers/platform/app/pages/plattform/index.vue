@@ -255,6 +255,8 @@ function actionLabel(code: string): string {
       </div>
     </section>
 
+    <PlatformMigrationSection @changed="refreshAudit" />
+
     <PlatformCreateDialog v-model:open="createOpen" @created="onCreated" />
     <template v-if="selected">
       <PlatformRenameDialog v-model:open="renameOpen" :organization="selected" @renamed="reload" />

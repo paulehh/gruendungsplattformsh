@@ -7,6 +7,12 @@ Versionierung nach [SemVer](https://semver.org/lang/de/).
 
 ### Hinzugefügt
 
+- **Umzug auf einen anderen Server** (M14, ADR 0027): Unter `/plattform` schalten Betreiber:innen
+  den Wartungsmodus ein (nur der Plattformbetrieb ändert noch etwas, Jobs pausieren) und laden eine
+  verschlüsselte Komplettsicherung herunter – Datenbank mit allen Konten, Einstellungen und Inhalten
+  plus alle Dateien. Auf dem neuen Server spielt `/umzug` sie ein, nur in eine leere Installation und
+  mit dem Einmal-Code `MIGRATION_IMPORT_TOKEN`; danach melden sich alle mit ihrem bisherigen Konto
+  an. Das App-Image enthält dafür die PostgreSQL-Werkzeuge (Debian trixie, `postgresql-client-17`).
 - **Produktionsbetrieb:** `docker-compose.prod.yml` mit Caddy als Reverse Proxy (HTTPS per Let's
   Encrypt), PostgreSQL ohne äußeren Port, Dateien auf dem Host für die Sicherung; Vorlage
   `.env.production.example`; Installationsanleitung in `docs/betrieb.md`.

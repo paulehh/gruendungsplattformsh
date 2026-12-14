@@ -22,3 +22,18 @@
 .platform-link .kern-form-input {
   flex: 1 1 18rem;
 }
+.platform-migration__status {
+  flex-wrap: wrap;
+  align-items: center;
+}
+.platform-migration__form {
+  max-width: 32rem;
+}
+.platform-migration__steps {
+  margin: 0;
+}
+.platform-import__file {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kern-metric-space-x-small);
+}

@@ -12,6 +12,7 @@ import forum from '@material-symbols/svg-400/outlined/forum.svg?raw'
 import settings from '@material-symbols/svg-400/outlined/settings.svg?raw'
 import group from '@material-symbols/svg-400/outlined/group.svg?raw'
 import lock from '@material-symbols/svg-400/outlined/lock.svg?raw'
+import lockOpen from '@material-symbols/svg-400/outlined/lock_open.svg?raw'
 import share from '@material-symbols/svg-400/outlined/share.svg?raw'
 import palette from '@material-symbols/svg-400/outlined/palette.svg?raw'
 import extension from '@material-symbols/svg-400/outlined/extension.svg?raw'
@@ -96,6 +97,7 @@ export const icons = {
   settings: settings,
   group: group,
   lock: lock,
+  'lock-open': lockOpen,
   share: share,
   palette: palette,
   extension: extension,

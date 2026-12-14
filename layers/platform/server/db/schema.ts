@@ -1,5 +1,5 @@
 // Relative imports on purpose: drizzle-kit does not resolve the `#layers` alias.
-import { index, jsonb, pgTable, text, uuid } from 'drizzle-orm/pg-core'
+import { boolean, index, integer, jsonb, pgTable, text, timestamp, uuid } from 'drizzle-orm/pg-core'
 import { user } from '../../../core/server/db/schema'
 import { createdAt, id } from '../../../core/server/db/helpers'
 
@@ -23,3 +23,14 @@ export const platformAuditLog = pgTable(
   },
   (t) => [index('platform_audit_log_created_idx').on(t.createdAt)],
 )
+
+/**
+ * State of the whole platform – one row (`id = 1`). Maintenance mode (M14):
+ * only platform operators may change anything, e.g. while the platform moves
+ * to another server. Global, no row level security, no personal data.
+ */
+export const platformState = pgTable('platform_state', {
+  id: integer('id').primaryKey().default(1),
+  maintenance: boolean('maintenance').notNull().default(false),
+  maintenanceSince: timestamp('maintenance_since', { withTimezone: true }),
+})

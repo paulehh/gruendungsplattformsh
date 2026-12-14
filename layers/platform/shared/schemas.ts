@@ -84,3 +84,21 @@ export interface OrganizationDeletedDto {
   /** Accounts deleted because the people belonged to no other organization. */
   accountsDeleted: number
 }
+
+/** Maintenance mode on or off (M14). */
+export const maintenanceSchema = z.object({ enabled: z.boolean() })
+
+export interface MaintenanceDto {
+  maintenance: boolean
+  since: string | null
+}
+
+/** Public state of the platform (M14). */
+export interface PlatformStateDto {
+  maintenance: boolean
+  /** A complete backup can be restored here (one-time code set, no accounts yet). */
+  importAvailable: boolean
+}
+
+/** Minimum length of the passphrase that encrypts the complete backup. */
+export const MIGRATION_PASSPHRASE_MIN = 12

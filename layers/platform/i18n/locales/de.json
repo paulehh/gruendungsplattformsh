@@ -101,6 +101,60 @@
       "title": "Plattformbetrieb – Aktionen in dieser Organisation",
       "action": "Aktion",
       "createdAt": "Zeitpunkt"
+    },
+    "migration": {
+      "heading": "Umzug auf einen anderen Server",
+      "lead": "Zieht die ganze Plattform um – alle Organisationen, Konten mit Passwörtern und Zwei-Faktor-Anmeldung, Einstellungen, Inhalte und Dateien. Niemand muss sich neu registrieren.",
+      "maintenance": {
+        "heading": "1. Wartungsmodus",
+        "text": "Im Wartungsmodus kann niemand außer dem Plattformbetrieb etwas ändern, Hintergrundjobs pausieren. So geht nach dem Herunterladen nichts verloren.",
+        "on": "Wartungsmodus ist an",
+        "onSince": "Wartungsmodus ist an seit {time}",
+        "off": "Wartungsmodus ist aus",
+        "switchOn": "Wartungsmodus einschalten",
+        "switchOff": "Wartungsmodus ausschalten",
+        "switchedOn": "Der Wartungsmodus ist eingeschaltet.",
+        "switchedOff": "Der Wartungsmodus ist ausgeschaltet."
+      },
+      "export": {
+        "heading": "2. Komplettsicherung herunterladen",
+        "text": "Dein Browser lädt eine einzige verschlüsselte Datei herunter. Notiere das Passwort – ohne es lässt sich die Datei nicht einspielen. Die Datei enthält alle Personendaten der Plattform: Bewahre sie sicher auf und lösche sie nach dem Umzug.",
+        "notInMaintenance": "Schalte zuerst den Wartungsmodus ein. Sonst fehlen Änderungen, die nach dem Herunterladen passieren.",
+        "passphrase": "Passwort für die Sicherung",
+        "passphraseHint": "Mindestens {min} Zeichen.",
+        "repeat": "Passwort wiederholen",
+        "tooShort": "Das Passwort braucht mindestens {min} Zeichen.",
+        "mismatch": "Die Passwörter stimmen nicht überein.",
+        "download": "Komplettsicherung herunterladen",
+        "started": "Der Download startet. Je nach Datenmenge dauert das einen Moment."
+      },
+      "target": {
+        "heading": "3. Auf dem neuen Server einspielen",
+        "step1": "Lege in Dokploy den Service an wie bei einer neuen Installation – mit neuer Domain und neuer APP_URL.",
+        "step2": "Übernimm BETTER_AUTH_SECRET unverändert aus der Environment dieses Servers. Sonst funktioniert die Zwei-Faktor-Anmeldung nicht mehr.",
+        "step3": "Setze zusätzlich MIGRATION_IMPORT_TOKEN auf einen langen Einmal-Code (z. B. mit openssl rand -hex 24) und deploye.",
+        "step4": "Öffne auf dem neuen Server die Seite /umzug, wähle die Datei und gib Einmal-Code und Passwort ein.",
+        "step5": "Danach meldest du dich mit deinem bisherigen Konto an. Entferne MIGRATION_IMPORT_TOKEN wieder und richte die Sicherung ein."
+      },
+      "import": {
+        "title": "Umzug: Komplettsicherung einspielen",
+        "lead": "Spielt die Komplettsicherung eines anderen Servers in diese neue Installation ein. Danach meldest du dich mit deinem bisherigen Konto an.",
+        "unavailableTitle": "Hier kann keine Komplettsicherung eingespielt werden",
+        "unavailableText": "Das geht nur auf einer neuen, leeren Installation, für die der Einmal-Code MIGRATION_IMPORT_TOKEN gesetzt ist. Diese Installation hat schon Konten oder keinen Einmal-Code.",
+        "toLogin": "Zur Anmeldung",
+        "file": "Datei der Komplettsicherung",
+        "fileHint": "Die Datei mit der Endung .gpmig aus dem Plattformbetrieb des alten Servers.",
+        "fileMissing": "Bitte wähle die Datei aus.",
+        "token": "Einmal-Code",
+        "tokenHint": "Der Wert von MIGRATION_IMPORT_TOKEN aus der Environment dieses Servers.",
+        "tokenMissing": "Bitte gib den Einmal-Code ein.",
+        "passphrase": "Passwort der Sicherung",
+        "passphraseMissing": "Bitte gib das Passwort der Sicherung ein.",
+        "submit": "Einspielen",
+        "running": "Die Sicherung wird eingespielt. Das kann einige Minuten dauern – bitte die Seite nicht schließen.",
+        "doneTitle": "Umzug abgeschlossen",
+        "doneText": "Alle Daten und {files} Dateien sind eingespielt. Melde dich jetzt mit deinem bisherigen Konto an. Entferne danach MIGRATION_IMPORT_TOKEN aus der Environment."
+      }
     }
   },
   "audit": {
@@ -117,7 +171,13 @@
         "operator": {
           "granted": "Plattformbetrieb vergeben",
           "revoked": "Plattformbetrieb entzogen"
-        }
+        },
+        "maintenance": {
+          "on": "Wartungsmodus eingeschaltet",
+          "off": "Wartungsmodus ausgeschaltet"
+        },
+        "exported": "Komplettsicherung heruntergeladen",
+        "imported": "Komplettsicherung eingespielt (Umzug)"
       }
     }
   },
@@ -125,6 +185,16 @@
     "organization_slug_taken": "Diese Kennung ist schon vergeben. Bitte wähle eine andere.",
     "organization_name_mismatch": "Der Name stimmt nicht überein.",
     "platform_two_factor_required": "Für den Plattformbetrieb ist die Zwei-Faktor-Anmeldung nötig.",
-    "platform_organization_not_found": "Die Organisation wurde nicht gefunden. Vielleicht wurde sie gerade gelöscht."
+    "platform_organization_not_found": "Die Organisation wurde nicht gefunden. Vielleicht wurde sie gerade gelöscht.",
+    "maintenance": "Die Plattform wird gerade gewartet oder umgezogen. Änderungen sind kurz nicht möglich – versuch es bitte später noch einmal.",
+    "migration_passphrase_too_short": "Das Passwort der Sicherung ist zu kurz.",
+    "migration_passphrase_wrong": "Das Passwort passt nicht zu dieser Sicherung.",
+    "migration_archive_invalid": "Die Datei ist keine gültige Komplettsicherung oder wurde verändert.",
+    "migration_archive_truncated": "Die Datei ist unvollständig. Lade die Sicherung auf dem alten Server bitte noch einmal herunter.",
+    "migration_archive_unsupported": "Diese Sicherung stammt aus einer anderen Version der Plattform und lässt sich hier nicht einspielen.",
+    "migration_target_not_empty": "Diese Installation hat schon Konten. Eine Komplettsicherung lässt sich nur in eine leere Installation einspielen.",
+    "migration_database_failed": "Die Datenbank ließ sich nicht sichern bzw. einspielen. Es wurde nichts verändert; die Protokolle des Servers nennen den Grund.",
+    "migration_tools_missing": "Auf dem Server fehlen die PostgreSQL-Werkzeuge (pg_dump, psql).",
+    "migration_admin_url_missing": "DATABASE_ADMIN_URL ist auf dem Server nicht gesetzt."
   }
 }

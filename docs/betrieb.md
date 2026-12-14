@@ -69,65 +69,45 @@ leer):
 - **Wiederherstellung einmal üben:** Dump in eine leere Datenbank einspielen
   (`gunzip -c db-N.sql.gz | psql -U gp_owner gruendungsplattform`).
 
-### Umzug auf einen anderen Server (Dokploy → Dokploy)
+### Umzug auf einen anderen Server
 
-Zieht die ganze Plattform mit allen Organisationen, Konten, Passwörtern, Einstellungen und Dateien
-um. Nutzer:innen melden sich danach einmal neu an (neue Domain = neue Sitzung), registrieren sich aber
-nicht neu. Ausfallzeit: etwa 15–30 Minuten.
+Zieht die ganze Plattform um – alle Organisationen, Konten mit Passwörtern und Zwei-Faktor-Anmeldung,
+Einstellungen, Inhalte und Dateien – ganz über die Oberfläche, ohne SSH. Nutzer:innen melden sich
+danach einmal neu an (neue Domain = neue Sitzung), registrieren sich aber nicht neu (ADR 0027).
 
-**Wichtig:** `BETTER_AUTH_SECRET` muss auf dem neuen Server **genau gleich** sein – damit sind die
-Schlüssel der Zwei-Faktor-Anmeldung verschlüsselt. Mit einem neuen Secret kommt niemand mit 2FA mehr
-hinein. Alle anderen Secrets (Datenbank-Passwörter) dürfen neu sein.
+**Alter Server** (vorher einmal neu deployen, damit er diese Funktion hat): als Betreiber:in unter
+`/plattform` → „Umzug auf einen anderen Server“
 
-Was sich mit der Domain ändert: alte Kalender-Abo-Adressen, Einladungs- und Reset-Links zeigen auf die
-alte Domain (vorher prüfen, ob es offene Einladungen gibt). E-Mails von einer neuen Absenderdomain
-brauchen SPF und DKIM für diese Domain.
+1. **Wartungsmodus einschalten.** Nur der Plattformbetrieb kann dann noch etwas ändern;
+   Hintergrundjobs pausieren. Lesen geht weiter.
+2. **Komplettsicherung herunterladen:** Passwort wählen (mindestens 12 Zeichen, notieren!) – der
+   Browser lädt `gruendungsplattform-<datum>.gpmig` herunter. Die Datei ist mit dem Passwort
+   verschlüsselt (AES-256-GCM), enthält aber alle Personendaten: sicher aufbewahren, nach dem Umzug
+   löschen.
+3. Aus der Dokploy-Environment des alten Service `BETTER_AUTH_SECRET` kopieren.
 
-**1. Alter Server: Stand einfrieren und sichern** (per SSH; Namen mit `docker ps` bzw.
-`docker volume ls` nachsehen – Dokploy stellt jedem Namen das Projekt voran):
+**Neuer Server:**
 
-```bash
-docker ps --format '{{.Names}}' | grep -E 'app|postgres'      # Container finden
-OLD_APP=<name-des-app-containers>; OLD_PG=<name-des-postgres-containers>
-FILES_VOL=$(docker volume ls -q | grep app-files)
+1. Service anlegen wie unter „Installation mit Dokploy“ (Schritte 1–4), mit neuer Domain und
+   `APP_URL` – und zwei Besonderheiten in der Environment:
+   - `BETTER_AUTH_SECRET` **unverändert** vom alten Server. Damit sind die Schlüssel der
+     Zwei-Faktor-Anmeldung verschlüsselt; mit einem neuen Secret kommt niemand mit 2FA mehr hinein.
+   - `MIGRATION_IMPORT_TOKEN` = ein langer Einmal-Code (`openssl rand -hex 24`).
+2. Deployen, **keine** Betreiber:in anlegen.
+3. `https://<neue-domain>/umzug` öffnen, Datei wählen, Einmal-Code und Passwort eingeben,
+   „Einspielen“. Das dauert je nach Datenmenge einige Sekunden bis Minuten.
+4. Mit dem bisherigen Konto anmelden und prüfen (Anmeldung mit 2FA, eine Datei herunterladen, KI-Modell
+   unter `/admin/ki`, eine Test-E-Mail). Danach `MIGRATION_IMPORT_TOKEN` aus der Environment
+   entfernen und neu deployen, die Sicherung einrichten („Sicherung mit Dokploy“) und den alten
+   Service stoppen.
 
-docker stop "$OLD_APP"                                         # ab hier keine Änderungen mehr
-docker exec "$OLD_PG" sh -c 'pg_dump --no-owner -U "$POSTGRES_USER" "$POSTGRES_DB"' | gzip > gp-db.sql.gz
-docker run --rm -v "$FILES_VOL":/data:ro -v "$PWD":/out alpine tar czf /out/gp-files.tar.gz -C /data .
-gunzip -c gp-db.sql.gz | grep -c 'CREATE TABLE'                # Plausibilität: gut 70 Tabellen
-```
-
-Aus der Dokploy-Environment des alten Service notieren: `BETTER_AUTH_SECRET`, SMTP-Zugang,
-KI-Schlüssel (`MISTRAL_API_KEY` usw.). Beide Archive auf den neuen Server kopieren
-(`scp gp-db.sql.gz gp-files.tar.gz <neuer-server>:`). Sie enthalten alle Personendaten – nach dem
-Umzug auf beiden Servern löschen.
-
-**2. Neuer Server: Service anlegen** wie unter „Installation mit Dokploy“ (Schritte 1–4), mit dem
-alten `BETTER_AUTH_SECRET`, neuer `APP_URL` und neuer Domain. Der erste Deploy legt eine leere,
-migrierte Datenbank und die Rolle der Anwendung an. **Keine** Betreiber:in anlegen – die kommt mit den
-Daten.
-
-**3. Neuer Server: Daten einspielen**
-
-```bash
-NEW_APP=<name-des-app-containers>; NEW_PG=<name-des-postgres-containers>
-FILES_VOL=$(docker volume ls -q | grep app-files)               # das Volume des neuen Projekts
-
-docker stop "$NEW_APP"
-# Leere Datenbank ersetzen (Name und Benutzer aus der Environment, Standard gp_owner/gruendungsplattform)
-docker exec "$NEW_PG" sh -c 'dropdb -U "$POSTGRES_USER" --force "$POSTGRES_DB" && createdb -U "$POSTGRES_USER" "$POSTGRES_DB"'
-gunzip -c gp-db.sql.gz | docker exec -i "$NEW_PG" sh -c 'psql -q -v ON_ERROR_STOP=1 -U "$POSTGRES_USER" "$POSTGRES_DB"' > /dev/null
-docker run --rm -v "$FILES_VOL":/data -v "$PWD":/in alpine sh -c 'tar xzf /in/gp-files.tar.gz -C /data && chown -R 1000:1000 /data'
-docker start "$NEW_APP"
-```
-
-Beim Start laufen die Migrationen erneut: Sie bringen einen älteren Stand auf den aktuellen und
-setzen Passwort und Rechte der Rolle `gp_app` für die neue Umgebung (Logs des Service `app` prüfen).
-
-**4. Prüfen:** mit einem bestehenden Konto anmelden (auch eines mit 2FA), eine Datei herunterladen
-(Dateiablage), unter `/admin/ki` das Modell prüfen, eine Test-E-Mail auslösen (z. B. „Passwort
-vergessen“). Danach in Dokploy die Sicherung neu einrichten (siehe „Sicherung mit Dokploy“), den alten
-Service stoppen und die Archive löschen.
+Sicherheitsnetze: Eingespielt wird nur in eine Installation **ohne Konten** und nur mit dem
+Einmal-Code (sonst gibt es `/api/platform/import` nicht). Die Datenbank wird in einer Transaktion
+ersetzt – schlägt etwas fehl (falsches Passwort, beschädigte Datei), bleibt die Installation leer und
+der Versuch lässt sich wiederholen. Der Wartungsmodus ist nach dem Einspielen aus. Hinweise: Läuft
+Traefik mit einem kurzen `readTimeout`, können sehr große Sicherungen (viele Dateien) beim Hochladen
+abbrechen; alte Kalender-Abo-Adressen, Einladungs- und Reset-Links zeigen auf die alte Domain; eine
+neue Absenderdomain braucht SPF und DKIM.
 
 ## Plattformbetrieb und erste Organisation
 
