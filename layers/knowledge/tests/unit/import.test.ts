@@ -131,3 +131,17 @@ describe('parseImport: json', () => {
     expect(rows[1]!.errors).toEqual([])
   })
 })
+
+describe('parseImport: cheat sheet (D9)', () => {
+  it('knows the German names of the type', () => {
+    const result = parseImport(
+      'json',
+      JSON.stringify([
+        { title: 'Frage 1', type: 'Spickzettel' },
+        { title: 'Frage 2', art: 'Frage' },
+        { title: 'Frage 3', type: 'faq' },
+      ]),
+    )
+    expect(result.rows.map((row) => row.data?.type)).toEqual(['faq', 'faq', 'faq'])
+  })
+})

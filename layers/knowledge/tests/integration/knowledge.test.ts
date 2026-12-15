@@ -35,6 +35,8 @@ const owner = connectAsOwner()
 const DRAFT = 'Vertriebskanäle für Hardware-Produkte'
 const INTERNAL = 'Leitfaden Erstgespräch (intern)'
 const INTERVIEWS = 'Kundeninterviews führen: Leitfaden'
+/** Seeded cheat sheet entries (D9): advisory team only. */
+const FAQ_ENTRIES = 5
 
 let advisor: RequestContext
 let founder: RequestContext
@@ -79,7 +81,8 @@ describe('visibility: founders only see published articles for everyone', () => 
     expect(titles(forFounder)).toContain(INTERVIEWS)
     expect(titles(forFounder)).not.toContain(DRAFT)
     expect(titles(forFounder)).not.toContain(INTERNAL)
-    expect(forFounder.total).toBe(forAdvisor.total - 2)
+    // The draft, the internal guide and the five questions of the cheat sheet (D9).
+    expect(forFounder.total).toBe(forAdvisor.total - 2 - FAQ_ENTRIES)
     expect(
       forFounder.items.every((item) => item.status === 'published' && item.audience === 'all'),
     ).toBe(true)
@@ -162,7 +165,7 @@ describe('visibility: founders only see published articles for everyone', () => 
     const forAdvisor = await run(advisor, (tx) => listCategories(tx, advisor))
     const forFounder = await run(founder, (tx) => listCategories(tx, founder))
     expect(forAdvisor.categories).toHaveLength(6)
-    expect(count(forFounder)).toBe(count(forAdvisor) - 2)
+    expect(count(forFounder)).toBe(count(forAdvisor) - 2 - FAQ_ENTRIES)
   })
 })
 

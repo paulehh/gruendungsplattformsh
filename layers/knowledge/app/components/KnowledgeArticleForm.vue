@@ -223,12 +223,14 @@ async function submit() {
         required
       />
       <UiSelect
+        v-if="form.type !== 'faq'"
         v-model="form.audience"
         :label="t('knowledge.form.audience')"
         :hint="t('knowledge.form.audienceHint')"
         :options="audienceOptions"
         required
       />
+      <p v-else class="kern-body kern-body--small">{{ t('knowledge.form.faqAudience') }}</p>
     </div>
 
     <fieldset class="kern-fieldset" :class="{ 'kern-fieldset--error': errors.links }">

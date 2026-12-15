@@ -98,6 +98,9 @@ const TYPE_ALIASES: Record<string, ArticleType> = {
   checklist: 'checklist',
   checkliste: 'checklist',
   link: 'link',
+  faq: 'faq',
+  frage: 'faq',
+  spickzettel: 'faq',
 }
 
 const STATUS_ALIASES: Record<string, ArticleStatus> = {

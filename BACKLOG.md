@@ -101,7 +101,7 @@ wenn nur Mistral oder in Deutschland gehostete Modelle mit Pseudonymisierung gen
 | D6  | Als Berater:in importiere ich den Export der bestehenden Gründerplattform.     | Echtes Exportformat abbilden (noch unbekannt, siehe O5); Anhänge                                                 | Next  | ⬜     | M     |
 | D7  | Als Berater:in hänge ich Dateien an Artikel an.                                | Upload in den Dateispeicher; Virenprüfung klären                                                                 | Later | ⬜     | M     |
 | D8  | Als Berater:in sehe ich frühere Fassungen eines Artikels.                      | Versionen mit Wiederherstellen                                                                                   | Later | ⬜     | M     |
-| D9  | Als Berater:in nutze ich einen Spickzettel (FAQ) des Beratungsteams.           | Kompaktes Format Frage/Antwort; nur Beratung; eigene Ansicht in der Wissensdatenbank; vom Assistenten auffindbar | Now   | ⬜     | S     |
+| D9  | Als Berater:in nutze ich einen Spickzettel (FAQ) des Beratungsteams.           | Kompaktes Format Frage/Antwort; nur Beratung; eigene Ansicht in der Wissensdatenbank; vom Assistenten auffindbar | Now   | ✅     | S     |
 
 ## E · Gewerbliche Schutzrechte (Layer `ip`)
 

@@ -1,6 +1,7 @@
 import type { SQL } from 'drizzle-orm'
 import { sql } from 'drizzle-orm'
 import {
+  check,
   customType,
   index,
   integer,
@@ -42,6 +43,7 @@ export const knowledgeArticleTypeEnum = pgEnum('knowledge_article_type', [
   'template',
   'checklist',
   'link',
+  'faq',
 ])
 export const knowledgeArticleStatusEnum = pgEnum('knowledge_article_status', ['draft', 'published'])
 /** `all`: founders and advisory team. `advisors`: advisory team only. */
@@ -112,6 +114,12 @@ export const knowledgeArticle = pgTable(
     uniqueIndex('knowledge_article_org_external_unique').on(t.organizationId, t.externalId),
     index('knowledge_article_org_category_idx').on(t.organizationId, t.categoryId),
     index('knowledge_article_search_idx').using('gin', t.search),
+    // Cheat sheet entries (D9) are for the advisory team only. Compared as
+    // text: a new enum value cannot be used in the migration that adds it.
+    check(
+      'knowledge_article_faq_advisors',
+      sql`${t.type}::text <> 'faq' or ${t.audience} = 'advisors'`,
+    ),
     tenantIsolation('knowledge_article', t.organizationId),
   ],
 )

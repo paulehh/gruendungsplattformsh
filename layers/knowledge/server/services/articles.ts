@@ -17,7 +17,7 @@ import type {
   ArticleType,
   ArticleUpdateData,
 } from '../../shared/schemas'
-import { HIGHLIGHT_END, HIGHLIGHT_START } from '../../shared/schemas'
+import { audienceForType, HIGHLIGHT_END, HIGHLIGHT_START } from '../../shared/schemas'
 import { escapeLike } from '../../shared/search-terms'
 import { nextFreeSlug, slugify } from '../../shared/slug'
 import { markdownToPlain, truncate } from '../../shared/text'
@@ -385,6 +385,7 @@ export async function createArticle(
   const base = slugify(input.title)
   const articleId = await insertArticleRecord(db, {
     ...input,
+    audience: audienceForType(input.type, input.audience),
     organizationId: ctx.organization.id,
     slug: nextFreeSlug(base, await takenSlugs(db, base)),
     source: 'manual',
@@ -420,6 +421,8 @@ export async function updateArticle(
   if (type === 'link' && !url) throw invalid('url_required')
 
   const { links, ...patch } = input
+  // Cheat sheet entries (D9) stay with the advisory team.
+  if (type === 'faq') patch.audience = 'advisors'
   await db
     .update(knowledgeArticle)
     .set({ ...patch, updatedBy: ctx.user.id })

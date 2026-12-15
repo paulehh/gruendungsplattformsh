@@ -4,9 +4,19 @@ defineProps<{ open: boolean }>()
 const { groups } = useNavigation()
 const route = useRoute()
 
-function isCurrent(to: string) {
+function matches(to: string) {
   return to === '/' ? route.path === '/' : route.path === to || route.path.startsWith(`${to}/`)
 }
+
+/** The most specific entry is current: on /wissen/spickzettel that is not /wissen. */
+const current = computed(() =>
+  groups.value
+    .flatMap((group) => group.items.map((item) => item.to))
+    .filter(matches)
+    .reduce<string | null>((best, to) => (!best || to.length > best.length ? to : best), null),
+)
+
+const isCurrent = (to: string) => current.value === to
 </script>
 
 <template>

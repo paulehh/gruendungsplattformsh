@@ -1,0 +1,2 @@
+ALTER TYPE "public"."knowledge_article_type" ADD VALUE 'faq';--> statement-breakpoint
+ALTER TABLE "knowledge_article" ADD CONSTRAINT "knowledge_article_faq_advisors" CHECK ("knowledge_article"."type"::text <> 'faq' or "knowledge_article"."audience" = 'advisors');

@@ -5,7 +5,8 @@
       "description": "Articles, templates, checklists and links – searchable and linked to readiness levels"
     },
     "nav": {
-      "articles": "Knowledge base"
+      "articles": "Knowledge base",
+      "faq": "Cheat sheet"
     },
     "title": "Knowledge base",
     "leadFounder": "Articles, templates and checklists from your advisory team – matched to the levels of your readiness assessment.",
@@ -59,7 +60,8 @@
       "article": "Article",
       "template": "Template",
       "checklist": "Checklist",
-      "link": "Link"
+      "link": "Link",
+      "faq": "Question and answer"
     },
     "status": {
       "draft": "Draft",
@@ -107,6 +109,7 @@
       "deleted": "The article was deleted."
     },
     "form": {
+      "faqAudience": "Questions and answers of the cheat sheet are only visible to the advisory team.",
       "createTitle": "Create article",
       "editTitle": "Edit article",
       "createLead": "New content starts as a draft. Depending on the audience, startup teams can also see published articles.",
@@ -143,6 +146,42 @@
         "urlRequired": "Please enter an address for the type “Link”.",
         "urlInvalid": "Please enter a full address starting with http:// or https://.",
         "levelRange": "“From level” must not be higher than “To level”."
+      }
+    },
+    "faq": {
+      "title": "Cheat sheet",
+      "lead": "Short answers to questions that come up again and again in advising – for the advisory team only. The AI assistant finds them too when you ask it.",
+      "create": "Add question",
+      "createTitle": "Add question",
+      "editTitle": "Edit question",
+      "searchLabel": "Search the cheat sheet",
+      "searchHint": "Searches questions and answers.",
+      "reset": "Reset search",
+      "results": "No questions | 1 question | {count} questions",
+      "resultsFor": "No questions on “{query}” | 1 question on “{query}” | {count} questions on “{query}”",
+      "noResults": "Try another term – the search covers questions and answers.",
+      "noCategory": "No category",
+      "open": "Open as article",
+      "delete": "Delete",
+      "deleteConfirm": "Really delete the question “{question}” from the cheat sheet?",
+      "deleted": "Question deleted",
+      "saved": "“{question}” saved",
+      "backToList": "To the cheat sheet",
+      "empty": {
+        "title": "No questions in the cheat sheet yet",
+        "text": "Note down what comes up again and again in advising – for example deadlines, responsibilities or procedures. Only the advisory team sees the cheat sheet."
+      },
+      "fields": {
+        "question": "Question",
+        "questionHint": "As it is asked in a meeting, e.g. “Who signs the EXIST application?”",
+        "answer": "Answer",
+        "answerHint": "Short and to the point; Markdown for lists and links is possible.",
+        "category": "Category",
+        "noCategory": "No category"
+      },
+      "errors": {
+        "question": "Please enter the question.",
+        "answer": "Please enter an answer."
       }
     },
     "categories": {

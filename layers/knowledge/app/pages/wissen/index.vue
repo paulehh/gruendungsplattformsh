@@ -79,7 +79,13 @@ const categoryOptions = computed(() =>
     label: `${category.name} (${category.articleCount})`,
   })),
 )
-const typeOptions = ARTICLE_TYPES.map((value) => ({ value, label: t(`knowledge.type.${value}`) }))
+// Cheat sheet entries (D9) are never shown to founders.
+const typeOptions = computed(() =>
+  ARTICLE_TYPES.filter((value) => value !== 'faq' || canManage.value).map((value) => ({
+    value,
+    label: t(`knowledge.type.${value}`),
+  })),
+)
 const statusOptions = ARTICLE_STATUSES.map((value) => ({
   value,
   label: t(`knowledge.status.${value}`),

@@ -130,12 +130,13 @@ Modul `ip`, je Organisation abschaltbar und je Gründungsteam freizuschalten (Gr
 
 Modul `knowledge`, je Organisation abschaltbar.
 
-| Aktion                      | Bedeutung                                                                                | Admin              | Berater:in         | Gründer:in         |
-| --------------------------- | ---------------------------------------------------------------------------------------- | ------------------ | ------------------ | ------------------ |
-| `knowledge.article.read`    | Wissensdatenbank lesen (Gründer:innen: nur veröffentlichte Artikel für alle Zielgruppen) | ganze Organisation | ganze Organisation | ganze Organisation |
-| `knowledge.article.manage`  | Artikel anlegen, bearbeiten, veröffentlichen und löschen                                 | ganze Organisation | ganze Organisation | –                  |
-| `knowledge.category.manage` | Kategorien der Wissensdatenbank verwalten                                                | ganze Organisation | ganze Organisation | –                  |
-| `knowledge.import.run`      | Artikel aus JSON/CSV importieren                                                         | ganze Organisation | ganze Organisation | –                  |
+| Aktion                      | Bedeutung                                                                                         | Admin              | Berater:in         | Gründer:in         |
+| --------------------------- | ------------------------------------------------------------------------------------------------- | ------------------ | ------------------ | ------------------ |
+| `knowledge.article.read`    | Wissensdatenbank lesen (Gründer:innen: nur veröffentlichte Artikel für alle Zielgruppen)          | ganze Organisation | ganze Organisation | ganze Organisation |
+| `knowledge.article.manage`  | Artikel anlegen, bearbeiten, veröffentlichen und löschen                                          | ganze Organisation | ganze Organisation | –                  |
+| `knowledge.faq.read`        | Spickzettel des Beratungsteams lesen (Fragen und Antworten; pflegen mit knowledge.article.manage) | ganze Organisation | ganze Organisation | –                  |
+| `knowledge.category.manage` | Kategorien der Wissensdatenbank verwalten                                                         | ganze Organisation | ganze Organisation | –                  |
+| `knowledge.import.run`      | Artikel aus JSON/CSV importieren                                                                  | ganze Organisation | ganze Organisation | –                  |
 
 ### Kontakte (Mini-CRM der Teams)
 

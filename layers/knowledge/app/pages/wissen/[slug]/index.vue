@@ -29,6 +29,8 @@ const externalUrl = computed(() =>
   article.value?.url && isHttpUrl(article.value.url) ? article.value.url : null,
 )
 const deleting = ref(false)
+/** Entries of the cheat sheet (D9) lead back to it. */
+const backTo = computed(() => (article.value?.type === 'faq' ? '/wissen/spickzettel' : '/wissen'))
 
 async function remove() {
   if (!article.value) return
@@ -37,7 +39,7 @@ async function remove() {
   try {
     await $fetch(`/api/knowledge/articles/${article.value.id}`, { method: 'DELETE' })
     toast.success(t('knowledge.article.deleted'))
-    await navigateTo('/wissen')
+    await navigateTo(backTo.value)
   } catch (failure) {
     toast.error(apiError(failure))
   } finally {
@@ -50,8 +52,10 @@ async function remove() {
   <template v-if="article">
     <UiPageHeader
       :title="article.title"
-      back-to="/wissen"
-      :back-label="t('knowledge.actions.backToList')"
+      :back-to="backTo"
+      :back-label="
+        article.type === 'faq' ? t('knowledge.faq.backToList') : t('knowledge.actions.backToList')
+      "
     >
       <template v-if="canManage" #actions>
         <UiButton variant="secondary" icon="edit" :to="`/wissen/${article.slug}/bearbeiten`">

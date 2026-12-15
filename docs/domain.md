@@ -34,6 +34,7 @@ Stand: Session 5. Bei jedem neuen Modul ergänzen.
 | **Termin**                    | `crm_appointment`                            | Beratungstermin, Frist oder Veranstaltung; optional für das Team sichtbar.                                                                                                   |
 | **Gesprächsanfrage**          | `crm_consultation_request`                   | Bitte um ein Beratungsgespräch – vom Team gestellt oder vom Assistenten bei einer Eskalation erzeugt. Erzeugt eine interne Aufgabe.                                          |
 | **Wissensdatenbank**          | Modul `knowledge`                            | Artikel, Vorlagen, Checklisten und Links; Grundlage für Suche und Assistent.                                                                                                 |
+| **Spickzettel**               | `knowledge_article` (`type = faq`)           | Kurze Fragen und Antworten des Beratungsteams (FAQ). Nur Beratungsteam; der Assistent findet sie für das Beratungsteam.                                                      |
 | **Abschnitt**                 | `knowledge_chunk`                            | Teilstück eines Artikels für den Abruf durch den Assistenten (RAG).                                                                                                          |
 | **KI-Assistent**              | Modul `assistant`                            | Chat auf Basis der Wissensdatenbank; arbeitet immer im Namen einer konkreten Person.                                                                                         |
 | **Modell**, Provider          | `ProviderId`                                 | Wer die Antworten erzeugt: Demo-Modell, lokales Modell, Mistral API, Claude API.                                                                                             |
@@ -103,6 +104,7 @@ Feste Übersetzungen:
 | Erscheinungsbild            | branding                   | Zwei-Faktor-Anmeldung | two-factor sign-in   |
 | Modul einschalten           | switch a module on         | Basismodul            | core module          |
 | Link zu einer Datei         | link to a file             | Notiz (intern)        | note (internal)      |
+| Spickzettel                 | cheat sheet                | Frage und Antwort     | question and answer  |
 
 ## Datenmodell (umgesetzt)
 
@@ -318,3 +320,5 @@ typgeprüft ohne Migration in `layers/<modul>/server/db/schema.draft.ts`, mit ER
     Browser öffnet es erst beim Klick in einem neuen Tab. Rechte wie das Objekt: Team-Links pflegt die
     Beratung, Aufgaben-Links alle, die die Aufgabe bearbeiten dürfen (Gründer:innen entfernen nur
     eigene), Notiz-Links nur die Beratung. Links gehen mit ihrem Objekt.
+33. Einträge des Spickzettels (Artikel vom Typ `faq`) sind immer nur für das Beratungsteam sichtbar –
+    unabhängig davon, was Formular oder Import angeben; die Datenbank prüft das zusätzlich.

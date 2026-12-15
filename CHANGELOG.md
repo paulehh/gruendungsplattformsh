@@ -7,6 +7,13 @@ Versionierung nach [SemVer](https://semver.org/lang/de/).
 
 ### Hinzugefügt
 
+- **Spickzettel des Beratungsteams** (D9): Unter Wissen › Spickzettel stehen kurze Fragen und
+  Antworten, die in der Beratung immer wieder auftauchen – nach Kategorien gruppiert, aufklappbar
+  und durchsuchbar (Treffer sind gleich aufgeklappt); Admins und Berater:innen ergänzen sie in einem
+  kompakten Dialog. Einträge sind Artikel vom neuen Typ „Frage und Antwort“ und damit auch über die
+  Suche der Wissensdatenbank und den KI-Assistenten auffindbar – immer nur für das Beratungsteam,
+  auch beim Import; die Datenbank prüft das zusätzlich. Die Navigation markiert jetzt nur den
+  genauesten Eintrag als aktuelle Seite.
 - **Links zu Dateien** (N1): An Gründungsteams, Aufgaben und internen Notizen lassen sich Links zu
   Dateien anderswo hinterlegen – etwa das Gesprächsprotokoll oder der gemeinsame Ordner in der
   Nextcloud der Hochschule. Gespeichert werden nur Titel und `https:`-Adresse; die Plattform ruft

@@ -620,6 +620,61 @@ Vorhaben und Team kennenlernen, Erwartungen klären und einen konkreten nächste
   },
 ]
 
+/**
+ * Cheat sheet of the advisory team (D9): short questions and answers, only
+ * visible to the advisory team. Organisation-specific details are made up.
+ */
+export const NORDSTADT_FAQ: SeedArticle[] = [
+  {
+    title: 'Wer ist an der Hochschule für Erfindungsmeldungen zuständig?',
+    category: 'Recht & Schutzrechte',
+    type: 'faq',
+    summary: '',
+    tags: ['Erfindung', 'Hochschule'],
+    links: [],
+    body: `Das Patent- und Lizenzbüro der Hochschule Nordstadt (Raum A 1.12, patente@nordstadt.example).
+
+Beschäftigte der Hochschule melden Erfindungen dort, **bevor** sie veröffentlicht oder in einem Pitch gezeigt werden. Im Zweifel das Team direkt dorthin verweisen.`,
+  },
+  {
+    title: 'Wie früh müssen Räume im Gründungszentrum gebucht werden?',
+    category: null,
+    type: 'faq',
+    summary: '',
+    tags: ['Räume'],
+    links: [],
+    body: `- Besprechungsräume: mindestens drei Werktage vorher im Buchungssystem
+- Veranstaltungen mit Gästen: zwei Wochen vorher, mit Anmeldung beim Empfang`,
+  },
+  {
+    title: 'Was tun, wenn ein Team ein Beratungsgespräch kurzfristig absagt?',
+    category: 'Team & Organisation',
+    type: 'faq',
+    summary: '',
+    tags: ['Beratung', 'Termine'],
+    links: [],
+    body: `Termin im Kalender verschieben oder löschen und eine kurze Notiz auf der Teamseite anlegen. Nach zwei Absagen in Folge das Team im nächsten Gespräch auf die Betreuungsvereinbarung ansprechen.`,
+  },
+  {
+    title: 'Wer bekommt Zugriff auf den gemeinsamen Team-Ordner in der Nextcloud?',
+    category: 'Team & Organisation',
+    type: 'faq',
+    summary: '',
+    tags: ['Nextcloud', 'Dateien'],
+    links: [],
+    body: `Alle Mitglieder des Teams und die betreuende Beratung. Den Ordner legt die Beratung an; den Freigabelink hinterlegst du auf der Teamseite unter „Links zu Dateien“ – dann sieht das Team ihn auf seiner Startseite.`,
+  },
+  {
+    title: 'Welche Unterlagen braucht ein Team für ein Gründungsstipendium?',
+    category: 'Finanzierung & Förderung',
+    type: 'faq',
+    summary: '',
+    tags: ['Förderung', 'Stipendium'],
+    links: [],
+    body: `Meist ein Ideenpapier, Lebensläufe des Teams und die Zusage einer Mentorin oder eines Mentors an der Hochschule. Die Anforderungen ändern sich: vor dem Gespräch immer die aktuelle Richtlinie des Programms prüfen.`,
+  },
+]
+
 export const SUEDHAFEN_CATEGORIES: SeedCategory[] = [
   { name: 'Praxiswissen', description: 'Erfahrungen aus Vorhaben mit Hafen- und Logistikbezug' },
   { name: 'Förderung', description: 'Orientierung in der Förderlandschaft' },

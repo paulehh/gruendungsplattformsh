@@ -4,6 +4,7 @@ import type { Tx } from '../../../core/server/db/client'
 import type { RequestContext } from '../../../core/server/services/context'
 import { parseImport } from '../../shared/import'
 import type { ImportPreviewRow, importRequestSchema, ImportResultDto } from '../../shared/schemas'
+import { audienceForType } from '../../shared/schemas'
 import { nextFreeSlug, slugify } from '../../shared/slug'
 import { knowledgeArticle, knowledgeArticleLink, knowledgeCategory } from '../db/schema'
 import { insertArticleRecord, rebuildChunks } from './articles'
@@ -123,7 +124,7 @@ export async function runImport(
           // Status and audience of an existing article only change when the
           // file says so explicitly – a re-import must not unpublish anything.
           status: data.status ?? undefined,
-          audience: data.audience ?? undefined,
+          audience: data.type === 'faq' ? 'advisors' : (data.audience ?? undefined),
           updatedBy: ctx.user.id,
         })
         .where(eq(knowledgeArticle.id, existingId))
@@ -156,7 +157,7 @@ export async function runImport(
         url: data.url,
         tags: data.tags,
         status: data.status ?? input.defaultStatus,
-        audience: data.audience ?? 'all',
+        audience: audienceForType(data.type, data.audience ?? 'all'),
         source: 'import',
         externalId: data.externalId,
         userId: ctx.user.id,

@@ -8,7 +8,7 @@ const TRANSLITERATION: Record<string, string> = {
 }
 
 /** Slugs that would collide with fixed routes below /wissen. */
-export const RESERVED_SLUGS = new Set(['neu', 'kategorien', 'import'])
+export const RESERVED_SLUGS = new Set(['neu', 'kategorien', 'import', 'spickzettel'])
 
 export const MAX_SLUG_LENGTH = 80
 

@@ -3,7 +3,8 @@ import { DIMENSION_KEY_PATTERN, MAX_LEVEL, MIN_LEVEL } from './dimensions'
 
 /** Zod schemas and DTO types shared by client forms and server handlers. */
 
-export const ARTICLE_TYPES = ['article', 'template', 'checklist', 'link'] as const
+/** `faq`: question (title) and answer (body) of the cheat sheet, advisory team only (D9). */
+export const ARTICLE_TYPES = ['article', 'template', 'checklist', 'link', 'faq'] as const
 export const ARTICLE_STATUSES = ['draft', 'published'] as const
 export const ARTICLE_AUDIENCES = ['all', 'advisors'] as const
 export const ARTICLE_SOURCES = ['manual', 'import'] as const
@@ -12,6 +13,14 @@ export type ArticleType = (typeof ARTICLE_TYPES)[number]
 export type ArticleStatus = (typeof ARTICLE_STATUSES)[number]
 export type ArticleAudience = (typeof ARTICLE_AUDIENCES)[number]
 export type ArticleSource = (typeof ARTICLE_SOURCES)[number]
+
+/**
+ * Cheat sheet entries (D9) are for the advisory team only, whatever the form
+ * or an import says. The database enforces the same rule.
+ */
+export function audienceForType(type: ArticleType, audience: ArticleAudience): ArticleAudience {
+  return type === 'faq' ? 'advisors' : audience
+}
 
 export const MAX_TITLE_LENGTH = 200
 export const MAX_SUMMARY_LENGTH = 500
@@ -92,6 +101,11 @@ export const articleListQuerySchema = z.object({
 })
 export type ArticleListQuery = z.output<typeof articleListQuerySchema>
 
+/** Cheat sheet (D9): search in questions and answers. */
+export const faqListQuerySchema = z.object({
+  q: optionalParam(z.string().trim().max(200)),
+})
+
 export const categoryCreateSchema = z.object({
   name: z.string().trim().min(1).max(80),
   description: z.string().trim().max(500).default(''),
@@ -170,6 +184,23 @@ export interface ArticleListDto {
    * `external`: the search terms went to an external service for that.
    */
   semantic?: { external: boolean } | null
+}
+
+/** One entry of the cheat sheet (D9): question = title, answer = Markdown body. */
+export interface FaqEntryDto {
+  id: string
+  slug: string
+  question: string
+  answer: string
+  status: ArticleStatus
+  categoryId: string | null
+  updatedAt: string
+}
+
+export interface FaqListDto {
+  /** By category in the order of the knowledge base; entries without category last. */
+  groups: Array<{ categoryId: string | null; categoryName: string | null; entries: FaqEntryDto[] }>
+  total: number
 }
 
 export interface CategoryDto {

@@ -16,6 +16,13 @@ für Liste, Detail, Kategorienzähler, Suche und Retrieval. Verborgene Artikel a
 Retrieval (`retrieveForQuestion`, `findArticlesForReadiness`) verwendet zusätzlich **nie Entwürfe** –
 auch nicht für das Beratungsteam.
 
+**Spickzettel (D9):** Fragen und Antworten des Beratungsteams sind Artikel vom Typ `faq` (Frage =
+Titel, Antwort = Markdown). Ihre Zielgruppe ist immer `advisors` – erzwungen von `audienceForType`
+beim Anlegen, Ändern und Import und von der Prüfregel `knowledge_article_faq_advisors` in der
+Datenbank. Damit gelten alle Regeln oben: Gründer:innen sehen sie nirgends, der Assistent findet sie
+nur für das Beratungsteam. Eigene Ansicht `/wissen/spickzettel` (`knowledge.faq.read`), nach
+Kategorien gruppiert und durchsuchbar.
+
 ## Datenmodell
 
 ```mermaid
@@ -89,9 +96,10 @@ ersten Chunks.
 | `GET categories`                                                 | `knowledge.article.read`    | Kategorien mit Zahl sichtbarer Artikel         |
 | `POST categories`, `PATCH/DELETE categories/[id]`                | `knowledge.category.manage` | verwalten, `{ move: 'up' \| 'down' }` sortiert |
 | `POST import`                                                    | `knowledge.import.run`      | Import bzw. Vorschau                           |
+| `GET faq?q=`                                                     | `knowledge.faq.read`        | Spickzettel `{ groups, total }` (D9)           |
 
 Seiten: `/wissen`, `/wissen/[slug]`, `/wissen/neu`, `/wissen/[slug]/bearbeiten`, `/wissen/kategorien`,
-`/wissen/import`.
+`/wissen/import`, `/wissen/spickzettel`.
 
 ## Import (Platzhalter für den Export der bisherigen Gründerplattform)
 
@@ -110,7 +118,7 @@ importiert in einer Transaktion und liefert `created/updated/skipped`. Beispiele
 | `body`                 | Inhalt, Text                                    | Markdown                                               |
 | `category`             | Kategorie, Rubrik                               | wird per Name gefunden oder neu angelegt               |
 | `tags`                 | Schlagworte, Stichworte                         | Liste oder mit `,` `;` `\|` getrennt                   |
-| `type`                 | Typ, Art                                        | Artikel, Vorlage, Checkliste, Link                     |
+| `type`                 | Typ, Art                                        | Artikel, Vorlage, Checkliste, Link, Spickzettel (faq)  |
 | `url`                  | Link                                            | nur http(s); Pflicht beim Typ Link                     |
 | `externalId`           | Externe ID, ID                                  | vorhandener Artikel mit derselben ID wird aktualisiert |
 | `dimensionKey`         | Dimension                                       | Schlüssel oder deutscher Name (Kunde, Technologie, …)  |

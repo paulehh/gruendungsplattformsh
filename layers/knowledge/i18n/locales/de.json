@@ -5,7 +5,8 @@
       "description": "Artikel, Vorlagen, Checklisten und Links – durchsuchbar und mit Readiness-Stufen verknüpft"
     },
     "nav": {
-      "articles": "Wissensdatenbank"
+      "articles": "Wissensdatenbank",
+      "faq": "Spickzettel"
     },
     "title": "Wissensdatenbank",
     "leadFounder": "Artikel, Vorlagen und Checklisten deines Beratungsteams – passend zu den Stufen deiner Readiness-Bewertung.",
@@ -59,7 +60,8 @@
       "article": "Artikel",
       "template": "Vorlage",
       "checklist": "Checkliste",
-      "link": "Link"
+      "link": "Link",
+      "faq": "Frage und Antwort"
     },
     "status": {
       "draft": "Entwurf",
@@ -107,6 +109,7 @@
       "deleted": "Der Artikel wurde gelöscht."
     },
     "form": {
+      "faqAudience": "Fragen und Antworten des Spickzettels sieht nur das Beratungsteam.",
       "createTitle": "Artikel anlegen",
       "editTitle": "Artikel bearbeiten",
       "createLead": "Neue Inhalte starten als Entwurf. Veröffentlichte Artikel sehen je nach Zielgruppe auch die Gründungsteams.",
@@ -143,6 +146,42 @@
         "urlRequired": "Bitte gib für die Art „Link“ eine Adresse an.",
         "urlInvalid": "Bitte gib eine vollständige Adresse ein, die mit http:// oder https:// beginnt.",
         "levelRange": "„Von Stufe“ darf nicht größer sein als „Bis Stufe“."
+      }
+    },
+    "faq": {
+      "title": "Spickzettel",
+      "lead": "Kurze Antworten auf Fragen, die in der Beratung immer wieder auftauchen – nur für das Beratungsteam. Der KI-Assistent findet sie auch, wenn du ihn fragst.",
+      "create": "Frage hinzufügen",
+      "createTitle": "Frage hinzufügen",
+      "editTitle": "Frage bearbeiten",
+      "searchLabel": "Spickzettel durchsuchen",
+      "searchHint": "Sucht in Fragen und Antworten.",
+      "reset": "Suche zurücksetzen",
+      "results": "Keine Fragen | 1 Frage | {count} Fragen",
+      "resultsFor": "Keine Fragen zu „{query}“ | 1 Frage zu „{query}“ | {count} Fragen zu „{query}“",
+      "noResults": "Versuch es mit einem anderen Begriff – gesucht wird in Fragen und Antworten.",
+      "noCategory": "Ohne Kategorie",
+      "open": "Als Artikel öffnen",
+      "delete": "Löschen",
+      "deleteConfirm": "Die Frage „{question}“ wirklich aus dem Spickzettel löschen?",
+      "deleted": "Frage gelöscht",
+      "saved": "„{question}“ gespeichert",
+      "backToList": "Zum Spickzettel",
+      "empty": {
+        "title": "Noch keine Fragen im Spickzettel",
+        "text": "Halte hier fest, was im Beratungsalltag immer wieder gefragt wird – zum Beispiel Fristen, Zuständigkeiten oder Abläufe. Nur das Beratungsteam sieht den Spickzettel."
+      },
+      "fields": {
+        "question": "Frage",
+        "questionHint": "So, wie sie im Gespräch gestellt wird, z. B. „Wer unterschreibt den EXIST-Antrag?“",
+        "answer": "Antwort",
+        "answerHint": "Kurz und auf den Punkt; Markdown für Listen und Links ist möglich.",
+        "category": "Kategorie",
+        "noCategory": "Ohne Kategorie"
+      },
+      "errors": {
+        "question": "Bitte gib die Frage ein.",
+        "answer": "Bitte gib eine Antwort ein."
       }
     },
     "categories": {

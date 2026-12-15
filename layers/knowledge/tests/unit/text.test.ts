@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { CHUNK_MAX_LENGTH, chunkArticle } from '../../shared/chunking'
-import { HIGHLIGHT_END, HIGHLIGHT_START } from '../../shared/schemas'
+import { audienceForType, HIGHLIGHT_END, HIGHLIGHT_START } from '../../shared/schemas'
 import { escapeLike, questionToOrQuery } from '../../shared/search-terms'
 import { nextFreeSlug, slugify } from '../../shared/slug'
 import { markdownToPlain, splitHighlight, stripHighlight, truncate } from '../../shared/text'
@@ -16,6 +16,7 @@ describe('slugify', () => {
     expect(slugify('???')).toBe('artikel')
     expect(slugify('Neu')).toBe('neu-artikel')
     expect(slugify('Import')).toBe('import-artikel')
+    expect(slugify('Spickzettel')).toBe('spickzettel-artikel')
     expect(slugify('a'.repeat(200)).length).toBeLessThanOrEqual(80)
   })
 
@@ -123,5 +124,14 @@ describe('excerpt helpers', () => {
       { text: 'offen ', highlighted: false },
       { text: 'ohne Ende', highlighted: false },
     ])
+  })
+})
+
+describe('audienceForType (D9)', () => {
+  it('keeps questions of the cheat sheet with the advisory team', () => {
+    expect(audienceForType('faq', 'all')).toBe('advisors')
+    expect(audienceForType('faq', 'advisors')).toBe('advisors')
+    expect(audienceForType('article', 'all')).toBe('all')
+    expect(audienceForType('checklist', 'advisors')).toBe('advisors')
   })
 })

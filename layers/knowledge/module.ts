@@ -19,6 +19,11 @@ export default defineModule({
       rule: rules.advisorsOnly,
       description: 'Artikel anlegen, bearbeiten, veröffentlichen und löschen',
     },
+    'knowledge.faq.read': {
+      rule: rules.advisorsOnly,
+      description:
+        'Spickzettel des Beratungsteams lesen (Fragen und Antworten; pflegen mit knowledge.article.manage)',
+    },
     'knowledge.category.manage': {
       rule: rules.advisorsOnly,
       description: 'Kategorien der Wissensdatenbank verwalten',
@@ -36,6 +41,14 @@ export default defineModule({
       section: 'knowledge',
       order: 10,
       permission: 'knowledge.article.read',
+    },
+    {
+      to: '/wissen/spickzettel',
+      labelKey: 'knowledge.nav.faq',
+      icon: 'lightbulb',
+      section: 'knowledge',
+      order: 15,
+      permission: 'knowledge.faq.read',
     },
   ],
   retention: {
