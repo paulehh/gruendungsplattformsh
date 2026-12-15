@@ -32,10 +32,18 @@ function details(entry: AuditEntryDto): string {
   if (isRole(meta.from) && isRole(meta.to))
     parts.push(`${roleLabel(meta.from)} → ${roleLabel(meta.to)}`)
   else if (isRole(meta.role)) parts.push(roleLabel(meta.role))
-  if (entry.entityType === 'module' && entry.entityId) {
-    const key = `${entry.entityId}.module.name`
-    parts.push(te(key) ? t(key) : entry.entityId)
+  if (entry.teamName) parts.push(entry.teamName)
+  const moduleId =
+    entry.entityType === 'module'
+      ? entry.entityId
+      : typeof meta.module === 'string'
+        ? meta.module
+        : null
+  if (moduleId) {
+    const key = `${moduleId}.module.name`
+    parts.push(te(key) ? t(key) : moduleId)
   }
+  if (typeof meta.teams === 'number') parts.push(t('admin.audit.teamCount', meta.teams))
   if (Array.isArray(meta.changed)) {
     for (const field of meta.changed) {
       const key = `admin.audit.changedFields.${String(field)}`

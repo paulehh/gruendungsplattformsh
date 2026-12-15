@@ -1,6 +1,6 @@
-import { count, desc, eq } from 'drizzle-orm'
+import { and, count, desc, eq, sql } from 'drizzle-orm'
 import type { Tx } from '../../../core/server/db/client'
-import { auditLog, user } from '../../../core/server/db/schema'
+import { auditLog, team, user } from '../../../core/server/db/schema'
 import type { RequestContext } from '../../../core/server/services/context'
 import type { AuditPageDto } from '../../shared/schemas'
 import { AUDIT_PAGE_SIZE } from '../../shared/schemas'
@@ -18,10 +18,15 @@ export async function listAudit(db: Tx, ctx: RequestContext, page: number): Prom
       action: auditLog.action,
       entityType: auditLog.entityType,
       entityId: auditLog.entityId,
+      teamName: team.name,
       meta: auditLog.meta,
     })
     .from(auditLog)
     .leftJoin(user, eq(user.id, auditLog.actorId))
+    .leftJoin(
+      team,
+      and(eq(auditLog.entityType, 'team'), sql`${team.id}::text = ${auditLog.entityId}`),
+    )
     .where(inOrganization)
     .orderBy(desc(auditLog.createdAt), desc(auditLog.id))
     .limit(AUDIT_PAGE_SIZE)

@@ -6,6 +6,7 @@ import type { Env } from '#layers/core/server/env'
 import type { RequestContext } from '#layers/core/server/services/context'
 import { requireTeamAccess } from '#layers/core/server/services/teams'
 import { DomainError, notFound } from '#layers/core/shared/errors'
+import { ForbiddenError } from '#layers/core/shared/policy'
 import { createConsultationRequest } from '#layers/crm/server/services/consultations'
 import { retrieveForQuestion } from '#layers/knowledge/server/services/search'
 import type { z } from 'zod'
@@ -196,10 +197,15 @@ export async function chat(
     const sharedWith: ShareAudience[] = existing
       ? ((await sharesOf(tx, [existing.id])).get(existing.id) ?? [])
       : []
-    // Founders always talk about their own team; advisors may pick one.
+    // Founders always talk about their own team – one that has the assistant
+    // (M15); advisors may pick any team.
+    const ownTeams = ctx.teamsWithModule('assistant')
     const teamId =
-      existing?.teamId ?? input.teamId ?? (isFounder ? (ctx.teams[0]?.id ?? null) : null)
+      existing?.teamId ?? input.teamId ?? (isFounder ? (ownTeams[0]?.id ?? null) : null)
     if (teamId) await requireTeamAccess(tx, ctx, teamId, 'core.team.read')
+    if (teamId && isFounder && !ownTeams.some((entry) => entry.id === teamId)) {
+      throw new ForbiddenError('assistant.chat.use')
+    }
 
     const conversation =
       existing ??

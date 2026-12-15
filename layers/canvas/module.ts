@@ -11,6 +11,7 @@ export default defineModule({
   descriptionKey: 'canvas.module.description',
   status: 'active',
   toggleable: true,
+  teamToggleable: true,
   defaultEnabled: true,
   permissions: {
     'canvas.board.read': {

@@ -12,6 +12,7 @@ export default defineModule({
   descriptionKey: 'assistant.module.description',
   status: 'active',
   toggleable: true,
+  teamToggleable: true,
   defaultEnabled: true,
   dependsOn: ['core', 'knowledge', 'crm'],
   permissions: {

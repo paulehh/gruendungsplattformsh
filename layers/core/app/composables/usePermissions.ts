@@ -2,7 +2,7 @@ import type { AppAction } from '#gp/modules'
 import { modules } from '#gp/modules'
 import { collectPermissions } from '#layers/core/shared/modules'
 import type { Actor, ResourceRef } from '#layers/core/shared/policy'
-import { createPolicy } from '#layers/core/shared/policy'
+import { createPolicy, teamIdsForModule } from '#layers/core/shared/policy'
 
 // Same policy code as on the server – the UI never invents its own rules.
 const policy = createPolicy(collectPermissions(modules))
@@ -17,6 +17,7 @@ export function usePermissions() {
           organizationId: session.value.organization.id,
           role: session.value.role,
           teamIds: session.value.teams.map((team) => team.id),
+          ...(session.value.moduleTeamIds ? { moduleTeamIds: session.value.moduleTeamIds } : {}),
         }
       : null,
   )
@@ -33,6 +34,12 @@ export function usePermissions() {
   function isModuleEnabled(moduleId: string): boolean {
     return session.value?.enabledModules.includes(moduleId) ?? false
   }
+  /** Own teams for which the module is available (M15): all unless switched per team. */
+  function teamsWithModule(moduleId: string): Array<{ id: string; name: string }> {
+    if (!actor.value || !session.value) return []
+    const ids = teamIdsForModule(actor.value, moduleId)
+    return session.value.teams.filter((team) => ids.includes(team.id))
+  }
 
-  return { actor, role, isAdvisoryTeam, can, canAccess, isModuleEnabled }
+  return { actor, role, isAdvisoryTeam, can, canAccess, isModuleEnabled, teamsWithModule }
 }

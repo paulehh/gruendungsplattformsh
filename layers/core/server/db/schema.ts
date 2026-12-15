@@ -389,6 +389,30 @@ export const teamMember = pgTable(
   ],
 )
 
+/**
+ * Modules switched on for a founding team (M15, ADR 0029). A row means "on";
+ * modules marked `teamToggleable` without a row are off for the team's
+ * founders. The advisory team always sees every module of the organization.
+ */
+export const teamModule = pgTable(
+  'team_module',
+  {
+    id: id(),
+    organizationId: uuid('organization_id')
+      .notNull()
+      .references(() => organization.id, { onDelete: 'cascade' }),
+    teamId: uuid('team_id')
+      .notNull()
+      .references(() => team.id, { onDelete: 'cascade' }),
+    moduleId: text('module_id').notNull(),
+    createdAt: createdAt(),
+  },
+  (t) => [
+    uniqueIndex('team_module_unique').on(t.teamId, t.moduleId),
+    tenantIsolation('team_module', t.organizationId),
+  ],
+)
+
 export const taskStatusEnum = pgEnum('task_status', ['open', 'in_progress', 'done', 'cancelled'])
 export const taskKindEnum = pgEnum('task_kind', ['task', 'milestone', 'consultation'])
 /** `team`: assigned to and visible for the team. `advisors`: internal. */

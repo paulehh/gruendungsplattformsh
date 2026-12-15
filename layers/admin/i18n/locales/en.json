@@ -214,8 +214,19 @@
     },
     "modules": {
       "title": "Modules",
-      "lead": "Switch feature modules on or off for your organisation. Modules that are switched off disappear from the navigation; existing data is kept.",
+      "lead": "Switch feature modules on or off for your organisation. Modules that are switched off disappear from the navigation; existing data is kept. A startup team only sees modules marked “Per team” once they are switched on for the team.",
       "listLabel": "Platform modules",
+      "teams": {
+        "badge": "Per team",
+        "summary": "{name}: switched on for {count} of {total} teams",
+        "hint": "Founders only see this module if it is switched on for their team. New teams start without it; the advisory team always sees it. You can also set this on a team's page in the “Overview” tab.",
+        "empty": "There are no active startup teams yet.",
+        "enableAll": "Switch on for all teams",
+        "disableAll": "Switch off for all teams",
+        "legend": "Teams with “{name}”",
+        "allEnabled": "“{name}” switched on for all teams.",
+        "allDisabled": "“{name}” switched off for all teams."
+      },
       "planned": "Coming soon",
       "plannedSession": "Coming soon (session {session})",
       "fixed": "Core module",
@@ -234,6 +245,7 @@
         "details": "Details"
       },
       "unknownActor": "Unknown or deleted",
+      "teamCount": "{count} team | {count} teams",
       "changedFields": {
         "primaryColor": "Primary colour",
         "imprint": "Legal notice",

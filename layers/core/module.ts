@@ -22,6 +22,11 @@ export default defineModule({
       rule: rules.advisorsOnly,
       description: 'Gründungsteams anlegen, bearbeiten, archivieren und Phasen zuordnen',
     },
+    'core.teamModule.manage': {
+      rule: rules.advisorsOnly,
+      description:
+        'Zuschaltbare Module je Gründungsteam ein- und ausschalten (die Beratung sieht immer alle)',
+    },
     'core.team.delete': {
       rule: rules.adminOnly,
       description: 'Archivierte Gründungsteams mit allen Daten und Dateien endgültig löschen',
@@ -154,6 +159,11 @@ export default defineModule({
       purpose: 'Zugehörigkeit einer Person zu einem Team',
       deletedWith: 'team',
       note: 'Auch mit dem Konto.',
+    },
+    team_module: {
+      purpose: 'Für ein Gründungsteam freigeschaltete Module',
+      deletedWith: 'team',
+      note: 'Ausschalten löscht den Eintrag sofort.',
     },
     team_phase: {
       purpose: 'Betreuungsphasen der Organisation',

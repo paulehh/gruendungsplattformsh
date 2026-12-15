@@ -11,6 +11,14 @@
       "founder": "Gründer:in"
     },
     "teamStatus": { "active": "Aktiv", "paused": "Pausiert", "archived": "Archiviert" },
+    "teamModules": {
+      "title": "Module des Teams",
+      "lead": "Die Basismodule sieht jedes Team. Diese Module sieht das Team erst, wenn du sie freischaltest – das Beratungsteam sieht immer alles.",
+      "none": "In deiner Organisation ist kein Modul eingeschaltet, das sich je Team freischalten lässt.",
+      "legend": "Module für {team}",
+      "enabled": "„{name}“ ist für {team} freigeschaltet.",
+      "disabled": "„{name}“ ist für {team} ausgeschaltet."
+    },
     "tasks": {
       "title": "Aufgaben",
       "leadFounder": "Aufgaben und Meilensteine deines Teams – vom Beratungsteam zugewiesen oder selbst angelegt.",
@@ -72,6 +80,8 @@
     }
   },
   "errors": {
+    "module_not_per_team": "Dieses Modul lässt sich nicht je Team freischalten.",
+    "module_off_in_organization": "Dieses Modul ist für deine Organisation ausgeschaltet. Schalte es zuerst unter „Module“ ein.",
     "unknown": "Das hat leider nicht geklappt. Bitte versuche es erneut.",
     "unauthenticated": "Deine Sitzung ist abgelaufen. Bitte melde dich erneut an.",
     "forbidden": "Dafür fehlt dir die Berechtigung.",
@@ -104,7 +114,11 @@
     "actions": {
       "core": {
         "team": {
-          "deleted": "Gründungsteam gelöscht"
+          "deleted": "Gründungsteam gelöscht",
+          "module_enabled": "Modul für ein Team freigeschaltet",
+          "module_disabled": "Modul für ein Team ausgeschaltet",
+          "module_enabled_all": "Modul für alle Teams freigeschaltet",
+          "module_disabled_all": "Modul für alle Teams ausgeschaltet"
         }
       }
     }

@@ -109,6 +109,10 @@ export interface ModuleStateDto {
   plannedSession: number | null
   toggleable: boolean
   enabled: boolean
+  /** Switched on per founding team (M15). */
+  teamToggleable: boolean
+  /** Teams the module is switched on for; empty when not switched per team. */
+  teamIds: string[]
 }
 
 export interface AuditEntryDto {
@@ -118,6 +122,8 @@ export interface AuditEntryDto {
   action: string
   entityType: string | null
   entityId: string | null
+  /** Name of the team the entry is about, while the team exists. */
+  teamName: string | null
   meta: Record<string, unknown>
 }
 

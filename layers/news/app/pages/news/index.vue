@@ -16,19 +16,18 @@ const route = useRoute()
 const router = useRouter()
 const toast = useToast()
 const apiError = useApiError()
-const { canAccess, isAdvisoryTeam } = usePermissions()
+const { canAccess, isAdvisoryTeam, teamsWithModule } = usePermissions()
 useHead({ title: () => (isAdvisoryTeam.value ? t('news.title') : t('news.team.title')) })
 
 const canManage = computed(() => canAccess('news.item.manage'))
 const canManageSources = computed(() => canAccess('news.source.manage'))
 
 // --- founders: what the advisory team forwarded ------------------------------
-const { session } = useSession()
 const { data: shared } = await useFetch<SharedNewsDto[]>('/api/news/shared', {
   default: () => [],
   immediate: !isAdvisoryTeam.value,
 })
-const severalTeams = computed(() => (session.value?.teams.length ?? 0) > 1)
+const severalTeams = computed(() => teamsWithModule('news').length > 1)
 
 // --- advisory team: the inbox --------------------------------------------------
 const isStatus = (value: unknown): value is NewsItemStatus =>

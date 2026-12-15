@@ -52,6 +52,15 @@ export interface ModuleDefinition<P extends PermissionMap = PermissionMap> {
   /** Whether an organization admin may switch the module off. */
   toggleable: boolean
   /**
+   * Switched on per founding team (M15, ADR 0029): founders see the module
+   * only for teams it is switched on for; new teams start without it. The
+   * advisory team always sees it. Founder rights on team data must be
+   * team-scoped: only those follow the switch of the individual team. Other
+   * founder rights (e.g. the assistant's chat) apply as soon as one of their
+   * teams has the module.
+   */
+  teamToggleable?: boolean
+  /**
    * Serves the platform operation, not the organizations (I8): no entry in
    * the module list of an organization, no rights in the role matrix.
    */
@@ -108,4 +117,43 @@ export function resolveEnabledModules(
   return modules
     .filter((mod) => (mod.toggleable ? (stored.get(mod.id) ?? mod.defaultEnabled) : true))
     .map((mod) => mod.id)
+}
+
+/** Ids of the modules that are switched on per founding team (M15). */
+export function teamToggleableModuleIds(modules: readonly ModuleDefinition[]): string[] {
+  return modules.filter((mod) => mod.teamToggleable).map((mod) => mod.id)
+}
+
+export interface FounderModules {
+  /** Modules the founder sees: a team module only if one of their teams has it. */
+  enabledModules: string[]
+  /** Per team module (enabled in the organization): own teams that have it. */
+  moduleTeamIds: Record<string, string[]>
+}
+
+/**
+ * What a founder sees (M15): the organization's modules, narrowed per team.
+ * `switchedOn` lists the (team, module) pairs switched on for the founder's
+ * teams; pairs of other teams are ignored.
+ */
+export function resolveFounderModules(
+  modules: readonly ModuleDefinition[],
+  enabledModules: readonly string[],
+  teamIds: readonly string[],
+  switchedOn: ReadonlyArray<{ teamId: string; moduleId: string }>,
+): FounderModules {
+  const moduleTeamIds: Record<string, string[]> = {}
+  for (const moduleId of teamToggleableModuleIds(modules)) {
+    if (!enabledModules.includes(moduleId)) continue
+    moduleTeamIds[moduleId] = teamIds.filter((teamId) =>
+      switchedOn.some((entry) => entry.teamId === teamId && entry.moduleId === moduleId),
+    )
+  }
+  return {
+    enabledModules: enabledModules.filter((id) => {
+      const teams = moduleTeamIds[id]
+      return teams === undefined || teams.length > 0
+    }),
+    moduleTeamIds,
+  }
 }

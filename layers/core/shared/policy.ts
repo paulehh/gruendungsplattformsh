@@ -35,6 +35,27 @@ export interface Actor {
   organizationId: string
   role: Role
   teamIds: readonly string[]
+  /**
+   * Modules switched on per founding team (M15, ADR 0029): for each module id
+   * listed here, team-scoped actions of that module reach only these teams
+   * (a subset of `teamIds`). Modules without an entry apply to all `teamIds`.
+   * Only founders carry it – the advisory team sees everything.
+   */
+  moduleTeamIds?: Readonly<Record<string, readonly string[]>>
+}
+
+/** Module of an action: action names are `<module>.<entity>.<verb>`. */
+export function moduleOfAction(action: string): string {
+  const dot = action.indexOf('.')
+  return dot === -1 ? action : action.slice(0, dot)
+}
+
+/**
+ * Own teams for which a module is available to the actor (M15): all of them
+ * unless the module is switched on per team.
+ */
+export function teamIdsForModule(actor: Actor, moduleId: string): readonly string[] {
+  return actor.moduleTeamIds?.[moduleId] ?? actor.teamIds
 }
 
 /** The thing an action is performed on. Omitted fields are "unknown". */
@@ -91,10 +112,15 @@ export function createPolicy<A extends string = string>(
     return defs.get(action)?.rule[actor.role] ?? 'none'
   }
 
+  /** Teams a team-scoped action reaches: own teams, narrowed per module (M15). */
+  function teamIdsOf(actor: Actor, action: A): readonly string[] {
+    return teamIdsForModule(actor, moduleOfAction(action))
+  }
+
   function canAccess(actor: Actor, action: A): boolean {
     const scope = scopeOf(actor, action)
     if (scope === 'none') return false
-    if (scope === 'team') return actor.teamIds.length > 0
+    if (scope === 'team') return teamIdsOf(actor, action).length > 0
     return true
   }
 
@@ -105,7 +131,9 @@ export function createPolicy<A extends string = string>(
       case 'org':
         return true
       case 'team':
-        return typeof resource.teamId === 'string' && actor.teamIds.includes(resource.teamId)
+        return (
+          typeof resource.teamId === 'string' && teamIdsOf(actor, action).includes(resource.teamId)
+        )
       case 'self':
         return typeof resource.userId === 'string' && resource.userId === actor.userId
       default:
@@ -122,7 +150,7 @@ export function createPolicy<A extends string = string>(
       case 'org':
         return { all: true }
       case 'team':
-        return { all: false, teamIds: actor.teamIds }
+        return { all: false, teamIds: teamIdsOf(actor, action) }
       default:
         throw new ForbiddenError(action)
     }

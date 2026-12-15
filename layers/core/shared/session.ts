@@ -19,6 +19,8 @@ export interface SessionData {
   /** Every organization with an active membership – more than one offers switching (I7). */
   organizations: OrganizationChoice[]
   enabledModules: string[]
+  /** Founders only: own teams per module switched on per team (M15, see `Actor`). */
+  moduleTeamIds?: Readonly<Record<string, readonly string[]>>
   /** Operates the platform (I8): the header links to /plattform. */
   platformOperator: boolean
   branding: {

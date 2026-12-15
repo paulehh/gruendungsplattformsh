@@ -2,11 +2,11 @@
 definePageMeta({ module: 'leads', access: 'leads.contact.read' })
 
 const { t } = useI18n()
-const { isAdvisoryTeam } = usePermissions()
-const { session } = useSession()
+const { isAdvisoryTeam, teamsWithModule } = usePermissions()
 useHead({ title: () => t('leads.title') })
 
-const myTeams = computed(() => session.value?.teams ?? [])
+// Only teams that have the module (M15).
+const myTeams = computed(() => teamsWithModule('leads'))
 
 // Founders work on their own team's page; with one team they land there directly.
 if (!isAdvisoryTeam.value && myTeams.value.length === 1) {

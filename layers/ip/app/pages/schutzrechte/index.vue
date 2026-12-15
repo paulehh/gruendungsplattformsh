@@ -5,11 +5,11 @@ import type { IpRightPageDto, IpUpcomingDeadlineDto } from '#layers/ip/shared/sc
 definePageMeta({ module: 'ip', access: 'ip.right.read' })
 
 const { t } = useI18n()
-const { isAdvisoryTeam } = usePermissions()
-const { session } = useSession()
+const { isAdvisoryTeam, teamsWithModule } = usePermissions()
 useHead({ title: () => t('ip.title') })
 
-const myTeams = computed(() => session.value?.teams ?? [])
+// Only teams that have the module (M15).
+const myTeams = computed(() => teamsWithModule('ip'))
 
 // Founders work on their own team's page; with one team they land there directly.
 if (!isAdvisoryTeam.value && myTeams.value.length === 1) {

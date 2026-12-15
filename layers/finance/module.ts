@@ -12,6 +12,7 @@ export default defineModule({
   descriptionKey: 'finance.module.description',
   status: 'active',
   toggleable: true,
+  teamToggleable: true,
   defaultEnabled: true,
   permissions: {
     'finance.plan.read': {

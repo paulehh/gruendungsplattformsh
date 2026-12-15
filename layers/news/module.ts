@@ -13,6 +13,7 @@ export default defineModule({
   descriptionKey: 'news.module.description',
   status: 'active',
   toggleable: true,
+  teamToggleable: true,
   defaultEnabled: true,
   dependsOn: ['crm', 'assistant'],
   permissions: {

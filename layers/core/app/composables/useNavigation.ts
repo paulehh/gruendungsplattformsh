@@ -32,9 +32,9 @@ export function useNavigation() {
     })).filter((group) => group.items.length > 0)
   })
 
-  const teamTabs = computed<TeamTab[]>(() =>
+  const teamTabs = computed<Array<TeamTab & { moduleId: string }>>(() =>
     enabledModules.value
-      .flatMap((mod) => mod.teamTabs ?? [])
+      .flatMap((mod) => (mod.teamTabs ?? []).map((tab) => ({ ...tab, moduleId: mod.id })))
       .filter((tab) => canAccess(tab.permission as AppAction))
       .sort((a, b) => a.order - b.order),
   )

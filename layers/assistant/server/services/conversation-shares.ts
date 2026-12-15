@@ -5,6 +5,7 @@ import { recordAudit } from '#layers/core/server/services/audit'
 import type { RequestContext } from '#layers/core/server/services/context'
 import { requireTeamAccess } from '#layers/core/server/services/teams'
 import { conflict, notFound } from '#layers/core/shared/errors'
+import { teamIdsForModule } from '#layers/core/shared/policy'
 import type { ShareAudience } from '../../shared/data-policy'
 import { legacyAudiences, SHARE_AUDIENCES } from '../../shared/data-policy'
 import type { SharedConversationDto } from '../../shared/types'
@@ -53,7 +54,12 @@ export async function sharesOf(
  * admins). A former founder who is now an advisor keeps no team access here.
  */
 function belongsToTeam(ctx: RequestContext, teamId: string | null): boolean {
-  return ctx.actor.role === 'founder' && teamId !== null && ctx.actor.teamIds.includes(teamId)
+  return ctx.actor.role === 'founder' && teamId !== null && assistantTeamIds(ctx).includes(teamId)
+}
+
+/** Own teams that have the assistant (M15): only their founders read shared conversations. */
+function assistantTeamIds(ctx: RequestContext): readonly string[] {
+  return teamIdsForModule(ctx.actor, 'assistant')
 }
 
 /** Whether the viewer (not the owner) is among the recipients of the shares. */
@@ -170,10 +176,10 @@ export async function listSharedWithMe(
   ctx.authorize('assistant.chat.use')
   const conditions = [
     ctx.actor.role !== 'founder' ? eq(aiConversationShare.audience, 'advisory') : undefined,
-    ctx.actor.role === 'founder' && ctx.actor.teamIds.length
+    ctx.actor.role === 'founder' && assistantTeamIds(ctx).length
       ? and(
           eq(aiConversationShare.audience, 'team'),
-          inArray(aiConversationShare.teamId, [...ctx.actor.teamIds]),
+          inArray(aiConversationShare.teamId, [...assistantTeamIds(ctx)]),
         )
       : undefined,
   ].filter((condition) => condition !== undefined)

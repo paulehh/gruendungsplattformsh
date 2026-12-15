@@ -214,8 +214,19 @@
     },
     "modules": {
       "title": "Module",
-      "lead": "Schalte Fachmodule für deine Organisation ein oder aus. Ausgeschaltete Module verschwinden aus der Navigation; vorhandene Daten bleiben erhalten.",
+      "lead": "Schalte Fachmodule für deine Organisation ein oder aus. Ausgeschaltete Module verschwinden aus der Navigation; vorhandene Daten bleiben erhalten. Module mit „Je Team“ sieht ein Gründungsteam erst, wenn sie für das Team freigeschaltet sind.",
       "listLabel": "Module der Plattform",
+      "teams": {
+        "badge": "Je Team",
+        "summary": "{name}: für {count} von {total} Teams freigeschaltet",
+        "hint": "Gründer:innen sehen dieses Modul nur, wenn es für ihr Team freigeschaltet ist. Neue Teams starten ohne; das Beratungsteam sieht es immer. Auch auf der Seite eines Teams im Reiter „Übersicht“ einstellbar.",
+        "empty": "Es gibt noch keine aktiven Gründungsteams.",
+        "enableAll": "Für alle Teams freischalten",
+        "disableAll": "Für alle Teams ausschalten",
+        "legend": "Teams mit „{name}“",
+        "allEnabled": "„{name}“ ist für alle Teams freigeschaltet.",
+        "allDisabled": "„{name}“ ist für alle Teams ausgeschaltet."
+      },
       "planned": "In Vorbereitung",
       "plannedSession": "In Vorbereitung (Session {session})",
       "fixed": "Basismodul",
@@ -234,6 +245,7 @@
         "details": "Details"
       },
       "unknownActor": "Unbekannt oder gelöscht",
+      "teamCount": "{count} Team | {count} Teams",
       "changedFields": {
         "primaryColor": "Primärfarbe",
         "imprint": "Impressum",

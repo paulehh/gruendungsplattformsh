@@ -7,6 +7,7 @@ import type { ModuleDefinition } from '../../../core/shared/modules'
 import { resolveEnabledModules } from '../../../core/shared/modules'
 import type { ModuleStateDto } from '../../shared/schemas'
 import { recordAudit } from '../../../core/server/services/audit'
+import { listSwitchedOn } from '../../../core/server/services/team-modules'
 
 /**
  * Feature flags per organization. The list of modules comes from the module
@@ -23,19 +24,29 @@ export async function listModuleStates(
     .from(organizationModule)
     .where(eq(organizationModule.organizationId, ctx.organization.id))
   const enabled = new Set(resolveEnabledModules(modules, flags))
+  const switchedOn = await listSwitchedOn(db, ctx)
 
   // Platform operation (I8) is no module of an organization.
   return modules
     .filter((mod) => !mod.platform)
     .map((mod) => ({
-      id: mod.id,
-      nameKey: mod.nameKey,
-      descriptionKey: mod.descriptionKey,
-      status: mod.status,
-      plannedSession: mod.plannedSession ?? null,
-      toggleable: mod.toggleable,
-      enabled: enabled.has(mod.id),
+      ...toDto(mod, enabled.has(mod.id)),
+      teamIds: switchedOn.filter((entry) => entry.moduleId === mod.id).map((entry) => entry.teamId),
     }))
+}
+
+function toDto(mod: ModuleDefinition, enabled: boolean): ModuleStateDto {
+  return {
+    id: mod.id,
+    nameKey: mod.nameKey,
+    descriptionKey: mod.descriptionKey,
+    status: mod.status,
+    plannedSession: mod.plannedSession ?? null,
+    toggleable: mod.toggleable,
+    enabled,
+    teamToggleable: mod.teamToggleable ?? false,
+    teamIds: [],
+  }
 }
 
 export async function setModuleEnabled(
@@ -66,13 +77,6 @@ export async function setModuleEnabled(
     entityId: moduleId,
   })
 
-  return {
-    id: mod.id,
-    nameKey: mod.nameKey,
-    descriptionKey: mod.descriptionKey,
-    status: mod.status,
-    plannedSession: mod.plannedSession ?? null,
-    toggleable: mod.toggleable,
-    enabled,
-  }
+  // The page reloads the list afterwards, team ids included.
+  return toDto(mod, enabled)
 }

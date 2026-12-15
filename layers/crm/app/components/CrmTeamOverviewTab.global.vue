@@ -15,6 +15,7 @@ const { data: team, refresh } = await useFetch<TeamDetailDto>(() => `/api/teams/
 // The advisory team adds founders afterwards, changes their role in the team
 // or takes them out; the server checks the right again.
 const canManage = computed(() => can('core.team.manage', { teamId: props.teamId }))
+const canManageModules = computed(() => can('core.teamModule.manage', { teamId: props.teamId }))
 type Member = TeamDetailDto['members'][number]
 const memberDialogOpen = ref(false)
 const editing = ref<Member | null>(null)
@@ -86,53 +87,62 @@ async function removeMember(member: Member) {
       </UiCard>
     </div>
 
-    <UiCard :title="t('crm.team.overview.members')" :level="2">
-      <template v-if="canManage" #header>
-        <UiButton variant="secondary" size="small" icon="person-add" @click="addMember">
-          {{ t('crm.team.members.add') }}
-        </UiButton>
-      </template>
-      <ul v-if="team.members.length" class="ui-plain-list ui-stack ui-stack--sm ui-divided">
-        <li v-for="member in team.members" :key="member.userId" class="ui-stack ui-stack--sm">
-          <div>
-            <p class="kern-body">
-              <strong>{{ member.name }}</strong>
-              <template v-if="member.position"> · {{ member.position }}</template>
-            </p>
-            <p class="kern-body kern-body--small">
-              <a :href="`mailto:${member.email}`" class="kern-link kern-link--no-visited-state">{{
-                member.email
-              }}</a>
-            </p>
-          </div>
-          <div v-if="canManage" class="ui-row">
-            <UiButton
-              variant="secondary"
-              size="small"
-              icon="edit"
-              :disabled="busyMember === member.userId"
-              :aria-label="`${t('crm.team.members.editPosition')}: ${member.name}`"
-              @click="editMember(member)"
-            >
-              {{ t('crm.team.members.editPosition') }}
-            </UiButton>
-            <UiButton
-              variant="secondary"
-              size="small"
-              icon="remove"
-              :loading="busyMember === member.userId"
-              :aria-label="`${t('crm.team.members.remove')}: ${member.name}`"
-              @click="removeMember(member)"
-            >
-              {{ t('crm.team.members.remove') }}
-            </UiButton>
-          </div>
-        </li>
-      </ul>
-      <UiEmptyState v-else icon="group" :title="t('crm.team.overview.noMembers.title')" :level="3">
-        <p>{{ t('crm.team.overview.noMembers.text') }}</p>
-      </UiEmptyState>
-    </UiCard>
+    <div class="ui-stack ui-stack--lg">
+      <UiCard :title="t('crm.team.overview.members')" :level="2">
+        <template v-if="canManage" #header>
+          <UiButton variant="secondary" size="small" icon="person-add" @click="addMember">
+            {{ t('crm.team.members.add') }}
+          </UiButton>
+        </template>
+        <ul v-if="team.members.length" class="ui-plain-list ui-stack ui-stack--sm ui-divided">
+          <li v-for="member in team.members" :key="member.userId" class="ui-stack ui-stack--sm">
+            <div>
+              <p class="kern-body">
+                <strong>{{ member.name }}</strong>
+                <template v-if="member.position"> · {{ member.position }}</template>
+              </p>
+              <p class="kern-body kern-body--small">
+                <a :href="`mailto:${member.email}`" class="kern-link kern-link--no-visited-state">{{
+                  member.email
+                }}</a>
+              </p>
+            </div>
+            <div v-if="canManage" class="ui-row">
+              <UiButton
+                variant="secondary"
+                size="small"
+                icon="edit"
+                :disabled="busyMember === member.userId"
+                :aria-label="`${t('crm.team.members.editPosition')}: ${member.name}`"
+                @click="editMember(member)"
+              >
+                {{ t('crm.team.members.editPosition') }}
+              </UiButton>
+              <UiButton
+                variant="secondary"
+                size="small"
+                icon="remove"
+                :loading="busyMember === member.userId"
+                :aria-label="`${t('crm.team.members.remove')}: ${member.name}`"
+                @click="removeMember(member)"
+              >
+                {{ t('crm.team.members.remove') }}
+              </UiButton>
+            </div>
+          </li>
+        </ul>
+        <UiEmptyState
+          v-else
+          icon="group"
+          :title="t('crm.team.overview.noMembers.title')"
+          :level="3"
+        >
+          <p>{{ t('crm.team.overview.noMembers.text') }}</p>
+        </UiEmptyState>
+      </UiCard>
+      <!-- Modules per team (M15): what the founders see besides the base. -->
+      <CoreTeamModules v-if="canManageModules" :team-id="team.id" :team-name="team.name" />
+    </div>
 
     <CrmTeamMemberDialog
       v-if="canManage"

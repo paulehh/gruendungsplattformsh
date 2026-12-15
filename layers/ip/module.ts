@@ -12,6 +12,7 @@ export default defineModule({
   descriptionKey: 'ip.module.description',
   status: 'active',
   toggleable: true,
+  teamToggleable: true,
   defaultEnabled: true,
   permissions: {
     'ip.right.read': {

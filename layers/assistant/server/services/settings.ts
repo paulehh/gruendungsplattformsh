@@ -4,6 +4,7 @@ import { team, user } from '#layers/core/server/db/schema'
 import type { Env } from '#layers/core/server/env'
 import type { RequestContext } from '#layers/core/server/services/context'
 import { jobsRunning } from '#layers/core/server/services/jobs'
+import { teamIdsWithModule } from '#layers/core/server/services/team-modules'
 import { requireTeamAccess } from '#layers/core/server/services/teams'
 import { invalid } from '#layers/core/shared/errors'
 import { embeddingCoverage } from '#layers/knowledge/server/services/embeddings'
@@ -72,13 +73,21 @@ function emptyConsent(): Record<ConsentArea, boolean> {
   >
 }
 
+/**
+ * The opt-in in force per team. A team without the assistant (M15) cannot
+ * review or withdraw it, so it counts as "no" – as in `runAi`.
+ */
 async function consentOf(
   db: Tx,
   teamIds: string[],
 ): Promise<Map<string, Record<ConsentArea, boolean>>> {
   const result = new Map(teamIds.map((id) => [id, emptyConsent()]))
-  if (teamIds.length === 0) return result
-  const rows = await db.select().from(aiTeamConsent).where(inArray(aiTeamConsent.teamId, teamIds))
+  const withAssistant = [...(await teamIdsWithModule(db, 'assistant', teamIds))]
+  if (withAssistant.length === 0) return result
+  const rows = await db
+    .select()
+    .from(aiTeamConsent)
+    .where(inArray(aiTeamConsent.teamId, withAssistant))
   for (const row of rows) {
     if ((CONSENT_AREAS as readonly string[]).includes(row.area)) {
       result.get(row.teamId)![row.area as ConsentArea] = row.allowed
@@ -98,9 +107,11 @@ export async function getAssistantStatus(
   const provider = listProviders(env).find(
     (entry) => entry.id === resolveProviderId(env, config.chosen),
   )!
+  // Founders decide only for teams that have the assistant (M15).
+  const teams = ctx.teamsWithModule('assistant')
   const consent = await consentOf(
     db,
-    ctx.teams.map((entry) => entry.id),
+    teams.map((entry) => entry.id),
   )
   const embedding = ctx.isModuleEnabled('knowledge') ? activeEmbedding(env, config) : null
   return {
@@ -108,7 +119,7 @@ export async function getAssistantStatus(
     pseudonymize: config.pseudonymize && (provider.external || Boolean(embedding?.external)),
     embedding: embedding ? { id: embedding.id, external: embedding.external } : null,
     matrix: resolveMatrix(provider, config.policyRows),
-    teams: ctx.teams.map((entry) => ({
+    teams: teams.map((entry) => ({
       id: entry.id,
       name: entry.name,
       consent: consent.get(entry.id)!,

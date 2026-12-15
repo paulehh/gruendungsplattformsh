@@ -91,6 +91,16 @@ export interface TeamSummaryDto {
   universityName: string | null
 }
 
+/** A module switched on or off for one founding team (M15). */
+export interface TeamModuleDto {
+  id: string
+  nameKey: string
+  descriptionKey: string
+  enabled: boolean
+}
+
+export const teamModuleToggleSchema = z.object({ enabled: z.boolean() })
+
 export interface TeamDetailDto extends TeamSummaryDto {
   description: string
   universityId: string | null

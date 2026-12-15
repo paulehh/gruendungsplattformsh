@@ -2,10 +2,13 @@ import { existsSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { sql } from 'drizzle-orm'
+import { modules } from '#gp/modules'
 import type { Database } from '../../layers/core/server/db/client'
 import { createDatabase, createPool } from '../../layers/core/server/db/client'
-import type { SeedRefs } from '../../layers/core/server/db/seed'
+import { teamModule } from '../../layers/core/server/db/schema'
+import type { SeedOrg, SeedRefs } from '../../layers/core/server/db/seed'
 import { seedCore } from '../../layers/core/server/db/seed'
+import { teamToggleableModuleIds } from '../../layers/core/shared/modules'
 
 /**
  * Seeds demo data. Each layer may export `seed(db, refs)` from
@@ -15,6 +18,23 @@ import { seedCore } from '../../layers/core/server/db/seed'
 const SEED_ORDER = ['knowledge', 'readiness', 'crm', 'assistant']
 
 type LayerSeed = (db: Database, refs: SeedRefs) => Promise<void>
+
+/** Demo team that keeps the base a new team starts with (M15). */
+const BASE_ONLY_TEAMS = ['aquasense']
+
+/** The demo teams have every module that is switched per team (M15). */
+async function seedTeamModules(db: Database, refs: SeedRefs) {
+  const moduleIds = teamToggleableModuleIds(modules)
+  const orgs: SeedOrg[] = [refs.nordstadt, refs.suedhafen]
+  const rows = orgs.flatMap((org) =>
+    Object.entries(org.teams)
+      .filter(([key]) => !BASE_ONLY_TEAMS.includes(key))
+      .flatMap(([, teamId]) =>
+        moduleIds.map((moduleId) => ({ organizationId: org.id, teamId, moduleId })),
+      ),
+  )
+  if (rows.length > 0) await db.insert(teamModule).values(rows)
+}
 
 export async function seedDatabase(options: {
   adminUrl: string
@@ -40,6 +60,7 @@ export async function seedDatabase(options: {
     }
 
     const refs = await seedCore(db)
+    await seedTeamModules(db, refs)
     log('core seeded')
 
     const layersDir = join(process.cwd(), 'layers')

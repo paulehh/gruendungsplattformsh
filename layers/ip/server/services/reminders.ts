@@ -10,6 +10,7 @@ import {
   user,
 } from '../../../core/server/db/schema'
 import type { Locale } from '../../../core/shared/locale'
+import { teamIdsWithModule } from '../../../core/server/services/team-modules'
 import { resolveLocale } from '../../../core/shared/locale'
 import type { ModuleDefinition } from '../../../core/shared/modules'
 import { resolveEnabledModules } from '../../../core/shared/modules'
@@ -146,7 +147,8 @@ async function claimDueReminders(
 
 /**
  * Who is reminded: the active members of the team and its lead advisor –
- * only people with an active membership in this organization.
+ * only people with an active membership in this organization. Members only
+ * if the team has the module (M15); the advisory team always sees it.
  */
 async function loadRecipients(
   tx: Tx,
@@ -159,12 +161,15 @@ async function loadRecipients(
     .from(organization)
     .where(eq(organization.id, organizationId))
   const fields = { userId: user.id, name: user.name, email: user.email, locale: user.locale }
-  const members = await tx
-    .select({ ...fields, teamId: teamMember.teamId })
-    .from(teamMember)
-    .innerJoin(user, eq(user.id, teamMember.userId))
-    .innerJoin(membership, and(eq(membership.userId, user.id), active))
-    .where(inArray(teamMember.teamId, teamIds))
+  const withModule = [...(await teamIdsWithModule(tx, 'ip', teamIds))]
+  const members = withModule.length
+    ? await tx
+        .select({ ...fields, teamId: teamMember.teamId })
+        .from(teamMember)
+        .innerJoin(user, eq(user.id, teamMember.userId))
+        .innerJoin(membership, and(eq(membership.userId, user.id), active))
+        .where(inArray(teamMember.teamId, withModule))
+    : []
   const leads = await tx
     .select({ ...fields, teamId: team.id })
     .from(team)

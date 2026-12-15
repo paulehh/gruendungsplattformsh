@@ -33,6 +33,7 @@ export default defineEventHandler(async (event): Promise<SessionData | null> => 
     teams: ctx.teams,
     organizations,
     enabledModules: [...ctx.enabledModules],
+    ...(ctx.actor.moduleTeamIds ? { moduleTeamIds: ctx.actor.moduleTeamIds } : {}),
     platformOperator,
     branding: {
       primaryColor: branding?.primaryColor ?? null,

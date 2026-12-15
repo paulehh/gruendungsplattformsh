@@ -3,6 +3,7 @@ import type { Database } from '#layers/core/server/db/client'
 import { withTenant } from '#layers/core/server/db/client'
 import type { Env } from '#layers/core/server/env'
 import type { RequestContext } from '#layers/core/server/services/context'
+import { teamIdsWithModule } from '#layers/core/server/services/team-modules'
 import { DomainError } from '#layers/core/shared/errors'
 import type { Locale } from '#layers/core/shared/locale'
 import type {
@@ -82,7 +83,8 @@ export interface AiRunResult {
  *   - acts for a concrete user (`ctx`),
  *   - filters the context by the organization's data class matrix and the
  *     teams' opt-in before anything leaves the application (the opt-in binds
- *     the advisory team only for external models – O4, ADR 0018),
+ *     the advisory team only for external models – O4, ADR 0018; a team
+ *     without the assistant has no opt-in in force – M15, ADR 0029),
  *   - replaces names and contact data with placeholders before an external
  *     call (if the organization keeps that on) and maps the answer back,
  *   - writes one audit log entry – also when the provider fails.
@@ -106,7 +108,10 @@ export async function runAi(
         allowed: aiDataPolicy.allowed,
       })
       .from(aiDataPolicy)
-    const consentRows = teamIds.length
+    // A team that does not see the assistant cannot review or withdraw its
+    // opt-in (M15): until the assistant is switched on again it counts as "no".
+    const withAssistant = [...(await teamIdsWithModule(tx, 'assistant', teamIds))]
+    const consentRows = withAssistant.length
       ? await tx
           .select({
             teamId: aiTeamConsent.teamId,
@@ -114,7 +119,7 @@ export async function runAi(
             allowed: aiTeamConsent.allowed,
           })
           .from(aiTeamConsent)
-          .where(inArray(aiTeamConsent.teamId, teamIds))
+          .where(inArray(aiTeamConsent.teamId, withAssistant))
       : []
     return {
       providerId: settings?.providerId ?? null,

@@ -11,6 +11,7 @@ export default defineModule({
   descriptionKey: 'leads.module.description',
   status: 'active',
   toggleable: true,
+  teamToggleable: true,
   defaultEnabled: true,
   permissions: {
     'leads.contact.read': {

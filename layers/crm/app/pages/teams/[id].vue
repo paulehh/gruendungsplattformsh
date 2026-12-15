@@ -39,6 +39,14 @@ const activeComponent = computed(
   () => teamTabs.value.find((tab) => tab.id === activeTab.value)?.component,
 )
 
+// Modules per team (M15): the advisory team sees every tab, the team only
+// those of its modules – say so on the tabs the team does not see.
+const { data: teamModules } = await useTeamModules(teamId)
+const hiddenFromTeam = computed(() => {
+  const moduleId = teamTabs.value.find((tab) => tab.id === activeTab.value)?.moduleId
+  return teamModules.value.find((mod) => mod.id === moduleId && !mod.enabled) ?? null
+})
+
 const editOpen = ref(false)
 // Admins delete archived teams for good (M3).
 const deleteOpen = ref(false)
@@ -77,6 +85,16 @@ const canDelete = computed(
     </div>
 
     <UiTabs v-if="tabs.length" v-model="activeTab" :tabs="tabs" :label="t('crm.team.tabsLabel')">
+      <UiAlert
+        v-if="hiddenFromTeam"
+        variant="info"
+        class="crm-tab-notice"
+        :title="t('crm.team.moduleHidden.title')"
+      >
+        <p class="kern-body">
+          {{ t('crm.team.moduleHidden.text', { name: t(hiddenFromTeam.nameKey) }) }}
+        </p>
+      </UiAlert>
       <!-- Tab components may load data in an async setup. -->
       <Suspense :key="activeTab">
         <component :is="activeComponent" :team-id="team.id" />
@@ -93,3 +111,9 @@ const canDelete = computed(
     />
   </template>
 </template>
+
+<style scoped>
+.crm-tab-notice {
+  margin-block-end: var(--kern-metric-space-large);
+}
+</style>

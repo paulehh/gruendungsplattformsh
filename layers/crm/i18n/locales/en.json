@@ -92,6 +92,10 @@
       "back": "All startup teams",
       "edit": "Edit team",
       "tabsLabel": "Team sections",
+      "moduleHidden": {
+        "title": "Not switched on for the team",
+        "text": "The team does not see “{name}”. As the advisory team you still see this area; you can switch it on in the “Overview” tab."
+      },
       "tabs": {
         "overview": "Overview",
         "notes": "Notes",

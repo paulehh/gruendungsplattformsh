@@ -1,10 +1,14 @@
-import { and, asc, eq } from 'drizzle-orm'
+import { and, asc, eq, inArray } from 'drizzle-orm'
 import type { Locale } from '../../shared/locale'
 import { isLocale, resolveLocale } from '../../shared/locale'
 import type { ModuleDefinition } from '../../shared/modules'
-import { collectPermissions, resolveEnabledModules } from '../../shared/modules'
+import {
+  collectPermissions,
+  resolveEnabledModules,
+  resolveFounderModules,
+} from '../../shared/modules'
 import type { Actor, Policy, ResourceRef, Role, TeamScope } from '../../shared/policy'
-import { createPolicy } from '../../shared/policy'
+import { createPolicy, teamIdsForModule } from '../../shared/policy'
 import type { Database, TenantScope } from '../db/client'
 import { withTenant, withUser } from '../db/client'
 import {
@@ -13,6 +17,7 @@ import {
   organizationModule,
   team,
   teamMember,
+  teamModule,
   user as userTable,
 } from '../db/schema'
 
@@ -32,7 +37,9 @@ export interface RequestContext<A extends string = string> {
   locale: Locale
   membershipId: string
   actor: Actor
+  /** Every own team – for a module switched on per team see `teamsWithModule`. */
   teams: Array<{ id: string; name: string }>
+  /** Modules this person sees; for founders narrowed by the teams' modules (M15). */
   enabledModules: readonly string[]
   /** Pass to `withTenant` to open a transaction for this actor. */
   scope: TenantScope
@@ -41,6 +48,8 @@ export interface RequestContext<A extends string = string> {
   authorize(action: A, resource?: ResourceRef): void
   teamScope(action: A): TeamScope
   isModuleEnabled(moduleId: string): boolean
+  /** Own teams for which the module is available (M15): all unless switched per team. */
+  teamsWithModule(moduleId: string): Array<{ id: string; name: string }>
 }
 
 export type ContextFailure = 'no_membership'
@@ -106,21 +115,41 @@ export async function buildContext<A extends string = string>(
     const flags = await tx
       .select({ moduleId: organizationModule.moduleId, enabled: organizationModule.enabled })
       .from(organizationModule)
-    return { org, teams, flags }
+    // Modules per team (M15) only narrow what founders see.
+    const switchedOn =
+      active.role === 'founder' && teams.length
+        ? await tx
+            .select({ teamId: teamModule.teamId, moduleId: teamModule.moduleId })
+            .from(teamModule)
+            .where(
+              inArray(
+                teamModule.teamId,
+                teams.map((t) => t.id),
+              ),
+            )
+        : []
+    return { org, teams, flags, switchedOn }
   })
   if (!loaded.org) return 'no_membership'
 
   const role: Role = active.role
+  const teamIds = loaded.teams.map((t) => t.id)
+  const orgModules = resolveEnabledModules(modules, loaded.flags)
+  const founder =
+    role === 'founder'
+      ? resolveFounderModules(modules, orgModules, teamIds, loaded.switchedOn)
+      : null
   const actor: Actor = {
     userId: user.id,
     organizationId: active.organizationId,
     role,
     // Team membership only widens access for founders; advisors and admins
     // work org-wide anyway.
-    teamIds: loaded.teams.map((t) => t.id),
+    teamIds,
+    ...(founder ? { moduleTeamIds: founder.moduleTeamIds } : {}),
   }
   const policy = policyFor(modules) as Policy<A>
-  const enabledModules = resolveEnabledModules(modules, loaded.flags)
+  const enabledModules = founder?.enabledModules ?? orgModules
 
   const defaultLocale = isLocale(loaded.org.defaultLocale) ? loaded.org.defaultLocale : 'de'
 
@@ -138,6 +167,10 @@ export async function buildContext<A extends string = string>(
     authorize: (action, resource) => policy.authorize(actor, action, resource),
     teamScope: (action) => policy.teamScope(actor, action),
     isModuleEnabled: (moduleId) => enabledModules.includes(moduleId),
+    teamsWithModule: (moduleId) => {
+      const ids = teamIdsForModule(actor, moduleId)
+      return loaded.teams.filter((t) => ids.includes(t.id))
+    },
   }
 }
 

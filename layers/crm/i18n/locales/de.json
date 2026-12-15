@@ -92,6 +92,10 @@
       "back": "Alle Gründungsteams",
       "edit": "Team bearbeiten",
       "tabsLabel": "Bereiche des Teams",
+      "moduleHidden": {
+        "title": "Für das Team nicht freigeschaltet",
+        "text": "Das Team sieht „{name}“ nicht. Als Beratungsteam siehst du den Bereich trotzdem; freischalten kannst du ihn im Reiter „Übersicht“."
+      },
       "tabs": {
         "overview": "Übersicht",
         "notes": "Notizen",
