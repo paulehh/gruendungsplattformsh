@@ -19,6 +19,7 @@ Mandanten, Anmeldung, Rechte, Modul-Registry sowie die Daten, die mehrere Module
 | Hintergrundjobs (`registerJob`, pg-boss, ADR 0012)                        | `server/services/jobs.ts`, `server/plugins/jobs.ts`                                   |
 | Kalendertage in Europe/Berlin (`todayKey`, `addDays`, `addMonthsToDay`)   | `shared/time.ts`                                                                      |
 | Downloads: ZIP, XLSX, CSV ohne Bibliothek, `sendDownload`, `fileSlug`     | `server/services/zip.ts`, `xlsx.ts`, `csv.ts`, `download.ts`, `shared/text.ts`        |
+| Module je Gründungsteam (`team_module`, `teamIdsWithModule`, ADR 0029)    | `server/services/team-modules.ts`, `app/components/CoreTeamModules.vue`               |
 | Teams und Aufgaben                                                        | `server/services/teams.ts`, `server/services/tasks.ts`, `app/components/TaskList.vue` |
 | Sitzung, Rechte, Navigation im Client                                     | `app/composables/*`, `app/middleware/auth.global.ts`                                  |
 | Farbkontrast und Theme-Stylesheet                                         | `shared/color.ts`, `shared/theme.ts`                                                  |

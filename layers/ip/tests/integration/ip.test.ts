@@ -14,6 +14,7 @@ import {
   organization,
   organizationModule,
   team,
+  teamModule,
   user,
 } from '../../../core/server/db/schema'
 import type { RequestContext } from '../../../core/server/services/context'
@@ -584,5 +585,21 @@ describe('deadline reminders', () => {
       await setModule(nord, 'ip', true)
     }
     expect(await stages('Prioritätsfrist für Nachanmeldungen (EP/PCT)')).toEqual([30, 7])
+  })
+
+  it('reminds only the advisory team when the team does not have the module (M15)', async () => {
+    const solar = and(
+      eq(teamModule.teamId, nord.teamIds.SolarSense!),
+      eq(teamModule.moduleId, 'ip'),
+    )
+    const [row] = await owner.db.delete(teamModule).where(solar).returning()
+    try {
+      sent.length = 0
+      // 1 day before the priority deadline.
+      expect(await run(addDays(today, 24))).toMatchObject({ deadlines: 1, mails: 1 })
+      expect(sent.map((mail) => mail.to)).toEqual(['beratung@nordstadt.example'])
+    } finally {
+      await owner.db.insert(teamModule).values(row!)
+    }
   })
 })

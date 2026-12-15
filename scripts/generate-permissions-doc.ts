@@ -87,10 +87,12 @@ for (const mod of ordered) {
     )
     continue
   }
-  lines.push(
-    `Modul \`${mod.id}\`${mod.toggleable ? ', je Organisation abschaltbar' : ', immer aktiv'}.`,
-    '',
-  )
+  const availability = mod.teamToggleable
+    ? ', je Organisation abschaltbar und je Gründungsteam freizuschalten (Gründer:innen: nur für freigeschaltete Teams)'
+    : mod.toggleable
+      ? ', je Organisation abschaltbar'
+      : ', immer aktiv'
+  lines.push(`Modul \`${mod.id}\`${availability}.`, '')
   lines.push(
     `| Aktion | Bedeutung | ${ROLES.map((role) => ROLE_LABEL[role]).join(' | ')} |`,
     '|---|---|---|---|---|',
@@ -113,6 +115,7 @@ lines.push(
   '- **CRM:** Notizen sind intern. Termine sieht ein Team nur, wenn sie als „für das Team sichtbar“ markiert sind.',
   '- **Wissensdatenbank:** Gründer:innen sehen nur veröffentlichte Artikel für alle; Entwürfe und Artikel „nur Beratungsteam“ bleiben verborgen – auch in Suche und KI-Kontext.',
   '- **KI-Assistent:** Unterhaltungen sind privat. Auch Admins und Berater:innen können fremde Unterhaltungen nicht lesen; sichtbar ist nur die Zusammenfassung einer Gesprächsanfrage.',
+  '- **Module je Gründungsteam (M15, ADR 0029):** Ein Modul, das je Team freigeschaltet wird, sehen Gründer:innen nur für Teams, bei denen es freigeschaltet ist – ihre Teamrechte dieses Moduls gelten nur für diese Teams, ohne ein solches Team verschwindet das Modul. Das Beratungsteam sieht immer alles. Fristen-Erinnerungen gehen dann nur an die Beratung; die KI-Freigabe eines Teams ohne Assistent gilt als nicht erteilt.',
   '- **Fremde Organisation → 404**, fremdes Team derselben Organisation → 403.',
   '',
   '## KI-Datenklassen',

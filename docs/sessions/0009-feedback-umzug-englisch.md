@@ -1,10 +1,10 @@
-# Session 9 – Feedback, Serverumzug, englische Oberfläche
+# Session 9 – Feedback, Serverumzug, englische Oberfläche, Module je Team
 
-- **Datum:** 2026-11-29 bis 2026-12-14 (mehrere Arbeitsblöcke, Zwischenstand)
+- **Datum:** 2026-11-29 bis 2026-12-15 (mehrere Arbeitsblöcke, Zwischenstand)
 - **Ziel:** Produktionsbetrieb aufsetzen, erstes Feedback aus dem Testbetrieb umsetzen (Darstellung,
-  Duzen, geteilte Unterhaltungen, Teamzuordnung), Umzug auf einen anderen Server (M14) und die
-  englische Oberfläche (M7). Noch offen aus dem Feedback: Erstanfrage (B12), Spickzettel (D9),
-  Dateilinks (N1).
+  Duzen, geteilte Unterhaltungen, Teamzuordnung), Umzug auf einen anderen Server (M14), die
+  englische Oberfläche (M7) und Module je Gründungsteam (M15). Noch offen aus dem Feedback:
+  Erstanfrage (B12), Spickzettel (D9), Dateilinks (N1).
 
 ## Erledigt
 
@@ -46,24 +46,49 @@
   Standardsprache Englisch angelegt werden; regelbasierte Vorschläge beschreibt der Server mit dem
   Text `readiness.suggestions.ruleDescription` in der Standardsprache. Setup-Schritt
   `setupDefaultModel` nutzen Plugin und Integrationstest gemeinsam.
-- **Doku:** ADR 0025–0028, `AGENTS.md` (Layout, Duzen, i18n, KI-Antwortsprache), `docs/domain.md`
-  (Glossar, englische Begriffe), `docs/betrieb.md`, `BACKLOG.md`, `CHANGELOG.md`.
+- **M15 – Module je Gründungsteam** (ADR 0029, Arbeitsblock 15.12.):
+  - `teamToggleable` in `module.ts` für Canvas, Kontakte, Finanzen, Schutzrechte, KI-Assistent und
+    News; Tabelle `team_module` (Migration `0020_team_module`, Zeile = freigeschaltet), Recht
+    `core.teamModule.manage` für Admins und Berater:innen.
+  - Durchsetzung in der Policy: `Actor.moduleTeamIds` engt Team-Rechte eines solchen Moduls für
+    Gründer:innen auf die Teams ein, die es haben; ohne ein solches Team fehlt das Modul in
+    `enabledModules`. Handler, Seiten, Navigation, Reiter, Widgets, WebSocket, Exporte und
+    KI-Kontextquellen folgen ohne Änderung in den Modulen. `teamsWithModule` (Kontext und
+    `usePermissions`) für Seiten mit eigenen Teams.
+  - Direkte Prüfungen über `teamIdsWithModule`: Fristen-Erinnerungen an Mitglieder nur mit
+    Schutzrechte-Modul; KI-Freigabe eines Teams ohne Assistent gilt als nicht erteilt (`runAi`,
+    Briefing, Übersichten); Chat und geteilte Unterhaltungen für Gründer:innen nur zu Teams mit
+    Assistent.
+  - Oberfläche: Karte „Module des Teams“ in der Übersicht der Teamseite, Hinweis über Reitern, die
+    das Team nicht sieht, unter Admin › Module je Modul die Teams mit „Für alle Teams
+    freischalten/ausschalten“. Protokoll nennt jetzt Team und Modul.
+  - Demo-Daten: alle Beispielteams mit allen Zusatzmodulen, außer AquaSense (zeigt die Basis).
+- **Doku:** ADR 0025–0029, `AGENTS.md` (Layout, Duzen, i18n, KI-Antwortsprache, Module je Team),
+  `docs/domain.md` (Glossar, englische Begriffe, Regel 31), `docs/betrieb.md`, `BACKLOG.md` (M15
+  erledigt, neu M17), `CHANGELOG.md`.
 
 ## Nachweise
 
-| Prüfung                                                     | Ergebnis                                                                                                                                                               |
-| ----------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `pnpm check` (Typen, Lint, Format, i18n, Unit-Tests)        | grün, 375 Unit-Tests (Session 8: 331) – neu u. a.: Vergleich der Sprachdateien, Sprachauflösung, englisches Standardmodell, Mails/Exporte auf Englisch, Antwortsprache |
-| `pnpm i18n:check`                                           | grün, 3023 Schlüssel je Sprache                                                                                                                                        |
-| `pnpm test:integration` (echtes PostgreSQL, Laufzeit-Rolle) | grün, 316 Tests (Session 8: 287) – neu u. a.: englische Organisation mit englischen Startdaten und Einladung, Antwortsprache vor externen Anbietern                    |
-| `pnpm test:e2e` (Produktions-Build, eigene Datenbank)       | grün, 59 Tests in 4,7 min (Session 8: 52) – neu: `language.spec.ts` (Browsersprache, Einladung auf Englisch bis zur Anmeldung, Standardsprache der Organisation); axe  |
+| Prüfung                                                     | Ergebnis                                                                                                                                                                                                                |
+| ----------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `pnpm check` (Typen, Lint, Format, i18n, Unit-Tests)        | grün, 381 Unit-Tests (Session 8: 331) – neu u. a.: Vergleich der Sprachdateien, Sprachauflösung, englisches Standardmodell, Mails/Exporte auf Englisch, Antwortsprache, Policy mit Modulen je Team                      |
+| `pnpm i18n:check`                                           | grün, 3047 Schlüssel je Sprache                                                                                                                                                                                         |
+| `pnpm test:integration` (echtes PostgreSQL, Laufzeit-Rolle) | grün, 329 Tests (Session 8: 287) – neu u. a.: englische Organisation, Antwortsprache vor externen Anbietern, Module je Team (Kontext, Rechte, Mandanten, Protokoll, Erinnerungen, KI-Freigabe, geteilte Unterhaltungen) |
+| `pnpm test:e2e` (Produktions-Build, eigene Datenbank)       | grün, 61 Tests in 7,3 min (Session 8: 52) – neu: `language.spec.ts`, `team-modules.spec.ts` (Teamseite, Admin › Module, Sicht der Gründerin, Protokoll); axe                                                            |
 
 Durchgeklickt (Playwright gegen den Dev-Server): Gast (Browsersprache, Schalter auf der
 Anmeldeseite), eingeladene Gründerin (englische Mail, Annahme, Schalter in der Kopfzeile, Konto),
-Admin (Einladung auf Englisch, Standardsprache).
+Admin (Einladung auf Englisch, Standardsprache). M15: Berater (Teamseite AquaSense und MediTrack,
+Hinweis im Reiter), Gründerin MediTrack (Navigation ohne Finanzen, `/finanzen` → nicht gefunden),
+Admin (Admin › Module in 1280 und 360 px, „für alle Teams“, Protokoll).
 
 ## Entscheidungen
 
+- **M15 (Product Owner, 15.12.):** Auch Berater:innen schalten Module je Team frei (nicht nur
+  Admins); Schalter auf der Teamseite und unter Admin › Module; auch bestehende Teams starten mit der
+  Basis.
+- **ADR 0029:** Durchsetzung über die Policy statt Prüfungen in jedem Modul; eine KI-Freigabe gilt
+  nicht, solange das Team den Assistenten nicht sieht (es könnte sie weder prüfen noch widerrufen).
 - **ADR 0028:** Sprache je Person mit Standardsprache je Organisation als Rückfall; Deutsch bleibt
   die Referenz; Inhalte der Organisationen werden nie übersetzt; Prompts bleiben deutsch, nur die
   Antwortsprache wechselt; britisches Englisch.
@@ -83,6 +108,10 @@ Admin (Einladung auf Englisch, Standardsprache).
   Pluralformen (bestehender Fehler, von der neuen Kompilierprüfung gefunden).
 - **Fehlende Root-Sprachdatei** `i18n/locales/en.json` brach `nuxt typecheck`.
 - Ordner- und Dateinamen im Team-Paket (`dateien/`, `finanzen/`) waren fest deutsch.
+- **M15:** Der Hinweis über einem Reiter aktualisierte sich nach dem Umschalten nicht – Seite und
+  Karte luden die Module mit verschiedenen `useFetch`-Schlüsseln. Jetzt teilt `useTeamModules` einen
+  festen Schlüssel. Nach dem Ausschalten landen Gründer:innen auf `/finanzen` auf „Seite nicht
+  gefunden“ (so gewollt, das Modul ist für sie aus).
 
 ## Offen / bekannte Lücken
 
@@ -90,8 +119,10 @@ Admin (Einladung auf Englisch, Standardsprache).
   Feedback, noch in Session 9 vorgesehen.
 - Die Wissensdatenbank-Demoartikel, Demo-Daten und die generierten Dokus (`docs/permissions.md`,
   `docs/retention.md`) bleiben deutsch.
-- Weiterhin offen: I6 (SSO), I10, I11, M15, J2, O9, O16, B5, B7, C4–C6, G5–G8, H15, H17, T15,
-  T17, T18.
+- Weiterhin offen: I6 (SSO), I10, I11, J2, O9, O16, B5, B7, C4–C6, G5–G8, H15, H17, T15,
+  T17, T18; neu M17 (Voreinstellung der Zusatzmodule für neue Teams).
+- **Beim Update der Produktion (M15):** Bestehende Teams sehen danach nur die Basis – vorher mit der
+  Beratung abstimmen oder je Modul „Für alle Teams freischalten“.
 
 ## Arbeitsweise in dieser Session
 

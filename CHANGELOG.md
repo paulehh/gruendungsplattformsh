@@ -7,6 +7,17 @@ Versionierung nach [SemVer](https://semver.org/lang/de/).
 
 ### Hinzugefügt
 
+- **Module je Gründungsteam** (M15, ADR 0029): Canvas, Kontakte, Finanzen, Schutzrechte,
+  KI-Assistent und News schalten Admins und Berater:innen je Team frei – auf der Teamseite
+  (Übersicht → „Module des Teams“) oder unter Admin › Module neben dem Schalter der Organisation,
+  dort auch „für alle Teams“. Gründer:innen sehen ein solches Modul nur für Teams, die es haben;
+  die Basis (Start, Aufgaben, Kalender, Reifegrad, Wissensdatenbank) sieht jedes Team, das
+  Beratungsteam sieht immer alles und bekommt über einem Reiter den Hinweis, wenn das Team ihn nicht
+  sieht. Fristen-Erinnerungen gehen ohne Schutzrechte-Modul nur an die Beratung; die KI-Freigabe
+  eines Teams ohne Assistent gilt als nicht erteilt, bis er wieder freigeschaltet ist. Jede Änderung
+  steht im Protokoll, das jetzt bei Einträgen zu Teams auch den Teamnamen nennt.
+  **Beim Update:** Auch bestehende Teams starten mit der Basis. Den bisherigen Zustand stellt
+  Admin › Module → „Für alle Teams freischalten“ je Modul wieder her.
 - **Englische Oberfläche** (M7, ADR 0028): Jede Person wählt ihre Sprache in der Kopfzeile oder
   unter „Mein Konto“ (Deutsch oder britisches Englisch); ohne eigene Wahl gilt die neue
   **Standardsprache der Organisation** (Admins unter „Erscheinungsbild“, Plattformbetrieb beim

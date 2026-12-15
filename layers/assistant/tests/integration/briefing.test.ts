@@ -1,9 +1,9 @@
-import { count, desc, eq } from 'drizzle-orm'
+import { and, count, desc, eq } from 'drizzle-orm'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import { modules } from '#gp/modules'
 import { connectAsApp, connectAsOwner } from '../../../../tests/helpers/db'
 import { withTenant } from '../../../core/server/db/client'
-import { organization, team, user } from '../../../core/server/db/schema'
+import { organization, team, teamModule, user } from '../../../core/server/db/schema'
 import { loadEnv } from '../../../core/server/env'
 import type { RequestContext } from '../../../core/server/services/context'
 import { buildContext } from '../../../core/server/services/context'
@@ -153,6 +153,41 @@ describe('team briefing', () => {
     } finally {
       await restore()
     }
+  })
+
+  it('treats the opt-in of a team without the assistant as not given (M15)', async () => {
+    // SolarSense released readiness, tasks and the advisory area – but cannot
+    // review or withdraw that while it does not see the assistant.
+    const external = recordingProvider(true)
+    const restore = await releaseClasses(owner.db, advisor.organization.id, 'mistral', [
+      'team_internal',
+      'personal',
+    ])
+    const where = and(
+      eq(teamModule.teamId, teams.SolarSense!),
+      eq(teamModule.moduleId, 'assistant'),
+    )
+    const [row] = await owner.db.delete(teamModule).where(where).returning()
+    try {
+      const info = await withTenant(app.db, advisor.scope, (tx) =>
+        getBriefingInfo(tx, advisor, env, teams.SolarSense!),
+      )
+      expect(info.consent).toEqual({ readiness: false, tasks: false, ip: false, advisory: false })
+      const briefing = await createTeamBriefing(app.db, advisor, env, teams.SolarSense!, {
+        provider: external,
+      })
+      expect(briefing.status).toBe('no_data')
+      expect(briefing.withheldAreas).toEqual(expect.arrayContaining(['tasks', 'advisory']))
+      expect(external.requests).toHaveLength(0)
+    } finally {
+      await owner.db.insert(teamModule).values(row!)
+      await restore()
+    }
+    // Switched on again, the stored opt-in applies again.
+    const info = await withTenant(app.db, advisor.scope, (tx) =>
+      getBriefingInfo(tx, advisor, env, teams.SolarSense!),
+    )
+    expect(info.consent.tasks).toBe(true)
   })
 
   it('keeps notes away from external models unless the organization releases them', async () => {

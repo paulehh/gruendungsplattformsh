@@ -4,10 +4,11 @@ import { modules } from '#gp/modules'
 import { connectAsApp, connectAsOwner } from '../../../../tests/helpers/db'
 import type { Tx } from '../../../core/server/db/client'
 import { withTenant } from '../../../core/server/db/client'
-import { auditLog, organization, team, user } from '../../../core/server/db/schema'
+import { auditLog, organization, team, teamModule, user } from '../../../core/server/db/schema'
 import { loadEnv } from '../../../core/server/env'
 import type { RequestContext } from '../../../core/server/services/context'
 import { buildContext } from '../../../core/server/services/context'
+import { ForbiddenError } from '../../../core/shared/policy'
 import { aiConversation, aiMessage } from '../../server/db/schema'
 import type { AiProvider, AiRequest } from '../../server/providers/types'
 import { registerBuiltinSources } from '../../server/services/builtin-sources'
@@ -175,6 +176,34 @@ describe('sharing a conversation', () => {
       .where(eq(auditLog.entityId, id))
     expect(logged.filter((row) => row.action === 'assistant.conversation.shared')).toHaveLength(2)
     expect(logged.filter((row) => row.action === 'assistant.conversation.unshared')).toHaveLength(2)
+  })
+
+  it('shows a conversation shared with the team only while the team has the assistant (M15)', async () => {
+    const { id } = await startConversation(founder, 'Welche Förderprogramme passen zu uns?')
+    await as(founder, (tx) => setConversationShares(tx, founder, id, ['team']))
+    const where = and(eq(teamModule.teamId, solarsense), eq(teamModule.moduleId, 'assistant'))
+    const [row] = await owner.db.delete(teamModule).where(where).returning()
+    try {
+      const tarek = await contextOf('tarek@nordstadt.example')
+      expect(tarek.isModuleEnabled('assistant')).toBe(false)
+      expect((await as(tarek, (tx) => listSharedWithMe(tx, tarek))).map((c) => c.id)).not.toContain(
+        id,
+      )
+      await expect(as(tarek, (tx) => getConversation(tx, tarek, id))).rejects.toMatchObject({
+        status: 404,
+      })
+      // Founders talk only about teams that have the assistant.
+      await expect(
+        chat(app.db, tarek, env, ask('Und jetzt?', { teamId: solarsense }), {
+          provider: recordingProvider(),
+        }),
+      ).rejects.toBeInstanceOf(ForbiddenError)
+    } finally {
+      await owner.db.insert(teamModule).values(row!)
+    }
+    expect((await as(teammate, (tx) => getConversation(tx, teammate, id))).owner).toEqual({
+      name: founder.user.name,
+    })
   })
 
   it('refuses to share with the team what used internal notes of the advisory team', async () => {

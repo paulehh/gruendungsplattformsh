@@ -35,6 +35,12 @@ Jedes Fachmodul ist ein eigener Nuxt-Layer, damit neue Module ohne Eingriff in d
   KI-Assistent. Module deklarieren ihre Rechte in `module.ts`.
 - **Modul-Registry:** `layers/<modul>/module.ts` (Navigation, Rechte, Team-Tabs, Dashboard-Widgets,
   Feature-Flag) wird automatisch zu `#gp/modules` gebündelt.
+- **Module je Gründungsteam (ADR 0029):** `teamToggleable: true` in `module.ts` heißt: Gründer:innen
+  sehen das Modul nur für Teams, für die die Beratung es freigeschaltet hat (`team_module`); die
+  Beratung sieht immer alles. Die Policy setzt das durch (`Actor.moduleTeamIds`): Team-Rechte des
+  Moduls gelten nur für diese Teams – Rechte auf Teamdaten daher immer mit Team-Reichweite. Eigene
+  Teams in der Oberfläche über `teamsWithModule(modul)` (`usePermissions`, `ctx`), nicht
+  `session.teams`; Jobs und Prüfungen ohne Kontext der Gründer:innen über `teamIdsWithModule`.
 - **Layer heute:** `core`, `ui`, `readiness`, `crm`, `knowledge`, `assistant`, `admin`, `canvas`, `ip`,
   `news`, `leads`, `finance`, `transfer` (Datenexport, Datenauskunft), `backup` (Stand der Sicherungen),
   `platform` (Plattformbetrieb/Super-Admin unter `/plattform`, ADR 0024).

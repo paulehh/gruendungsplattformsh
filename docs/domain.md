@@ -16,6 +16,7 @@ Stand: Session 5. Bei jedem neuen Modul ergänzen.
 | **Einladung**                 | `invitation`                                 | Einmaliger Link, über den ein Konto mit Rolle (und optional Team) entsteht.                                                                                                  |
 | **Plattformbetrieb**          | `platform_operator`, Layer `platform`        | Betreiber:innen der Plattform: legen Organisationen an, benennen sie um, laden Admins ein und löschen Organisationen. Keine Mitglieder, kein Einblick in Inhalte.            |
 | **Zwei-Faktor-Anmeldung**     | `two_factor`, `user.two_factor_enabled`      | Code aus einer Authenticator-App (TOTP) zusätzlich zum Passwort; zehn Backup-Codes. Pflicht im Plattformbetrieb.                                                             |
+| **Module je Team**, Basis     | `team_module`, `teamToggleable`              | Zusatzmodule (Canvas, Kontakte, Finanzen, Schutzrechte, KI-Assistent, News) schaltet die Beratung je Team frei; die Basis sieht jedes Team.                                  |
 | **Betreuungsphase**           | `team_phase`                                 | Spalte des Kanban-Boards, je Organisation konfigurierbar.                                                                                                                    |
 | **Aufgabe**, **Meilenstein**  | `task` (`kind`)                              | Arbeitspaket. Sichtbarkeit `team` (fürs Team) oder `advisors` (intern). Herkunft: manuell, aus einem Reifegrad-Vorschlag oder vom Assistenten.                               |
 | **Reifegrad**, IRL            | Modul `readiness`                            | Mehrdimensionales Reifegradmodell (Innovation Readiness Level). Im Code neutral „Readiness-Modell“.                                                                          |
@@ -99,6 +100,7 @@ Feste Übersetzungen:
 | Schutzrechte                | IP rights                  | Förderprogramm        | funding programme    |
 | Datenauskunft               | subject access request     | Löschkonzept          | deletion policy      |
 | Erscheinungsbild            | branding                   | Zwei-Faktor-Anmeldung | two-factor sign-in   |
+| Modul einschalten           | switch a module on         | Basismodul            | core module          |
 
 ## Datenmodell (umgesetzt)
 
@@ -122,6 +124,7 @@ erDiagram
   UNIVERSITY ||--o{ TEAM : "Herkunft"
   TEAM_PHASE ||--o{ TEAM : "Phase"
   TEAM ||--o{ TEAM_MEMBER : besteht_aus
+  TEAM ||--o{ TEAM_MODULE : "freigeschaltete Module"
   USER ||--o{ TEAM_MEMBER : "gehört zu"
   TEAM ||--o{ TASK : "Aufgaben"
   ORGANIZATION ||--o{ AUDIT_LOG : protokolliert
@@ -302,3 +305,7 @@ typgeprüft ohne Migration in `layers/<modul>/server/db/schema.draft.ts`, mit ER
 30. Betreiber:innen sehen von einer Organisation nur Name, Kennung und Anzahlen. Jede ihrer Aktionen
     steht im Protokoll der Organisation und im Plattformprotokoll; das Plattformprotokoll bleibt nach
     dem Löschen der Organisation erhalten.
+31. Ein Zusatzmodul sehen Gründer:innen nur für Teams, für die es freigeschaltet ist; neue Teams
+    starten mit der Basis. Das Beratungsteam sieht immer alles. Hat ein Team den KI-Assistenten
+    nicht, gilt seine Datenfreigabe als nicht erteilt, bis er wieder freigeschaltet ist; Fristen-
+    Erinnerungen ohne Schutzrechte-Modul gehen nur an die Beratung (ADR 0029).

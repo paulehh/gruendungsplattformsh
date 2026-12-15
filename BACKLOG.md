@@ -8,17 +8,17 @@ Lebendes Dokument: am Ende jeder Session Status aktualisieren, Neues ergänzen.
 
 ## Reihenfolge der nächsten Sessions (Vorschlag)
 
-| Session | Ziel                                                                                                                                     | Wichtigste Stories                              |
-| ------- | ---------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------- |
-| 2       | ✅ **Business Model Canvas** – erst Versionen, dann Echtzeit                                                                             | F1–F4, dazu Schulden T1, T2                     |
-| 3       | ✅ **Schutzrechte** mit Fristen im Kalender                                                                                              | E1–E4, B6 (iCal), T3                            |
-| 4       | ✅ **KI-Ausbau:** semantische Suche, Streaming, Briefing, Digest, Pseudonymisierung                                                      | H6–H8, H10, D5, T5                              |
-| 5       | ✅ **News zu Förderprogrammen**, **Mini-CRM der Teams**, Betreuungsphasen                                                                | H9, C1–C3, B8, O4                               |
-| 6       | ✅ **Preismodell und Finanzplanung**                                                                                                     | G1–G4                                           |
-| 7       | ✅ **Datenexport, DSGVO-Auskunft, Löschkonzept, Sicherungen** (Import offen)                                                             | J1, J3, J4, K2, K3, M3, T14                     |
-| 8       | ✅ **Userverwaltung:** Passwort-Reset, 2FA, Org-Wechsel, Super-Admin (SSO offen)                                                         | I4, I5, I7–I9, T9                               |
-| 9       | **Feedback:** Darstellung, Duzen, geteilte Unterhaltungen, Serverumzug, englische Oberfläche; offen Erstanfrage, Spickzettel, Dateilinks | M12, M13, H18, M14, M7, M16 (offen B12, D9, N1) |
-| 10      | **SSO** (OIDC, Hochschul-IdP über Broker) und **Härtung:** BITV-Prüfung, Monitoring                                                      | I6, I10, M1, M2, M4–M6, L4                      |
+| Session | Ziel                                                                                                                        | Wichtigste Stories                   |
+| ------- | --------------------------------------------------------------------------------------------------------------------------- | ------------------------------------ |
+| 2       | ✅ **Business Model Canvas** – erst Versionen, dann Echtzeit                                                                | F1–F4, dazu Schulden T1, T2          |
+| 3       | ✅ **Schutzrechte** mit Fristen im Kalender                                                                                 | E1–E4, B6 (iCal), T3                 |
+| 4       | ✅ **KI-Ausbau:** semantische Suche, Streaming, Briefing, Digest, Pseudonymisierung                                         | H6–H8, H10, D5, T5                   |
+| 5       | ✅ **News zu Förderprogrammen**, **Mini-CRM der Teams**, Betreuungsphasen                                                   | H9, C1–C3, B8, O4                    |
+| 6       | ✅ **Preismodell und Finanzplanung**                                                                                        | G1–G4                                |
+| 7       | ✅ **Datenexport, DSGVO-Auskunft, Löschkonzept, Sicherungen** (Import offen)                                                | J1, J3, J4, K2, K3, M3, T14          |
+| 8       | ✅ **Userverwaltung:** Passwort-Reset, 2FA, Org-Wechsel, Super-Admin (SSO offen)                                            | I4, I5, I7–I9, T9                    |
+| 9       | **Feedback:** Darstellung, Duzen, Teilen, Serverumzug, Englisch, Module je Team; offen Erstanfrage, Spickzettel, Dateilinks | M12–M16, M7, H18 (offen B12, D9, N1) |
+| 10      | **SSO** (OIDC, Hochschul-IdP über Broker) und **Härtung:** BITV-Prüfung, Monitoring                                         | I6, I10, M1, M2, M4–M6, L4           |
 
 Weiterhin offen: O1 (Modell-Lizenz) – vor dem produktiven Einsatz klären –, O14 (Umfang der
 Pseudonymisierung) und neu O15 (fachliche Prüfung der Finanzplanung). Entschieden: O3 (ADR 0015),
@@ -33,7 +33,7 @@ Darstellungsfehler (M12) kommen in Session 9; Kontakte der Beratung mit Weiterga
 Dafür offen: O17, O19–O21; O18 ist entschieden (überall duzen, ADR 0025).
 
 Zweites Feedback (14.12.2026), vorgezogen vor D9 und N1: Umzug auf einen neuen Server (M14) und
-englische Oberfläche (M7) mit hoher Priorität, danach Module je Team (M15) und die KI als
+englische Oberfläche (M7) mit hoher Priorität, danach Module je Team (M15, erledigt) und die KI als
 Mitarbeiterin: Canvas-Copilot (H19) und ein aktiver Agent, der Teams anschreibt, bevor er die Beratung
 hinweist (H20). Für H20 ist entschieden: Agenten dürfen ohne Auslöser durch eine Person arbeiten,
 wenn nur Mistral oder in Deutschland gehostete Modelle mit Pseudonymisierung genutzt werden.
@@ -241,8 +241,9 @@ Organisation ohne Anmeldung noch nicht bestimmbar ist (hängt an L3).
 | M12 | Darstellungsfehler aus dem ersten Feedback beheben.                           | Überlaufende Texte, zu kleine Abstände; alle Seiten in Mobil-, Tablet- und Desktopbreite prüfen                                                                                                                                                                                                                                                           | Now   | 🔶     | M     |
 | M13 | Die Plattform duzt (auch der KI-Assistent).                                   | Alle Texte, E-Mails und Prompts; ADR und Konvention in `AGENTS.md`; Umfang siehe O18                                                                                                                                                                                                                                                                      | Now   | ✅     | M     |
 | M14 | Umzug auf einen anderen Server und eine andere Domain.                        | Konten (inkl. 2FA), Inhalte, Einstellungen und Dateien bleiben; Wartungsmodus, verschlüsselte Komplettsicherung zum Herunterladen unter `/plattform`, Einspielen unter `/umzug` (nur leere Installation, Einmal-Code); gleiches `BETTER_AUTH_SECRET`; ADR 0027                                                                                            | Now   | ✅     | M     |
-| M15 | Als Admin schalte ich Module je Gründungsteam frei.                           | Neben dem Schalter der Organisation ein Schalter je Team; Beratung sieht weiter alles; Standard für neue Teams nur Basis: Start, Aufgaben, Kalender, Reifegrad, Wissensdatenbank; zuschaltbar Canvas, Kontakte, Finanzen, Schutzrechte, KI-Assistent, News; Protokoll                                                                                     | Now   | ⬜     | M     |
+| M15 | Als Admin schalte ich Module je Gründungsteam frei.                           | Neben dem Schalter der Organisation ein Schalter je Team; Beratung sieht weiter alles; Standard für neue Teams nur Basis: Start, Aufgaben, Kalender, Reifegrad, Wissensdatenbank; zuschaltbar Canvas, Kontakte, Finanzen, Schutzrechte, KI-Assistent, News; Protokoll; auch Beratung schaltet, auch bestehende Teams nur Basis (ADR 0029)                 | Now   | ✅     | M     |
 | M16 | Als neue englischsprachige Organisation starte ich mit englischen Startdaten. | Readiness-Standardmodell, regelbasierte Vorschläge und Betreuungsphasen auf Englisch, wenn die Standardsprache beim Anlegen Englisch ist; KI-Vorschläge in der Standardsprache; danach Inhalte der Organisation                                                                                                                                           | Now   | ✅     | S     |
+| M17 | Als Admin lege ich fest, welche Zusatzmodule neue Teams sofort bekommen.      | Voreinstellung je Organisation und Modul unter Admin › Module; gilt beim Anlegen eines Teams; Protokoll; Folge aus M15 (ADR 0029)                                                                                                                                                                                                                         | Later | ⬜     | S     |
 
 ---
 
