@@ -69,6 +69,33 @@
         "empty": "There are no open tasks right now."
       }
     },
+    "links": {
+      "add": "Add link",
+      "listLabel": "Links for {context}",
+      "newTab": "(opens in a new tab)",
+      "remove": "Remove link: {title}",
+      "removeConfirm": "Really remove the link “{title}”? The file itself stays where it is.",
+      "removed": "Link “{title}” removed",
+      "added": "Link “{title}” added",
+      "dialogTitle": "Add a link to a file",
+      "dialogLead": "For “{context}”. The platform only stores the title and address and never fetches the file – anyone who opens the link needs access to it there.",
+      "fields": {
+        "title": "Title",
+        "titleHint": "For example “Meeting notes of 12 December”",
+        "url": "Address",
+        "urlHint": "Starts with https://, e.g. a share link from your university's Nextcloud"
+      },
+      "errors": {
+        "title": "Please enter a title of at most 200 characters.",
+        "url": "Please enter a complete address starting with https:// – without user name and password.",
+        "urlRequired": "Please enter the address of the link."
+      },
+      "team": {
+        "widgetTitle": "Links to files",
+        "emptyAdvisory": "No links yet. Add, for example, the team's shared folder in the Nextcloud here.",
+        "emptyFounder": "No links yet. Links to files the advisory team stores for your team appear here, for example to the shared folder."
+      }
+    },
     "mail": {
       "passwordReset": {
         "subject": "New password for the Startup Platform",
@@ -80,6 +107,8 @@
     }
   },
   "errors": {
+    "link_not_found": "This link does not exist (any more).",
+    "link_limit": "There are already 50 links here. Remove one before you add a new one.",
     "module_not_per_team": "This module cannot be switched on per team.",
     "module_off_in_organization": "This module is switched off for your organisation. Switch it on under “Modules” first.",
     "unknown": "Sorry, that didn't work. Please try again.",

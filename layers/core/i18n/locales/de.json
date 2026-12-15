@@ -69,6 +69,33 @@
         "empty": "Aktuell gibt es keine offenen Aufgaben."
       }
     },
+    "links": {
+      "add": "Link hinzufügen",
+      "listLabel": "Links zu {context}",
+      "newTab": "(öffnet in neuem Tab)",
+      "remove": "Link entfernen: {title}",
+      "removeConfirm": "Link „{title}“ wirklich entfernen? Die Datei selbst bleibt, wo sie ist.",
+      "removed": "Link „{title}“ entfernt",
+      "added": "Link „{title}“ hinzugefügt",
+      "dialogTitle": "Link zu einer Datei hinzufügen",
+      "dialogLead": "Für „{context}“. Die Plattform speichert nur Titel und Adresse und ruft die Datei nicht ab – wer den Link öffnet, braucht dort selbst Zugriff.",
+      "fields": {
+        "title": "Titel",
+        "titleHint": "Zum Beispiel „Gesprächsprotokoll vom 12.12.“",
+        "url": "Adresse",
+        "urlHint": "Beginnt mit https://, z. B. ein Freigabelink aus der Nextcloud deiner Hochschule"
+      },
+      "errors": {
+        "title": "Bitte gib einen Titel mit höchstens 200 Zeichen an.",
+        "url": "Bitte gib eine vollständige Adresse an, die mit https:// beginnt – ohne Benutzername und Passwort.",
+        "urlRequired": "Bitte gib die Adresse des Links an."
+      },
+      "team": {
+        "widgetTitle": "Links zu Dateien",
+        "emptyAdvisory": "Noch keine Links. Hinterlege hier zum Beispiel den gemeinsamen Ordner des Teams in der Nextcloud.",
+        "emptyFounder": "Noch keine Links. Hier erscheinen Links zu Dateien, die das Beratungsteam für dein Team hinterlegt, zum Beispiel zum gemeinsamen Ordner."
+      }
+    },
     "mail": {
       "passwordReset": {
         "subject": "Neues Passwort für die Gründungsplattform",
@@ -80,6 +107,8 @@
     }
   },
   "errors": {
+    "link_not_found": "Diesen Link gibt es nicht (mehr).",
+    "link_limit": "Hier sind schon 50 Links hinterlegt. Entferne zuerst einen, bevor du einen neuen hinzufügst.",
     "module_not_per_team": "Dieses Modul lässt sich nicht je Team freischalten.",
     "module_off_in_organization": "Dieses Modul ist für deine Organisation ausgeschaltet. Schalte es zuerst unter „Module“ ein.",
     "unknown": "Das hat leider nicht geklappt. Bitte versuche es erneut.",

@@ -20,7 +20,8 @@ export default defineModule({
     },
     'core.team.manage': {
       rule: rules.advisorsOnly,
-      description: 'Gründungsteams anlegen, bearbeiten, archivieren und Phasen zuordnen',
+      description:
+        'Gründungsteams anlegen, bearbeiten, archivieren, Phasen zuordnen und Links zu Dateien des Teams pflegen',
     },
     'core.teamModule.manage': {
       rule: rules.advisorsOnly,
@@ -41,7 +42,8 @@ export default defineModule({
     },
     'core.task.update': {
       rule: rules.advisorsAndOwnTeam,
-      description: 'Aufgaben bearbeiten (Gründer:innen: Status melden, eigene Aufgaben ändern)',
+      description:
+        'Aufgaben bearbeiten und Links zu Dateien ergänzen (Gründer:innen: Status melden, Links ergänzen, eigene Aufgaben ändern)',
     },
     'core.task.delete': {
       rule: rules.advisorsOnly,
@@ -64,6 +66,13 @@ export default defineModule({
       order: 20,
       audience: 'all',
       permission: 'core.task.read',
+    },
+    {
+      id: 'team-links',
+      component: 'CoreTeamLinksWidget',
+      order: 29,
+      audience: 'founder',
+      permission: 'core.team.read',
     },
   ],
   nav: [
@@ -177,6 +186,11 @@ export default defineModule({
       purpose: 'Aufgaben eines Teams',
       deletedWith: 'team',
       note: 'Einzeln löschbar.',
+    },
+    link: {
+      purpose: 'Links zu Dateien an Teams und Aufgaben: Titel und Adresse, kein Inhalt',
+      deletedWith: 'parent',
+      note: 'Gelöscht mit dem Team bzw. der Aufgabe; einzeln entfernbar (Gründer:innen nur eigene Links).',
     },
   },
 })

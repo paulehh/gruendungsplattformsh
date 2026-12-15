@@ -15,6 +15,7 @@ import {
   crmDigestDelivery,
   crmDigestOptOut,
   crmNote,
+  crmNoteLink,
 } from '../db/schema'
 import { listAppointments } from './appointments'
 import { consultationReasonLabel } from './consultation-reasons'
@@ -33,6 +34,22 @@ type ConsultationSource = keyof typeof de.crm.consultations.source
 type ConsultationStatus = keyof typeof de.crm.consultations.status
 
 const iso = (value: Date | null) => value?.toISOString() ?? null
+
+/** Links of a note as one cell (N1): "Title: https://…" per line. */
+const linksCell = (links: ReadonlyArray<{ title: string; url: string }>) =>
+  links.map((entry) => `${entry.title}: ${entry.url}`).join('\n')
+
+async function linksOfNotes(db: Tx, noteIds: string[]) {
+  const byNote = new Map<string, Array<{ title: string; url: string }>>()
+  if (!noteIds.length) return byNote
+  const rows = await db
+    .select({ noteId: crmNoteLink.noteId, title: crmNoteLink.title, url: crmNoteLink.url })
+    .from(crmNoteLink)
+    .where(inArray(crmNoteLink.noteId, noteIds))
+    .orderBy(asc(crmNoteLink.createdAt), asc(crmNoteLink.id))
+  for (const row of rows) byNote.set(row.noteId, [...(byNote.get(row.noteId) ?? []), row])
+  return byNote
+}
 
 export function appointmentTable(
   id: string,
@@ -144,6 +161,18 @@ async function subjectTables(
         .where(inArray(crmNote.teamId, teamIds))
         .orderBy(asc(crmNote.createdAt), asc(crmNote.id))
     : []
+  const aboutLinks = await linksOfNotes(
+    db,
+    about.map(({ note }) => note.id),
+  )
+  // Links to files the person attached to notes (N1), also to notes of others.
+  const linksAdded = await db
+    .select({ link: crmNoteLink, teamName: team.name, noteCreatedAt: crmNote.createdAt })
+    .from(crmNoteLink)
+    .innerJoin(crmNote, eq(crmNote.id, crmNoteLink.noteId))
+    .innerJoin(team, eq(team.id, crmNote.teamId))
+    .where(eq(crmNoteLink.createdBy, userId))
+    .orderBy(asc(crmNoteLink.createdAt), asc(crmNoteLink.id))
   const appointments = await db
     .select({ appointment: crmAppointment, teamName: team.name })
     .from(crmAppointment)
@@ -192,6 +221,7 @@ async function subjectTables(
         { key: 'team', label: text.notesAbout.team },
         { key: 'author', label: text.notesAbout.author },
         { key: 'body', label: text.notesAbout.body },
+        { key: 'links', label: text.notes.links },
         { key: 'createdAt', label: text.notesAbout.createdAt, type: 'datetime' },
       ],
       rows: about
@@ -200,8 +230,27 @@ async function subjectTables(
           team: teamName,
           author: authorName,
           body: note.body,
+          links: linksCell(aboutLinks.get(note.id) ?? []),
           createdAt: iso(note.createdAt),
         })),
+    },
+    {
+      id: 'crm.note_links',
+      title: text.noteLinks.title,
+      columns: [
+        { key: 'team', label: text.noteLinks.team },
+        { key: 'note', label: text.noteLinks.note, type: 'datetime' },
+        { key: 'title', label: text.noteLinks.linkTitle },
+        { key: 'url', label: text.noteLinks.url },
+        { key: 'createdAt', label: text.noteLinks.createdAt, type: 'datetime' },
+      ],
+      rows: linksAdded.map(({ link, teamName, noteCreatedAt }) => ({
+        team: teamName,
+        note: iso(noteCreatedAt),
+        title: link.title,
+        url: link.url,
+        createdAt: iso(link.createdAt),
+      })),
     },
     appointmentTable(
       'crm.appointments',
@@ -263,6 +312,7 @@ export const crmExportSource: ExportSource = {
   auditLabels: { de: de.audit.actions, en: en.audit.actions },
   subjectColumns: [
     'crm_note.author_id',
+    'crm_note_link.created_by',
     'crm_appointment.created_by',
     'crm_consultation_request.requested_by',
     'crm_calendar_feed.user_id',
@@ -306,11 +356,13 @@ export const crmExportSource: ExportSource = {
         columns: [
           { key: 'author', label: text.notes.author },
           { key: 'body', label: text.notes.body },
+          { key: 'links', label: text.notes.links },
           { key: 'createdAt', label: text.notes.createdAt, type: 'datetime' },
         ],
         rows: [...notes].reverse().map((note) => ({
           author: note.authorName,
           body: note.body,
+          links: linksCell(note.links),
           createdAt: note.createdAt,
         })),
       })

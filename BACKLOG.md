@@ -251,7 +251,7 @@ Organisation ohne Anmeldung noch nicht bestimmbar ist (hängt an L3).
 
 | ID  | Story                                                                                                          | Akzeptanzkriterien                                                                                   | Prio  | Status | Größe |
 | --- | -------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- | ----- | ------ | ----- |
-| N1  | Als Nutzer:in verlinke ich Dateien (z. B. ein Gesprächsprotokoll in der Nextcloud) an Team, Aufgabe und Notiz. | Titel und `https:`-Link; öffnet im neuen Tab; die Plattform ruft nichts ab; Rechte wie das Objekt    | Now   | ⬜     | S     |
+| N1  | Als Nutzer:in verlinke ich Dateien (z. B. ein Gesprächsprotokoll in der Nextcloud) an Team, Aufgabe und Notiz. | Titel und `https:`-Link; öffnet im neuen Tab; die Plattform ruft nichts ab; Rechte wie das Objekt    | Now   | ✅     | S     |
 | N2  | Als Organisation binde ich eine Nextcloud an.                                                                  | WebDAV mit OAuth; Dateiauswahl; Ordner je Team; nur serverseitig über den abgesicherten Abrufer; ADR | Later | ⬜     | L     |
 
 ---

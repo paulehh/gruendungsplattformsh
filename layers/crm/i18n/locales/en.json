@@ -110,7 +110,8 @@
         "noMembers": {
           "title": "No members yet",
           "text": "Add founders from your organisation via “Add person”. Anyone who doesn't have an account yet is invited in user management."
-        }
+        },
+        "links": "Links to files"
       },
       "members": {
         "add": "Add person",
@@ -149,7 +150,8 @@
         "empty": {
           "title": "No notes yet",
           "text": "Record observations and agreements from advisory sessions here."
-        }
+        },
+        "linkContext": "Note of {date}"
       }
     },
     "appointments": {
@@ -368,11 +370,20 @@
         "body": "Note",
         "createdAt": "Written on"
       },
+      "noteLinks": {
+        "title": "Links on notes (added)",
+        "team": "Startup team",
+        "note": "Note of",
+        "linkTitle": "Title",
+        "url": "Address",
+        "createdAt": "Created on"
+      },
       "notes": {
         "title": "Advisory team notes (internal)",
         "author": "Written by",
         "body": "Note",
-        "createdAt": "Written on"
+        "createdAt": "Written on",
+        "links": "Links to files"
       },
       "appointments": {
         "title": "Appointments",

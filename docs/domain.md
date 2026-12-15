@@ -19,6 +19,7 @@ Stand: Session 5. Bei jedem neuen Modul ergänzen.
 | **Module je Team**, Basis     | `team_module`, `teamToggleable`              | Zusatzmodule (Canvas, Kontakte, Finanzen, Schutzrechte, KI-Assistent, News) schaltet die Beratung je Team frei; die Basis sieht jedes Team.                                  |
 | **Betreuungsphase**           | `team_phase`                                 | Spalte des Kanban-Boards, je Organisation konfigurierbar.                                                                                                                    |
 | **Aufgabe**, **Meilenstein**  | `task` (`kind`)                              | Arbeitspaket. Sichtbarkeit `team` (fürs Team) oder `advisors` (intern). Herkunft: manuell, aus einem Reifegrad-Vorschlag oder vom Assistenten.                               |
+| **Link zu einer Datei**       | `link`, `crm_note_link`                      | Titel und `https:`-Adresse einer Datei anderswo (z. B. Nextcloud) an Team, Aufgabe oder Notiz. Die Plattform ruft nichts ab.                                                 |
 | **Reifegrad**, IRL            | Modul `readiness`                            | Mehrdimensionales Reifegradmodell (Innovation Readiness Level). Im Code neutral „Readiness-Modell“.                                                                          |
 | **Reifegrad-Modell**          | `readiness_model`                            | Dimensionen, Stufen und Kriterien einer Organisation.                                                                                                                        |
 | **Dimension**                 | `readiness_dimension`                        | Betrachtungsachse, z. B. Kund:innen und Markt, Technologie, Geschäftsmodell, Schutzrechte, Team, Finanzierung. Hat einen stabilen Schlüssel (`customer`, …).                 |
@@ -101,12 +102,13 @@ Feste Übersetzungen:
 | Datenauskunft               | subject access request     | Löschkonzept          | deletion policy      |
 | Erscheinungsbild            | branding                   | Zwei-Faktor-Anmeldung | two-factor sign-in   |
 | Modul einschalten           | switch a module on         | Basismodul            | core module          |
+| Link zu einer Datei         | link to a file             | Notiz (intern)        | note (internal)      |
 
 ## Datenmodell (umgesetzt)
 
-58 Tabellen (dazu die Tabellen der Job-Warteschlange im Schema `pgboss`). Alle außer den globalen
+63 Tabellen (dazu die Tabellen der Job-Warteschlange im Schema `pgboss`). Alle außer den globalen
 Tabellen (Identität: `user`, `session`, `account`, `verification`, `two_factor`; Plattform:
-`platform_operator`, `platform_audit_log`, `backup_run`) tragen `organization_id` und eine
+`platform_operator`, `platform_audit_log`, `platform_state`, `backup_run`) tragen `organization_id` und eine
 Row-Level-Security-Policy; diese Spalte ist im Diagramm weggelassen.
 
 ```mermaid
@@ -127,6 +129,8 @@ erDiagram
   TEAM ||--o{ TEAM_MODULE : "freigeschaltete Module"
   USER ||--o{ TEAM_MEMBER : "gehört zu"
   TEAM ||--o{ TASK : "Aufgaben"
+  TEAM ||--o{ LINK : "Links zu Dateien"
+  TASK ||--o{ LINK : "Links zu Dateien"
   ORGANIZATION ||--o{ AUDIT_LOG : protokolliert
 
   ORGANIZATION ||--o{ READINESS_MODEL : "eigenes Modell"
@@ -140,6 +144,7 @@ erDiagram
   READINESS_SUGGESTION |o--o| TASK : "wird zu"
 
   TEAM ||--o{ CRM_NOTE : "Notizen"
+  CRM_NOTE ||--o{ CRM_NOTE_LINK : "Links zu Dateien"
   TEAM ||--o{ CRM_APPOINTMENT : "Termine"
   TEAM ||--o{ CRM_CONSULTATION_REQUEST : "Gesprächsanfragen"
   CRM_CONSULTATION_REQUEST |o--o| TASK : "interne Aufgabe"
@@ -309,3 +314,7 @@ typgeprüft ohne Migration in `layers/<modul>/server/db/schema.draft.ts`, mit ER
     starten mit der Basis. Das Beratungsteam sieht immer alles. Hat ein Team den KI-Assistenten
     nicht, gilt seine Datenfreigabe als nicht erteilt, bis er wieder freigeschaltet ist; Fristen-
     Erinnerungen ohne Schutzrechte-Modul gehen nur an die Beratung (ADR 0029).
+32. Links zu Dateien speichern nur Titel und `https:`-Adresse; die Plattform ruft das Ziel nie ab, der
+    Browser öffnet es erst beim Klick in einem neuen Tab. Rechte wie das Objekt: Team-Links pflegt die
+    Beratung, Aufgaben-Links alle, die die Aufgabe bearbeiten dürfen (Gründer:innen entfernen nur
+    eigene), Notiz-Links nur die Beratung. Links gehen mit ihrem Objekt.

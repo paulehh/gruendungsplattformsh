@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import type { LinkDto } from '../../core/shared/links'
 import { listExportFormatSchema } from '../../transfer/shared/schemas'
 import type { TeamStatus } from '../../core/shared/schemas'
 import { TEAM_STATUSES } from '../../core/shared/schemas'
@@ -180,6 +181,8 @@ export interface NoteDto {
   authorName: string | null
   body: string
   createdAt: string
+  /** Links to files elsewhere (N1), e.g. the protocol of the meeting. */
+  links: LinkDto[]
 }
 
 // --- appointments -----------------------------------------------------------

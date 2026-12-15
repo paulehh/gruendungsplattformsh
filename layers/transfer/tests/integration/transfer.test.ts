@@ -172,6 +172,15 @@ describe('subject access', () => {
     for (const id of ['news', 'leads', 'finance']) expect(modulesWithTables.has(id), id).toBe(true)
   })
 
+  it('lists the links to files the person added (N1)', async () => {
+    const preview = await as(admin, (db) =>
+      previewSubjectAccess(db, admin, nord.users.beratung!.id),
+    )
+    const count = (id: string) => preview.tables.find((table) => table.id === id)?.count
+    expect(count('core.links')).toBeGreaterThanOrEqual(2)
+    expect(count('crm.note_links')).toBeGreaterThanOrEqual(1)
+  })
+
   it('includes modules that are switched off', async () => {
     const withoutLeads = { ...admin, isModuleEnabled: (id: string) => id !== 'leads' }
     const preview = await as(admin, (db) =>
@@ -283,18 +292,24 @@ describe('team package', () => {
     const ids = preview.tables.map((table) => table.id)
     expect(ids).toEqual(expect.arrayContaining(['core.team', 'core.team_members', 'canvas.notes']))
     expect(ids).not.toContain('crm.notes')
+    expect(ids).toContain('core.team_links')
 
     const file = await as(founder, (db) => createTeamPackage(db, founder, solarsense))
     const files = readZip(file.body)
     expect(file.fileName).toMatch(/^datenpaket-solarsense-/)
     expect([...files.keys()].some((name) => name.startsWith('dateien/finanzen/'))).toBe(true)
     expect(files.get('daten.json')).not.toContain('Erstgespräch')
+    // Links of the team and of its tasks (N1), never those of internal notes.
+    expect(files.get('daten.json')).toContain('solarsense-team')
+    expect(files.get('daten.json')).toContain('interviewleitfaden')
+    expect(files.get('daten.json')).not.toContain('protokoll-erstgespraech')
   })
 
   it('gives the advisory team the internal notes as well', async () => {
     const solarsense = nord.teamIds.SolarSense!
     const file = await as(advisor, (db) => createTeamPackage(db, advisor, solarsense))
     expect(readZip(file.body).get('daten.json')).toContain('Erstgespräch')
+    expect(readZip(file.body).get('daten.json')).toContain('protokoll-erstgespraech')
   })
 
   it('refuses other teams (403) and other organizations (404)', async () => {

@@ -20,7 +20,7 @@ export default defineModule({
     },
     'crm.note.manage': {
       rule: rules.advisorsOnly,
-      description: 'Interne Beratungsnotizen anlegen und löschen',
+      description: 'Interne Beratungsnotizen anlegen und löschen, Links zu Dateien anhängen',
     },
     'crm.appointment.read': {
       rule: rules.advisorsAndOwnTeam,
@@ -138,6 +138,11 @@ export default defineModule({
       purpose: 'Interne Notizen des Beratungsteams zu einem Team',
       deletedWith: 'team',
       note: 'Einzeln löschbar.',
+    },
+    crm_note_link: {
+      purpose: 'Links zu Dateien an internen Notizen, z. B. zum Gesprächsprotokoll',
+      deletedWith: 'parent',
+      note: 'Gelöscht mit der Notiz; einzeln entfernbar.',
     },
     crm_appointment: {
       purpose: 'Termine und Fristen',

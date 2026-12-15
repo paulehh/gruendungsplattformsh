@@ -96,6 +96,11 @@ ctx.organization.defaultLocale` übergeben, ADR 0028). Gestreamte Endpunkte antw
   doppelt passieren darf, sichert der Job mit einem eindeutigen Schlüssel ab (Vorbild:
   `layers/ip/server/services/reminders.ts`, `layers/crm/server/services/digest-job.ts`); „höchstens ein
   Lauf je Organisation“ über `policy: 'stately'` und `enqueueJob(name, data, { singletonKey })`.
+- **Links zu Dateien (N1):** Titel und `https:`-Adresse, Schema `linkCreateSchema`
+  (`core/shared/links.ts`), Anzeige und Pflege mit `CoreLinks` (Liste, Dialog, Entfernen). Ein Modul,
+  das Links an eigenen Objekten braucht, legt eine Tabelle `<modul>_<objekt>_link` mit
+  Fremdschlüssel-Kaskade an (Vorbild `crm_note_link`); Rechte wie das Objekt. Die Plattform ruft
+  Links nie ab.
 - **Fremde Server** ruft nur der Server ab, nie der Browser – und nur über den abgesicherten Abrufer
   `layers/news/server/services/fetcher.ts` (nur `https:`, keine internen Adressen, Limits; ADR 0019).
 - Entscheidungen und Begründungen: `docs/adr/`. Fachbegriffe und Datenmodell: `docs/domain.md`.

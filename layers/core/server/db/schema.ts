@@ -449,6 +449,34 @@ export const task = pgTable(
   ],
 )
 
+/**
+ * Link to a file elsewhere (N1), attached to exactly one team or one task.
+ * Only title and address are stored; the platform never fetches the target.
+ * Rights follow the object the link is attached to.
+ */
+export const link = pgTable(
+  'link',
+  {
+    id: id(),
+    organizationId: uuid('organization_id')
+      .notNull()
+      .references(() => organization.id, { onDelete: 'cascade' }),
+    teamId: uuid('team_id').references(() => team.id, { onDelete: 'cascade' }),
+    taskId: uuid('task_id').references(() => task.id, { onDelete: 'cascade' }),
+    title: text('title').notNull(),
+    url: text('url').notNull(),
+    createdBy: uuid('created_by').references(() => user.id, { onDelete: 'set null' }),
+    createdAt: createdAt(),
+  },
+  (t) => [
+    index('link_team_idx').on(t.teamId),
+    index('link_task_idx').on(t.taskId),
+    check('link_one_parent', sql`num_nonnulls(${t.teamId}, ${t.taskId}) = 1`),
+    check('link_https', sql`${t.url} like 'https://%'`),
+    tenantIsolation('link', t.organizationId),
+  ],
+)
+
 /** Audit trail for security relevant actions (who did what, when). */
 export const auditLog = pgTable(
   'audit_log',

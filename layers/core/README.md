@@ -21,6 +21,7 @@ Mandanten, Anmeldung, Rechte, Modul-Registry sowie die Daten, die mehrere Module
 | Downloads: ZIP, XLSX, CSV ohne Bibliothek, `sendDownload`, `fileSlug`     | `server/services/zip.ts`, `xlsx.ts`, `csv.ts`, `download.ts`, `shared/text.ts`        |
 | Module je Gründungsteam (`team_module`, `teamIdsWithModule`, ADR 0029)    | `server/services/team-modules.ts`, `app/components/CoreTeamModules.vue`               |
 | Teams und Aufgaben                                                        | `server/services/teams.ts`, `server/services/tasks.ts`, `app/components/TaskList.vue` |
+| Links zu Dateien (`link`, `linkCreateSchema`, N1)                         | `shared/links.ts`, `server/services/links.ts`, `app/components/CoreLinks.vue`         |
 | Sitzung, Rechte, Navigation im Client                                     | `app/composables/*`, `app/middleware/auth.global.ts`                                  |
 | Farbkontrast und Theme-Stylesheet                                         | `shared/color.ts`, `shared/theme.ts`                                                  |
 | Demo-Daten                                                                | `server/db/seed.ts`, `shared/demo.ts`                                                 |

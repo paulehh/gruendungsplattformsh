@@ -110,7 +110,8 @@
         "noMembers": {
           "title": "Noch keine Mitglieder",
           "text": "Füge Gründer:innen deiner Organisation über „Person hinzufügen“ hinzu. Wer noch kein Konto hat, wird in der Nutzerverwaltung eingeladen."
-        }
+        },
+        "links": "Links zu Dateien"
       },
       "members": {
         "add": "Person hinzufügen",
@@ -149,7 +150,8 @@
         "empty": {
           "title": "Noch keine Notizen",
           "text": "Halte hier Beobachtungen und Absprachen aus Beratungsgesprächen fest."
-        }
+        },
+        "linkContext": "Notiz vom {date}"
       }
     },
     "appointments": {
@@ -368,11 +370,20 @@
         "body": "Notiz",
         "createdAt": "Verfasst am"
       },
+      "noteLinks": {
+        "title": "Links an Notizen (angelegt)",
+        "team": "Gründungsteam",
+        "note": "Notiz vom",
+        "linkTitle": "Titel",
+        "url": "Adresse",
+        "createdAt": "Angelegt am"
+      },
       "notes": {
         "title": "Notizen des Beratungsteams (intern)",
         "author": "Verfasst von",
         "body": "Notiz",
-        "createdAt": "Verfasst am"
+        "createdAt": "Verfasst am",
+        "links": "Links zu Dateien"
       },
       "appointments": {
         "title": "Termine",

@@ -1,6 +1,7 @@
 import { sql } from 'drizzle-orm'
 import {
   boolean,
+  check,
   index,
   pgEnum,
   pgPolicy,
@@ -38,6 +39,29 @@ export const crmNote = pgTable(
   (t) => [
     index('crm_note_team_idx').on(t.teamId, t.createdAt),
     tenantIsolation('crm_note', t.organizationId),
+  ],
+)
+
+/** Link to a file elsewhere (N1), e.g. the protocol of a meeting. Rights of the note. */
+export const crmNoteLink = pgTable(
+  'crm_note_link',
+  {
+    id: id(),
+    organizationId: uuid('organization_id')
+      .notNull()
+      .references(() => organization.id, { onDelete: 'cascade' }),
+    noteId: uuid('note_id')
+      .notNull()
+      .references(() => crmNote.id, { onDelete: 'cascade' }),
+    title: text('title').notNull(),
+    url: text('url').notNull(),
+    createdBy: uuid('created_by').references(() => user.id, { onDelete: 'set null' }),
+    createdAt: createdAt(),
+  },
+  (t) => [
+    index('crm_note_link_note_idx').on(t.noteId),
+    check('crm_note_link_https', sql`${t.url} like 'https://%'`),
+    tenantIsolation('crm_note_link', t.organizationId),
   ],
 )
 

@@ -140,6 +140,9 @@ async function removeMember(member: Member) {
           <p>{{ t('crm.team.overview.noMembers.text') }}</p>
         </UiEmptyState>
       </UiCard>
+      <UiCard :title="t('crm.team.overview.links')" :level="2">
+        <CoreTeamLinks :team-id="team.id" :team-name="team.name" />
+      </UiCard>
       <!-- Modules per team (M15): what the founders see besides the base. -->
       <CoreTeamModules v-if="canManageModules" :team-id="team.id" :team-name="team.name" />
     </div>

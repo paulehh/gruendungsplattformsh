@@ -58,6 +58,7 @@ Daten über die Datenauskunft (J3, `/admin/datenauskunft`).
 | `team_phase`            | Betreuungsphasen der Organisation                                         | mit der Organisation                 |                                                                                                                     |
 | `university`            | Hochschulen der Organisation                                              | mit der Organisation                 |                                                                                                                     |
 | `task`                  | Aufgaben eines Teams                                                      | mit dem Gründungsteam                | Einzeln löschbar.                                                                                                   |
+| `link`                  | Links zu Dateien an Teams und Aufgaben: Titel und Adresse, kein Inhalt    | mit dem übergeordneten Eintrag       | Gelöscht mit dem Team bzw. der Aufgabe; einzeln entfernbar (Gründer:innen nur eigene Links).                        |
 
 ## KI-Assistent
 
@@ -87,14 +88,15 @@ Daten über die Datenauskunft (J3, `/admin/datenauskunft`).
 
 ## CRM Beratungsteam
 
-| Tabelle                    | Zweck                                             | Gelöscht                           | Hinweis                                                                        |
-| -------------------------- | ------------------------------------------------- | ---------------------------------- | ------------------------------------------------------------------------------ |
-| `crm_note`                 | Interne Notizen des Beratungsteams zu einem Team  | mit dem Gründungsteam              | Einzeln löschbar.                                                              |
-| `crm_appointment`          | Termine und Fristen                               | mit dem Gründungsteam              | Einzeln löschbar; Termine ohne Team bleiben, bis das Beratungsteam sie löscht. |
-| `crm_consultation_request` | Gesprächsanfragen eines Teams                     | mit dem Gründungsteam              |                                                                                |
-| `crm_calendar_feed`        | Persönlicher Kalender-Link (nur Hash des Tokens)  | mit dem Konto der Person           | Nutzer:innen beenden den Link selbst.                                          |
-| `crm_digest_delivery`      | Schutz vor doppeltem Versand des Wochenüberblicks | **automatisch 1 Jahr nach Anlage** |                                                                                |
-| `crm_digest_opt_out`       | Abbestellung des Wochenüberblicks                 | mit dem Konto der Person           |                                                                                |
+| Tabelle                    | Zweck                                                              | Gelöscht                           | Hinweis                                                                        |
+| -------------------------- | ------------------------------------------------------------------ | ---------------------------------- | ------------------------------------------------------------------------------ |
+| `crm_note`                 | Interne Notizen des Beratungsteams zu einem Team                   | mit dem Gründungsteam              | Einzeln löschbar.                                                              |
+| `crm_note_link`            | Links zu Dateien an internen Notizen, z. B. zum Gesprächsprotokoll | mit dem übergeordneten Eintrag     | Gelöscht mit der Notiz; einzeln entfernbar.                                    |
+| `crm_appointment`          | Termine und Fristen                                                | mit dem Gründungsteam              | Einzeln löschbar; Termine ohne Team bleiben, bis das Beratungsteam sie löscht. |
+| `crm_consultation_request` | Gesprächsanfragen eines Teams                                      | mit dem Gründungsteam              |                                                                                |
+| `crm_calendar_feed`        | Persönlicher Kalender-Link (nur Hash des Tokens)                   | mit dem Konto der Person           | Nutzer:innen beenden den Link selbst.                                          |
+| `crm_digest_delivery`      | Schutz vor doppeltem Versand des Wochenüberblicks                  | **automatisch 1 Jahr nach Anlage** |                                                                                |
+| `crm_digest_opt_out`       | Abbestellung des Wochenüberblicks                                  | mit dem Konto der Person           |                                                                                |
 
 ## Preismodell und Finanzplanung
 

@@ -12,6 +12,7 @@ mehrere Module sie brauchen. Dieser Layer ergänzt die CRM-eigenen Tabellen und 
 | Tabelle                    | Zweck                                                                                                                                 |
 | -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
 | `crm_note`                 | Interne Notiz zu einem Team. Nur Beratungsteam, für Gründer:innen nie sichtbar.                                                       |
+| `crm_note_link`            | Link zu einer Datei an einer Notiz (N1): Titel und `https:`-Adresse, geht mit der Notiz.                                              |
 | `crm_appointment`          | Termin, Frist oder Veranstaltung. Ohne Team = interner Termin. `visible_to_team` steuert, ob das Team ihn sieht.                      |
 | `crm_consultation_request` | Gesprächsanfrage eines Teams (`source`: `manual` oder `assistant`), immer mit einer Aufgabe fürs Beratungsteam gekoppelt (`task_id`). |
 | `crm_calendar_feed`        | Persönliches Kalender-Abo je Person und Organisation; nur der SHA-256-Hash des Tokens, Zeitpunkt des letzten Abrufs (ADR 0014).       |
@@ -25,6 +26,7 @@ in `app.feed_token_hash` steht.
 ```mermaid
 erDiagram
   team ||--o{ crm_note : hat
+  crm_note ||--o{ crm_note_link : "Links zu Dateien"
   team ||--o{ crm_appointment : hat
   team ||--o{ crm_consultation_request : stellt
   crm_consultation_request |o--o| task : "erzeugt Aufgabe"
@@ -57,6 +59,7 @@ Kern-Recht `core.team.manage` (Admins und Beratung).
 | `GET board`                                          | Phasen mit Teams in Board-Reihenfolge                                                       |
 | `GET meta`                                           | Phasen, Hochschulen, Berater:innen für Auswahlfelder                                        |
 | `GET/POST teams/:id/notes`, `DELETE notes/:id`       | Interne Notizen                                                                             |
+| `POST/DELETE notes/:id/links[/:linkId]`              | Links zu Dateien an einer Notiz (N1)                                                        |
 | `GET teams/:id/members/candidates`                   | Aktive Gründer:innen der Organisation, die noch nicht im Team sind, mit ihren Teams         |
 | `POST teams/:id/members`                             | Person nachträglich zuordnen: `{ userId, position? }`; protokolliert                        |
 | `PATCH/DELETE teams/:id/members/:userId`             | Rolle im Team ändern (`{ position }`) / Person aus dem Team nehmen (protokolliert)          |

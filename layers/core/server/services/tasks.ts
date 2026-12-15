@@ -1,16 +1,19 @@
-import { and, desc, eq, inArray, sql } from 'drizzle-orm'
+import { and, asc, count, desc, eq, inArray, sql } from 'drizzle-orm'
 import type { z } from 'zod'
 import { notFound } from '../../shared/errors'
+import type { LinkDto } from '../../shared/links'
 import { ForbiddenError } from '../../shared/policy'
 import type { TaskDto, taskCreateSchema, taskUpdateSchema } from '../../shared/schemas'
 import type { Tx } from '../db/client'
-import { task, team } from '../db/schema'
+import { link, task, team } from '../db/schema'
 import type { RequestContext } from './context'
+import type { LinkInput } from './links'
+import { assertBelowLinkLimit, mayRemoveOwnLink, toLinkDto } from './links'
 import { teamCondition } from './teams'
 
 type TaskRow = typeof task.$inferSelect
 
-function toDto(row: TaskRow, teamName: string | null): TaskDto {
+function toDto(row: TaskRow, teamName: string | null, links: LinkDto[] = []): TaskDto {
   return {
     id: row.id,
     teamId: row.teamId,
@@ -24,7 +27,37 @@ function toDto(row: TaskRow, teamName: string | null): TaskDto {
     sourceType: row.sourceType,
     createdAt: row.createdAt.toISOString(),
     completedAt: row.completedAt?.toISOString() ?? null,
+    links,
   }
+}
+
+/** Links of the given tasks in one query (N1), oldest first. */
+async function linksOfTasks(
+  db: Tx,
+  ctx: RequestContext,
+  tasks: ReadonlyArray<Pick<TaskRow, 'id' | 'teamId'>>,
+): Promise<Map<string, LinkDto[]>> {
+  const byTask = new Map<string, LinkDto[]>()
+  if (!tasks.length) return byTask
+  const teamOf = new Map(tasks.map((row) => [row.id, row.teamId]))
+  const rows = await db
+    .select()
+    .from(link)
+    .where(
+      inArray(
+        link.taskId,
+        tasks.map((row) => row.id),
+      ),
+    )
+    .orderBy(asc(link.createdAt), asc(link.id))
+  for (const row of rows) {
+    const taskId = row.taskId!
+    const mayChange = ctx.can('core.task.update', { teamId: teamOf.get(taskId) ?? null })
+    const list = byTask.get(taskId) ?? []
+    list.push(toLinkDto(row, mayRemoveOwnLink(ctx, row.createdBy, mayChange)))
+    byTask.set(taskId, list)
+  }
+  return byTask
 }
 
 /** Founders only ever see tasks that are addressed to their team. */
@@ -59,7 +92,12 @@ export async function listTasks(
       desc(task.createdAt),
     )
     .limit(300)
-  return rows.map((row) => toDto(row.task, row.teamName))
+  const links = await linksOfTasks(
+    db,
+    ctx,
+    rows.map((row) => row.task),
+  )
+  return rows.map((row) => toDto(row.task, row.teamName, links.get(row.task.id)))
 }
 
 export interface CreateTaskInput extends z.output<typeof taskCreateSchema> {
@@ -139,11 +177,57 @@ export async function updateTask(
     .set({ ...patch, completedAt })
     .where(eq(task.id, taskId))
     .returning()
-  return toDto(row!, current.teamName)
+  const links = await linksOfTasks(db, ctx, [row!])
+  return toDto(row!, current.teamName, links.get(row!.id))
 }
 
 export async function deleteTask(db: Tx, ctx: RequestContext, taskId: string): Promise<void> {
   const current = await loadTask(db, ctx, taskId)
   ctx.authorize('core.task.delete', { teamId: current.task.teamId })
   await db.delete(task).where(eq(task.id, taskId))
+}
+
+/**
+ * Adds a link to a task (N1). Like reporting progress: everybody who may
+ * update the task – founders also for tasks the advisory team created.
+ */
+export async function addTaskLink(
+  db: Tx,
+  ctx: RequestContext,
+  taskId: string,
+  input: LinkInput,
+): Promise<LinkDto> {
+  const current = await loadTask(db, ctx, taskId)
+  ctx.authorize('core.task.update', { teamId: current.task.teamId })
+  const [existing] = await db.select({ n: count() }).from(link).where(eq(link.taskId, taskId))
+  assertBelowLinkLimit(existing?.n ?? 0)
+  const [row] = await db
+    .insert(link)
+    .values({
+      organizationId: ctx.organization.id,
+      taskId,
+      title: input.title,
+      url: input.url,
+      createdBy: ctx.user.id,
+    })
+    .returning()
+  return toLinkDto(row!, true)
+}
+
+/** Removes a link of a task; founders only links they added themselves. */
+export async function removeTaskLink(
+  db: Tx,
+  ctx: RequestContext,
+  taskId: string,
+  linkId: string,
+): Promise<void> {
+  const current = await loadTask(db, ctx, taskId)
+  ctx.authorize('core.task.update', { teamId: current.task.teamId })
+  const [found] = await db
+    .select({ id: link.id, createdBy: link.createdBy })
+    .from(link)
+    .where(and(eq(link.id, linkId), eq(link.taskId, taskId)))
+  if (!found) throw notFound('link_not_found')
+  if (!mayRemoveOwnLink(ctx, found.createdBy, true)) throw new ForbiddenError('core.task.update')
+  await db.delete(link).where(eq(link.id, linkId))
 }

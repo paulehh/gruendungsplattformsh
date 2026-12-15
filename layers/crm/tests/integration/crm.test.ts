@@ -16,7 +16,12 @@ import type { RequestContext } from '../../../core/server/services/context'
 import { buildContext } from '../../../core/server/services/context'
 import { listTasks } from '../../../core/server/services/tasks'
 import { ForbiddenError } from '../../../core/shared/policy'
-import { crmAppointment, crmConsultationRequest, crmNote } from '../../server/db/schema'
+import {
+  crmAppointment,
+  crmConsultationRequest,
+  crmNote,
+  crmNoteLink,
+} from '../../server/db/schema'
 import {
   createAppointment,
   deleteAppointment,
@@ -28,7 +33,13 @@ import {
   listConsultations,
   updateConsultationStatus,
 } from '../../server/services/consultations'
-import { createNote, deleteNote, listNotes } from '../../server/services/notes'
+import {
+  addNoteLink,
+  createNote,
+  deleteNote,
+  listNotes,
+  removeNoteLink,
+} from '../../server/services/notes'
 import {
   createTeam,
   getBoard,
@@ -174,6 +185,56 @@ describe('internal notes', () => {
     ).rejects.toMatchObject({
       code: 'note_not_found',
     })
+  })
+})
+
+describe('links on notes (N1)', () => {
+  const input = { title: 'Gesprächsprotokoll', url: 'https://cloud.nordstadt.example/s/protokoll' }
+
+  it('lets the advisory team attach, list and remove links; they go with the note', async () => {
+    const teamId = nord.teamIds.SolarSense!
+    const note = await as(advisor, (tx) =>
+      createNote(tx, advisor, teamId, { body: 'Notiz mit Protokoll' }),
+    )
+    expect(note.links).toEqual([])
+    const added = await as(advisor, (tx) => addNoteLink(tx, advisor, note.id, input))
+    expect(added).toMatchObject({ ...input, removable: true })
+
+    const listed = await as(advisor, (tx) => listNotes(tx, advisor, teamId))
+    expect(listed.find((row) => row.id === note.id)!.links).toEqual([added])
+
+    await as(advisor, (tx) => removeNoteLink(tx, advisor, note.id, added.id))
+    await expect(
+      as(advisor, (tx) => removeNoteLink(tx, advisor, note.id, added.id)),
+    ).rejects.toMatchObject({ code: 'link_not_found' })
+
+    const again = await as(advisor, (tx) => addNoteLink(tx, advisor, note.id, input))
+    await as(advisor, (tx) => deleteNote(tx, advisor, note.id))
+    const left = await owner.db.select().from(crmNoteLink).where(eq(crmNoteLink.id, again.id))
+    expect(left).toHaveLength(0)
+  })
+
+  it('keeps founders and other organizations out', async () => {
+    const [own] = await owner.db
+      .select()
+      .from(crmNote)
+      .where(eq(crmNote.teamId, nord.teamIds.SolarSense!))
+    await expect(
+      as(founder, (tx) => addNoteLink(tx, founder, own!.id, input)),
+    ).rejects.toMatchObject({ code: 'note_not_found' })
+    await expect(
+      as(suedAdvisor, (tx) => addNoteLink(tx, suedAdvisor, own!.id, input)),
+    ).rejects.toMatchObject({ code: 'note_not_found' })
+
+    const [seeded] = await owner.db.select().from(crmNoteLink)
+    expect(seeded).toBeDefined()
+    await expect(
+      as(suedAdvisor, (tx) => removeNoteLink(tx, suedAdvisor, seeded!.noteId, seeded!.id)),
+    ).rejects.toMatchObject({ code: 'note_not_found' })
+    const suedLinks = await withTenant(app.db, { organizationId: sued.orgId }, (tx) =>
+      tx.select().from(crmNoteLink),
+    )
+    expect(suedLinks.every((row) => row.organizationId === sued.orgId)).toBe(true)
   })
 })
 

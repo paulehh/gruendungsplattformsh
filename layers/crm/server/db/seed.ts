@@ -4,50 +4,62 @@ import type { Database } from '../../../core/server/db/client'
 import { task } from '../../../core/server/db/schema'
 import type { SeedRefs } from '../../../core/server/db/seed'
 import { daysFromNow, timeFromNow } from '../../../core/server/db/seed'
-import { crmAppointment, crmConsultationRequest, crmNote } from './schema'
+import { crmAppointment, crmConsultationRequest, crmNote, crmNoteLink } from './schema'
 
 /** Demo data of the CRM: notes, appointments and one open consultation request. */
 export async function seed(db: Database, refs: SeedRefs): Promise<void> {
   const n = refs.nordstadt
   const s = refs.suedhafen
 
-  await db.insert(crmNote).values([
-    {
-      organizationId: n.id,
-      teamId: n.teams.solarsense!,
-      authorId: n.users.advisor,
-      body: 'Erstgespräch: Das Team ist gut eingespielt. Der technische Prototyp ist weiter als das Geschäftsmodell – Schwerpunkt der nächsten Wochen sind Kundeninterviews.',
-      createdAt: timeFromNow(-20, 11),
-    },
-    {
-      organizationId: n.id,
-      teamId: n.teams.solarsense!,
-      authorId: n.users.advisor2,
-      body: 'Förderoptionen besprochen. Mentor:in an der Hochschule ist noch offen – bis zum nächsten Termin klären.',
-      createdAt: timeFromNow(-6, 15, 30),
-    },
-    {
-      organizationId: n.id,
-      teamId: n.teams.meditrack!,
-      authorId: n.users.advisor,
-      body: 'Sophie gründet aktuell allein. Themen Mitgründer:in und Datenschutz bei Gesundheitsdaten früh ansprechen.',
-      createdAt: timeFromNow(-14, 12),
-    },
-    {
-      organizationId: n.id,
-      teamId: n.teams.greenloop!,
-      authorId: n.users.advisor,
-      body: 'Pilot mit zwei Händler:innen läuft. Nächster Schritt: Preismodell für Pfand und Rücknahme.',
-      createdAt: timeFromNow(-3, 9, 30),
-    },
-    {
-      organizationId: s.id,
-      teamId: s.teams.hafenlogik!,
-      authorId: s.users.advisor,
-      body: 'Kontakt zum Hafenbetrieb besteht über die Abschlussarbeit. Pilotvereinbarung vorbereiten.',
-      createdAt: timeFromNow(-5, 10),
-    },
-  ])
+  const [firstMeeting] = await db
+    .insert(crmNote)
+    .values([
+      {
+        organizationId: n.id,
+        teamId: n.teams.solarsense!,
+        authorId: n.users.advisor,
+        body: 'Erstgespräch: Das Team ist gut eingespielt. Der technische Prototyp ist weiter als das Geschäftsmodell – Schwerpunkt der nächsten Wochen sind Kundeninterviews.',
+        createdAt: timeFromNow(-20, 11),
+      },
+      {
+        organizationId: n.id,
+        teamId: n.teams.solarsense!,
+        authorId: n.users.advisor2,
+        body: 'Förderoptionen besprochen. Mentor:in an der Hochschule ist noch offen – bis zum nächsten Termin klären.',
+        createdAt: timeFromNow(-6, 15, 30),
+      },
+      {
+        organizationId: n.id,
+        teamId: n.teams.meditrack!,
+        authorId: n.users.advisor,
+        body: 'Sophie gründet aktuell allein. Themen Mitgründer:in und Datenschutz bei Gesundheitsdaten früh ansprechen.',
+        createdAt: timeFromNow(-14, 12),
+      },
+      {
+        organizationId: n.id,
+        teamId: n.teams.greenloop!,
+        authorId: n.users.advisor,
+        body: 'Pilot mit zwei Händler:innen läuft. Nächster Schritt: Preismodell für Pfand und Rücknahme.',
+        createdAt: timeFromNow(-3, 9, 30),
+      },
+      {
+        organizationId: s.id,
+        teamId: s.teams.hafenlogik!,
+        authorId: s.users.advisor,
+        body: 'Kontakt zum Hafenbetrieb besteht über die Abschlussarbeit. Pilotvereinbarung vorbereiten.',
+        createdAt: timeFromNow(-5, 10),
+      },
+    ])
+    .returning({ id: crmNote.id })
+
+  // The protocol of the first meeting lives in the Nextcloud (N1).
+  await db.insert(crmNoteLink).values({
+    organizationId: n.id,
+    noteId: firstMeeting!.id,
+    title: 'Gesprächsprotokoll Erstgespräch',
+    url: 'https://cloud.nordstadt.example/s/protokoll-erstgespraech',
+    createdBy: n.users.advisor,
+  })
 
   await db.insert(crmAppointment).values([
     {

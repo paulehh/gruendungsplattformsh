@@ -6,6 +6,7 @@ import {
   membership,
   organization,
   organizationBranding,
+  link,
   task,
   team,
   teamMember,
@@ -276,49 +277,70 @@ export async function seedCore(db: Database): Promise<SeedRefs> {
   }
 
   const n = refs.nordstadt
-  await db.insert(task).values([
+  const [interviews] = await db
+    .insert(task)
+    .values([
+      {
+        organizationId: n.id,
+        teamId: n.teams.solarsense,
+        title: 'Zehn Interviews mit Balkon-Solar-Besitzer:innen führen',
+        description: 'Leitfaden aus der Wissensdatenbank nutzen und Kernaussagen dokumentieren.',
+        kind: 'task',
+        audience: 'team',
+        status: 'in_progress',
+        dueDate: daysFromNow(9),
+        createdBy: n.users.advisor,
+      },
+      {
+        organizationId: n.id,
+        teamId: n.teams.solarsense,
+        title: 'Funktionsprototyp des Sensors im Feldtest',
+        description: 'Drei Testhaushalte über mindestens vier Wochen.',
+        kind: 'milestone',
+        audience: 'team',
+        status: 'open',
+        dueDate: daysFromNow(45),
+        createdBy: n.users.advisor,
+      },
+      {
+        organizationId: n.id,
+        teamId: n.teams.solarsense,
+        title: 'EXIST-Antrag: Ideenpapier gegenlesen',
+        description: 'Interne Vorbereitung für das nächste Beratungsgespräch.',
+        kind: 'task',
+        audience: 'advisors',
+        status: 'open',
+        dueDate: daysFromNow(5),
+        createdBy: n.users.advisor,
+      },
+      {
+        organizationId: n.id,
+        teamId: n.teams.meditrack,
+        title: 'Problemhypothese schriftlich festhalten',
+        description: '',
+        kind: 'task',
+        audience: 'team',
+        status: 'open',
+        dueDate: daysFromNow(-3),
+        createdBy: n.users.advisor,
+      },
+    ])
+    .returning({ id: task.id })
+
+  // Links to files elsewhere (N1); `.example` addresses lead nowhere.
+  await db.insert(link).values([
     {
       organizationId: n.id,
       teamId: n.teams.solarsense,
-      title: 'Zehn Interviews mit Balkon-Solar-Besitzer:innen führen',
-      description: 'Leitfaden aus der Wissensdatenbank nutzen und Kernaussagen dokumentieren.',
-      kind: 'task',
-      audience: 'team',
-      status: 'in_progress',
-      dueDate: daysFromNow(9),
+      title: 'Gemeinsamer Ordner in der Nextcloud',
+      url: 'https://cloud.nordstadt.example/s/solarsense-team',
       createdBy: n.users.advisor,
     },
     {
       organizationId: n.id,
-      teamId: n.teams.solarsense,
-      title: 'Funktionsprototyp des Sensors im Feldtest',
-      description: 'Drei Testhaushalte über mindestens vier Wochen.',
-      kind: 'milestone',
-      audience: 'team',
-      status: 'open',
-      dueDate: daysFromNow(45),
-      createdBy: n.users.advisor,
-    },
-    {
-      organizationId: n.id,
-      teamId: n.teams.solarsense,
-      title: 'EXIST-Antrag: Ideenpapier gegenlesen',
-      description: 'Interne Vorbereitung für das nächste Beratungsgespräch.',
-      kind: 'task',
-      audience: 'advisors',
-      status: 'open',
-      dueDate: daysFromNow(5),
-      createdBy: n.users.advisor,
-    },
-    {
-      organizationId: n.id,
-      teamId: n.teams.meditrack,
-      title: 'Problemhypothese schriftlich festhalten',
-      description: '',
-      kind: 'task',
-      audience: 'team',
-      status: 'open',
-      dueDate: daysFromNow(-3),
+      taskId: interviews!.id,
+      title: 'Interviewleitfaden',
+      url: 'https://cloud.nordstadt.example/s/interviewleitfaden',
       createdBy: n.users.advisor,
     },
   ])

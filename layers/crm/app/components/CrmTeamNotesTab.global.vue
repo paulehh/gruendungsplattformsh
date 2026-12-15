@@ -102,6 +102,13 @@ async function remove(note: NoteDto) {
           </UiButton>
         </div>
         <p class="kern-body crm-prewrap">{{ note.body }}</p>
+        <CoreLinks
+          :links="note.links"
+          :endpoint="`/api/crm/notes/${note.id}/links`"
+          :context="t('crm.team.notes.linkContext', { date: format.dateTime(note.createdAt) })"
+          :can-add="canManage"
+          @changed="refresh"
+        />
       </li>
     </ul>
     <UiEmptyState v-else icon="description" :title="t('crm.team.notes.empty.title')" :level="3">

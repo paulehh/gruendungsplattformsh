@@ -188,6 +188,15 @@
           "both": "angelegt und zugewiesen"
         }
       },
+      "links": {
+        "title": "Links zu Dateien (angelegt)",
+        "object": "Bezug",
+        "linkTitle": "Titel",
+        "url": "Adresse",
+        "createdAt": "Angelegt am",
+        "team": "Team {name}",
+        "task": "Aufgabe {title}"
+      },
       "invitations": {
         "title": "Einladungen",
         "relation": "Bezug",
@@ -245,6 +254,9 @@
         "assignee": "Zuständig",
         "completedAt": "Erledigt am",
         "createdAt": "Angelegt am"
+      },
+      "teamLinks": {
+        "title": "Links zu Dateien"
       }
     }
   },

@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import type { LinkDto } from './links'
 import { LOCALES } from './locale'
 import { ROLES } from './policy'
 
@@ -79,6 +80,8 @@ export interface TaskDto {
   sourceType: string | null
   createdAt: string
   completedAt: string | null
+  /** Links to files elsewhere (N1), oldest first. */
+  links: LinkDto[]
 }
 
 export interface TeamSummaryDto {

@@ -7,6 +7,14 @@ Versionierung nach [SemVer](https://semver.org/lang/de/).
 
 ### Hinzugefügt
 
+- **Links zu Dateien** (N1): An Gründungsteams, Aufgaben und internen Notizen lassen sich Links zu
+  Dateien anderswo hinterlegen – etwa das Gesprächsprotokoll oder der gemeinsame Ordner in der
+  Nextcloud der Hochschule. Gespeichert werden nur Titel und `https:`-Adresse; die Plattform ruft
+  nichts ab, der Link öffnet sich in einem neuen Tab, daneben steht die Adresse des Servers. Rechte
+  wie das Objekt: Team-Links pflegt die Beratung (Teamseite → Übersicht), Gründer:innen sehen sie
+  auf ihrer Startseite; Links an Aufgaben ergänzen alle, die die Aufgabe bearbeiten dürfen
+  (Gründer:innen entfernen nur ihre eigenen); Notiz-Links bleiben intern. Links gehen mit ihrem
+  Objekt und stehen im Team-Paket und in der Datenauskunft.
 - **Module je Gründungsteam** (M15, ADR 0029): Canvas, Kontakte, Finanzen, Schutzrechte,
   KI-Assistent und News schalten Admins und Berater:innen je Team frei – auf der Teamseite
   (Übersicht → „Module des Teams“) oder unter Admin › Module neben dem Schalter der Organisation,

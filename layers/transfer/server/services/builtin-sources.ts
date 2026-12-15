@@ -5,6 +5,7 @@ import {
   account,
   auditLog,
   invitation,
+  link,
   membership,
   session,
   task,
@@ -17,6 +18,7 @@ import coreDe from '../../../core/i18n/locales/de.json'
 import coreEn from '../../../core/i18n/locales/en.json'
 import type { Locale } from '../../../core/shared/locale'
 import { localized } from '../../../core/shared/locale'
+import { fill } from '../../../core/shared/text'
 import de from '../../i18n/locales/de.json'
 import en from '../../i18n/locales/en.json'
 import type { AuditLabels, ExportSource, ExportTable } from './sources'
@@ -44,6 +46,13 @@ function invitationStatus(
   if (row.revokedAt) return statuses.revoked
   if (row.expiresAt.getTime() < Date.now()) return statuses.expired
   return statuses.open
+}
+
+/** What a link is attached to: "Team …" or "Aufgabe …". */
+function linkObject(text: SourceTexts, teamName: string | null, taskTitle: string | null): string {
+  return taskTitle !== null
+    ? fill(text.links.task, { title: taskTitle })
+    : fill(text.links.team, { name: teamName ?? '' })
 }
 
 async function subjectTables(
@@ -105,6 +114,17 @@ async function subjectTables(
     .from(auditLog)
     .where(or(eq(auditLog.actorId, subject.userId), eq(auditLog.entityId, subject.userId)))
     .orderBy(asc(auditLog.createdAt), asc(auditLog.id))
+
+  // Links to files the person added (N1), with the object they belong to.
+  const linkTask = alias(task, 'link_task')
+  const linkTeam = alias(team, 'link_team')
+  const links = await db
+    .select({ link, teamName: linkTeam.name, taskTitle: linkTask.title })
+    .from(link)
+    .leftJoin(linkTeam, eq(linkTeam.id, link.teamId))
+    .leftJoin(linkTask, eq(linkTask.id, link.taskId))
+    .where(eq(link.createdBy, subject.userId))
+    .orderBy(asc(link.createdAt), asc(link.id))
 
   const relationOf = (row: typeof task.$inferSelect) => {
     const { relations } = text.tasks
@@ -224,6 +244,22 @@ async function subjectTables(
       })),
     },
     {
+      id: 'core.links',
+      title: text.links.title,
+      columns: [
+        { key: 'object', label: text.links.object },
+        { key: 'title', label: text.links.linkTitle },
+        { key: 'url', label: text.links.url },
+        { key: 'createdAt', label: text.links.createdAt, type: 'datetime' },
+      ],
+      rows: links.map((row) => ({
+        object: linkObject(text, row.teamName, row.taskTitle),
+        title: row.link.title,
+        url: row.link.url,
+        createdAt: iso(row.link.createdAt),
+      })),
+    },
+    {
       id: 'core.invitations',
       title: text.invitations.title,
       columns: [
@@ -314,6 +350,51 @@ async function teamTables(
   ]
 }
 
+/** Links of the team and of its tasks (N1) – tasks only as far as the caller sees them. */
+async function teamLinkTable(
+  db: Tx,
+  teamId: string,
+  withTasks: boolean,
+  isFounder: boolean,
+  locale: Locale,
+): Promise<ExportTable> {
+  const text = messages(locale).transfer.sources
+  const teamLinks = await db
+    .select({ link, teamName: team.name })
+    .from(link)
+    .innerJoin(team, eq(team.id, link.teamId))
+    .where(eq(link.teamId, teamId))
+    .orderBy(asc(link.createdAt), asc(link.id))
+  const taskLinks = withTasks
+    ? await db
+        .select({ link, taskTitle: task.title })
+        .from(link)
+        .innerJoin(task, eq(task.id, link.taskId))
+        .where(and(eq(task.teamId, teamId), isFounder ? eq(task.audience, 'team') : undefined))
+        .orderBy(asc(link.createdAt), asc(link.id))
+    : []
+  const rows = [
+    ...teamLinks.map((row) => ({ ...row, taskTitle: null })),
+    ...taskLinks.map((row) => ({ ...row, teamName: null })),
+  ]
+  return {
+    id: 'core.team_links',
+    title: text.teamLinks.title,
+    columns: [
+      { key: 'object', label: text.links.object },
+      { key: 'title', label: text.links.linkTitle },
+      { key: 'url', label: text.links.url },
+      { key: 'createdAt', label: text.links.createdAt, type: 'datetime' },
+    ],
+    rows: rows.map((row) => ({
+      object: linkObject(text, row.teamName, row.taskTitle),
+      title: row.link.title,
+      url: row.link.url,
+      createdAt: iso(row.link.createdAt),
+    })),
+  }
+}
+
 export const coreExportSource: ExportSource = {
   id: 'core',
   moduleId: 'core',
@@ -332,6 +413,7 @@ export const coreExportSource: ExportSource = {
     'team_member.user_id',
     'task.assignee_id',
     'task.created_by',
+    'link.created_by',
     'audit_log.actor_id',
   ],
   async subject(db, ctx, subject) {
@@ -405,9 +487,13 @@ export const coreExportSource: ExportSource = {
       ],
       rows: members.map((row) => ({ ...row, since: iso(row.since) })),
     })
-    if (ctx.can('core.task.read', { teamId })) {
+    const withTasks = ctx.can('core.task.read', { teamId })
+    if (withTasks) {
       tables.push(...(await teamTables(db, teamId, ctx.actor.role === 'founder', ctx.locale)))
     }
+    tables.push(
+      await teamLinkTable(db, teamId, withTasks, ctx.actor.role === 'founder', ctx.locale),
+    )
     return { tables }
   },
 }

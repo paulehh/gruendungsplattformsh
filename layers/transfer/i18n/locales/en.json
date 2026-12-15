@@ -188,6 +188,15 @@
           "both": "created and assigned"
         }
       },
+      "links": {
+        "title": "Links to files (added)",
+        "object": "Attached to",
+        "linkTitle": "Title",
+        "url": "Address",
+        "createdAt": "Created on",
+        "team": "Team {name}",
+        "task": "Task {title}"
+      },
       "invitations": {
         "title": "Invitations",
         "relation": "Relation",
@@ -245,6 +254,9 @@
         "assignee": "Assigned to",
         "completedAt": "Completed on",
         "createdAt": "Created on"
+      },
+      "teamLinks": {
+        "title": "Links to files"
       }
     }
   },

@@ -189,6 +189,13 @@ async function remove(task: TaskDto) {
               }}
             </span>
           </div>
+          <CoreLinks
+            :links="task.links"
+            :endpoint="`/api/tasks/${task.id}/links`"
+            :context="task.title"
+            :can-add="can('core.task.update', { teamId: task.teamId })"
+            @changed="refresh"
+          />
         </div>
         <div class="task-list__actions">
           <UiSelect
@@ -235,6 +242,12 @@ async function remove(task: TaskDto) {
                   t(`core.tasks.status.${task.status}`)
                 }}</UiBadge>
               </div>
+              <CoreLinks
+                :links="task.links"
+                :endpoint="`/api/tasks/${task.id}/links`"
+                :context="task.title"
+                @changed="refresh"
+              />
             </div>
             <div class="task-list__actions">
               <UiSelect
