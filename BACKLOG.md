@@ -17,7 +17,7 @@ Lebendes Dokument: am Ende jeder Session Status aktualisieren, Neues ergänzen.
 | 6       | ✅ **Preismodell und Finanzplanung**                                                                                        | G1–G4                                |
 | 7       | ✅ **Datenexport, DSGVO-Auskunft, Löschkonzept, Sicherungen** (Import offen)                                                | J1, J3, J4, K2, K3, M3, T14          |
 | 8       | ✅ **Userverwaltung:** Passwort-Reset, 2FA, Org-Wechsel, Super-Admin (SSO offen)                                            | I4, I5, I7–I9, T9                    |
-| 9       | **Feedback:** Darstellung, Duzen, Teilen, Serverumzug, Englisch, Module je Team; offen Erstanfrage, Spickzettel, Dateilinks | M12–M16, M7, H18 (offen B12, D9, N1) |
+| 9       | **Feedback:** Darstellung, Duzen, Teilen, Serverumzug, Englisch, Module je Team, Spickzettel, Dateilinks; offen Erstanfrage | M12–M16, M7, H18, D9, N1 (offen B12) |
 | 10      | **SSO** (OIDC, Hochschul-IdP über Broker) und **Härtung:** BITV-Prüfung, Monitoring                                         | I6, I10, M1, M2, M4–M6, L4           |
 
 Weiterhin offen: O1 (Modell-Lizenz) – vor dem produktiven Einsatz klären –, O14 (Umfang der

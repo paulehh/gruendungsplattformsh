@@ -1,4 +1,4 @@
-# Session 9 – Feedback, Serverumzug, englische Oberfläche, Module je Team
+# Session 9 – Feedback, Serverumzug, englische Oberfläche, Module je Team, Dateilinks, Spickzettel
 
 - **Datum:** 2026-11-29 bis 2026-12-15 (mehrere Arbeitsblöcke, Zwischenstand)
 - **Ziel:** Produktionsbetrieb aufsetzen, erstes Feedback aus dem Testbetrieb umsetzen (Darstellung,
@@ -63,30 +63,60 @@
     das Team nicht sieht, unter Admin › Module je Modul die Teams mit „Für alle Teams
     freischalten/ausschalten“. Protokoll nennt jetzt Team und Modul.
   - Demo-Daten: alle Beispielteams mit allen Zusatzmodulen, außer AquaSense (zeigt die Basis).
-- **Doku:** ADR 0025–0029, `AGENTS.md` (Layout, Duzen, i18n, KI-Antwortsprache, Module je Team),
-  `docs/domain.md` (Glossar, englische Begriffe, Regel 31), `docs/betrieb.md`, `BACKLOG.md` (M15
-  erledigt, neu M17), `CHANGELOG.md`.
+- **N1 – Links zu Dateien** (Arbeitsblock 15.12.):
+  - Tabellen `link` (an genau einem Team oder einer Aufgabe) und `crm_note_link` (an einer Notiz),
+    Migration `0021_links`; Fremdschlüssel mit Kaskade, Prüfregel `https://`, RLS.
+  - Schema `linkCreateSchema` (`core/shared/links.ts`): nur `https:`, keine Zugangsdaten in der
+    Adresse, höchstens 2000 Zeichen; höchstens 50 Links je Objekt.
+  - Rechte wie das Objekt, keine neuen Rechte: Team-Links lesen mit `core.team.read`, pflegen mit
+    `core.team.manage`; Aufgaben-Links ergänzt, wer die Aufgabe bearbeiten darf (Gründer:innen
+    entfernen nur eigene, `removable` im DTO); Notiz-Links nur die Beratung.
+  - Oberfläche: `CoreLinks` (Liste mit Server-Adresse, Dialog, Entfernen), Karte „Links zu
+    Dateien“ in der Übersicht der Teamseite, Widget auf der Startseite der Gründer:innen, Links in
+    der Aufgabenliste und an Notizen. Team-Paket und Datenauskunft enthalten die Links.
+- **D9 – Spickzettel des Beratungsteams** (Arbeitsblock 15.12.):
+  - Neuer Artikeltyp `faq` in der Wissensdatenbank (Migration `0022_knowledge_faq`): Frage = Titel,
+    Antwort = Markdown. Zielgruppe immer `advisors` (`audienceForType` bei Anlegen, Ändern, Import;
+    Prüfregel `knowledge_article_faq_advisors`).
+  - Seite `/wissen/spickzettel` mit Recht `knowledge.faq.read` (Beratung) und Navigationseintrag:
+    nach Kategorien gruppiert, aufklappbar, Suche in Frage und Antwort (Treffer aufgeklappt),
+    kompakter Dialog zum Anlegen und Bearbeiten. Der Assistent findet Einträge über die
+    vorhandene Suche, nur für das Beratungsteam.
+  - Demo-Daten: fünf Fragen in Nordstadt.
+- **Doku:** ADR 0025–0029, `AGENTS.md` (Layout, Duzen, i18n, KI-Antwortsprache, Module je Team,
+  Links zu Dateien), `docs/domain.md` (Glossar, englische Begriffe, Regeln 31–33, Tabellenzahl
+  korrigiert), `docs/betrieb.md`, `BACKLOG.md` (M15, N1, D9 erledigt, neu M17), `CHANGELOG.md`.
 
 ## Nachweise
 
-| Prüfung                                                     | Ergebnis                                                                                                                                                                                                                |
-| ----------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `pnpm check` (Typen, Lint, Format, i18n, Unit-Tests)        | grün, 381 Unit-Tests (Session 8: 331) – neu u. a.: Vergleich der Sprachdateien, Sprachauflösung, englisches Standardmodell, Mails/Exporte auf Englisch, Antwortsprache, Policy mit Modulen je Team                      |
-| `pnpm i18n:check`                                           | grün, 3047 Schlüssel je Sprache                                                                                                                                                                                         |
-| `pnpm test:integration` (echtes PostgreSQL, Laufzeit-Rolle) | grün, 329 Tests (Session 8: 287) – neu u. a.: englische Organisation, Antwortsprache vor externen Anbietern, Module je Team (Kontext, Rechte, Mandanten, Protokoll, Erinnerungen, KI-Freigabe, geteilte Unterhaltungen) |
-| `pnpm test:e2e` (Produktions-Build, eigene Datenbank)       | grün, 61 Tests in 7,3 min (Session 8: 52) – neu: `language.spec.ts`, `team-modules.spec.ts` (Teamseite, Admin › Module, Sicht der Gründerin, Protokoll); axe                                                            |
+| Prüfung                                                     | Ergebnis                                                                                                                                                                     |
+| ----------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `pnpm check` (Typen, Lint, Format, i18n, Unit-Tests)        | grün, 387 Unit-Tests (Session 8: 331) – neu u. a.: Sprachdateien, Sprachauflösung, englisches Standardmodell, Antwortsprache, Policy mit Modulen je Team, Links, Spickzettel |
+| `pnpm i18n:check`                                           | grün, 3116 Schlüssel je Sprache                                                                                                                                              |
+| `pnpm test:integration` (echtes PostgreSQL, Laufzeit-Rolle) | grün, 347 Tests (Session 8: 287) – neu u. a.: englische Organisation, Antwortsprache, Module je Team, Links (Rechte, Mandanten, Kaskade, Export), Spickzettel                |
+| `pnpm test:e2e` (Produktions-Build, eigene Datenbank)       | grün, 65 Tests in 11,9 min (Session 8: 52) – neu: `language.spec.ts`, `team-modules.spec.ts`, `links.spec.ts`, `faq.spec.ts`; axe                                            |
 
 Durchgeklickt (Playwright gegen den Dev-Server): Gast (Browsersprache, Schalter auf der
 Anmeldeseite), eingeladene Gründerin (englische Mail, Annahme, Schalter in der Kopfzeile, Konto),
 Admin (Einladung auf Englisch, Standardsprache). M15: Berater (Teamseite AquaSense und MediTrack,
 Hinweis im Reiter), Gründerin MediTrack (Navigation ohne Finanzen, `/finanzen` → nicht gefunden),
-Admin (Admin › Module in 1280 und 360 px, „für alle Teams“, Protokoll).
+Admin (Admin › Module in 1280 und 360 px, „für alle Teams“, Protokoll). N1: Berater (Team-Links,
+Notiz mit Protokoll-Link, Fehler bei `http://`), Gründerin SolarSense (Widget, Link an einer Aufgabe
+anlegen und entfernen, fremden Link nicht entfernbar), 1280 und 360 px. D9: Berater (Spickzettel,
+Suche, Anlegen, Löschen, Assistent zitiert einen Eintrag), Gründerin (kein Eintrag, „Kein Zugriff“).
 
 ## Entscheidungen
 
 - **M15 (Product Owner, 15.12.):** Auch Berater:innen schalten Module je Team frei (nicht nur
   Admins); Schalter auf der Teamseite und unter Admin › Module; auch bestehende Teams starten mit der
   Basis.
+- **N1:** Rechte strikt wie das Objekt – Team-Links pflegt nur die Beratung (Gründer:innen lesen sie
+  auf der Startseite); an Aufgaben dürfen Gründer:innen Links ergänzen, auch an Aufgaben der
+  Beratung (wie eine Rückmeldung zum Fortschritt), entfernen aber nur eigene. Eigene Tabellen je
+  Objekt statt einer allgemeinen Tabelle, damit Fremdschlüssel und Löschen greifen.
+- **D9:** Spickzettel als Artikeltyp der Wissensdatenbank statt eigener Tabelle – Suche, Assistent,
+  Export und Löschkonzept gelten ohne Zusatzarbeit. Einträge aus dem Dialog sind sofort
+  veröffentlicht (nur die Beratung sieht sie ohnehin).
 - **ADR 0029:** Durchsetzung über die Policy statt Prüfungen in jedem Modul; eine KI-Freigabe gilt
   nicht, solange das Team den Assistenten nicht sieht (es könnte sie weder prüfen noch widerrufen).
 - **ADR 0028:** Sprache je Person mit Standardsprache je Organisation als Rückfall; Deutsch bleibt
@@ -108,6 +138,12 @@ Admin (Admin › Module in 1280 und 360 px, „für alle Teams“, Protokoll).
   Pluralformen (bestehender Fehler, von der neuen Kompilierprüfung gefunden).
 - **Fehlende Root-Sprachdatei** `i18n/locales/en.json` brach `nuxt typecheck`.
 - Ordner- und Dateinamen im Team-Paket (`dateien/`, `finanzen/`) waren fest deutsch.
+- **D9:** In der Navigation waren „Wissensdatenbank“ und „Spickzettel“ gleichzeitig als aktuelle
+  Seite markiert (`/wissen` ist Präfix) – jetzt zählt nur der genaueste Eintrag.
+- **N1:** Zod führt die Prüfung auf Zugangsdaten auch nach einer ungültigen Adresse aus und warf
+  dabei; die Prüfung fängt das jetzt ab (Unit-Test).
+- `docs/domain.md` nannte 58 Tabellen; es waren 61, jetzt 63 (mit `platform_state` als globaler
+  Tabelle).
 - **M15:** Der Hinweis über einem Reiter aktualisierte sich nach dem Umschalten nicht – Seite und
   Karte luden die Module mit verschiedenen `useFetch`-Schlüsseln. Jetzt teilt `useTeamModules` einen
   festen Schlüssel. Nach dem Ausschalten landen Gründer:innen auf `/finanzen` auf „Seite nicht
@@ -115,8 +151,9 @@ Admin (Admin › Module in 1280 und 360 px, „für alle Teams“, Protokoll).
 
 ## Offen / bekannte Lücken
 
-- **B12** Erstanfrage ohne Konto, **D9** Spickzettel der Beratung, **N1** Dateilinks – aus dem
-  Feedback, noch in Session 9 vorgesehen.
+- **B12** Erstanfrage ohne Konto – wartet auf O17 (Fragen und Ablauf des bisherigen
+  MS-Forms-Formulars, Empfänger:innen, Aufbewahrungsfrist).
+- Gründer:innen können keine Team-Links anlegen (nur an Aufgaben); bei Bedarf eigenes Recht.
 - Die Wissensdatenbank-Demoartikel, Demo-Daten und die generierten Dokus (`docs/permissions.md`,
   `docs/retention.md`) bleiben deutsch.
 - Weiterhin offen: I6 (SSO), I10, I11, J2, O9, O16, B5, B7, C4–C6, G5–G8, H15, H17, T15,
@@ -134,6 +171,6 @@ Produktions-Build.
 
 ## Nächster Schritt (Empfehlung)
 
-1. Restliches Feedback: **B12** Erstanfrage (öffentliches Formular, ersetzt MS Forms), **D9**
-   Spickzettel, **N1** Dateilinks – danach Session 9 als Version 0.9.0 abschließen.
+1. **B12** Erstanfrage (öffentliches Formular, ersetzt MS Forms), sobald O17 beantwortet ist;
+   danach Session 9 als Version 0.9.0 abschließen.
 2. Session 10: **I6 SSO** und Härtung (I10, M1, M2, M4–M6, L4).
